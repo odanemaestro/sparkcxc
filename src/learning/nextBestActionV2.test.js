@@ -7,6 +7,7 @@ import {
   recommendationForAudience,
   recommendationOutcomeSignal,
 } from "./nextBestActionV2";
+import { HSB_ID, HSB_TOPICS } from "../humanSocialBiology/data/hsbCourse";
 
 function state(overrides = {}) {
   return {
@@ -89,6 +90,45 @@ describe("SPARK Next Best Action V2", () => {
     expect(target.params.step).toBe("practice");
     expect(target.kind).toBe("practice");
     expect(target.exact).toBe(true);
+  });
+
+  test("routes HSB practice recommendations to a named topic self-check", () => {
+    const topic = HSB_TOPICS.find(item => /cell/i.test(item.title));
+    const target = exactTargetForAction(HSB_ID, topic.title, "targeted_practice");
+    expect(target).toMatchObject({
+      subjectId:HSB_ID,
+      path:`/practice/${HSB_ID}`,
+      params:{ view:"topic", topic:topic.id },
+      kind:"topic_quiz",
+      label:topic.title,
+      scoringMode:"learner-self-assessment",
+      exact:true,
+    });
+    const plan = buildNextBestActionPlan({ intelligence:intelligence({
+      subjectId:HSB_ID,
+      focus:state({ skill:topic.title, masteryPercent:48 }),
+      prioritySkills:[state({ skill:topic.title, masteryPercent:48 })],
+    }) });
+    const practice = plan.candidates.find(candidate => candidate.target.kind === "topic_quiz");
+    expect(practice.title).toBe(`Quick self-check: ${topic.title}`);
+    expect(practice.detail).toMatch(/not used as exam marks/);
+  });
+
+  test("routes HSB lesson recommendations to the exact named lesson", () => {
+    const topic = HSB_TOPICS.find(item => /digestion/i.test(item.title)) || HSB_TOPICS[0];
+    const target = exactTargetForAction(HSB_ID, topic.title, "lesson");
+    expect(target.path).toBe(`/study/${HSB_ID}`);
+    expect(target.params).toEqual({ section:HSB_TOPICS[0].sectionId, topic:HSB_TOPICS[0].id });
+    expect(target.label).toBe(HSB_TOPICS[0].title);
+    expect(target.exact).toBe(false);
+    const unlockedTarget = exactTargetForAction(HSB_ID, topic.title, "lesson", {
+      sourceRows:HSB_TOPICS.slice(0, HSB_TOPICS.indexOf(topic)).map(item => ({
+        subject_id:HSB_ID, activity_type:"lesson", topic_id:item.id, completed:true,
+      })),
+    });
+    expect(unlockedTarget.params).toEqual({ section:topic.sectionId, topic:topic.id });
+    expect(unlockedTarget.label).toBe(topic.title);
+    expect(unlockedTarget.exact).toBe(true);
   });
 
   test("does not fuzzily map a broad IT exam profile to a random topic", () => {

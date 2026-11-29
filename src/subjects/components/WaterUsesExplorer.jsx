@@ -184,8 +184,8 @@ function CycleView(){
   </div>;
 }
 
-export default function WaterUsesExplorer(){
-  const [view,setView]=useState("body");
+export default function WaterUsesExplorer({initialView="body"}){
+  const [view,setView]=useState(initialView);
   const summary=useMemo(()=>({
     body:"Water is essential for transport, digestion, excretion and temperature regulation in the human body.",
     home:"Household water use can be measured in litres or cubic metres and added over time.",

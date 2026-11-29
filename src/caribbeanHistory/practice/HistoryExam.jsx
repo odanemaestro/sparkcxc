@@ -5,11 +5,17 @@ import ConfirmModal from "../../components/ui/ConfirmModal";
 import { PoaQuestionNavigator } from "../../principlesOfAccounts/practice/PoaExamLayout";
 import { useSavedPracticeState } from "../../routing/usePracticeRouteState";
 import { recordSubjectActivity } from "../../subjects/subjectProgress";
+import { isV2PaperReleased, localExamDeadline, readServerExamClock, readServerExamV2Result, startServerExamAttempt, submitServerExamAttempt } from "../../grading/serverExamAttempt";
 import { HISTORY_ID } from "../data/historyCourse";
+import { HSB_ID } from "../../humanSocialBiology/data/hsbCourse";
+
+const HSB_P2_BANK_VERSION = "hsb-paper2-source-v1";
+const HSB_P2_RUBRIC_VERSION = "hsb-p2-source-draft-v1";
+const HSB_P2_GRADER_VERSION = "hsb-paper2-v2-v1";
 
 const newAttempt = choices => ({
   id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
-  phase: "setup", deadline: null, index: 0, choices, answers: {}, flags: {},
+  phase: "setup", deadline: null, index: 0, choices, answers: {}, flags: {}, serverId: null, serverSubmitted: false,
 });
 
 export function historyGroups(paper) {
@@ -18,23 +24,46 @@ export function historyGroups(paper) {
 
 export function requiredQuestionCount(paper) {
   if (paper.paper === 1 || paper.allQuestions) return paper.questions.length;
+  if (paper.sectionRequirements) return Object.values(paper.sectionRequirements).reduce((sum, count) => sum + count, 0);
   return paper.questionCount ?? historyGroups(paper).length;
 }
 
-const choiceKey = (paper, question) => paper.questionCount ? question.id : question.group;
+export function historyQuestionMarks(paper, question) {
+  if (paper.paper === 1) return Number.isFinite(question.marks) ? question.marks : 1;
+  return question.parts?.reduce((sum, part) => sum + (Number.isFinite(part.marks) ? part.marks : 0), 0) ?? question.marks ?? 0;
+}
+
+const choiceKey = (paper, question) => paper.questionCount || paper.sectionRequirements ? question.id : question.group;
 
 export function historySelectedQuestions(paper, choices) {
   return paper.paper === 1 || paper.allQuestions ? paper.questions : paper.questions.filter(question => choices[choiceKey(paper, question)] === question.id);
 }
 
+export function historyV2Responses(paper, answers) {
+  return Object.fromEntries(paper.questions.flatMap(question => question.parts || []).map(part => {
+    const answer = answers[part.id] || "";
+    const drawing = answers[`${part.id}:drawing`];
+    return [part.id, drawing ? { answer: answer || "[diagram response for manual review]", drawing } : answer];
+  }));
+}
+
+export function historyAnswerKeyVerified(paper) {
+  return !paper.id?.startsWith("hsb-") || paper.source?.gradingVerified === true || paper.source?.answerKeyVerified === true;
+}
+
 function selectionComplete(paper, questions) {
+  if (paper.sectionRequirements) return historyGroups(paper).every(group =>
+    questions.filter(question => question.group === group).length === paper.sectionRequirements[group]);
   return questions.length === requiredQuestionCount(paper) &&
     (!paper.questionCount || new Set(questions.map(question => question.group)).size === historyGroups(paper).length);
 }
 
 export function historyScore(paper, answers) {
-  if (paper.paper !== 1 || !paper.questions.every(q => Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length)) return null;
-  return paper.questions.reduce((score, question) => score + Number(answers[question.id] === "ABCD"[question.answerIndex]), 0);
+  const voided = question => question.voided === true && typeof question.voidReason === "string" && question.voidReason.trim();
+  const unverifiedHsbKey = paper.id?.startsWith("hsb-") && !historyAnswerKeyVerified(paper);
+  if (paper.paper !== 1 || unverifiedHsbKey ||
+      !paper.questions.every(q => voided(q) || (Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length))) return null;
+  return paper.questions.reduce((score, question) => score + Number(Boolean(voided(question)) || answers[question.id] === "ABCD"[question.answerIndex]), 0);
 }
 
 const markerKey = (question, marker) => `${question.id}-map-${marker}`;
@@ -58,7 +87,8 @@ function readAttempt(data, fallback, paper) {
   const answers = Object.fromEntries(answerIds.filter(id => typeof data.answers?.[id] === "string").map(id => [id, data.answers[id]]));
   const flags = Object.fromEntries(questions.filter(q => data.flags?.[q.id] === true).map(q => [q.id, true]));
   const index = Number.isInteger(data.index) && data.index >= 0 && data.index < questions.length ? data.index : 0;
-  return { ...fallback, id: data.id, phase: data.phase, deadline: data.deadline, choices, answers, flags, index };
+  return { ...fallback, id: data.id, phase: data.phase, deadline: data.deadline, choices, answers, flags, index,
+    serverId: typeof data.serverId === "string" ? data.serverId : null, serverSubmitted: data.serverSubmitted === true };
 }
 
 function clock(seconds) {
@@ -149,23 +179,29 @@ function ExamFigure({ figure }) {
   </figure>;
 }
 
-export default function HistoryExam({ paper, userId, supabase, onBack, subjectId = HISTORY_ID, subjectName = "Caribbean History", renderDrawing }) {
+export default function HistoryExam({ paper, userId, supabase, onBack, subjectId = HISTORY_ID, subjectName = "Caribbean History", renderDrawing, renderPartResponse, renderPartReference, renderQuestionReview }) {
   const key = `spark:${subjectId}:exam:v1:${userId || "guest"}:${paper.id}`;
-  const compulsory = paper.questions.find(question => question.compulsory);
-  const createAttempt = () => newAttempt(compulsory ? { [choiceKey(paper, compulsory)]: compulsory.id } : {});
+  const compulsoryQuestions = paper.questions.filter(question => question.compulsory);
+  const compulsory = compulsoryQuestions[0];
+  const createAttempt = () => newAttempt(Object.fromEntries(compulsoryQuestions.map(question => [choiceKey(paper, question), question.id])));
   const [attempt, setAttempt] = useSavedPracticeState(key, createAttempt, { decode: (data, fallback) => readAttempt(data, fallback, paper) });
   const [now, setNow] = useState(Date.now);
   const [confirmation, setConfirmation] = useState("");
+  const [serverReceipt, setServerReceipt] = useState("");
+  const [serverError, setServerError] = useState("");
+  const [serverResult, setServerResult] = useState(null);
+  const serverSubmissionAttempted = React.useRef(new Set());
   const chooseQuestions = paper.paper !== 1 && !paper.allQuestions;
   const groups = chooseQuestions ? historyGroups(paper) : [];
   const questions = historySelectedQuestions(paper, attempt.choices);
   const questionCount = requiredQuestionCount(paper);
-  const multiplePerSection = Boolean(paper.questionCount);
+  const multiplePerSection = Boolean(paper.questionCount || paper.sectionRequirements);
   const current = questions[attempt.index];
   const active = attempt.phase === "exam";
   const review = attempt.phase === "review";
   const remaining = Math.max(0, Math.ceil((attempt.deadline - Math.max(now, Date.now())) / 1000));
   const score = historyScore(paper, attempt.answers);
+  const answerKeyVerified = historyAnswerKeyVerified(paper);
   const total = paper.totalMarks || (paper.paper === 1 ? questions.length : groups.length * 25);
   const answered = question => paper.paper === 1 ? Boolean(attempt.answers[question.id]) :
     question.parts.some(part => attempt.answers[part.id]?.trim() || attempt.answers[`${part.id}:drawing`]) ||
@@ -176,6 +212,57 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
     document.getElementById("ch-question")?.focus();
   };
 
+  const startExam = async () => {
+    const isHsbPaper2 = subjectId === HSB_ID && paper.paper === 2;
+    let server = null;
+    let releasedForServerGrading = false;
+    if (isHsbPaper2 && supabase && userId) {
+      releasedForServerGrading = await isV2PaperReleased({ supabase, subjectId: HSB_ID, paperId: paper.id });
+      if (releasedForServerGrading) {
+        server = await startServerExamAttempt({ supabase, subjectId: HSB_ID, paper: "02", mode: "timed",
+          durationSeconds: paper.duration * 60, bankVersion: HSB_P2_BANK_VERSION,
+          rubricVersion: HSB_P2_RUBRIC_VERSION, graderVersion: HSB_P2_GRADER_VERSION,
+          metadata: { subject: HSB_ID, paper: "02", paper_id: paper.id, source: paper.year ? "hsb-historical" : "hsb-simulation" } });
+      }
+    }
+    const startedAt = Date.now();
+    setNow(startedAt);
+    setServerReceipt("");
+    setServerError("");
+    setServerResult(null);
+    const deadline = localExamDeadline(server) ?? startedAt + paper.duration * 60_000;
+    setAttempt(previous => ({ ...previous, phase: "exam", deadline,
+      serverId: server?.attempt_id || server?.id || null, serverSubmitted: false }));
+    if (isHsbPaper2 && supabase && userId && server?.available !== true) {
+      setServerError(releasedForServerGrading
+        ? "SPARK could not start server grading. Your answers will stay saved in this browser."
+        : "This paper is not released for server grading yet. Your answers will stay saved in this browser.");
+    }
+  };
+
+  const submitServerAttempt = async snapshot => {
+    const attemptId = snapshot.serverId;
+    if (!attemptId || subjectId !== HSB_ID || paper.paper !== 2 || !supabase ||
+        snapshot.serverSubmitted || serverSubmissionAttempted.current.has(attemptId)) return;
+    serverSubmissionAttempted.current.add(attemptId);
+    const responses = historyV2Responses(paper, snapshot.answers);
+    try {
+      const saved = await submitServerExamAttempt({ supabase, attemptId, responses, score: null, maxScore: total,
+        metadata: { subject: HSB_ID, paper: "02", paper_id: paper.id, source: paper.year ? "hsb-historical" : "hsb-simulation",
+          provisional: true, scorePublicationAllowed: false, unresolved_marks: total } });
+      if (saved.available) {
+        setAttempt(previous => ({ ...previous, serverSubmitted: true }));
+        setServerReceipt("Your responses were submitted to SPARK for V2 grading. No score is shown until grading is released.");
+      } else {
+        serverSubmissionAttempted.current.delete(attemptId);
+        setServerError("SPARK could not submit this attempt. Your saved answers are still here; reconnect and submit again.");
+      }
+    } catch {
+      serverSubmissionAttempted.current.delete(attemptId);
+      setServerError("SPARK could not submit this attempt. Your saved answers are still here; reconnect and submit again.");
+    }
+  };
+
   useEffect(() => {
     if (!active) return;
     const tick = () => setNow(Date.now());
@@ -183,6 +270,31 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
   }, [active]);
+
+  useEffect(() => {
+    if (!active || subjectId !== HSB_ID || paper.paper !== 2 || !attempt.serverId) return;
+    let mounted = true;
+    readServerExamClock({ supabase, attemptId: attempt.serverId }).then(serverClock => {
+      const deadline = localExamDeadline(serverClock);
+      if (mounted && deadline != null) setAttempt(previous => ({ ...previous, deadline }));
+    });
+    return () => { mounted = false; };
+  }, [active, attempt.serverId, paper.paper, subjectId, supabase]);
+
+  useEffect(() => {
+    if (review && subjectId === HSB_ID && paper.paper === 2 && attempt.serverId && !attempt.serverSubmitted) {
+      void submitServerAttempt(attempt);
+    }
+  }, [review, subjectId, paper.paper, attempt.serverId, attempt.serverSubmitted, attempt.answers]);
+
+  useEffect(() => {
+    if (!review || subjectId !== HSB_ID || paper.paper !== 2 || !attempt.serverId || !attempt.serverSubmitted || !supabase) return;
+    let mounted = true;
+    readServerExamV2Result({ supabase, attemptId: attempt.serverId }).then(result => {
+      if (mounted && result.available) setServerResult(result);
+    });
+    return () => { mounted = false; };
+  }, [review, subjectId, paper.paper, attempt.serverId, attempt.serverSubmitted, supabase]);
 
   useEffect(() => {
     if (active && remaining === 0) {
@@ -200,7 +312,7 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
     } }).catch(() => {});
   }, [review, supabase, userId, subjectId, paper, attempt.id, score, total]);
 
-  return <main className={`poa-practice poa-exam oa-practice ch-exam${subjectId === "geography" ? " geo-exam" : ""}`}>
+  return <main className={`poa-practice poa-exam oa-practice ch-exam${subjectId === "geography" ? " geo-exam" : subjectId === "human-and-social-biology" ? " hsb-exam" : ""}`}>
     <button className="poa-back" type="button" onClick={() => active ? setConfirmation("exit") : onBack()}><BackArrowIcon />{active ? "Exit examination" : "Back to paper selection"}</button>
     <header className="poa-exam-heading">
       <div className="poa-exam-title"><h1>{subjectName}</h1><h2>{paper.title}</h2>
@@ -211,22 +323,26 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
     {attempt.phase === "setup" ? <section className="poa-library-card oa-exam-instructions">
       <h2>Examination instructions</h2>
       {paper.paper === 1 ? <p>Answer all questions. Choose one option for each question.</p> : !chooseQuestions ?
-        <p>Answer all questions. Use the maps and figures where indicated.</p> : <>
+        <p>{paper.instructions || "Answer all questions. Use the maps and figures where indicated."}</p> : <>
         <p>{paper.selectionInstructions || (compulsory ? "Question 1 is compulsory. Choose one question from each of Sections B, C and D." : `Choose one question from each ${paper.id.endsWith("2028") ? "module" : "section"}.`)} You can read the tasks before you start the timer.</p>
-        {multiplePerSection && <p role="status">{questions.length - 1} of {questionCount - 1} additional questions selected</p>}
+        {multiplePerSection && <p role="status">{questions.length - compulsoryQuestions.length} of {questionCount - compulsoryQuestions.length} additional questions selected</p>}
         {groups.map(group => <fieldset key={group} className="oa-question-selection">
           <legend>{paper.id.endsWith("2028") ? `Module ${group}` : `Section ${"ABCD"[group - 1]}`}{paper.sectionNames?.[group] && ` · ${paper.sectionNames[group]}`}</legend>
+          {paper.sectionRequirements && <p>{paper.questions.filter(question => question.group === group && question.compulsory).length === paper.sectionRequirements[group]
+            ? "All questions in this section are compulsory."
+            : `Choose ${paper.sectionRequirements[group]} questions from this section.`}</p>}
           {paper.questions.filter(question => question.group === group).map(question => {
             const choice = choiceKey(paper, question);
             const checked = attempt.choices[choice] === question.id;
             return <div key={question.id}>
               <label><input type={multiplePerSection ? "checkbox" : "radio"} name={`group-${group}`} checked={checked}
-                disabled={Boolean(question.compulsory) || (multiplePerSection && !checked && questions.length >= questionCount)}
+                disabled={Boolean(question.compulsory) || (multiplePerSection && !checked &&
+                  (questions.length >= questionCount || (paper.sectionRequirements && questions.filter(item => item.group === group).length >= paper.sectionRequirements[group])))}
                 onChange={event => {
                   const selected = event.target.checked;
                   setAttempt(previous => ({ ...previous, choices: { ...previous.choices, [choice]: selected ? question.id : undefined } }));
                 }} />
-                <span>Question {question.number}{question.title && ` · ${question.title}`}</span>
+                <span>Question {question.number}{question.title && ` · ${question.title}`} · {historyQuestionMarks(paper, question)} {historyQuestionMarks(paper, question) === 1 ? "mark" : "marks"}</span>
               </label>
               <details className="ch-question-preview"><summary>Read question {question.number}</summary>
                 <QuestionContent question={question} />
@@ -234,6 +350,7 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
                   <p className="ch-question-text">{part.label} {part.prompt} <strong>[{part.marks} {part.marks === 1 ? "mark" : "marks"}]</strong></p>
                   {part.figures?.map(figure => <ExamFigure key={figure.src} figure={figure} />)}
                   {part.table && <SourceTable table={part.table} />}
+                  {part.tables?.map(table => <SourceTable key={table.caption} table={table} />)}
                   {part.background && <ExamFigure figure={part.background} />}
                 </React.Fragment>)}
               </details>
@@ -242,13 +359,27 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
         </fieldset>)}
       </>}
       <p>Answers are saved on this device. Leaving the examination keeps the timer running.</p>
-      <button className="oa-primary" type="button" disabled={chooseQuestions && !selectionComplete(paper, questions)}
-        onClick={() => { const start = Date.now(); setNow(start); setAttempt(previous => ({ ...previous, phase: "exam", deadline: start + paper.duration * 60_000 })); }}>Start examination</button>
+        <button className="oa-primary" type="button" disabled={chooseQuestions && !selectionComplete(paper, questions)}
+        onClick={() => { void startExam(); }}>Start examination</button>
     </section> : <>
       {review && <section className="poa-library-card oa-result">
         <h2>{score === null ? "Review your answers" : `Your score: ${score} / ${total}`}</h2>
-        <p>{paper.paper !== 1 ? paper.year ? "Your answers are saved for review." : "Use the guidance under each part to check your response." : score === null ? "Your choices are saved for review." : "Check the correct options below."}</p>
+        <p>{paper.paper !== 1 ? questions.every(question => question.parts?.every(part => part.guidance?.trim()))
+          ? "Review the guidance below each part."
+          : paper.year ? "Your answers are saved for review." : "Use the guidance under each part to check your response."
+          : score === null ? "Your choices are saved for review." : "Check the correct options below."}</p>
         <button className="secondary" type="button" onClick={() => setConfirmation("restart")}>Try this paper again</button>
+        {serverReceipt && <p role="status">{serverReceipt}</p>}
+        {attempt.serverId && <p role="status">{serverResult?.status === "verified" && Number.isFinite(serverResult.score) && Number.isFinite(serverResult.maxMarks)
+          ? `SPARK graded result: ${serverResult.score} / ${serverResult.maxMarks}`
+          : serverResult?.status === "not-eligible" ? "This response is not eligible for an automated score. Use the answer guidance below."
+            : serverResult?.status === "provisional" ? "Some responses need review before SPARK can show a final score."
+              : "Your final score will appear after SPARK finishes checking your submission."}</p>}
+        {attempt.serverId && <button className="secondary" type="button" disabled={serverResult?.status === "verified"}
+          onClick={async () => { const result = await readServerExamV2Result({ supabase, attemptId: attempt.serverId }); if (result.available) setServerResult(result); }}>
+          Refresh grading result
+        </button>}
+        {serverError && <p role="alert">{serverError}{attempt.serverId && !attempt.serverSubmitted && <> <button className="secondary" type="button" onClick={() => void submitServerAttempt(attempt)}>Retry server submission</button></>}</p>}
       </section>}
       <div className="poa-exam-toolbar"><span>{questions.filter(answered).length}/{questions.length} answered · {Object.values(attempt.flags).filter(Boolean).length} flagged</span>
         {active && <button className="oa-primary" type="button" onClick={() => setConfirmation("submit")}>Submit paper</button>}
@@ -258,12 +389,17 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
           onSelect={id => go(questions.findIndex(question => question.id === id))} />
         <section className="poa-answer-sheet oa-answer-sheet" id="ch-question" aria-labelledby="ch-question-heading" tabIndex={-1}>
           <div className="oa-question-heading">
-            <h2 id="ch-question-heading">Question {current.number}{current.title && <small>{current.title}</small>}</h2>
+            <h2 id="ch-question-heading">Question {current.number}{current.title && <small>{current.title}</small>}<small>{historyQuestionMarks(paper, current)} {historyQuestionMarks(paper, current) === 1 ? "mark" : "marks"}</small></h2>
             {active && <button className="secondary" type="button" aria-pressed={Boolean(attempt.flags[current.id])}
               onClick={() => setAttempt(previous => ({ ...previous, flags: { ...previous.flags, [current.id]: !previous.flags[current.id] } }))}>{attempt.flags[current.id] ? "Flagged for review" : "Flag for review"}</button>}
           </div>
+          {paper.context && <details className="hsb-case-study" key={current.id} open={current.number === 1}>
+            <summary>{paper.context.title}</summary>
+            <QuestionContent question={paper.context} />
+          </details>}
           <QuestionContent question={current} sourceFirst={paper.paper === 1} answers={attempt.answers} onAnswer={active ? answer : undefined} />
           {paper.paper === 1 ? <fieldset className="oa-options"><legend>Choose one answer</legend>
+            {current.optionsTable && <SourceTable table={current.optionsTable} />}
             {current.options.map((option, index) => {
               const letter = "ABCD"[index];
               const selected = attempt.answers[current.id] === letter;
@@ -272,22 +408,30 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
                 <input type="radio" name={current.id} checked={selected} disabled={review} onChange={() => answer(current.id, letter)} />
                 <span><strong>{letter}.</strong> {figure
                   ? <img className="geo-option-figure" src={figureSrc(figure)} alt={figure.alt} />
-                  : option}</span>
+                  : current.optionsAreReferences ? null : option}</span>
               </label>;
             })}
-            {review && Number.isInteger(current.answerIndex) && <p className="oa-answer-review"><strong>Answer {"ABCD"[current.answerIndex]}</strong> · {current.options[current.answerIndex]}</p>}
+            {review && current.voided && current.voidReason
+              ? <p className="oa-answer-review"><strong>Full credit awarded</strong> · {current.voidReason}</p>
+              : review && Number.isInteger(current.answerIndex) && answerKeyVerified
+                ? <p className="oa-answer-review"><strong>Answer {"ABCD"[current.answerIndex]}</strong>{!current.optionsAreReferences && <> · {current.options[current.answerIndex]}</>}</p>
+                : review && paper.id?.startsWith("hsb-") && <p className="oa-answer-review">The answer key for this paper is still being checked, so the correct option is not shown yet.</p>}
             {review && current.reviewNote && <p className="oa-answer-review">{current.reviewNote}</p>}
           </fieldset> : current.parts.map(part => <section className="oa-part" key={part.id}>
-            <label htmlFor={part.id}><span>{part.label && `${part.label} `}{part.prompt || "Your response"}</span>{part.marks != null && <strong>[{part.marks} {part.marks === 1 ? "mark" : "marks"}]</strong>}</label>
+            <label id={`${part.id}-prompt`} htmlFor={part.id}><span>{part.label && `${part.label} `}{part.prompt || "Your response"}</span>{part.marks != null && <strong>[{part.marks} {part.marks === 1 ? "mark" : "marks"}]</strong>}</label>
             {part.figures?.map(figure => <ExamFigure key={figure.src} figure={figure} />)}
             {part.table && <SourceTable table={part.table} />}
+            {part.tables?.map(table => <SourceTable key={table.caption} table={table} />)}
+            {renderPartReference?.({ part, answers: attempt.answers })}
             {part.drawing && renderDrawing?.({
               part, readOnly: review, value: attempt.answers[`${part.id}:drawing`],
               onChange: value => answer(`${part.id}:drawing`, value),
             })}
-            <textarea id={part.id} rows={part.marks >= 16 ? 12 : 5} maxLength={32000} value={attempt.answers[part.id] || ""} readOnly={review} onChange={event => answer(part.id, event.target.value)} />
+            {renderPartResponse ? renderPartResponse({ part, value: attempt.answers[part.id] || "", readOnly: review, onChange: value => answer(part.id, value) }) :
+              <textarea id={part.id} rows={part.marks >= 16 ? 12 : 5} maxLength={32000} value={attempt.answers[part.id] || ""} readOnly={review} onChange={event => answer(part.id, event.target.value)} />}
             {review && part.guidance && <div className="oa-answer-review"><h3>Answer guidance</h3><p>{part.guidance}</p></div>}
           </section>)}
+          {review && renderQuestionReview?.({ question: current })}
           <footer className="oa-question-actions">
             <button type="button" className="secondary" disabled={attempt.index === 0} onClick={() => go(attempt.index - 1)}><BackArrowIcon />Previous question</button>
             {attempt.index + 1 < questions.length
@@ -303,7 +447,7 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
       onClose={() => setConfirmation("")} onConfirm={() => {
       setConfirmation("");
       if (confirmation === "exit") onBack();
-      else if (confirmation === "restart") setAttempt(createAttempt());
+      else if (confirmation === "restart") { setServerReceipt(""); setServerError(""); setServerResult(null); setAttempt(createAttempt()); }
       else setAttempt(previous => ({ ...previous, phase: "review" }));
     }} />
   </main>;

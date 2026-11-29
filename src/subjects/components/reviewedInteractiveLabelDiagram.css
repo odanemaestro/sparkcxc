@@ -260,6 +260,25 @@
 .spark-integrated-science-label-scope .spark-diagram-heart .heart-aortic-branch{fill:none;stroke:#bd6262;stroke-width:12;stroke-linecap:round}
 .spark-integrated-science-label-scope .spark-diagram-heart .heart-pulmonary-artery.branch{stroke-width:13}
 .spark-integrated-science-label-scope .spark-diagram-heart .heart-semilunar{fill:none;stroke:#f8f2e6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-heart .heart-pacemaker{fill:#f6c451;stroke:#553b13;stroke-width:3}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-skin{fill:#f3e7dc;stroke:#8f7165;stroke-width:7;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-vein{fill:none;stroke:#567fa7;stroke-width:15;stroke-linecap:round}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-duct,.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-right-duct{fill:none;stroke:#418b70;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-vessel{fill:none;stroke:#6aaa8d;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-node ellipse{fill:#dcebf1;stroke:#4d778b;stroke-width:3}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-capillary{fill:#e2f0e8;stroke:#438469;stroke-width:4}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-capillary-lines{stroke:#438469;stroke-width:2}
+.spark-integrated-science-label-scope .spark-diagram-lymphatic .lymph-caption{fill:#41596a;font-size:15px;font-weight:800}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-outline{fill:#f3e5cf;stroke:#9b7451;stroke-width:6}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-compact{fill:#d9bd91;stroke:#9c8057;stroke-width:4}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-medullary{fill:#f3ead9;stroke:#ad9270;stroke-width:3}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-yellow-marrow{fill:#f0cf68;stroke:#b8912e;stroke-width:2}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-spongy{fill:#eed7b1;stroke:#ad8457;stroke-width:3}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-trabeculae{fill:none;stroke:#a98253;stroke-width:3;stroke-linecap:round}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-red-marrow{fill:#c97972;stroke:#944d4d;stroke-width:2}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-cartilage{fill:#a9d2dc;stroke:#547e8a;stroke-width:3}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-periosteum{fill:none;stroke:#8b5d45;stroke-width:7;stroke-dasharray:4 5}
+.spark-integrated-science-label-scope .spark-diagram-long-bone .bone-orientation{fill:#41596a;font-size:15px;font-weight:800}
 
 @media(max-width:560px){
   .spark-integrated-science-label-scope .spark-diagram-heart .heart-side-label{font-size:19px}
@@ -537,6 +556,12 @@
 .spark-integrated-science-label-scope .spark-diagram-digestive .digestive-small.inner{stroke-width:12}
 .spark-integrated-science-label-scope .spark-diagram-digestive .digestive-appendix{fill:none;stroke:#a97b5d;stroke-width:10;stroke-linecap:round}
 .spark-integrated-science-label-scope .spark-diagram-digestive .digestive-anus{fill:none;stroke:#9a6a50;stroke-width:8;stroke-linecap:round}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-wall{fill:#f4ded0;stroke:#a8785a;stroke-width:5}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-epithelium{fill:none;stroke:#bd7180;stroke-width:14;stroke-linecap:round}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-capillaries{fill:none;stroke:#b85b62;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-lacteal{fill:none;stroke:#8aae75;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-lumen{fill:none;stroke:#72879a;stroke-width:3;stroke-dasharray:8 8}
+.spark-integrated-science-label-scope .spark-diagram-villus .villus-caption{fill:#40566a;font-size:18px;font-weight:800}
 
 .spark-integrated-science-label-scope .spark-diagram-tooth .tooth-jaw{fill:#d7c4a9;stroke:#9f886d;stroke-width:5}
 .spark-integrated-science-label-scope .spark-diagram-tooth .tooth-root-canal{fill:none;stroke:#9d5965;stroke-width:5;stroke-linecap:round}

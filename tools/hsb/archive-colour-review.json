@@ -1,0 +1,71 @@
+{
+  "pagesChecked": 111,
+  "candidates": [
+    {
+      "sitting": "2022-mj-p2",
+      "sourcePage": 3,
+      "figure": "blood-smear",
+      "colouredPixelFraction": 0.0112,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2022-mj-p2",
+      "sourcePage": 9,
+      "figure": "contraceptive-graph",
+      "colouredPixelFraction": 0.0155,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2020-mj-p2",
+      "sourcePage": 2,
+      "figure": "artery",
+      "colouredPixelFraction": 0.0058,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2020-mj-p2",
+      "sourcePage": 4,
+      "figure": "death-causes",
+      "colouredPixelFraction": 0.0358,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2020-mj-p2",
+      "sourcePage": 8,
+      "figure": "endocrine",
+      "colouredPixelFraction": 0.0137,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2020-mj-p2",
+      "sourcePage": 13,
+      "figure": "thumb-angle",
+      "colouredPixelFraction": 0.0596,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2023-mj-p2",
+      "sourcePage": 7,
+      "figure": "dalmatian-parents",
+      "colouredPixelFraction": 0.3874,
+      "reviewRequired": false,
+      "reviewed": true
+    },
+    {
+      "sitting": "2023-mj-p2",
+      "sourcePage": 10,
+      "figure": "blood-cells",
+      "colouredPixelFraction": 0.1371,
+      "reviewRequired": false,
+      "reviewed": true
+    }
+  ],
+  "reviewedOn": "2026-11-20",
+  "reviewNotes": "All eight flagged source pages re-rendered in RGB at 2100 pixels and the regenerated crops visually checked. Retained source colour, labels, scales and legends; the Dalmatian spot colours are essential to the genotype task. No public crop uses a grayscale version of a flagged page."
+}

@@ -80,10 +80,49 @@ function LightMicroscopeTemplate() {
   );
 }
 
+function SpecialisedCellsTemplate() {
+  return (
+    <g className="spark-diagram-specialised-cells" aria-hidden="true">
+      <g className="special-cell epithelial">
+        <rect x="278" y="114" width="90" height="70" rx="15" />
+        <rect x="366" y="114" width="90" height="70" rx="15" />
+        <rect x="454" y="114" width="90" height="70" rx="15" />
+        <path d="M292 111v-18m20 18V87m20 24V91m48 20V87m20 24V91m20 20V87m48 24V91m20 20V87m20 24V91" />
+        <circle cx="324" cy="151" r="11" /><circle cx="412" cy="151" r="11" /><circle cx="500" cy="151" r="11" />
+      </g>
+      <g className="special-cell sperm">
+        <ellipse cx="670" cy="147" rx="25" ry="33" />
+        <circle cx="670" cy="147" r="12" />
+        <path d="M694 153c35 8 34-22 59-12s17 30 42 16 22 8 37 2" />
+      </g>
+      <g className="special-cell egg">
+        <circle cx="365" cy="444" r="62" /><circle cx="365" cy="444" r="49" />
+        <circle cx="365" cy="444" r="13" />
+        <circle cx="319" cy="412" r="4" /><circle cx="411" cy="412" r="4" />
+        <circle cx="319" cy="476" r="4" /><circle cx="411" cy="476" r="4" />
+      </g>
+      <g className="special-cell neurone">
+        <path d="M490 431l-33-27m33 27-39 2m39-2-30 31m30-31-5-48m5 48 28-30m-28 30h114m0 0 36-15m-36 15 36 16" />
+        <ellipse cx="490" cy="431" rx="29" ry="24" /><circle cx="493" cy="431" r="8" />
+      </g>
+      <g className="special-cell muscle">
+        <path d="M625 408c34 14 34 58 0 72 47 13 132 13 178 0-35-15-35-57 0-72-46-13-131-13-178 0z" />
+        <path d="M650 421v46m25-52v58m25-59v60m25-60v59m25-55v52" />
+        <ellipse cx="640" cy="444" rx="9" ry="15" />
+      </g>
+      <g className="special-cell connective">
+        <path d="M272 530q50-28 100 0t100 0m-200 18q50-28 100 0t100 0m-195-9 195-17m-170 30 165-25" />
+        <path d="M333 540q18-10 37 0-18 10-37 0z" /><ellipse cx="352" cy="540" rx="5" ry="4" />
+      </g>
+    </g>
+  );
+}
+
 function DiagramTemplate({ template }) {
   if (template === "plant-cell") return <PlantCellTemplate />;
   if (template === "animal-cell") return <AnimalCellTemplate />;
   if (template === "light-microscope") return <LightMicroscopeTemplate />;
+  if (template === "specialised-cells") return <SpecialisedCellsTemplate />;
   return (
     <g aria-hidden="true">
       <rect className="unknown-template" x="260" y="120" width="480" height="360" rx="28" />

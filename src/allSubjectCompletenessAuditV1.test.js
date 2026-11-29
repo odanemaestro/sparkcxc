@@ -28,6 +28,7 @@ describe("SPARK all-subject completeness audit V1",()=>{
       "office-administration",
       "caribbean-history",
       "geography",
+      "human-and-social-biology",
     ]);
     subjects.forEach(subject=>{
       expect(subject.routes.study).toBeTruthy();
@@ -153,3 +154,4 @@ describe("SPARK all-subject completeness audit V1",()=>{
     expect(bad).toEqual([]);
   });
 });
+

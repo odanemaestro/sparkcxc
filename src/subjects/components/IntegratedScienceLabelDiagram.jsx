@@ -558,6 +558,7 @@ function HumanHeartTemplate() {
       <path className="heart-bicuspid" d="M548 303Q570 318 589 337Q608 318 635 303" />
       <path className="heart-semilunar pulmonary" d="M476 214Q490 198 503 214Q516 198 529 214" />
       <path className="heart-semilunar aortic" d="M583 191Q596 174 609 191Q622 174 636 191" />
+      <circle className="heart-pacemaker" cx="405" cy="190" r="9" />
 
       <g className="heart-chordae">
         <path d="M399 327L407 374M438 327L448 376M565 327L573 382M615 327L604 389" />
@@ -568,6 +569,48 @@ function HumanHeartTemplate() {
 
       <text className="heart-side-label deoxygenated" x="365" y="595" textAnchor="middle">right side, deoxygenated blood</text>
       <text className="heart-side-label oxygenated" x="635" y="595" textAnchor="middle">left side, oxygenated blood</text>
+    </g>
+  );
+}
+
+function LymphaticSystemTemplate() {
+  return (
+    <g className="spark-diagram-lymphatic spark-reference-refined" aria-hidden="true">
+      <circle className="lymph-skin" cx="510" cy="78" r="34" />
+      <path className="lymph-skin" d="M466 118Q420 120 390 148L345 220Q326 250 342 267Q357 280 372 254L420 188L435 260L415 374L398 500Q395 538 419 542Q443 543 449 510L480 374L510 282L540 374L570 510Q576 543 600 542Q624 538 621 500L605 374L585 260L600 188L648 254Q663 280 678 267Q694 250 675 220L630 148Q600 120 554 118Z" />
+      <path className="lymph-vein" d="M470 127H550" />
+      <path className="lymph-duct" d="M510 133V360Q510 392 534 411" />
+      <path className="lymph-right-duct" d="M466 132Q453 145 442 153V183" />
+      <path className="lymph-vessel" d="M510 178Q468 195 423 255M510 178Q558 200 594 255M423 255Q443 286 442 330M594 255Q558 292 530 330M442 330Q421 347 405 365M530 330Q545 352 565 368M442 330Q478 344 510 360M510 360Q536 383 563 415" />
+      <path className="lymph-vessel" d="M423 255Q389 292 384 341M594 255Q627 294 638 341M442 330Q465 405 470 454M565 368Q550 420 548 468" />
+      <g className="lymph-node">
+        <ellipse cx="477" cy="132" rx="8" ry="13" /><ellipse cx="492" cy="130" rx="8" ry="13" /><ellipse cx="528" cy="130" rx="8" ry="13" /><ellipse cx="543" cy="132" rx="8" ry="13" />
+        <ellipse cx="423" cy="255" rx="10" ry="15" /><ellipse cx="594" cy="255" rx="10" ry="15" />
+        <ellipse cx="442" cy="330" rx="8" ry="13" /><ellipse cx="530" cy="330" rx="8" ry="13" /><ellipse cx="565" cy="368" rx="8" ry="13" />
+        <ellipse cx="470" cy="454" rx="11" ry="16" /><ellipse cx="548" cy="468" rx="11" ry="16" />
+      </g>
+      <circle className="lymph-capillary" cx="405" cy="365" r="16" />
+      <path className="lymph-capillary-lines" d="M389 365H421M405 349V381" />
+      <text className="lymph-caption" x="510" y="595" textAnchor="middle">simplified lymph drainage route</text>
+    </g>
+  );
+}
+
+function LongBoneTemplate() {
+  return (
+    <g className="spark-diagram-long-bone spark-reference-refined" aria-hidden="true">
+      <path className="bone-outline" d="M454 92Q430 64 454 43Q476 24 500 38Q524 24 546 43Q570 64 546 92L537 150V450L546 508Q570 536 546 557Q524 576 500 562Q476 576 454 557Q430 536 454 508L463 450V150Z" />
+      <path className="bone-compact" d="M463 150H537V450H463Z" />
+      <path className="bone-medullary" d="M478 166H522V434H478Z" />
+      <path className="bone-yellow-marrow" d="M486 179H514V421H486Z" />
+      <path className="bone-spongy" d="M462 97Q480 75 500 83Q520 75 538 97L531 146H469Z M469 454H531L538 503Q520 525 500 517Q480 525 462 503Z" />
+      <g className="bone-trabeculae">
+        <path d="M472 105L490 139M488 89L510 141M520 91L477 139M530 109L495 140M472 480L490 458M488 509L510 458M520 508L477 459M530 480L495 459" />
+      </g>
+      <path className="bone-red-marrow" d="M482 112Q500 96 518 112L514 132Q500 140 486 132Z M486 469Q500 460 514 469L518 490Q500 503 482 490Z" />
+      <path className="bone-cartilage" d="M455 45Q478 29 500 42Q522 29 545 45Q558 60 548 77Q525 88 500 77Q475 88 452 77Q442 60 455 45Z M452 523Q475 512 500 523Q525 512 548 523Q558 540 545 555Q522 569 500 556Q478 569 455 555Q442 540 452 523Z" />
+      <path className="bone-periosteum" d="M458 150V450M542 150V450" />
+      <text className="bone-orientation" x="500" y="610" textAnchor="middle">simplified longitudinal section of a long bone</text>
     </g>
   );
 }
@@ -822,6 +865,19 @@ function HumanDigestiveTemplate() {
   );
 }
 
+function VillusTemplate() {
+  return (
+    <g className="spark-diagram-villus spark-reference-refined" aria-hidden="true">
+      <path className="villus-wall" d="M385 540V282Q385 112 500 112Q615 112 615 282V540Z" />
+      <path className="villus-epithelium" d="M398 538V282Q398 130 500 130Q602 130 602 282V538" />
+      <path className="villus-capillaries" d="M455 495V300Q455 208 500 208Q545 208 545 300V495M455 370Q500 405 545 370" />
+      <path className="villus-lacteal" d="M500 505V280Q500 245 520 245Q540 245 540 280V330" />
+      <path className="villus-lumen" d="M350 540H650" />
+      <text className="villus-caption" x="500" y="585" textAnchor="middle">one intestinal villus</text>
+    </g>
+  );
+}
+
 function HumanToothTemplate() {
   const outerToothPath="M390 115Q500 55 610 115Q650 175 625 245Q600 300 565 335L555 505Q550 560 505 575Q460 560 455 505L445 335Q400 300 375 245Q350 175 390 115Z";
   return (
@@ -916,6 +972,104 @@ function ThreePinPlugTemplate() {
   );
 }
 
+function Chromosome({ x, y, color = "teal", separated = false }) {
+  return separated ? (
+    <path className={`division-chromosome ${color}`} d={`M${x} ${y - 19}L${x} ${y + 19}`} />
+  ) : (
+    <path className={`division-chromosome ${color}`} d={`M${x - 11} ${y - 16}L${x + 11} ${y + 16}M${x + 11} ${y - 16}L${x - 11} ${y + 16}`} />
+  );
+}
+
+function DivisionCell({ x, y, rx = 65, ry = 82, children }) {
+  return (
+    <g className="division-cell">
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} />
+      {children}
+    </g>
+  );
+}
+
+function MitosisSequenceTemplate() {
+  const centers = [175, 392, 608, 825];
+  return (
+    <g className="spark-division-sequence" aria-hidden="true">
+      {centers.slice(0, 3).map((x, i) => <path key={x} className="division-arrow" d={`M${x + 77} 310H${centers[i + 1] - 77}`} />)}
+      <DivisionCell x={centers[0]} y={310}>
+        <circle className="division-nucleus" cx={centers[0]} cy="310" r="42" />
+        <Chromosome x={centers[0] - 16} y={296} color="blue" />
+        <Chromosome x={centers[0] + 16} y={324} color="orange" />
+      </DivisionCell>
+      <DivisionCell x={centers[1]} y={310}>
+        <path className="division-spindle" d={`M${centers[1] - 44} 310H${centers[1] + 44}`} />
+        <path className="division-equator" d={`M${centers[1]} 238V382`} />
+        <Chromosome x={centers[1] - 15} y={310} color="blue" />
+        <Chromosome x={centers[1] + 15} y={310} color="orange" />
+      </DivisionCell>
+      <DivisionCell x={centers[2]} y={310}>
+        <path className="division-spindle" d={`M${centers[2] - 42} 270L${centers[2] - 14} 300M${centers[2] - 42} 350L${centers[2] - 14} 320M${centers[2] + 42} 270L${centers[2] + 14} 300M${centers[2] + 42} 350L${centers[2] + 14} 320`} />
+        <Chromosome x={centers[2] - 21} y={296} color="blue" separated />
+        <Chromosome x={centers[2] - 7} y={324} color="blue" separated />
+        <Chromosome x={centers[2] + 7} y={296} color="orange" separated />
+        <Chromosome x={centers[2] + 21} y={324} color="orange" separated />
+      </DivisionCell>
+      <g className="division-daughters">
+        <DivisionCell x={centers[3] - 37} y={310} rx={38} ry={66}>
+          <circle className="division-nucleus" cx={centers[3] - 37} cy="310" r="24" />
+          <Chromosome x={centers[3] - 43} y={310} color="blue" separated />
+          <Chromosome x={centers[3] - 30} y={310} color="orange" separated />
+        </DivisionCell>
+        <DivisionCell x={centers[3] + 37} y={310} rx={38} ry={66}>
+          <circle className="division-nucleus" cx={centers[3] + 37} cy="310" r="24" />
+          <Chromosome x={centers[3] + 31} y={310} color="blue" separated />
+          <Chromosome x={centers[3] + 44} y={310} color="orange" separated />
+        </DivisionCell>
+      </g>
+      <text className="division-caption" x="500" y="445" textAnchor="middle">chromosome movement during mitosis · simplified</text>
+      <text className="division-caption subtle" x="500" y="474" textAnchor="middle">Follow the sequence from left to right.</text>
+    </g>
+  );
+}
+
+function MeiosisSequenceTemplate() {
+  return (
+    <g className="spark-division-sequence meiosis" aria-hidden="true">
+      <path className="division-arrow" d="M245 310H340M560 310H665" />
+      <DivisionCell x={175} y={310} rx={72} ry={100}>
+        <circle className="division-nucleus" cx="175" cy="310" r="60" />
+        <Chromosome x={158} y={282} color="blue" />
+        <Chromosome x={192} y={282} color="orange" />
+        <Chromosome x={158} y={336} color="teal" />
+        <Chromosome x={192} y={336} color="purple" />
+      </DivisionCell>
+      <g>
+        <DivisionCell x={420} y={252} rx={56} ry={68}>
+          <Chromosome x={405} y={238} color="blue" />
+          <Chromosome x={432} y={266} color="teal" />
+        </DivisionCell>
+        <DivisionCell x={420} y={368} rx={56} ry={68}>
+          <Chromosome x={405} y={354} color="orange" />
+          <Chromosome x={432} y={382} color="purple" />
+        </DivisionCell>
+      </g>
+      <g className="division-gametes">
+        {[
+          { x: 730, y: 218, a: "blue", b: "teal" },
+          { x: 830, y: 280, a: "blue", b: "teal" },
+          { x: 730, y: 350, a: "orange", b: "purple" },
+          { x: 830, y: 412, a: "orange", b: "purple" },
+        ].map((cell, i) => (
+          <DivisionCell key={i} x={cell.x} y={cell.y} rx={36} ry={27}>
+            <Chromosome x={cell.x - 10} y={cell.y} color={cell.a} separated />
+            <Chromosome x={cell.x + 10} y={cell.y} color={cell.b} separated />
+          </DivisionCell>
+        ))}
+      </g>
+      <text className="division-caption" x="500" y="510" textAnchor="middle">meiosis · one simplified homologous pair modelled</text>
+      <text className="division-caption subtle" x="500" y="539" textAnchor="middle">Four haploid cells form; chromosome combinations can differ.</text>
+    </g>
+  );
+}
+
 function DiagramTemplate({ template }) {
   if (template === "plant-cell") return <PlantCellTemplate />;
   if (template === "animal-cell") return <AnimalCellTemplate />;
@@ -930,10 +1084,15 @@ function DiagramTemplate({ template }) {
   if (template === "human-brain") return <HumanBrainTemplate />;
   if (template === "endocrine-system") return <EndocrineSystemTemplate />;
   if (template === "human-digestive-system") return <HumanDigestiveTemplate />;
+  if (template === "intestinal-villus") return <VillusTemplate />;
   if (template === "human-tooth") return <HumanToothTemplate />;
   if (template === "human-respiratory-system") return <HumanRespiratoryTemplate />;
   if (template === "three-pin-plug") return <ThreePinPlugTemplate />;
   if (template === "human-heart") return <HumanHeartTemplate />;
+  if (template === "lymphatic-system") return <LymphaticSystemTemplate />;
+  if (template === "long-bone") return <LongBoneTemplate />;
+  if (template === "mitosis-sequence") return <MitosisSequenceTemplate />;
+  if (template === "meiosis-sequence") return <MeiosisSequenceTemplate />;
   if (template === "kidney-longitudinal") return <KidneyLongitudinalTemplate />;
   if (template === "nephron") return <NephronTemplate />;
   if (template === "skin-section") return <SkinSectionTemplate />;

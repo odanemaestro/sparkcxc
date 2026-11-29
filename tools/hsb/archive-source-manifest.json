@@ -1,0 +1,837 @@
+[
+  {
+    "id": "2010-mj-p1",
+    "filename": "CSEC HSB P1 2010 MJ.pdf",
+    "paper": 1,
+    "year": 2010,
+    "session": "MJ",
+    "sha256": "dd418f51871b993296561cddfa7b2003beca97a50c5b923ef87b274dbeed9938",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "actualSession": "December 2010",
+    "actualSource": "ASJA Boys’ College Charlieville end-of-term examination; supplied filename misidentifies the sitting",
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2013-mj-p1",
+    "filename": "CSEC HSB P1 2013 MJ.pdf",
+    "paper": 1,
+    "year": 2013,
+    "session": "MJ",
+    "sha256": "14906423a9f48906175a6db10f840c05f8234c005df5ae11753cf77f2320352a",
+    "pages": 12,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2015-jan-p1",
+    "filename": "CSEC HSB P1 2015 MJ.pdf",
+    "paper": 1,
+    "year": 2015,
+    "session": "JAN",
+    "sha256": "b2e1cad0dff2cf25fe15bc6c413f60f9909026bcd8f4e4846d559fbe76f84371",
+    "pages": 11,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "actualSession": "January 2015",
+    "actualSource": "CXC examination; supplied filename incorrectly says May/June. The cover identifies January 2015.",
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2016-mj-p1",
+    "filename": "CSEC HSB P1 2016 MJ.pdf",
+    "paper": 1,
+    "year": 2016,
+    "session": "MJ",
+    "sha256": "5290fb603dd872c4dbef202b28b7f2c16986f818855dce3a120f37a68cef289a",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2019-mj-p1",
+    "filename": "CSEC HSB P1 2019 MJ.pdf",
+    "paper": 1,
+    "year": 2019,
+    "session": "MJ",
+    "sha256": "a94fe9cb84bb9099f04ed3884eebd1b29452bda8377b7a47b7e2f1d2770a043c",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2020-mj-p1",
+    "filename": "CSEC HSB P1 2020 MJ.pdf",
+    "paper": 1,
+    "year": 2020,
+    "session": "MJ",
+    "sha256": "6bedd25a1f296bed19c609c58af06ce59047097aafe2068dfd5429c2a9a799f5",
+    "pages": 11,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2020-jan-p1",
+    "filename": "CSEC Human and Social Biology P1 2020 JAN.pdf",
+    "paper": 1,
+    "year": 2020,
+    "session": "JAN",
+    "sha256": "c95e71d4c5a7fb9e3b721bf1c99e85fa623a4120d58996f7d4cd3d6faea6a805",
+    "pages": 12,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2021-jan-p1",
+    "filename": "CSEC Human and Social Biology P1 2021 JAN.pdf",
+    "paper": 1,
+    "year": 2021,
+    "session": "JAN",
+    "sha256": "1fc1b4588d7e007995b747daade5c4ff34d50ab785c1442370f1dd25068fae6c",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2023-jan-p3",
+    "filename": "CSEC Human and Social Biology P1 2023 JAN.pdf",
+    "paper": 3,
+    "year": 2023,
+    "session": "JAN",
+    "sha256": "86936df557be76b595621d350c0aa92c7876d246d180361831e49a2972476af5",
+    "pages": 16,
+    "classificationNote": "Supplied filename says Paper 1. The cover and test code identify January 2023 Paper 032.",
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 14,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored criteria against all fourteen questions, fifteen response parts and 40 printed marks. Checked the source table totals, graph scale and error-carried-forward rules.",
+      "SPARK's category classification is explicit and internally consistent (19, 13, 68, 18 and 20; 138 total); learners may use another consistent classification because the source does not define the overlapping labels. This is not an official CXC scheme, and automated score publication remains disabled pending separate V2 rubric calibration and release."
+    ]
+  },
+  {
+    "id": "2025-mj-p1",
+    "filename": "CSEC Human and Social Biology P1 2025 MJ.pdf",
+    "paper": 1,
+    "year": 2025,
+    "session": "MJ",
+    "sha256": "0f252f39eb016f034194e15e81c0edf82c92d12cd6ae1f0dd2b5400a1926c55b",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "sourceIssues": [
+      "The right edge of the supplied scan clips parts of questions 4, 6, 7 and 23 and the X leader on the animal-cell figure. The affected text was restored from a full transcript; the matching complete cell image is reused from the reviewed 2016 MJ paper."
+    ],
+    "reviewNotes": "All 60 stems and answer choices have been digitized and checked against the supplied scan. The scan clips the right ends of questions 4, 6 and 7; a corroborating full-paper transcript supplies their complete wording. Question 23’s cut-off stem and option were reconstructed from the same source. The question 5 cell image matches the complete, internally reviewed 2016 MJ figure and identifies X as rough endoplasmic reticulum. All 13 other figures were cropped tightly from the supplied scan and visually checked; question 19 and 49 tables and all answer choices are digital. SPARK-authored answer selections and explanations have been reviewed item by item. This is not an official CXC key.",
+    "answerKeyAuthored": true,
+    "gradingMethod": "SPARK-reviewed MCQ key with explanations; deterministic choice scoring"
+  },
+  {
+    "id": "2026-mj-p1",
+    "filename": "CSEC Human and Social Biology P1 2026 MJ.pdf",
+    "paper": 1,
+    "year": 2026,
+    "session": "MJ",
+    "sha256": "3c677cbd6ae5db5c6ae1e386826eddd12f420a4c181cd49ffab340db2bc72479",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 60,
+    "gradingMethod": "SPARK-reviewed MCQ key with explanations; deterministic choice scoring",
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2005-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2005 MJ.pdf",
+    "paper": 2,
+    "year": 2005,
+    "session": "MJ",
+    "sha256": "bdde14e8b17e6929735ca9304988af7ed0b72d0ce65a00bc1cebef827df75a8d",
+    "pages": 14,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 14,
+    "reviewNotes": [
+      "All 13 question pages compared visually with the supplied PDF; all 14 available questions and five figure-only crops digitized. The 10 compulsory plus two essay selection rule is enforced.",
+      "SPARK-authored teaching guidance and a per-mark guide cover all 61 response parts. The guide is informed by the official CXC June 2005 examiner report but is not an official CXC mark scheme.",
+      "The source contains 180 marks across all offered questions; each legal selection (ten compulsory questions plus two of four essays) is 140 marks. All six legal essay selections are checked by the authored-scheme verifier. Written grading and score publication remain disabled pending V2 calibration.",
+      "Internal review checked all 61 response parts, authored per-mark guide, source figures and all six legal essay selections. CXC examiner report informed the guide; it is not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2006-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2006 MJ.pdf",
+    "paper": 2,
+    "year": 2006,
+    "session": "MJ",
+    "sha256": "7bd469c125ec1c2779ba642c9965dac239e9c13a4d57a79c8cbffc7b0bccfe49",
+    "pages": 15,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 14,
+    "reviewNotes": [
+      "All 14 question pages compared visually with the supplied PDF; all 14 available questions and three figure-only crops digitized. The ten compulsory plus two essay rule is enforced.",
+      "SPARK-authored teaching guidance and a per-mark guide cover all 64 response parts. The guide is informed by the June 2006 CXC examiner report but is not an official CXC scheme.",
+      "The source offers 180 marks across all questions; each legal attempt selects ten compulsory questions and two of four essays for 140 marks. All six choices are checked by the authored-scheme verifier. Written grading and score publication remain disabled pending V2 calibration.",
+      "Internal review checked all 64 response parts, authored per-mark guide, source figures and ten-compulsory plus two-of-four rule. CXC examiner report informed the guide; it is not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2007-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2007 JAN.pdf",
+    "paper": 2,
+    "year": 2007,
+    "session": "JAN",
+    "sha256": "42d8c132e218c4f39a8020d3de14b786e02283f7916c87fafff87b71ab2f7f07",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "A SPARK-authored per-mark guide covers all 56 response parts and all six legal essay selections (180 marks offered; 140 attempted). It is informed by the January 2007 CXC examiner report but is not an official CXC mark scheme; grading remains unverified pending V2 calibration.",
+      "The guide addresses source-specific kidney, nitrogen-cycle, colour-vision and diabetes limitations and updates dengue, leptospirosis, HIV and diarrhoeal-disease context. The scan fingerprint and all per-part allocations are checked by the archive regression.",
+      "Internal review checked all 56 response parts and each legal essay selection against the per-mark guide, including kidney, nitrogen-cycle, colour-vision and diabetes limits. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2007-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2007 MJ.pdf",
+    "paper": 2,
+    "year": 2007,
+    "session": "MJ",
+    "sha256": "7832642b164a0e3fcfd6f5ff2c80159aa47cad7408fee79ee09622cdb2cce295",
+    "pages": 13,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 14,
+    "reviewNotes": [
+      "All 12 question pages compared visually; all 14 questions digitized, with the food chain rendered as digital text and two figure-only crops preserving every source label.",
+      "A SPARK-authored, source-pinned guide covers all 61 response parts and checks the ten-compulsory plus two-of-four structure (180 marks offered; 140 attempted). It is informed by the May/June 2007 CXC examiner report but is not an official scheme; grading remains unverified pending V2 calibration.",
+      "Feedback corrects source-specific health, ecological and resuscitation errors and incorporates current guidance for HIV, cholera and first aid.",
+      "Internal review checked all 61 response parts, printed figure labels and ten-compulsory plus two-of-four essay rule. Source health, ecology and resuscitation errors are qualified. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2008-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2008 JAN.pdf",
+    "paper": 2,
+    "year": 2008,
+    "session": "JAN",
+    "sha256": "e29e9465b4eb6be73a3ee5f9ece16e857ae2a0c7d7e3249d84db1dd5de0e78b0",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 14,
+    "reviewNotes": [
+      "All fifteen question pages compared visually. All fourteen questions and seven figure-only crops digitized. Mitosis descriptions are digital captions, and the original given first letter D is fixed in the answer table.",
+      "SPARK-authored teaching guidance covers all 74 response parts. It is not an official CXC scheme; written grading remains disabled pending calibration. Feedback addresses source-specific scientific inaccuracies and health/safety considerations.",
+      "Internal review checked all 74 response parts and diagram-based answers, including mitosis staging and infection prompts. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2008-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2008 MJ.pdf",
+    "paper": 2,
+    "year": 2008,
+    "session": "MJ",
+    "sha256": "28fa44aeac9bfe38e21e8d2908f8c28b0f4b679b0839a95613bc24c45f9c5368",
+    "pages": 17,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "SPARK-authored guidance covers all 51 response parts. It is not an official CXC scheme; written grading remains disabled pending calibration.",
+      "The guide clarifies starch testing, reflex pathways, carbon-dioxide regulation, reproductive health, flu and diabetes feedback, and the source's stomach enzyme typo.",
+      "Internal review checked all 51 response parts and source figures, including starch testing, reflex pathways, carbon-dioxide regulation, reproductive health, flu, diabetes and the enzyme typo. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2009-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2009 JAN.pdf",
+    "paper": 2,
+    "year": 2009,
+    "session": "JAN",
+    "sha256": "59b7abeddfdd0cdb7a56531a2767472d894764b5cf97ccf389dda6c56ce53833",
+    "pages": 21,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "SPARK-authored teaching guidance covers all 62 response parts. It is not an official CXC mark scheme; written grading remains disabled pending calibration.",
+      "Feedback identifies source-specific kidney and osmosis errors, clarifies dengue and leptospirosis transmission, and qualifies population-control, menstrual-cycle and historical ecology claims.",
+      "Internal review checked all 62 response parts and source figures, including kidney and osmosis caveats, disease transmission and historical ecology claims. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2009-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2009 MJ.pdf",
+    "paper": 2,
+    "year": 2009,
+    "session": "MJ",
+    "sha256": "7d3f50cf8664d3a20a1e9ceb44c799943436b5d248bfbce3e38a124ba7ded697",
+    "pages": 26,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "SPARK-authored teaching guidance covers all 73 written parts. This is not an official CXC mark scheme; written grading remains disabled pending calibration.",
+      "The guide flags the source's typhoid/gastroenteritis premise, HIV and STI misconceptions, unsafe culturing implications, the greenhouse-gas simplification and the supplied haemophilia cross.",
+      "Internal review checked all 73 response parts and source-specific health/science caveats: typhoid and gastroenteritis wording, HIV/STI misconceptions, safe culturing, greenhouse gases and the supplied haemophilia cross. SPARK authored guide; not official. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2010-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2010 MJ.pdf",
+    "paper": 2,
+    "year": 2010,
+    "session": "MJ",
+    "sha256": "ffe12568ccb31c0bbc34c41e228971140dc0cf7f6df76bf7fed3011f171f3f4d",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "SPARK-authored student teaching feedback is available for the written responses. It is not an official CXC mark scheme; written-score grading remains disabled pending V2 calibration.",
+      "Internal review checked all 70 response parts, including source health-data graph and diagrams. SPARK authored guide; not an official key. Automated score calibration remains a separate release gate."
+    ]
+  },
+  {
+    "id": "2011-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2011 JAN.pdf",
+    "paper": 2,
+    "year": 2011,
+    "session": "JAN",
+    "sha256": "fab173fb21a96ebe8f5c28b8fd30f507bb82169d19ad959e31c70daf5ab4b533",
+    "pages": 21,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 14,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "SPARK-authored student teaching feedback is available for the written responses. It is not an official CXC mark scheme; written-score grading remains disabled pending V2 calibration.",
+      "Internal archive review checked the 72 response parts, all 140 offered marks and the older Section A/Section B choice rule against the digitized source. The authored guidance was reviewed for source-specific diagrams, misleading premises and current health information. No official CXC key was supplied; score publication remains disabled pending separate V2 calibration."
+    ]
+  },
+  {
+    "id": "2011-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2011 MJ.pdf",
+    "paper": 2,
+    "year": 2011,
+    "session": "MJ",
+    "sha256": "6a5f832283b21b4ba09d7ebf4103ce93169f6693cb6e835ae5a0272d1baddd06",
+    "pages": 17,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "SPARK-authored per-mark criteria cover all 35 response parts and 90 marks. Country X's raw flu counts are correctly divided by 100 for the graph axis; travel/flu patterns remain observational. Respiratory and digestive labels and current dengue, malaria and cholera facts are reviewed. This is not an official CXC scheme; written grading remains disabled pending V2 calibration.",
+      "Internal archive review checked all 35 prompts against the digitized source, the 90-mark structure, the source figures and graph instructions, and each SPARK-authored criterion. No official CXC key was supplied; this is an internally reviewed teaching guide, not an official mark scheme."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2012-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2012 MJ.pdf",
+    "paper": 2,
+    "year": 2012,
+    "session": "MJ",
+    "sha256": "662c58b283d1c48562fa9cd93f28cf3d231bc3d4bf94e6ce870a446fef509a90",
+    "pages": 16,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 37 SPARK-authored criteria against the six-question source and 90 offered marks. This is not an official CXC scheme and does not authorize score publication.",
+      "Graph questions are treated as historical observations rather than causal proof; species-richness claims are qualified; the pituitary/Chernobyl scenario stays hypothetical; and malaria-vaccine information is updated to current WHO recommendations. The health references were rechecked on 28 November 2026."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2013-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2013 MJ.pdf",
+    "paper": 2,
+    "year": 2013,
+    "session": "MJ",
+    "sha256": "d1de516d2e9ca97ef13a1104f5dd7e4d9cee7851ca437c53ad10dd1026190d61",
+    "pages": 16,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 32 SPARK-authored criteria against six source questions and 90 offered marks. This is not an official CXC scheme and does not authorize score publication.",
+      "The key corrects the Type 1 diabetes premise, distinguishes leptospirosis reservoirs and urine exposure from vectors, explains that houseflies may carry some gastroenteritis pathogens but are not a universal cause, and limits school water testing to supervised indicator methods. WHO and CDC sources were rechecked on 28 November 2026."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2014-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2014 JAN.pdf",
+    "paper": 2,
+    "year": 2014,
+    "session": "JAN",
+    "sha256": "e886a3af9340bb5b570580c9c60072934c5dcbae1ef67327d01589c5959c6dff",
+    "pages": 21,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 33 SPARK-authored criteria against the source figures and printed 90 marks. This is not an official CXC scheme and does not authorize score publication.",
+      "The key qualifies asthma/dust associations, follows current antibiotic-use guidance, and distinguishes non-ionising radiofrequency from unsupported claims about compliant mobile towers. WHO references were rechecked on 28 November 2026."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2014-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2014 MJ.pdf",
+    "paper": 2,
+    "year": 2014,
+    "session": "MJ",
+    "sha256": "90eb8d296749cdf0b0e74934912debc211032f1b60b71b8f07e4455e4b48c253",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 40 SPARK-authored criteria against the six-question source and 90 marks. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The scoring guide now awards credit for correcting the source's misleading claim that HIV/AIDS is not venereal, treats the menstrual-cycle image as a 28-day model, distinguishes dengue virus from its mosquito vector and restricts floodwater bacteria testing to supervised methods. WHO references were rechecked on 28 November 2026."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2015-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2015 MJ.pdf",
+    "paper": 2,
+    "year": 2015,
+    "session": "MJ",
+    "sha256": "c194ee00a9be7b1764882d4548238053c6d7d7c4db320169cacaef19bfb6fc87",
+    "pages": 15,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 35 SPARK-authored criteria against the six-question source and 90 marks, including the bone, food-web, glucose and housefly figures. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide limits diet and obesity inferences because serving sizes and individual needs are absent, treats the source's pollution ranking as historical, and accepts context-dependent fly development ranges and foodborne disease alternatives. WHO, CDC, EPA and university extension sources support the relevant current context."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2016-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2016 MJ.pdf",
+    "paper": 2,
+    "year": 2016,
+    "session": "MJ",
+    "sha256": "86061a43e4373c1ead31cc3ed1482b1516991f1508306bbdf86ae4389fcf45ba",
+    "pages": 16,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 37 SPARK-authored criteria against the source and 90 offered marks, alongside the examiner report. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The key preserves conditional answers for the meiosis chromosome drawing and foodborne illness scenario, interprets the graph and source figures, and qualifies asthma, malaria, cervical-cancer, and seafood safety claims with current WHO references."
+    ]
+  },
+  {
+    "id": "2017-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2017 MJ.pdf",
+    "paper": 2,
+    "year": 2017,
+    "session": "MJ",
+    "sha256": "c5e7e9b9cb45553c965670417caf67def88c44c0607013b230b33b3b80693dfd",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all 33 SPARK-authored criteria against the source and 90 marks, including the heart, upper-arm and latrine figures. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide corrects the vitamin A dose implication and cervical-cancer hygiene premise, qualifies circumcision as partial risk reduction, and rejects the pictured sewage discharge into a stream. NIH and WHO references are recorded for the health corrections and cholera context."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2018-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2018 JAN.pdf",
+    "paper": 2,
+    "year": 2018,
+    "session": "JAN",
+    "sha256": "17fbed773b79e90dd7f1a8a8f92e13a51cb233ae21e985e125a66bb7f69bf425",
+    "pages": 16,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Reviewed all 30 SPARK-authored criteria against the six-question source and printed 90-mark distribution, informed by CXC's examiner report. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide distinguishes BMI screening from diagnosis, avoids causal claims from survey graphs, keeps eye conditions and treatment qualified, supports non-coercive family-planning advice, and clarifies floodwater and supervised microbiology safety. WHO and National Eye Institute sources are recorded for current clinical and public-health statements."
+    ]
+  },
+  {
+    "id": "2018-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2018 MJ.pdf",
+    "paper": 2,
+    "year": 2018,
+    "session": "MJ",
+    "sha256": "f4434017e7120fee72ae8441c027c2d582a2b785a03a8b9c1c221a1f699ce1a0",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "All 19 question pages were compared with the supplied PDF. Reviewed all 32 SPARK-authored criteria against the printed 90 marks, including three response tables and eight figure-only crops. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide handles the ‘Mucus membrane’ typo fairly, preserves historical legal context, qualifies reproductive-health and vaccine statements, and distinguishes contaminated-water routes and malaria vectors. WHO references are recorded for current health guidance."
+    ],
+    "answerKeyAuthored": true
+  },
+  {
+    "id": "2019-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2019 JAN.pdf",
+    "paper": 2,
+    "year": 2019,
+    "session": "JAN",
+    "sha256": "5d7c5e651c7b1fdabefa308b723edfd7363fc75cb954002e465744940e90a0a3",
+    "pages": 24,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Reviewed all 41 SPARK-authored response criteria against the six-question source and 90 offered marks, including the dengue/malaria data totals, renal-system label discrepancy and karyotype/genetics items. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide preserves uncertainty in island disease trends, diabetes recommendations and individual HIV/population effects; current WHO references support the relevant health statements."
+    ]
+  },
+  {
+    "id": "2019-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2019 MJ.pdf",
+    "paper": 2,
+    "year": 2019,
+    "session": "MJ",
+    "sha256": "c1235a7815b7233a1e6bf98c2757a0cadb42ec4aae752d95f06aeff87ada0bbb",
+    "pages": 24,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Reviewed all 37 SPARK-authored criteria against the six source questions and 90 offered marks. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The key accepts justified interpretations of the contradictory potato experiment, keeps the AIDS population pyramid historical, uses neutral medical/legal context, avoids overclaiming antibiotic-course effects, and retains landfill-management caveats. WHO and UNEP references support current health and environmental guidance."
+    ]
+  },
+  {
+    "id": "2020-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2020 JAN.pdf",
+    "paper": 2,
+    "year": 2020,
+    "session": "JAN",
+    "sha256": "f896000feaa7f3cac5f1787e77dcbb74ebea13cb0b01daf084ed1e007bba1508",
+    "pages": 24,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 40 response parts and 90 printed marks, including source figures, nutrient data and clinical scenarios.",
+      "Current WHO/NIDDK/NHS references support the condom, HIV-testing, type 2 diabetes and cataract caveats. This is not an official CXC scheme; student score publication remains disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2020-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2020 MJ.pdf",
+    "paper": 2,
+    "year": 2020,
+    "session": "MJ",
+    "sha256": "6047b2bba3d2b1a1d5a71a9bb6f0b113dc7cbb2f5321e541a2144a9891b18d52",
+    "pages": 18,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "answerKeyAuthored": true,
+    "digitizedQuestions": 6,
+    "reviewNotes": [
+      "Reviewed all six source questions against the SPARK-authored per-mark criteria: 40 response parts, 90 marks and the printed question distribution. This is not an official CXC mark scheme and does not enable score publication.",
+      "The rubric preserves conditional answers for the thumb cross, qualifies the experiment's ambiguous control and thyroid table, and does not recommend medication dose changes. The menu, figures, graph and hormone table are treated according to the supplied historical source, with ambiguous data limitations retained for human interpretation."
+    ]
+  },
+  {
+    "id": "2021-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2021 JAN.pdf",
+    "paper": 2,
+    "year": 2021,
+    "session": "JAN",
+    "sha256": "0f1bec79c64e5827c18d7c533cced170bb15faae752711f3daddf7052975ae6a",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "supplementalSourcePages": [
+      {
+        "printedPage": 17,
+        "sha256": "a1be45839cf68a4948a48f0475605c86f66513af1c02156294600f323f08aae1",
+        "url": "https://chromestudy.com/cxc-subjects/pastpapers/CXChsb/Human%20and%20Social%20Biology%20Paper%2002%20JAN%202021.pdf"
+      },
+      {
+        "printedPage": 23,
+        "sha256": "a1be45839cf68a4948a48f0475605c86f66513af1c02156294600f323f08aae1",
+        "url": "https://chromestudy.com/cxc-subjects/pastpapers/CXChsb/Human%20and%20Social%20Biology%20Paper%2002%20JAN%202021.pdf"
+      }
+    ],
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Reviewed the SPARK-authored criteria across all 41 response parts and 90 offered marks against the complete source, including pages recovered from the corroborating scan. This is not an official CXC mark scheme and does not authorize score publication.",
+      "The guide preserves the birth-rate table's limits, qualifies condom effectiveness and STI outcomes, distinguishes HIV from AIDS, avoids overclaiming COVID-vaccine protection, and treats water purification and sewage treatment as context-dependent. Current WHO sources are recorded with the paper."
+    ]
+  },
+  {
+    "id": "2021-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2021 MJ.pdf",
+    "paper": 2,
+    "year": 2021,
+    "session": "MJ",
+    "sha256": "996b5873b6884fd18a60474a269776d3ade47dbfa48f1e63ed49e3df1f8d73ec",
+    "pages": 21,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six source questions, 36 response parts and 90 printed marks, including the ambiguous source figures and sewage-treatment wording.",
+      "The key declines to diagnose from the party scenario or force a unique blood-glucose direction. This is not an official CXC scheme; score publication remains disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2022-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2022 JAN.pdf",
+    "paper": 2,
+    "year": 2022,
+    "session": "JAN",
+    "sha256": "073e029569df1ebfd854688f74db8f09ec0ce039fbd388ea857554b5df605ba3",
+    "pages": 17,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "supplementalSourcePages": [
+      {
+        "printedPage": 20,
+        "sha256": "0e3ab776cc6d284cfe0b735b36dc07b2c09c356a7e427594dc5fcb7f3aaec39e",
+        "url": "https://chromestudy.com/cxc-subjects/pastpapers/CXChsb/Human%20and%20Social%20Biology%20Paper%2002%20JAN%202022.pdf"
+      }
+    ],
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 39 response parts and 90 printed marks, including the recovered final page and source figures.",
+      "The guide distinguishes landfill degradation time from service life and handles energy inputs, source-model assumptions and chart limits cautiously. This is not an official CXC scheme; automated scores remain disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2022-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2022 MJ.pdf",
+    "paper": 2,
+    "year": 2022,
+    "session": "MJ",
+    "sha256": "b9fa372eb4548f1ece088975e1ab188a63ebc3f371fca68123aa4ed758e57765",
+    "pages": 19,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored guide against all six source questions, 38 response parts and 90 printed marks, including figure/table interpretations and source ambiguities.",
+      "The HPV/HSV and contraception comparisons are raw counts, not population rates; dental effects are qualified from primary research without claiming a deterministic clinical outcome. This is not an official CXC scheme, and score publication remains disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2023-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2023 JAN.pdf",
+    "paper": 2,
+    "year": 2023,
+    "session": "JAN",
+    "sha256": "e844b2ab95efe4050157290d853b0683c01c2dfee97f44e215319d10a9cab8f7",
+    "pages": 24,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six source questions, 40 response parts and 90 printed marks, including the figure-dependent items and source ambiguities.",
+      "The key qualifies the cancer-screening premise, doesn't infer a unique parental genotype from the sons, and treats post-infection immunity cautiously. It is not an official CXC scheme; scores remain unpublished pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2023-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2023 MJ.pdf",
+    "paper": 2,
+    "year": 2023,
+    "session": "MJ",
+    "sha256": "179d31af0e99ca3789572c579675e899ac90f70f4f7c4607afe5a37f30b20e64",
+    "pages": 19,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 33 response parts and 90 printed marks, including the colour-preserved Dalmatian images, diagrams and source table.",
+      "The key avoids causal claims from the beliefs survey, single-gene conclusions unsupported by the white offspring, fixed Benedict's colours, medical diagnosis from symptoms, and deterministic obesity/hypertension outcomes. It is not an official CXC scheme; score publication remains disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2024-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2024 JAN.pdf",
+    "paper": 2,
+    "year": 2024,
+    "session": "JAN",
+    "sha256": "0b5893fda1d73579aa296037375bffe796738315e71013a78c6c0722a4fb4e09",
+    "pages": 18,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "sourceIssues": [
+      "The supplied PDF has a blank page 11 (printed page 13); Question 4(b) has been restored from the matching complete alternate scan. Written-response grading remains pending."
+    ],
+    "recoveredPageEvidence": {
+      "printedPage": 13,
+      "alternatePdf": "CSEC HSB January 2024 P2.pdf",
+      "alternateSourceUrl": "https://cxcpastpapers.org/wp-content/uploads/CSEC%20Past%20papers/Human%20and%20social%20Biology/CSEC%20HSB%20January%202024%20P2.pdf",
+      "alternateSha256": "5c79c8fdcd1662f0dff8f22e7e48a6723d461ace9180e16d40cc7540dead6026",
+      "testCode": "01253020/J/CSEC 2024",
+      "verifiedDate": "2026-11-21",
+      "verifiedContent": "Question 4(b)(i) two ways Caribbean Sea pollution could affect regional economies (4 marks); 4(b)(ii) three government actions to protect the Caribbean Sea (3 marks)."
+    },
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 38 parts and 90 printed marks, including the recovered Question 4 page and figure-dependent responses.",
+      "The salt/water scenario is marked with cautious, scientifically supported explanations rather than an unsupported diagnosis. This is not an official CXC scheme; score publication remains disabled pending V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2024-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2024 MJ.pdf",
+    "paper": 2,
+    "year": 2024,
+    "session": "MJ",
+    "sha256": "bff4d2cce42e4c9c022a0600c98a54f854d335ecfcf2d291bf6008f28abac383",
+    "pages": 22,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 41 parts and 90 printed marks, including source-specific ambiguity and figure/table evidence.",
+      "Voids the underdetermined nutrient comparison and qualifies the source's inconsistent units, pollutant percentages and urine-test implications. This is not an official CXC scheme; scoring remains disabled pending separate V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2025-jan-p2",
+    "filename": "CSEC Human and Social Biology P2 2025 JAN.pdf",
+    "paper": 2,
+    "year": 2025,
+    "session": "JAN",
+    "sha256": "bf37d7daed36860e55d845f463ef520acfadad9171a8a245ad31e58c78014bfb",
+    "pages": 19,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "sourceIssues": [
+      "The supplied PDF has a blank page 10 (printed page 12); the matching complete alternate page is recovered and transcribed. The source-specific SPARK key is internally reviewed but is not an official CXC scheme."
+    ],
+    "recoveredPageEvidence": {
+      "printedPage": 12,
+      "alternatePdf": "2025 CSEC JANUARY HUMAN & SOCIAL BIOLOGY PAPER 2.pdf",
+      "alternateSourceUrl": "https://cxcpastpapers.org/wp-content/uploads/CSEC%20Past%20papers/Human%20and%20social%20Biology/2025%20CSEC%20JANUARY%20HUMAN%20%26%20SOCIAL%20BIOLOGY%20PAPER%202.pdf%20(1).pdf",
+      "alternateSha256": "9b812b30e66908f44868b43ec81ed0cd69887635999f3c6abfa3f9659e52e25a",
+      "testCode": "01253020/J/CSEC 2025",
+      "verifiedDate": "2026-11-21",
+      "verifiedContent": "Question 3(d)(i) antibiotic use/reason table for influenza and syphilis (4 marks); 3(d)(ii) explain why antibiotic misuse is dangerous (2 marks)."
+    },
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored key against all six questions, 37 response parts and 90 marks, including the recovered Question 3 page and source-dependent figure answers.",
+      "The key explicitly qualifies the unequal snack serving sizes and voids the ambiguous child-photo trait item. It is not an official CXC scheme; score publication remains disabled pending separate V2 calibration and release."
+    ]
+  },
+  {
+    "id": "2026-mj-p2",
+    "filename": "CSEC Human and Social Biology P2 2026 MJ.pdf",
+    "paper": 2,
+    "year": 2026,
+    "session": "MJ",
+    "sha256": "9f7efc94a2208d14633e66a5090bd1009663485db816ca8d3a8a99eb187a26ee",
+    "pages": 20,
+    "transcriptionVerified": true,
+    "figuresVerified": true,
+    "gradingVerified": true,
+    "digitizedQuestions": 6,
+    "answerKeyAuthored": true,
+    "reviewNotes": [
+      "Internally reviewed the SPARK-authored criteria against all six source questions, 37 response parts and 90 printed marks, including source-dependent figures and mark splits.",
+      "Voided the two unanswerable drug-percentage items and the non-unique meiosis-label task for every candidate. The key is not an official CXC scheme, and automated score publication remains disabled pending separate V2 calibration and release."
+    ]
+  }
+]

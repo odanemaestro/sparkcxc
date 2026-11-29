@@ -60,3 +60,28 @@ export function mapMathematicsPaper2({questions=[],answers={}}={}){
  }
  return finish(criteria,responses);
 }
+
+/** HSB source mapping only. Unreviewed prose and diagrams remain unresolved. */
+export function mapHumanSocialBiologyPaper2({questions=[],answers={},expectedMarks}={}){
+ if(!Array.isArray(questions)||!answers||typeof answers!=="object"||Array.isArray(answers))
+  throw new TypeError("Invalid Human and Social Biology input");
+ const criteria=[],responses={},seenQuestions=new Set();
+ for(const question of questions){
+  if(!good(question?.id)||seenQuestions.has(question.id)||!Array.isArray(question.parts)||!question.parts.length)
+   throw new TypeError("Invalid or duplicate Human and Social Biology question");
+  seenQuestions.add(question.id);
+  for(const part of question.parts){
+   if(!good(part?.id)||!valid(part.marks))throw new TypeError("Invalid Human and Social Biology part");
+   criteria.push({id:part.id,maxMarks:part.marks,acceptedPhrases:[],kind:"written",
+    responseType:part.responseType||"written",sourcePartId:part.id,sourceFormat:"human-social-biology"});
+   const answer=Object.hasOwn(answers,part.id)?answers[part.id]:null;
+   const drawing=Object.hasOwn(answers,`${part.id}:drawing`)?answers[`${part.id}:drawing`]:null;
+   responses[part.id]=drawing==null?answer:{answer,drawing};
+  }
+ }
+ const mapped=finish(criteria,responses);
+ if(expectedMarks!==undefined&&(!Number.isSafeInteger(expectedMarks)||
+    criteria.reduce((sum,item)=>sum+item.maxMarks,0)!==expectedMarks))
+  throw new TypeError("Human and Social Biology paper mark total mismatch");
+ return mapped;
+}

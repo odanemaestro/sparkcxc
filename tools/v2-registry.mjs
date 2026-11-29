@@ -46,6 +46,24 @@ export function registryMigrations(dir="supabase/migrations"){
  return fs.readdirSync(dir).filter(name=>!excluded.has(name)&&(
   /^20261005(043000|120000)_exam_attempt/.test(name)||
   name===accountsCourseMigration||
+  name==="20261122040327_hsb_p2_exact_answer_rubrics.sql"||
+  name==="20261128143000_hsb_p2_rubric_source_metadata.sql"||
+  name==="20261128190000_hsb_p2_2007_june_symptom_rule.sql"||
+  name==="20261128200000_hsb_p2_2021_may_birth_table_rule.sql"||
+  name==="20261128210000_hsb_p2_2021_may_water_steps_table_rule.sql"||
+  name==="20261128220000_hsb_p2_static_fields_rule_batch.sql"||
+  name==="20261128230000_hsb_p2_structured_word_list_rules.sql"||
+  name==="20261128240000_hsb_p2_inspiration_and_nervous_system_tables.sql"||
+  name==="20261128250000_hsb_p2_2017_blood_table_rule.sql"||
+  name==="20261128260000_hsb_p2_drug_and_sewage_fields.sql"||
+  name==="20261128270000_hsb_p2_2018_reproductive_table_rule.sql"||
+  name==="20261128280000_hsb_p2_2025_january_water_cycle_rule.sql"||
+  name==="20261128290000_hsb_p2_structured_fields_batch.sql"||
+  name==="20261128293000_hsb_p2_current_paper_suggestions.sql"||
+  name==="20261128300000_hsb_p2_2008_equations_and_cells.sql"||
+  name==="20261128310000_hsb_p2_2023_2024_health_fields.sql"||
+  name==="20261128320000_hsb_p2_2009_fixed_fields_batch.sql"||
+  name==="20261128330000_hsb_p2_2009_heart_and_homeostasis.sql"||
   (name>="20261018" && /(marking_v2|v2_)/.test(name)))).sort();
 }
 

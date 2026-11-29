@@ -10,6 +10,21 @@
 .spark-science-controls button{padding:10px;border:1px solid #8babb8;border-radius:6px;background:#f1f8fa;color:#183747;text-align:left;cursor:pointer}
 .spark-science-controls button[aria-pressed=true]{border-color:#087b83;background:#d9f6ef}
 
+.spark-division-sequence .division-cell ellipse{fill:var(--spark-paper,#fff);stroke:var(--spark-ink,#183747);stroke-width:3}
+.spark-division-sequence .division-nucleus{fill:#edf3ff;stroke:#5b6d93;stroke-width:2;stroke-dasharray:5 4}
+.spark-division-sequence .division-chromosome{fill:none;stroke-width:8;stroke-linecap:round}
+.spark-division-sequence .division-chromosome.blue{stroke:#2563eb}
+.spark-division-sequence .division-chromosome.orange{stroke:#c2410c}
+.spark-division-sequence .division-chromosome.teal{stroke:#0f766e}
+.spark-division-sequence .division-chromosome.purple{stroke:#7e22ce}
+.spark-division-sequence .division-spindle{fill:none;stroke:#8b9bb2;stroke-width:2;stroke-dasharray:5 5}
+.spark-division-sequence .division-equator{fill:none;stroke:#64748b;stroke-width:2;stroke-dasharray:4 5}
+.spark-division-sequence .division-arrow{fill:none;stroke:#567184;stroke-width:4;stroke-linecap:round}
+.spark-division-sequence .division-caption{fill:var(--spark-ink,#183747);font-size:20px;font-weight:800}
+.spark-division-sequence .division-caption.subtle{fill:#526b79;font-size:16px;font-weight:600}
+html[data-theme="dark"] .spark-division-sequence .division-nucleus,body[data-theme="dark"] .spark-division-sequence .division-nucleus,.dark .spark-division-sequence .division-nucleus{fill:#1b3550;stroke:#9db5d2}
+html[data-theme="dark"] .spark-division-sequence .division-caption.subtle,body[data-theme="dark"] .spark-division-sequence .division-caption.subtle,.dark .spark-division-sequence .division-caption.subtle{fill:#b5cad7}
+
 
 .spark-labelled-reference-toggle{margin-left:auto}
 .spark-labelled-reference-panel{margin:18px 0 0;padding:14px;border:1px solid var(--spark-border,#d9e2ec);border-radius:14px;background:var(--spark-paper,#fff)}

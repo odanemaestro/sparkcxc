@@ -1,0 +1,111 @@
+{
+  "source": {
+    "title": "CXC CSEC Human and Social Biology Syllabus, updated July 2025",
+    "url": "https://www.cxc.org/wp-content/uploads/2018/11/CSEC-HUMAN-AND-SOCIAL-BIOLOGY-SYLLABUS-Updated-July-2025.pdf",
+    "appendix": "II",
+    "pdfPage": 49,
+    "verifiedOn": "2026-11-21"
+  },
+  "reviewState": "course-content-reviewed; classroom-execution-pending",
+  "classroomExecutionNote": "The online procedures and safety notes were checked against the CXC practical-activities appendix. No physical classroom lesson was conducted as part of this software review. Teachers must apply local equipment, supervision, accessibility, consent and site-safety requirements before any hands-on activity. Every lesson offers observation or supplied-data alternatives where appropriate.",
+  "activities": [
+    {
+      "objectiveCodes": ["A2"],
+      "activity": "Draw and label cells or cell structures from a prepared slide or micrograph.",
+      "lessonId": "hsb-observing-cells-and-tissues",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Use prepared slides; do not prepare human tissue. Follow microscope and damaged-slide procedures."
+    },
+    {
+      "objectiveCodes": ["A5"],
+      "activity": "Examine prepared slides or micrographs of tissues such as blood, muscle, nerves and connective tissue.",
+      "lessonId": "hsb-observing-cells-and-tissues",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Draw only visible features and do not infer a diagnosis from a classroom specimen."
+    },
+    {
+      "objectiveCodes": ["A7"],
+      "activity": "Investigate osmosis in plant tissue and diffusion in liquid media.",
+      "lessonId": "hsb-investigating-osmosis-and-diffusion",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Teacher supervises cutting; do not eat samples. Distinguish diffusion from convection and stirring."
+    },
+    {
+      "objectiveCodes": ["A9"],
+      "activity": "Use starch tests on variegated or non-variegated leaves to investigate light and chlorophyll.",
+      "lessonId": "hsb-testing-light-and-chlorophyll",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Teacher supervises hot water and flammable ethanol; keep ethanol away from flames and use a water bath."
+    },
+    {
+      "objectiveCodes": ["A12"],
+      "activity": "Conduct a field study of a terrestrial or aquatic ecosystem.",
+      "lessonId": "hsb-field-study-and-variation-data",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Teacher approves the site and checks access, weather and tides. Do not enter water, handle wildlife or collect organisms."
+    },
+    {
+      "objectiveCodes": ["B1.6"],
+      "activity": "Test foods for starch, proteins, reducing and non-reducing sugars, and fats.",
+      "lessonId": "hsb-food-tests-and-enzyme-investigations",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Use controls and clean apparatus; teacher supervises heating and reagent handling. Never taste reagents or samples."
+    },
+    {
+      "objectiveCodes": ["B1.21"],
+      "activity": "Investigate how temperature and pH affect enzyme activity using potato or liver catalase and digestive enzymes.",
+      "lessonId": "hsb-food-tests-and-enzyme-investigations",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Use teacher-approved dilute solutions, protect against splash exposure and keep variables controlled."
+    },
+    {
+      "objectiveCodes": ["B2.3"],
+      "activity": "Construct a model of the breathing mechanism.",
+      "lessonId": "hsb-breathing-model-and-exercise-investigation",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Teacher-prepared bottle-and-balloon demonstration; the model's anatomical limitations are stated."
+    },
+    {
+      "objectiveCodes": ["B2.4"],
+      "activity": "Measure breathing rate before and after suitable exercise.",
+      "lessonId": "hsb-breathing-model-and-exercise-investigation",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Voluntary light activity only, seated or dataset alternative, stop-if-unwell guidance, not a health test."
+    },
+    {
+      "objectiveCodes": ["B6.5"],
+      "activity": "Demonstrate the knee-jerk reflex and investigate reaction time.",
+      "lessonId": "hsb-reflex-and-reaction-time-investigation",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Knee-jerk demonstration is optional, gentle and teacher-led; ruler-drop activity is voluntary and non-diagnostic."
+    },
+    {
+      "objectiveCodes": ["C1"],
+      "activity": "Construct a model of DNA and chromosomes.",
+      "lessonId": "hsb-modelling-dna-chromosomes-and-cell-division",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Low-cost classroom materials; model clearly labelled as not to scale."
+    },
+    {
+      "objectiveCodes": ["C2"],
+      "activity": "Construct a model of the stages of mitosis.",
+      "lessonId": "hsb-modelling-dna-chromosomes-and-cell-division",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Model preserves the centromere-count convention and shows sister chromatids separating."
+    },
+    {
+      "objectiveCodes": ["C4"],
+      "activity": "Construct a model of the stages of meiosis.",
+      "lessonId": "hsb-modelling-dna-chromosomes-and-cell-division",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Model distinguishes homologous chromosome separation in meiosis I from chromatid separation in meiosis II."
+    },
+    {
+      "objectiveCodes": ["C8"],
+      "activity": "Investigate and compare discontinuous and continuous variation.",
+      "lessonId": "hsb-field-study-and-variation-data",
+      "reviewState": "content-reviewed",
+      "safetyOrScope": "Use voluntary, anonymous, non-sensitive data or a supplied dataset; avoid unsupported genetic claims."
+    }
+  ]
+}

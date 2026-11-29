@@ -1,0 +1,1505 @@
+[
+  {
+    "id": "hsb-2016-mj-p1-q1",
+    "number": 1,
+    "prompt": "The structure labelled X is involved in",
+    "options": [
+      "the storage of fats",
+      "the production of proteins",
+      "breaking down substances",
+      "packaging substances for transport out of the cell"
+    ],
+    "explanation": "X points to rough endoplasmic reticulum, which carries ribosomes involved in protein production.",
+    "marks": 1,
+    "sourcePage": 1,
+    "topicId": "hsb-animal-and-plant-cells",
+    "reviewNote": "X points to rough endoplasmic reticulum, which carries ribosomes involved in protein production.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/cell-x.png",
+        "sourcePage": 2,
+        "alt": "Animal cell diagram with the source label X pointing to the rough endoplasmic reticulum.",
+        "width": 470,
+        "height": 230,
+        "crop": [
+          0.2033271719038817,
+          0.15714285714285714,
+          0.4929143561306223,
+          0.26666666666666666
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q2",
+    "number": 2,
+    "prompt": "An example of diffusion is the movement of",
+    "options": [
+      "sodium across cell membranes",
+      "oxygen from the alveoli to capillaries",
+      "glucose from the digestive tract to the villi",
+      "sucrose from phloem tubes to the companion cells"
+    ],
+    "explanation": "Oxygen moves down its concentration gradient from the air in the alveoli into the blood in surrounding capillaries.",
+    "marks": 1,
+    "sourcePage": 1,
+    "topicId": "hsb-diffusion-osmosis-active-transport",
+    "reviewNote": "Oxygen moves down its concentration gradient from the air in the alveoli into the blood in surrounding capillaries.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q3",
+    "number": 3,
+    "prompt": "The organism labelled I is",
+    "options": [
+      "a herbivore",
+      "an omnivore",
+      "a primary consumer",
+      "a secondary consumer"
+    ],
+    "sharedFigureGroup": "questions-3",
+    "explanation": "I is the fish. It feeds on the small animal that feeds on the plant, so the fish is a secondary consumer in this chain.",
+    "marks": 1,
+    "sourcePage": 1,
+    "topicId": "hsb-energy-environment",
+    "reviewNote": "I is the fish. It feeds on the small animal that feeds on the plant, so the fish is a secondary consumer in this chain.",
+    "answerIndex": 3,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/food-chain.png",
+        "sourcePage": 2,
+        "alt": "Freshwater food chain with a plant, small aquatic animal, fish labelled I, and a heron.",
+        "width": 490,
+        "height": 610,
+        "crop": [
+          0.585335797905114,
+          0.12380952380952381,
+          0.8872458410351202,
+          0.4142857142857143
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q4",
+    "number": 4,
+    "prompt": "Which of the following labels corresponds to the function of nitrifying bacteria?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "explanation": "Nitrifying bacteria convert ammonium compounds released during decomposition into nitrites and nitrates. That process is represented by II.",
+    "marks": 1,
+    "sourcePage": 1,
+    "topicId": "hsb-energy-environment",
+    "reviewNote": "Nitrifying bacteria convert ammonium compounds released during decomposition into nitrites and nitrates. That process is represented by II.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/nitrogen-cycle.png",
+        "sourcePage": 2,
+        "alt": "Nitrogen-cycle diagram labelled I to IV, showing nitrogen in air, soil nitrates, plants, animals and dead organic matter.",
+        "width": 730,
+        "height": 425,
+        "crop": [
+          0.5422057917436846,
+          0.580952380952381,
+          0.9919901417128774,
+          0.7833333333333333
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q5",
+    "number": 5,
+    "prompt": "Which of the following is NOT a function of calcium?",
+    "options": [
+      "Absorption",
+      "Blood clotting",
+      "Development of healthy teeth",
+      "Development of healthy bones"
+    ],
+    "explanation": "Calcium is needed for normal bones and teeth and plays a role in blood clotting. Absorption itself is not a function of calcium.",
+    "marks": 1,
+    "sourcePage": 2,
+    "topicId": "hsb-nutrients-and-deficiency-diseases",
+    "reviewNote": "Calcium is needed for normal bones and teeth and plays a role in blood clotting. Absorption itself is not a function of calcium.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q6",
+    "number": 6,
+    "prompt": "Which of the following would MOST likely increase the risk of developing rickets?\n\nI. Living in a tropical climate\nII. Having a cereal-based diet with limited access to milk\nIII. Inability of the large intestine to absorb phosphate",
+    "options": [
+      "I only",
+      "II only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "explanation": "Limited milk can reduce calcium intake, and poor phosphate absorption can disrupt bone mineralisation. Living in a tropical climate does not by itself increase rickets risk.",
+    "marks": 1,
+    "sourcePage": 2,
+    "topicId": "hsb-nutrients-and-deficiency-diseases",
+    "reviewNote": "Limited milk can reduce calcium intake, and poor phosphate absorption can disrupt bone mineralisation. Living in a tropical climate does not by itself increase rickets risk.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q7",
+    "number": 7,
+    "prompt": "A volume of 2 cm³ of Benedict’s solution is added to 2 cm³ of coconut water in a test tube, and the mixture is boiled for five minutes. The observation would MOST likely be a",
+    "options": [
+      "blue solution",
+      "purple solution",
+      "white emulsion",
+      "brick-red precipitate"
+    ],
+    "explanation": "Coconut water contains reducing sugars. On heating with Benedict’s solution, a positive test forms a coloured precipitate that may be brick-red at a high sugar concentration.",
+    "marks": 1,
+    "sourcePage": 2,
+    "topicId": "hsb-food-tests-and-enzyme-investigations",
+    "reviewNote": "Coconut water contains reducing sugars. On heating with Benedict’s solution, a positive test forms a coloured precipitate that may be brick-red at a high sugar concentration.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q8",
+    "number": 8,
+    "prompt": "What percentage of this diet consists of staples?",
+    "options": [
+      "1/5",
+      "1/2",
+      "50",
+      "180"
+    ],
+    "sharedFigureGroup": "questions-8-9",
+    "explanation": "The staples sector is one half of the circle. One half is 50 percent.",
+    "marks": 1,
+    "sourcePage": 2,
+    "topicId": "hsb-food-energy-nutrition",
+    "reviewNote": "The staples sector is one half of the circle. One half is 50 percent.",
+    "answerIndex": 2,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/diet-pie-chart.png",
+        "sourcePage": 3,
+        "alt": "Pie chart showing food groups in a person’s diet: staples, fruits, vegetables, legumes and fats.",
+        "width": 435,
+        "height": 430,
+        "crop": [
+          0.585335797905114,
+          0.15,
+          0.8533579790511399,
+          0.3547619047619048
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q9",
+    "number": 9,
+    "prompt": "Oats would be found in the food group labelled",
+    "options": [
+      "fruits",
+      "staples",
+      "legumes",
+      "vegetables"
+    ],
+    "sharedFigureGroup": "questions-8-9",
+    "explanation": "Oats are a cereal grain, so they belong to the staples group.",
+    "marks": 1,
+    "sourcePage": 2,
+    "topicId": "hsb-food-energy-nutrition",
+    "reviewNote": "Oats are a cereal grain, so they belong to the staples group.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/diet-pie-chart.png",
+        "sourcePage": 3,
+        "alt": "Pie chart showing food groups in a person’s diet: staples, fruits, vegetables, legumes and fats.",
+        "width": 435,
+        "height": 430,
+        "crop": [
+          0.585335797905114,
+          0.15,
+          0.8533579790511399,
+          0.3547619047619048
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q10",
+    "number": 10,
+    "prompt": "A person diagnosed with diabetes mellitus should",
+    "options": [
+      "increase fat intake",
+      "decrease protein intake",
+      "decrease carbohydrate intake",
+      "increase fruit and vegetable intake"
+    ],
+    "explanation": "The source’s intended general advice is to include fruit and vegetables for fibre and a balanced diet. Diabetes care should be personalised; a person should follow advice from their healthcare professional.",
+    "marks": 1,
+    "sourcePage": 3,
+    "topicId": "hsb-food-energy-nutrition",
+    "reviewNote": "The source’s intended general advice is to include fruit and vegetables for fibre and a balanced diet. Diabetes care should be personalised; a person should follow advice from their healthcare professional.",
+    "answerIndex": 3,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/balanced-meal-chart.png",
+        "sourcePage": 4,
+        "width": 990,
+        "height": 410,
+        "alt": "Pie chart showing proportions in a balanced meal, with a printed key for carbohydrates, fruit and vegetables, protein and fats.",
+        "crop": [
+          0.1971657424522489,
+          0.16666666666666666,
+          0.807147258163894,
+          0.3380952380952381
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q11",
+    "number": 11,
+    "prompt": "The layer of the tooth which is harder than bone is labelled",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "explanation": "I labels the enamel, the hard outer covering of the crown. Enamel is highly mineralised and harder than bone.",
+    "marks": 1,
+    "sourcePage": 3,
+    "topicId": "hsb-teeth-structure-function",
+    "reviewNote": "I labels the enamel, the hard outer covering of the crown. Enamel is highly mineralised and harder than bone.",
+    "answerIndex": 0,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/tooth-labels.png",
+        "sourcePage": 4,
+        "width": 430,
+        "height": 410,
+        "alt": "Tooth cross-section with the source labels I, II, III and IV.",
+        "crop": [
+          0.2033271719038817,
+          0.5619047619047619,
+          0.4682686383240912,
+          0.7571428571428571
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q12",
+    "number": 12,
+    "prompt": "Which of the following represents the correct sequence of events in the formation of a dental cavity?\n\nI. Abscess\nII. Dentine decay\nIII. Enamel decay\nIV. Plaque formation",
+    "options": [
+      "I, II, III, IV",
+      "II, I, III, IV",
+      "IV, II, III, I",
+      "IV, III, II, I"
+    ],
+    "explanation": "Plaque builds up first, then decay affects enamel and progresses into dentine. If infection advances, it can lead to an abscess.",
+    "marks": 1,
+    "sourcePage": 3,
+    "topicId": "hsb-teeth-structure-function",
+    "reviewNote": "Plaque builds up first, then decay affects enamel and progresses into dentine. If infection advances, it can lead to an abscess.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q13",
+    "number": 13,
+    "prompt": "Which of the following is true about pepsin?",
+    "options": [
+      "Converts proteins to polypeptides",
+      "Converts proteins to amino acids",
+      "Functions best in alkaline conditions",
+      "Is secreted in pancreatic juices"
+    ],
+    "explanation": "Pepsin is a stomach protease that works in acidic conditions and breaks proteins into shorter peptides or polypeptides.",
+    "marks": 1,
+    "sourcePage": 3,
+    "topicId": "hsb-human-digestion",
+    "reviewNote": "Pepsin is a stomach protease that works in acidic conditions and breaks proteins into shorter peptides or polypeptides.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q14",
+    "number": 14,
+    "prompt": "The diagram shows part of the human digestive system. Which sequence correctly matches the numbered structures to their functions?",
+    "optionsTable": {
+      "caption": "",
+      "rowHeading": "",
+      "columns": [
+        "Secretes gastric juice",
+        "Produces bile",
+        "Absorbs soluble end products"
+      ],
+      "rows": [
+        [
+          "A",
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "B",
+          "1",
+          "3",
+          "2"
+        ],
+        [
+          "C",
+          "2",
+          "1",
+          "3"
+        ],
+        [
+          "D",
+          "2",
+          "3",
+          "1"
+        ]
+      ]
+    },
+    "explanation": "The stomach (2) secretes gastric juice, the liver (1) produces bile, and the small intestine (3) absorbs soluble products of digestion.",
+    "marks": 1,
+    "sourcePage": 4,
+    "topicId": "hsb-human-digestion",
+    "reviewNote": "The stomach (2) secretes gastric juice, the liver (1) produces bile, and the small intestine (3) absorbs soluble products of digestion.",
+    "answerIndex": 2,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/digestive-organs.png",
+        "sourcePage": 5,
+        "width": 635,
+        "height": 500,
+        "alt": "Digestive-system diagram labelling the liver as 1, the stomach as 2, and the small intestine as 3; the pancreas is also identified.",
+        "crop": [
+          0.1756007393715342,
+          0.14285714285714285,
+          0.5668515095508219,
+          0.38095238095238093
+        ]
+      }
+    ],
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q15",
+    "number": 15,
+    "prompt": "Which equation represents aerobic respiration?",
+    "options": [
+      "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy",
+      "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ + energy",
+      "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + energy",
+      "C₆H₁₂O₆ → 2C₃H₆O₃ + energy"
+    ],
+    "explanation": "Aerobic respiration uses glucose and oxygen and releases carbon dioxide, water and energy.",
+    "marks": 1,
+    "sourcePage": 4,
+    "topicId": "hsb-aerobic-anaerobic",
+    "reviewNote": "Aerobic respiration uses glucose and oxygen and releases carbon dioxide, water and energy.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q16",
+    "number": 16,
+    "prompt": "The diagram shows the relationship between ATP and ADP. Which process occurs when energy is required by the body?",
+    "options": [
+      "ATP attaches to a phosphate group.",
+      "ADP releases a phosphate group.",
+      "ATP is broken down to ADP and a phosphate group.",
+      "ADP is broken down to ATP and a phosphate group."
+    ],
+    "explanation": "When the body needs energy, ATP is hydrolysed to ADP and inorganic phosphate, releasing usable energy.",
+    "marks": 1,
+    "sourcePage": 4,
+    "topicId": "hsb-respiration-energy",
+    "reviewNote": "When the body needs energy, ATP is hydrolysed to ADP and inorganic phosphate, releasing usable energy.",
+    "answerIndex": 2,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/atp-cycle.png",
+        "sourcePage": 5,
+        "width": 600,
+        "height": 160,
+        "alt": "ATP and ADP cycle: energy produced converts ADP plus phosphate to ATP; energy required by the body converts ATP back to ADP plus phosphate.",
+        "crop": [
+          0.18484288354898337,
+          0.7714285714285715,
+          0.5545286506475663,
+          0.8476190476190476
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q17",
+    "number": 17,
+    "prompt": "Which of the following is the correct sequence of events in mouth-to-mouth resuscitation?\n\nI. Pinch the nostrils.\nII. Place your mouth over the other person’s and blow gently.\nIII. Remove your mouth.\nIV. Tilt the head backward.",
+    "options": [
+      "I, II, III, IV",
+      "I, IV, II, III",
+      "IV, I, II, III",
+      "IV, II, III, I"
+    ],
+    "explanation": "The printed sequence is head tilt, pinch the nostrils, give a breath, then remove your mouth. This is a historical exam item; current first-aid guidance may differ and should be followed in real emergencies.",
+    "marks": 1,
+    "sourcePage": 5,
+    "topicId": "hsb-adult-cpr-and-emergency-response",
+    "reviewNote": "The printed sequence is head tilt, pinch the nostrils, give a breath, then remove your mouth. This is a historical exam item; current first-aid guidance may differ and should be followed in real emergencies.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q18",
+    "number": 18,
+    "prompt": "Which of the following substances found in cigarette smoke is addictive?",
+    "options": [
+      "Tar",
+      "Nicotine",
+      "Carbon dioxide",
+      "Carbon monoxide"
+    ],
+    "explanation": "Nicotine is the addictive drug in tobacco smoke.",
+    "marks": 1,
+    "sourcePage": 5,
+    "topicId": "hsb-smoking-gaseous-exchange",
+    "reviewNote": "Nicotine is the addictive drug in tobacco smoke.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q19",
+    "number": 19,
+    "prompt": "The double pumping of the heart allows blood rich in",
+    "options": [
+      "oxygen to be taken to the body during the second pump",
+      "oxygen to be taken to the lung during the first pump",
+      "carbon dioxide to be taken to the body during the first pump",
+      "carbon dioxide to be taken to the lung during the second pump"
+    ],
+    "explanation": "In the pulmonary circuit, the right side sends blood to the lungs. The oxygenated blood then returns to the left side, which pumps it around the body.",
+    "marks": 1,
+    "sourcePage": 5,
+    "topicId": "hsb-transport-structures-functions",
+    "reviewNote": "In the pulmonary circuit, the right side sends blood to the lungs. The oxygenated blood then returns to the left side, which pumps it around the body.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q20",
+    "number": 20,
+    "prompt": "Platelets → Substance X → blood clotting.\n\nThe substance, X, produced by ruptured platelets is",
+    "options": [
+      "fibrin",
+      "calcium",
+      "fibrinogen",
+      "thromboplastin"
+    ],
+    "explanation": "Damaged tissue and platelets release thromboplastin, which helps initiate the clotting cascade.",
+    "marks": 1,
+    "sourcePage": 5,
+    "topicId": "hsb-clotting-tissue-fluid-and-lymph",
+    "reviewNote": "Damaged tissue and platelets release thromboplastin, which helps initiate the clotting cascade.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q21",
+    "number": 21,
+    "prompt": "The diagram shows a section through the heart. Which of the following is a correct comparison of the structures labelled X and Y?",
+    "optionsTable": {
+      "caption": "",
+      "rowHeading": "",
+      "columns": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "A",
+          "Thicker walls",
+          "Thinner walls"
+        ],
+        [
+          "B",
+          "Thinner walls",
+          "Thicker walls"
+        ],
+        [
+          "C",
+          "Sends blood to the body",
+          "Sends blood to the lungs"
+        ],
+        [
+          "D",
+          "Blood leaves at higher pressure",
+          "Blood leaves at lower pressure"
+        ]
+      ]
+    },
+    "explanation": "X is the right ventricle and Y is the left ventricle. The left ventricle has the thicker muscular wall because it pumps blood around the systemic circulation.",
+    "marks": 1,
+    "sourcePage": 5,
+    "topicId": "hsb-transport-structures-functions",
+    "reviewNote": "X is the right ventricle and Y is the left ventricle. The left ventricle has the thicker muscular wall because it pumps blood around the systemic circulation.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/heart-x-y.png",
+        "sourcePage": 6,
+        "width": 560,
+        "height": 480,
+        "alt": "Section of the heart showing blood-flow arrows. X points to the right ventricle and Y to the thick-walled left ventricle.",
+        "crop": [
+          0.2285890326555761,
+          0.6,
+          0.5730129390018484,
+          0.8285714285714286
+        ]
+      }
+    ],
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q22",
+    "number": 22,
+    "prompt": "The graph shows the relationship between cigarette smoking and deaths from coronary heart disease (CHD). How many more men who smoked 25 or more cigarettes per day died of CHD than nonsmokers?",
+    "options": [
+      "150 000",
+      "275 000",
+      "400 000",
+      "550 000"
+    ],
+    "explanation": "The vertical axis gives a rate per 100 000 men, but the answers are absolute counts and the question provides no population denominator. The item is ambiguous and receives full credit.",
+    "marks": 1,
+    "sourcePage": 6,
+    "topicId": "hsb-smoking-gaseous-exchange",
+    "reviewNote": "The axis gives deaths per 100 000 men, while the options give counts in thousands; the question supplies no denominator to convert the rate into a count.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/chd-smoking-chart.png",
+        "sourcePage": 7,
+        "width": 560,
+        "height": 475,
+        "alt": "Bar chart showing annual coronary heart disease deaths per 100,000 men at about 125 for nonsmokers, 225 for 1–14 cigarettes per day, 375 for 15–24 and 400 for 25 or more.",
+        "crop": [
+          0.16635859519408502,
+          0.19523809523809524,
+          0.5113986444855206,
+          0.42142857142857143
+        ]
+      }
+    ],
+    "voided": true,
+    "voidReason": "The graph gives a rate per 100 000 men, but the answer options are absolute counts and no population denominator is provided. Full credit is awarded."
+  },
+  {
+    "id": "hsb-2016-mj-p1-q23",
+    "number": 23,
+    "prompt": "Which of the following bones is NOT involved in the protection of the lungs?",
+    "options": [
+      "Clavicle",
+      "Sternum",
+      "Scapula",
+      "Rib cage"
+    ],
+    "explanation": "The rib cage and sternum protect the lungs, and the clavicle helps protect the upper thorax. The scapula is not a principal protective structure for the lungs.",
+    "marks": 1,
+    "sourcePage": 6,
+    "topicId": "hsb-human-skeleton",
+    "reviewNote": "The rib cage and sternum protect the lungs, and the clavicle helps protect the upper thorax. The scapula is not a principal protective structure for the lungs.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q24",
+    "number": 24,
+    "prompt": "The diagram shows a leg bone. The bone labelled X is the",
+    "options": [
+      "fibula",
+      "femur",
+      "tibia",
+      "ulna"
+    ],
+    "explanation": "The fibula is the slender bone on the outer side of the lower leg; X points to it.",
+    "marks": 1,
+    "sourcePage": 6,
+    "topicId": "hsb-long-bones-joints-and-muscle-types",
+    "reviewNote": "The fibula is the slender bone on the outer side of the lower leg; X points to it.",
+    "answerIndex": 0,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/leg-bones-x.png",
+        "sourcePage": 7,
+        "width": 480,
+        "height": 790,
+        "alt": "Unlabelled pelvis and leg bones with X pointing to the slender fibula in the lower leg.",
+        "crop": [
+          0.5730129390018484,
+          0.1357142857142857,
+          0.8687615526802218,
+          0.5119047619047619
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q25",
+    "number": 25,
+    "prompt": "The diagram shows the attachment of biceps and triceps in the upper arm. Which of the following correctly classifies tendons X and Y?",
+    "optionsTable": {
+      "caption": "",
+      "rowHeading": "",
+      "columns": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "A",
+          "Insertion",
+          "Origin"
+        ],
+        [
+          "B",
+          "Origin",
+          "Origin"
+        ],
+        [
+          "C",
+          "Insertion",
+          "Insertion"
+        ],
+        [
+          "D",
+          "Origin",
+          "Insertion"
+        ]
+      ]
+    },
+    "explanation": "The upper attachment is the origin and the lower, more movable attachment is the insertion. The diagram marks the origins as X and insertions as Y.",
+    "marks": 1,
+    "sourcePage": 7,
+    "topicId": "hsb-skeletal-muscle-movement",
+    "reviewNote": "The upper attachment is the origin and the lower, more movable attachment is the insertion. The diagram marks the origins as X and insertions as Y.",
+    "answerIndex": 3,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/arm-tendons.png",
+        "sourcePage": 8,
+        "width": 590,
+        "height": 455,
+        "alt": "Upper-arm diagram showing the biceps and triceps with tendons X attached at their origins and tendons Y at their insertions.",
+        "crop": [
+          0.18484288354898337,
+          0.1738095238095238,
+          0.5489833641404805,
+          0.3904761904761905
+        ]
+      }
+    ],
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q26",
+    "number": 26,
+    "prompt": "Locomotion is NOT important for humans to",
+    "options": [
+      "find food",
+      "locate a mate",
+      "avoid predators",
+      "breathe in oxygen"
+    ],
+    "explanation": "Locomotion can help people find food, meet others and move away from danger. It is not required for breathing in oxygen.",
+    "marks": 1,
+    "sourcePage": 7,
+    "topicId": "hsb-long-bones-joints-and-muscle-types",
+    "reviewNote": "Locomotion can help people find food, meet others and move away from danger. It is not required for breathing in oxygen.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q27",
+    "number": 27,
+    "prompt": "The diagram shows a simplified kidney nephron. Which labelled part collects filtrate from the glomerulus?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The glomerular (Bowman’s) capsule, labelled B, collects the filtrate from the glomerulus.",
+    "marks": 1,
+    "sourcePage": 7,
+    "topicId": "hsb-kidneys-water-balance-and-feedback",
+    "reviewNote": "The glomerular (Bowman’s) capsule, labelled B, collects the filtrate from the glomerulus.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/nephron.png",
+        "sourcePage": 8,
+        "width": 650,
+        "height": 660,
+        "alt": "Simplified nephron and glomerulus labelled A to D: A is the afferent arteriole, B the glomerular capsule, C the renal tubule and D the efferent arteriole.",
+        "crop": [
+          0.585335797905114,
+          0.14047619047619048,
+          0.9858287122612446,
+          0.45476190476190476
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q28",
+    "number": 28,
+    "prompt": "The diagram shows a simplified kidney nephron. Which labelled part brings blood to the glomerulus?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "A is the afferent arteriole, which brings blood into the glomerulus.",
+    "marks": 1,
+    "sourcePage": 7,
+    "topicId": "hsb-kidneys-water-balance-and-feedback",
+    "reviewNote": "A is the afferent arteriole, which brings blood into the glomerulus.",
+    "answerIndex": 0,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/nephron.png",
+        "sourcePage": 8,
+        "width": 650,
+        "height": 660,
+        "alt": "Simplified nephron and glomerulus labelled A to D: A is the afferent arteriole, B the glomerular capsule, C the renal tubule and D the efferent arteriole.",
+        "crop": [
+          0.585335797905114,
+          0.14047619047619048,
+          0.9858287122612446,
+          0.45476190476190476
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q29",
+    "number": 29,
+    "prompt": "A small volume of urine will MOST likely be produced after",
+    "options": [
+      "a high water intake",
+      "eating a diet low in salt",
+      "excessive exercise",
+      "being in a cold room for a long time"
+    ],
+    "explanation": "Excessive exercise can cause water loss in sweat. The kidneys conserve water, so urine volume falls.",
+    "marks": 1,
+    "sourcePage": 7,
+    "topicId": "hsb-body-temperature",
+    "reviewNote": "Excessive exercise can cause water loss in sweat. The kidneys conserve water, so urine volume falls.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q30",
+    "number": 30,
+    "prompt": "The graph shows the effects that eating and fasting have on blood glucose levels. The hormone responsible for the increase in blood glucose concentration after 9:00 a.m. is",
+    "options": [
+      "insulin",
+      "glucagon",
+      "glycogen",
+      "testosterone"
+    ],
+    "explanation": "As blood glucose falls, the pancreas releases glucagon. It stimulates the liver to release glucose into the blood.",
+    "marks": 1,
+    "sourcePage": 8,
+    "topicId": "hsb-kidneys-water-balance-and-feedback",
+    "reviewNote": "As blood glucose falls, the pancreas releases glucagon. It stimulates the liver to release glucose into the blood.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/glucose-graph.png",
+        "sourcePage": 9,
+        "width": 700,
+        "height": 330,
+        "alt": "Graph of blood glucose concentration from 6 a.m. to noon, rising after breakfast and falling during fasting before rising again.",
+        "crop": [
+          0.10474430067775722,
+          0.1738095238095238,
+          0.5354282193476587,
+          0.33095238095238094
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q31",
+    "number": 31,
+    "prompt": "The diagram shows a section through a human brain. The part labelled W is responsible for which of the following processes?\n\nI. Learning and memory\nII. Balance and muscular coordination\nIII. Sight and hearing",
+    "options": [
+      "I and II only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "explanation": "W labels the cerebrum, which is involved in learning, memory and interpreting sensory information such as sight and hearing. Balance and coordination are chiefly associated with the cerebellum.",
+    "marks": 1,
+    "sourcePage": 8,
+    "topicId": "hsb-nervous-system",
+    "reviewNote": "W labels the cerebrum, which is involved in learning, memory and interpreting sensory information such as sight and hearing. Balance and coordination are chiefly associated with the cerebellum.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/brain-w.png",
+        "sourcePage": 9,
+        "width": 600,
+        "height": 535,
+        "alt": "Side section of the brain with W pointing to the cerebrum.",
+        "crop": [
+          0.5631546521873075,
+          0.16666666666666666,
+          0.9328404189772027,
+          0.42142857142857143
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q32",
+    "number": 32,
+    "prompt": "The diagram shows a sensory neurone. The axon is represented by",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "explanation": "Label I points to the long nerve fibre that carries impulses along the neurone: the axon.",
+    "marks": 1,
+    "sourcePage": 8,
+    "topicId": "hsb-nervous-system",
+    "reviewNote": "Label I points to the long nerve fibre that carries impulses along the neurone: the axon.",
+    "answerIndex": 0,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/sensory-neurone.png",
+        "sourcePage": 9,
+        "width": 800,
+        "height": 310,
+        "alt": "Sensory neurone diagram with a long axon labelled I, terminal branches labelled II, myelin sheath labelled III and cell body labelled IV; impulse direction is shown.",
+        "crop": [
+          0.16635859519408502,
+          0.7047619047619048,
+          0.6592730129390019,
+          0.8523809523809524
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q33",
+    "number": 33,
+    "prompt": "Which of the following statements are correct about neurones?",
+    "options": [
+      "Neurones are physically joined together.",
+      "The nerve ending of a motor neurone is found in the muscle.",
+      "Impulses are transmitted across synapses by neurotransmitters.",
+      "Nerves (bundles of neurones) carry chemical impulses to and from the brain."
+    ],
+    "voided": true,
+    "explanation": "Motor neurones connect to effectors such as muscles, and neurotransmitters carry signals across synapses. Neurones are not physically joined; nerves carry electrical impulses along neurones.",
+    "marks": 1,
+    "sourcePage": 9,
+    "topicId": "hsb-nervous-system",
+    "reviewNote": "Both B and C are true as printed, but the item asks for multiple correct statements while the paper provides no combination choices. The item is voided and receives full credit.",
+    "voidReason": "The printed item has more than one correct statement and no answer combination. Full credit is awarded."
+  },
+  {
+    "id": "hsb-2016-mj-p1-q34",
+    "number": 34,
+    "prompt": "The table shows whether selected actions are voluntary or involuntary. Which conclusion can be drawn from the table?",
+    "tables": [
+      {
+        "caption": "",
+        "rowHeading": "Action",
+        "columns": [
+          "Voluntary",
+          "Involuntary"
+        ],
+        "rows": [
+          [
+            "Blinking when an object is approaching the eye",
+            "No",
+            "Yes"
+          ],
+          [
+            "Swallowing",
+            "No",
+            "Yes"
+          ],
+          [
+            "Jogging",
+            "Yes",
+            "No"
+          ],
+          [
+            "Sending an e-mail",
+            "Yes",
+            "No"
+          ]
+        ]
+      }
+    ],
+    "options": [
+      "Involuntary actions are well thought out.",
+      "Voluntary actions are automatic.",
+      "Voluntary actions ensure survival.",
+      "Involuntary actions are automatic."
+    ],
+    "explanation": "The involuntary actions shown occur automatically, without conscious control.",
+    "marks": 1,
+    "sourcePage": 9,
+    "topicId": "hsb-nervous-system",
+    "reviewNote": "The involuntary actions shown occur automatically, without conscious control.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q35",
+    "number": 35,
+    "prompt": "When viewing a distant object, the ciliary muscle",
+    "options": [
+      "relaxes and the lens flattens",
+      "relaxes and the lens bulges",
+      "contracts and the lens flattens",
+      "contracts and the lens bulges"
+    ],
+    "explanation": "For distant vision, the ciliary muscles relax, the suspensory ligaments tighten and the lens becomes thinner.",
+    "marks": 1,
+    "sourcePage": 9,
+    "topicId": "hsb-mammalian-eye",
+    "reviewNote": "For distant vision, the ciliary muscles relax, the suspensory ligaments tighten and the lens becomes thinner.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q36",
+    "number": 36,
+    "prompt": "Which of the following diagrams shows the lens used to correct short-sightedness when viewing a distant object?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "voided": true,
+    "explanation": "Short-sightedness is corrected with a diverging (concave) lens, which shifts the focus back onto the retina. The printed diagrams show two concave-lens options, so this item receives full credit.",
+    "marks": 1,
+    "sourcePage": 9,
+    "topicId": "hsb-sight-defects",
+    "reviewNote": "The scan shows both C and D using a concave lens; the source does not make one option uniquely correct.",
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/short-sight-lenses.png",
+        "sourcePage": 10,
+        "width": 560,
+        "height": 940,
+        "alt": "Four ray diagrams labelled A to D comparing convex and concave corrective lenses with the eye; options C and D show concave lenses."
+      }
+    ],
+    "voidReason": "The printed ray diagrams show two concave-lens options and do not establish one unique answer. Full credit is awarded."
+  },
+  {
+    "id": "hsb-2016-mj-p1-q37",
+    "number": 37,
+    "prompt": "Semen contains sperm cells in seminal fluid. The following steps are involved in semen formation.\n\nI. Passage of sperm along the sperm duct\nII. Secretions from seminal vesicles\nIII. Meiosis in the testes\nIV. Secretions from prostate gland\n\nWhich of the following shows the correct sequence for semen formation?",
+    "optionsTable": {
+      "caption": "",
+      "rowHeading": "",
+      "columns": [
+        "Step 1",
+        "Step 2",
+        "Step 3",
+        "Step 4"
+      ],
+      "rows": [
+        [
+          "A",
+          "I",
+          "II",
+          "III",
+          "IV"
+        ],
+        [
+          "B",
+          "I",
+          "III",
+          "II",
+          "IV"
+        ],
+        [
+          "C",
+          "II",
+          "III",
+          "IV",
+          "I"
+        ],
+        [
+          "D",
+          "III",
+          "I",
+          "II",
+          "IV"
+        ]
+      ]
+    },
+    "explanation": "Sperm are produced by meiosis in the testes, travel along the sperm duct and mix with secretions from the seminal vesicles and prostate gland.",
+    "marks": 1,
+    "sourcePage": 10,
+    "topicId": "hsb-human-reproductive-organs",
+    "reviewNote": "Sperm are produced by meiosis in the testes, travel along the sperm duct and mix with secretions from the seminal vesicles and prostate gland.",
+    "answerIndex": 3,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q38",
+    "number": 38,
+    "prompt": "A DISADVANTAGE of using an intrauterine device is that it",
+    "options": [
+      "is comfortable",
+      "must be inserted by a doctor",
+      "is an effective method of birth control",
+      "causes sterility after removal"
+    ],
+    "explanation": "Insertion requires a trained health professional. An IUD does not cause infertility after removal for most users; the historical item contrasts this with its benefits.",
+    "marks": 1,
+    "sourcePage": 10,
+    "topicId": "hsb-birth-control-methods",
+    "reviewNote": "Insertion requires a trained health professional. An IUD does not cause infertility after removal for most users; the historical item contrasts this with its benefits.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q39",
+    "number": 39,
+    "prompt": "Which of the following is the LEAST reliable contraceptive?",
+    "options": [
+      "Female condom",
+      "Tubal ligation",
+      "Contraceptive pill",
+      "Intrauterine device"
+    ],
+    "explanation": "Among these choices, the female condom has a higher typical-use failure rate than the other listed methods. Actual suitability and effectiveness depend on correct use and individual circumstances.",
+    "marks": 1,
+    "sourcePage": 10,
+    "topicId": "hsb-birth-control-methods",
+    "reviewNote": "Among these choices, the female condom has a higher typical-use failure rate than the other listed methods. Actual suitability and effectiveness depend on correct use and individual circumstances.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q40",
+    "number": 40,
+    "prompt": "The main reason for practising family planning is to",
+    "options": [
+      "make families richer",
+      "improve the GDP of a country",
+      "give individuals more leisure time",
+      "ensure resources for future generations"
+    ],
+    "explanation": "Family planning supports informed choices about whether and when to have children and helps families and communities plan for health and resources.",
+    "marks": 1,
+    "sourcePage": 10,
+    "topicId": "hsb-family-planning-and-pregnancy-decisions",
+    "reviewNote": "Family planning supports informed choices about whether and when to have children and helps families and communities plan for health and resources.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q41",
+    "number": 41,
+    "prompt": "Which of the following statements about meiosis is true?",
+    "options": [
+      "It occurs in the uterus.",
+      "Four daughter cells are produced.",
+      "It produces genetically identical cells.",
+      "Daughter cells have the same number of chromosomes as the parent cell."
+    ],
+    "explanation": "Meiosis typically produces four haploid cells from one diploid cell. In human egg formation, cytokinesis is unequal and results in one ovum and polar bodies.",
+    "marks": 1,
+    "sourcePage": 10,
+    "topicId": "hsb-meiosis-gametes-and-sex-inheritance",
+    "reviewNote": "Meiosis typically produces four haploid cells from one diploid cell. In human egg formation, cytokinesis is unequal and results in one ovum and polar bodies.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q42",
+    "number": 42,
+    "prompt": "The graph shows changes in the population of bacteria when an antibiotic is administered. The population of bacteria at Point X survived MOST likely because",
+    "options": [
+      "their genotype made them less susceptible",
+      "their phenotype made them resistant",
+      "not enough antibiotic was administered",
+      "there was more food, water and space available to them"
+    ],
+    "explanation": "Some bacteria may carry inherited genetic variants that make them less susceptible to the antibiotic. The antibiotic selects for those resistant bacteria; exposure does not cause each bacterium to deliberately become resistant.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-communicable-disease",
+    "reviewNote": "Some bacteria may carry inherited genetic variants that make them less susceptible to the antibiotic. The antibiotic selects for those resistant bacteria; exposure does not cause each bacterium to deliberately become resistant.",
+    "answerIndex": 0,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/antibiotic-resistance-graph.png",
+        "sourcePage": 12,
+        "width": 610,
+        "height": 380,
+        "alt": "Line graph showing bacterial population rising, falling sharply after an antibiotic is administered, reaching a minimum at X, then growing again.",
+        "crop": [
+          0.19408502772643252,
+          0.16666666666666666,
+          0.5705483672211953,
+          0.3476190476190476
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q43",
+    "number": 43,
+    "prompt": "A tall man (TT) and a short woman (tt) have two children. Which of the following options indicates the phenotype of the children?",
+    "options": [
+      "Both tall",
+      "Both Tt",
+      "One TT and one tt",
+      "One tall and one short"
+    ],
+    "explanation": "Every child inherits T from the father and t from the mother, giving genotype Tt. Since T is dominant, both children are tall.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-monohybrid-inheritance-and-punnett-squares",
+    "reviewNote": "Every child inherits T from the father and t from the mother, giving genotype Tt. Since T is dominant, both children are tall.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q44",
+    "number": 44,
+    "prompt": "A man and his wife have three male children. What is the probability that their next child will be a female?",
+    "options": [
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "explanation": "For each pregnancy, the probability of a female child is approximately one half; the sex of the previous children does not change the next probability.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-meiosis-gametes-and-sex-inheritance",
+    "reviewNote": "For each pregnancy, the probability of a female child is approximately one half; the sex of the previous children does not change the next probability.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q45",
+    "number": 45,
+    "prompt": "The following factors are MOST likely considered risk factors for which group of diseases?\n\nI. Diabetes\nII. Obesity\nIII. Stress\nIV. Genetic predisposition",
+    "options": [
+      "asthma",
+      "arthritis",
+      "infectious diseases",
+      "cardiovascular diseases"
+    ],
+    "explanation": "Diabetes, obesity, stress and inherited predisposition can all contribute to cardiovascular disease risk.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-non-communicable-disease",
+    "reviewNote": "Diabetes, obesity, stress and inherited predisposition can all contribute to cardiovascular disease risk.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q46",
+    "number": 46,
+    "prompt": "Which statements are true about cholera?\n\nI. It is caused by a bacterium.\nII. Persons practising poor hygiene are more susceptible.\nIII. It can be fatal without medical treatment.\nIV. It involves formation of ulcers.",
+    "options": [
+      "I and II only",
+      "III and IV only",
+      "I, II and III only",
+      "I, II, III and IV"
+    ],
+    "explanation": "Cholera is a bacterial infection spread through contaminated food or water. Poor sanitation increases exposure, and severe dehydration can be fatal without prompt treatment. Intestinal ulcers are not a defining feature.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-communicable-disease",
+    "reviewNote": "Cholera is a bacterial infection spread through contaminated food or water. Poor sanitation increases exposure, and severe dehydration can be fatal without prompt treatment. Intestinal ulcers are not a defining feature.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q47",
+    "number": 47,
+    "prompt": "Which statement is NOT true of syphilis?\n\nI. It is caused by a bacterium.\nII. Persons practising poor hygiene are more susceptible.\nIII. It can be fatal without medical treatment.\nIV. It involves formation of ulcers.",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "explanation": "Syphilis is caused by a bacterium and may cause sores; untreated infection can lead to severe complications. It is transmitted primarily through sexual contact and is not a consequence of poor hygiene.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-sexually-transmitted-infections",
+    "reviewNote": "Syphilis is caused by a bacterium and may cause sores; untreated infection can lead to severe complications. It is transmitted primarily through sexual contact and is not a consequence of poor hygiene.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q48",
+    "number": 48,
+    "prompt": "Antiretroviral drugs are used to",
+    "options": [
+      "cure HIV/AIDS",
+      "cure pneumonia",
+      "prevent secondary infections",
+      "control the reproduction of the human immunodeficiency virus"
+    ],
+    "explanation": "Antiretroviral therapy suppresses HIV replication. It is effective treatment, but it does not currently eradicate HIV from the body.",
+    "marks": 1,
+    "sourcePage": 11,
+    "topicId": "hsb-hiv-aids-and-immune-defence",
+    "reviewNote": "Antiretroviral therapy suppresses HIV replication. It is effective treatment, but it does not currently eradicate HIV from the body.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q49",
+    "number": 49,
+    "prompt": "The Anopheles mosquito is known for the spread of",
+    "options": [
+      "dengue",
+      "malaria",
+      "cholera",
+      "gastroenteritis"
+    ],
+    "explanation": "Female Anopheles mosquitoes transmit malaria parasites.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-mosquito-borne-disease-profiles",
+    "reviewNote": "Female Anopheles mosquitoes transmit malaria parasites.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q50",
+    "number": 50,
+    "prompt": "Dengue can be controlled by\n\nI. vaccination\nII. taking aspirin\nIII. getting rid of stagnant water\nIV. spreading a thin layer of oil on stored water",
+    "options": [
+      "II only",
+      "I and III only",
+      "III and IV only",
+      "I, III and IV only"
+    ],
+    "explanation": "Removing standing water helps reduce mosquito breeding. Aspirin is not a dengue-control method and may be unsafe if dengue is suspected because it can increase bleeding risk. Use current local public-health guidance for vaccination and water storage.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-mosquito-borne-disease-profiles",
+    "reviewNote": "Removing standing water helps reduce mosquito breeding. Aspirin is not a dengue-control method and may be unsafe if dengue is suspected because it can increase bleeding risk. Use current local public-health guidance for vaccination and water storage.",
+    "answerIndex": 1
+  },
+  {
+    "id": "hsb-2016-mj-p1-q51",
+    "number": 51,
+    "prompt": "Items 51–52 refer to the following terms. Each option may be used once, more than once or not at all. Which term refers to a protein produced by blood plasma cells derived from B-lymphocytes?",
+    "options": [
+      "Antibody",
+      "Antibiotics",
+      "Antitoxin",
+      "Antiserum"
+    ],
+    "explanation": "Plasma cells produce antibodies, proteins that bind specific antigens.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-immunisation",
+    "reviewNote": "Plasma cells produce antibodies, proteins that bind specific antigens.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q52",
+    "number": 52,
+    "prompt": "Items 51–52 refer to the following terms. Each option may be used once, more than once or not at all. Which term refers to a substance produced by the body to neutralize toxins?",
+    "options": [
+      "Antibody",
+      "Antibiotics",
+      "Antitoxin",
+      "Antiserum"
+    ],
+    "explanation": "An antitoxin is an antibody that neutralises a toxin.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-immunisation",
+    "reviewNote": "An antitoxin is an antibody that neutralises a toxin.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q53",
+    "number": 53,
+    "prompt": "Natural passive immunity involves",
+    "options": [
+      "a long-lived immunity",
+      "exposure to the pathogen",
+      "antibodies being passed to a child via the placenta",
+      "antibodies being passed to a mother via the placenta"
+    ],
+    "explanation": "A pregnant person transfers maternal antibodies across the placenta to the developing baby. This provides temporary passive protection.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-immunisation",
+    "reviewNote": "A pregnant person transfers maternal antibodies across the placenta to the developing baby. This provides temporary passive protection.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q54",
+    "number": 54,
+    "prompt": "Air pollution can be reduced by",
+    "options": [
+      "deforestation",
+      "using lead fuel",
+      "avoiding car pooling",
+      "installing catalytic converters in cars"
+    ],
+    "explanation": "Catalytic converters reduce several harmful exhaust pollutants.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-air-pollution",
+    "reviewNote": "Catalytic converters reduce several harmful exhaust pollutants.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q55",
+    "number": 55,
+    "prompt": "After a flood, the BEST method of removing bacteria from water for drinking purposes is",
+    "options": [
+      "boiling",
+      "filtering",
+      "settling",
+      "addition of chlorine"
+    ],
+    "explanation": "Boiling is an effective way to kill disease-causing microorganisms in water. Follow public-health instructions for safe water treatment after a flood.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-water-purification",
+    "reviewNote": "Boiling is an effective way to kill disease-causing microorganisms in water. Follow public-health instructions for safe water treatment after a flood.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q56",
+    "number": 56,
+    "prompt": "The diagram shows the water cycle. Transpiration is represented by",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "explanation": "Transpiration is water vapour released by plants; arrow II points from the plants toward the water vapour.",
+    "marks": 1,
+    "sourcePage": 12,
+    "topicId": "hsb-water-treatment-and-bacterial-testing",
+    "reviewNote": "Transpiration is water vapour released by plants; arrow II points from the plants toward the water vapour.",
+    "answerIndex": 1,
+    "figures": [
+      {
+        "src": "human-and-social-biology/archive/2016-mj-p1/water-cycle.png",
+        "sourcePage": 13,
+        "width": 650,
+        "height": 465,
+        "alt": "Water-cycle diagram showing evaporation from surface water, transpiration from plants (II), condensation, rainfall, infiltration and groundwater flow.",
+        "crop": [
+          0.5237215033887862,
+          0.580952380952381,
+          0.9242144177449175,
+          0.8023809523809524
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hsb-2016-mj-p1-q57",
+    "number": 57,
+    "prompt": "In large-scale water purification, the formation of acid which destroys organisms is achieved by the process of",
+    "options": [
+      "screening",
+      "filtration",
+      "chlorination",
+      "sedimentation"
+    ],
+    "explanation": "Chlorine reacts with water to form disinfecting compounds, including hypochlorous acid, which inactivates many microorganisms.",
+    "marks": 1,
+    "sourcePage": 13,
+    "topicId": "hsb-water-treatment-and-bacterial-testing",
+    "reviewNote": "Chlorine reacts with water to form disinfecting compounds, including hypochlorous acid, which inactivates many microorganisms.",
+    "answerIndex": 2
+  },
+  {
+    "id": "hsb-2016-mj-p1-q58",
+    "number": 58,
+    "prompt": "Which of the following refers to a proper method of sewage disposal?",
+    "options": [
+      "Drop latrine",
+      "Surface latrine",
+      "Pit latrine in clay soil",
+      "Water carriage system"
+    ],
+    "explanation": "A properly designed and maintained water-carriage system safely transports sewage for treatment.",
+    "marks": 1,
+    "sourcePage": 13,
+    "topicId": "hsb-sewage-waste-and-environmental-health",
+    "reviewNote": "A properly designed and maintained water-carriage system safely transports sewage for treatment.",
+    "answerIndex": 3
+  },
+  {
+    "id": "hsb-2016-mj-p1-q59",
+    "number": 59,
+    "prompt": "Which of the following activities are part of the biological filter method of sewage treatment?\n\nI. Sewage is pumped into a tank containing concrete stones.\nII. Bacteria and protozoa feed on sewage.\nIII. The sewage is aerated and mixed with a paddle.",
+    "options": [
+      "I and II only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "explanation": "In a biological filter, wastewater passes over a support medium such as stones where microorganisms break down organic matter. Mechanical paddle mixing is associated with an activated-sludge process, not the biological filter described.",
+    "marks": 1,
+    "sourcePage": 13,
+    "topicId": "hsb-sewage-waste-and-environmental-health",
+    "reviewNote": "In a biological filter, wastewater passes over a support medium such as stones where microorganisms break down organic matter. Mechanical paddle mixing is associated with an activated-sludge process, not the biological filter described.",
+    "answerIndex": 0
+  },
+  {
+    "id": "hsb-2016-mj-p1-q60",
+    "number": 60,
+    "prompt": "Compaction is done at landfills in order to",
+    "options": [
+      "control the dust",
+      "control the smells",
+      "get rid of spaces that may harbour pests",
+      "recover materials that are sent to be recycled"
+    ],
+    "explanation": "Compacting waste reduces air spaces and helps limit places where pests can shelter; it also saves landfill space.",
+    "marks": 1,
+    "sourcePage": 13,
+    "topicId": "hsb-sewage-waste-and-environmental-health",
+    "reviewNote": "Compacting waste reduces air spaces and helps limit places where pests can shelter; it also saves landfill space.",
+    "answerIndex": 2
+  }
+]

@@ -29,11 +29,11 @@ describe("SPARK English A course V1", () => {
 
   test("App and PracticeHub route English A through the enrolled subject gates", () => {
     expect(app).toContain('"practice-english-a": "/practice/english-a"');
-    expect(app).toContain('path?.startsWith("/study/english-a")');
-    expect(app).toContain('path?.startsWith("/practice/english-a")');
-    expect(app).toContain('path?.startsWith("/dashboard/flashcards/english-a")');
-    expect(app).toContain('appStudentEnrolledSubjectIds.has("english-a")');
-    expect(app).toContain('view === "practice-english-a"');
+    expect(app).toContain('return "generic-study"');
+    expect(app).toContain('normalizedPath === "/practice/english-a" || normalizedPath.startsWith("/practice/english-a/")');
+    expect(app).toContain('genericStudySubjectFromBrowserHash()');
+    expect(app).toContain('appStudentEnrolledSubjectIds.has(appGenericStudySubjectId)');
+    expect(app).toContain('view === "practice-english-a" ? "english-a"');
     expect(practiceHub).toContain('selectedSubject === "english-a"');
     expect(practiceHub).toContain("EnglishAPracticeHub");
   });
@@ -93,3 +93,4 @@ describe("SPARK English A course V1", () => {
     expect(migration).toContain('"evaluatingCreating":16');
   });
 });
+

@@ -9,6 +9,7 @@
 .spark-pest-control-stage.cards{padding:15px}
 .spark-pest-control-stage svg{display:block;width:100%;height:auto}
 .spark-pest-control-stage .pc-water{fill:#cae8f4;stroke:#65a6c1;stroke-width:4}
+.spark-pest-control-stage .pc-organic{fill:#ead8bd;stroke:#a47d50;stroke-width:4}
 .spark-pest-control-stage .pc-stage{fill:#eef5f7;stroke:#6d8796;stroke-width:5}
 .spark-pest-control-stage .pc-stage.s1,.spark-pest-control-stage .pc-stage.s2{fill:#d9eef5;stroke:#4d90aa}
 .spark-pest-control-stage .pc-stage.s3{fill:#e5eadc;stroke:#778d5d}

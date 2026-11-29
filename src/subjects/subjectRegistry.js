@@ -1,4 +1,5 @@
 import { GEOGRAPHY_TOPICS } from "../geography/data/geographyCourse";
+import { HSB_TOPICS, HSB_UNITS } from "../humanSocialBiology/data/hsbCourse";
 
 export const SPARK_SUBJECT_IDS = Object.freeze({
   MATHEMATICS: "mathematics",
@@ -14,6 +15,7 @@ export const SPARK_SUBJECT_IDS = Object.freeze({
   OFFICE_ADMINISTRATION: "office-administration",
   CARIBBEAN_HISTORY: "caribbean-history",
   GEOGRAPHY: "geography",
+  HUMAN_AND_SOCIAL_BIOLOGY: "human-and-social-biology",
 });
 
 const BASE_SUBJECTS = Object.freeze({
@@ -270,6 +272,14 @@ const BASE_SUBJECTS = Object.freeze({
     capabilities:Object.freeze({study:true,practice:true,flashcards:true,progress:true,paper1:true,paper2:true,adaptive:false,structured:true,labs:true,sba:true}),
     stats:Object.freeze({sections:3,topics:GEOGRAPHY_TOPICS.length,flashcards:GEOGRAPHY_TOPICS.length*2,paper1Items:60,paper2PracticeSets:1}),
   }),
+  humanAndSocialBiology: Object.freeze({
+    id:"human-and-social-biology", name:"CSEC Human and Social Biology", shortName:"Human and Social Biology",
+    qualification:"CSEC", mark:"HSB", description:"Understand the human body, heredity, health and the environment through clear lessons, diagrams, investigations and exam practice.",
+    enabled:true, status:"live", sortOrder:54, implementation:"generic", studyView:"study",
+    routes:Object.freeze({study:"/study/human-and-social-biology",practice:"/practice/human-and-social-biology",flashcards:"/dashboard/flashcards/human-and-social-biology",progress:"/dashboard/progress"}),
+    capabilities:Object.freeze({study:true,practice:true,flashcards:true,progress:true,paper1:true,paper2:true,adaptive:false,structured:true,labs:true,sba:true}),
+    stats:Object.freeze({sections:HSB_UNITS.length,topics:HSB_TOPICS.length,flashcards:HSB_TOPICS.reduce((total,topic)=>total+(topic.metadata.lesson.flashcards?.length||0),0)}),
+  }),
   informationTechnology: Object.freeze({
     id: "information-technology",
     name: "CSEC Information Technology",
@@ -401,7 +411,7 @@ export function getSparkSubjectRegistry({ physicsEnabled = false, mathematics = 
       flashcards:Number(principlesOfBusiness.flashcards||119)
     }
   };
-  return Object.freeze([mathematicsSubject, physicsSubject, informationTechnologySubject, integratedScienceSubject, socialStudiesSubject, chemistrySubject, foodNutritionAndHealthSubject, pobSubject, BASE_SUBJECTS.principlesOfAccounts, englishASubject, BASE_SUBJECTS.officeAdministration, BASE_SUBJECTS.caribbeanHistory, BASE_SUBJECTS.geography]);
+  return Object.freeze([mathematicsSubject, physicsSubject, informationTechnologySubject, integratedScienceSubject, socialStudiesSubject, chemistrySubject, foodNutritionAndHealthSubject, pobSubject, BASE_SUBJECTS.principlesOfAccounts, englishASubject, BASE_SUBJECTS.officeAdministration, BASE_SUBJECTS.caribbeanHistory, BASE_SUBJECTS.geography, BASE_SUBJECTS.humanAndSocialBiology]);
 }
 
 export function enabledSparkSubjects(subjects) {

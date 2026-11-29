@@ -1,3 +1,4 @@
+import fs from "fs";
 import {evaluateExistingSubjectPaper2V2 as examine} from "./serverPaper2V2SubjectEngine";
 import {PAPER2_QUESTION_BANK} from "../practice/paper2QuestionBank";
 import {check,checkMatrix} from "../practice/cxcMarking/checkers";
@@ -12,6 +13,13 @@ import {englishAPaper2Sets,buildEnglishAPaper2} from "../englishA/data/englishAP
 import {POB_PAPER2_ORIGINAL_01} from "../principlesOfBusiness/data/pobPaper2Original";
 import {CHEMISTRY_PAPER2_PRACTICE_SETS} from "../chemistry/data/chemistryPaper2Bank";
 import IS_SPECS from "../integratedScience/data/integratedSciencePaper2Specs.json";
+import hsbPaper2026 from "../humanSocialBiology/data/hsbArchive2026Paper2";
+import hsbSimulationPaper2 from "../humanSocialBiology/data/hsbSimulationPaper2";
+import {HSB_ARCHIVE} from "../humanSocialBiology/data/hsbArchive";
+import {mapHumanSocialBiologyPaper2} from "./paper2RemainingAdaptersV2";
+import {verifyCriterion} from "./v2CriterionVerifier";
+import {fixturesForCriterion} from "./v2VerificationRun";
+import {HSB_P2_EXACT_RULES,HSB_P2_EXACT_RULE_VERSION,HSB_P2_ENUMERATED_RULES,HSB_P2_ENUMERATED_RULE_VERSION,HSB_P2_LABELLED_RULES,HSB_P2_LABELLED_RULE_VERSION,HSB_P2_GRID_RULES,HSB_P2_GRID_RULE_VERSION,HSB_P2_CREDIT_ALL_RULES,HSB_P2_CREDIT_ALL_RULE_VERSION,hsbLabelledAnswerScore,hsbEnumeratedAnswerScore,hsbGridAnswerScore} from "./v2Fixtures/hsbPaper2ExactAnswers";
 
 const row=(id,maxMarks,sourceMarking)=>({id,sourcePartId:id,maxMarks,sourceMarking});
 // The registered Integrated Science scheme is the source bank item's.
@@ -618,4 +626,814 @@ test("neither historical biological drawing is published based only on student t
   expect(v.rows[0].resolved).toBe(false);
   expect(v.canPublishFinalScore).toBe(false);
  }
+});
+
+test("HSB Paper 2 is source-mapped into private V2 and nonblank prose remains provisional",()=>{
+ const mapped=mapHumanSocialBiologyPaper2({questions:hsbPaper2026.questions,expectedMarks:90});
+ expect(mapped.criteria).toHaveLength(hsbPaper2026.questions.flatMap(q=>q.parts).length);
+ const submitted=Object.fromEntries(mapped.criteria.map(criterion=>[criterion.id,"A plausible student response."]));
+ const result=example("human-and-social-biology",hsbPaper2026.id,mapped.criteria,submitted);
+ expect(result.maxMarks).toBe(90);
+ expect(result.canPublishFinalScore).toBe(false);
+ expect(result.confirmedMarks).toBeNull();
+ expect(result.unresolvedMarks).toBe(90);
+ expect(result.rows.every(row=>row.suggestedMarks===0&&row.resolved===false&&row.method==="hsb-rubric-review-required")).toBe(true);
+});
+
+test("all 34 archived HSB Paper 2 sittings preserve each source response part and printed mark ceiling in V2",()=>{
+ const papers=HSB_ARCHIVE.filter(paper=>paper.paper===2);
+ expect(papers).toHaveLength(34);
+ const choose=(items,count)=>{
+  if(count===0)return [[]];
+  if(items.length<count)return [];
+  const [first,...rest]=items;
+  return [...choose(rest,count-1).map(selection=>[first,...selection]),...choose(rest,count)];
+ };
+ for(const paper of papers){
+  let legalQuestionSets=[paper.questions];
+  if(paper.sectionRequirements){
+   legalQuestionSets=[[]];
+   for(const [group,count] of Object.entries(paper.sectionRequirements)){
+    const selections=choose(paper.questions.filter(question=>question.group===Number(group)),count);
+    legalQuestionSets=legalQuestionSets.flatMap(prefix=>selections.map(selection=>[...prefix,...selection]));
+   }
+  }
+  expect(legalQuestionSets.length).toBeGreaterThan(0);
+  for(const selectedQuestions of legalQuestionSets){
+   const sourceParts=selectedQuestions.flatMap(question=>question.parts);
+   const selectedMarkTotal=sourceParts.reduce((sum,part)=>sum+part.marks,0);
+   if(selectedMarkTotal!==paper.totalMarks)throw new Error(`${paper.id} legal selection offers ${selectedMarkTotal} marks, paper declares ${paper.totalMarks}`);
+   const mapped=mapHumanSocialBiologyPaper2({questions:selectedQuestions,expectedMarks:paper.totalMarks});
+   expect(mapped.criteria.map(criterion=>criterion.sourcePartId)).toEqual(sourceParts.map(part=>part.id));
+   expect(mapped.criteria.map(criterion=>criterion.maxMarks)).toEqual(sourceParts.map(part=>part.marks));
+   expect(mapped.criteria.every(criterion=>criterion.sourceFormat==="human-social-biology")).toBe(true);
+   expect(mapped.criteria.reduce((sum,criterion)=>sum+criterion.maxMarks,0)).toBe(paper.totalMarks);
+  }
+ }
+});
+
+test("HSB Paper 2 simulation maps to V2 criteria but cannot publish an uncalibrated score",()=>{
+ const mapped=mapHumanSocialBiologyPaper2({questions:hsbSimulationPaper2.questions,expectedMarks:90});
+ expect(mapped.criteria).toHaveLength(26);
+ expect(mapped.criteria.every(criterion=>criterion.sourceFormat==="human-social-biology")).toBe(true);
+ const responses=Object.fromEntries(mapped.criteria.map(criterion=>[criterion.id,"A plausible response awaiting review."]));
+ const result=example("human-and-social-biology",hsbSimulationPaper2.id,mapped.criteria,responses);
+ expect(result.maxMarks).toBe(90);
+ expect(result.canPublishFinalScore).toBe(false);
+ expect(result.confirmedMarks).toBeNull();
+ expect(result.unresolvedMarks).toBe(90);
+ expect(result.rows.every(row=>row.suggestedMarks===0&&row.resolved===false&&row.method==="hsb-rubric-review-required")).toBe(true);
+});
+
+test("HSB private V2 records a blank part as zero without grading other prose",()=>{
+ const mapped=mapHumanSocialBiologyPaper2({questions:[{id:"hsb-test-q1",parts:[
+  {id:"hsb-test-q1-p1",marks:2},{id:"hsb-test-q1-p2",marks:3},
+ ]}]});
+ const result=example("human-and-social-biology","hsb-test-paper",mapped.criteria,{
+  "hsb-test-q1-p1":"",
+  "hsb-test-q1-p2":"A nonblank answer awaiting review",
+ });
+ expect(result.canPublishFinalScore).toBe(false);
+ expect(result.confirmedMarks).toBeNull();
+ expect(result.rows.find(row=>row.criterionId==="hsb-test-q1-p1")).toMatchObject({suggestedMarks:0,resolved:true,method:"hsb-blank-response"});
+ expect(result.rows.find(row=>row.criterionId==="hsb-test-q1-p2")).toMatchObject({suggestedMarks:0,resolved:false});
+});
+
+test("HSB June 2005 alcohol question accepts one listed family impact and reviews unfamiliar wording",()=>{
+ const rule=HSB_P2_ENUMERATED_RULES["hsb-2005-mj-p2-q9-p3"];
+ const criterion={id:"hsb-2005-mj-p2-q9-p3",maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[criterion.id]:answer});
+ expect(mark("Alcohol misuse can lead to financial hardship for the family.")).toMatchObject({
+  confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(mark("The family may feel excluded from community events.")).toMatchObject({
+  confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"}]});
+});
+
+test("HSB June 2005 safe-period answers keep historical marks and reject a guarantee claim",()=>{
+ const definition=HSB_P2_ENUMERATED_RULES["hsb-2005-mj-p2-q7-p2"];
+ const definitionCriterion={id:"hsb-2005-mj-p2-q7-p2",maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markDefinition=answer=>example("human-and-social-biology",definition.paperId,[definitionCriterion],
+  {[definitionCriterion.id]:answer});
+ expect(markDefinition("A period of the menstrual cycle when pregnancy is less likely")).toMatchObject({
+  confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(markDefinition("Pregnancy is impossible throughout every menstrual cycle")).toMatchObject({
+  confirmedMarks:0,unresolvedMarks:0,
+  rows:[{suggestedMarks:0,resolved:true,method:"hsb-enumerated-confirmed-incorrect"}]});
+
+ const range=HSB_P2_ENUMERATED_RULES["hsb-2005-mj-p2-q7-p3"];
+ const rangeCriterion={id:"hsb-2005-mj-p2-q7-p3",maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markRange=answer=>example("human-and-social-biology",range.paperId,[rangeCriterion],{[rangeCriterion.id]:answer});
+ expect(markRange("11th to 17th day after the start of menstruation")).toMatchObject({
+  confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(markRange("Days 10 to 18 are the unsafe days")).toMatchObject({
+  confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"}]});
+});
+
+test("HSB May/June 2012 smoking trend accepts a plausible suggestion without claiming graph causation",()=>{
+ const rule=HSB_P2_ENUMERATED_RULES["hsb-2012-mj-p2-q1-p7"];
+ const criterion={id:"hsb-2012-mj-p2-q1-p7",maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[criterion.id]:answer});
+ expect(mark("A health education campaign")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(mark("The graph itself proves tax rises caused the decrease")).toMatchObject({
+  confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"}]});
+});
+
+test("HSB V2 counts only distinct, explicitly enumerated clotting factors",()=>{
+ const part=HSB_P2_ENUMERATED_RULES["hsb-2026-mj-p2-q6-p1"];
+ const criterion={id:"hsb-2026-mj-p2-q6-p1",maxMarks:2,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const mark=response=>example("human-and-social-biology",part.paperId,[criterion],{[criterion.id]:response});
+ expect(mark("Fibrinogen and Factor VIII")).toMatchObject({confirmedMarks:2,unresolvedMarks:0,
+  rows:[{suggestedMarks:2,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(mark("Fibrinogen and fibrinogen")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(mark("Prothrombin")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(mark("Fibrinogen and platelets")).toMatchObject({confirmedMarks:null,unresolvedMarks:2,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"}]});
+ expect(mark("Fibrinogen is not a clotting factor")).toMatchObject({confirmedMarks:null,unresolvedMarks:2,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"}]});
+ const cellRule=HSB_P2_ENUMERATED_RULES["hsb-2026-mj-p2-q5-p2"];
+ const cellCriterion={id:"hsb-2026-mj-p2-q5-p2",maxMarks:2,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markCells=response=>example("human-and-social-biology",cellRule.paperId,[cellCriterion],{[cellCriterion.id]:response});
+ expect(markCells("Cell wall and chloroplast")).toMatchObject({confirmedMarks:2,unresolvedMarks:0,
+  rows:[{suggestedMarks:2,resolved:true}]});
+ expect(markCells("Cell wall and cell wall")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true}]});
+ expect(markCells("Cell wall and animal cell")).toMatchObject({confirmedMarks:null,unresolvedMarks:2,
+  rows:[{suggestedMarks:0,resolved:false}]});
+ const boneRule=HSB_P2_ENUMERATED_RULES["hsb-2026-mj-p2-q2-p3"];
+ const boneCriterion={id:"hsb-2026-mj-p2-q2-p3",maxMarks:3,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markBones=response=>example("human-and-social-biology",boneRule.paperId,[boneCriterion],{[boneCriterion.id]:response});
+ expect(markBones("Pelvis; sacrum; femur")).toMatchObject({confirmedMarks:3,unresolvedMarks:0,
+  rows:[{suggestedMarks:3,resolved:true}]});
+ expect(markBones("Hip bone and sacral bone")).toMatchObject({confirmedMarks:2,unresolvedMarks:0,
+  rows:[{suggestedMarks:2,resolved:true}]});
+ expect(markBones("Pelvis, pelvis, femur")).toMatchObject({confirmedMarks:2,unresolvedMarks:0,
+  rows:[{suggestedMarks:2,resolved:true}]});
+ expect(markBones("Pelvis, sacrum, radius")).toMatchObject({confirmedMarks:null,unresolvedMarks:3,
+  rows:[{suggestedMarks:0,resolved:false}]});
+ const diseaseRule=HSB_P2_ENUMERATED_RULES["hsb-2026-mj-p2-q3-p1"];
+ const diseaseCriterion={id:"hsb-2026-mj-p2-q3-p1",maxMarks:2,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markDiseases=response=>example("human-and-social-biology",diseaseRule.paperId,[diseaseCriterion],{[diseaseCriterion.id]:response});
+ expect(markDiseases("Cholera and hepatitis A")).toMatchObject({confirmedMarks:2,unresolvedMarks:0,
+  rows:[{suggestedMarks:2,resolved:true}]});
+ expect(markDiseases("Typhoid fever and typhoid")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true}]});
+ expect(markDiseases("Typhoid and an unknown infection")).toMatchObject({confirmedMarks:null,unresolvedMarks:2,
+  rows:[{suggestedMarks:0,resolved:false}]});
+ const purificationRule=HSB_P2_ENUMERATED_RULES["hsb-2013-mj-p2-q6-p2"];
+ const purificationCriterion={id:"hsb-2013-mj-p2-q6-p2",maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const markPurification=response=>example("human-and-social-biology",purificationRule.paperId,
+  [purificationCriterion],{[purificationCriterion.id]:response});
+ expect(markPurification("Boiling water")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+ expect(markPurification("Filter and chlorinate")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true}]});
+ expect(markPurification("A water filter")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false}]});
+});
+
+test("HSB January 2025 water-cycle labels require three distinct, correctly paired processes",()=>{
+ const id="hsb-2025-jan-p2-q6-p1",rule=HSB_P2_ENUMERATED_RULES[id];
+ const criterion={id,maxMarks:3,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const mark=value=>hsbEnumeratedAnswerScore(value,rule);
+ expect(criterion.maxMarks).toBe(rule.expectedCount);
+ expect(mark(JSON.stringify(["A evaporation from the sea","B transpiration from the plant","E precipitation"])))
+  .toMatchObject({marks:3,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+ expect(mark(JSON.stringify(["A evaporation from the sea","A evaporation from the sea","D condensation"])))
+  .toMatchObject({marks:2,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+ expect(mark(JSON.stringify(["A precipitation","B transpiration","E evaporation"])))
+  .toMatchObject({marks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"});
+ expect(mark(JSON.stringify(["evaporation","transpiration","precipitation"])))
+  .toMatchObject({marks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"});
+});
+
+test("HSB current-paper household and water recommendations credit distinct listed actions",()=>{
+ const cases=[
+  ["hsb-2026-mj-p2-q1-p8",["drug misuse can cause conflict and stress at home","drug misuse reduces household income","drug misuse can lead to neglect of household responsibilities"]],
+  ["hsb-2026-mj-p2-q3-p5",["dispose of household waste properly so it does not enter waterways","reduce the use of fertilizers and other chemicals near waterways","maintain septic tanks to prevent leakage into groundwater"]],
+  ["hsb-2026-mj-p2-q6-p6",["take prescribed antihypertensive medicine as directed","reduce excess salt in the diet","limit alcohol consumption"]],
+ ];
+ for(const [id,answers] of cases){
+  const rule=HSB_P2_ENUMERATED_RULES[id];
+  expect(rule.expectedCount).toBe(3);
+  expect(hsbEnumeratedAnswerScore(answers.join(" and "),rule))
+   .toMatchObject({marks:3,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+  expect(hsbEnumeratedAnswerScore(answers[0],rule))
+   .toMatchObject({marks:1,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+  expect(hsbEnumeratedAnswerScore(`${answers[0]} and xylophone`,rule))
+   .toMatchObject({marks:0,resolved:false,method:"hsb-enumerated-unmatched-wording"});
+ }
+});
+
+test("HSB V2 marks fixed answer fields by position and keeps unfamiliar wording provisional",()=>{
+ const cases=[
+  ["hsb-2026-mj-p2-q1-p2",["heroin","ecstasy"],["heroin","heroin"],["ecstasy","heroin"]],
+  ["hsb-2026-mj-p2-q1-p3",["alcohol","ecstasy"],["alcohol","alcohol"],["ecstasy","alcohol"]],
+ ];
+ for(const [id,correct,duplicate,wrongOrder] of cases){
+  const rule=HSB_P2_LABELLED_RULES[id];
+  const criterion={id,maxMarks:rule.fields.length,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbLabelled:{version:HSB_P2_LABELLED_RULE_VERSION}}};
+  const mark=values=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:JSON.stringify(values)});
+  expect(mark(correct)).toMatchObject({confirmedMarks:correct.length,unresolvedMarks:0,
+   rows:[{suggestedMarks:correct.length,resolved:true,method:"hsb-labelled-source-fields"}]});
+  expect(mark(duplicate)).toMatchObject({confirmedMarks:correct.length-1,unresolvedMarks:0,
+   rows:[{suggestedMarks:correct.length-1,resolved:true}]});
+  expect(mark(wrongOrder)).toMatchObject({confirmedMarks:0,unresolvedMarks:0,
+   rows:[{suggestedMarks:0,resolved:true}]});
+  const unclear=[...correct]; unclear[0]="an unfamiliar answer";
+  expect(mark(unclear)).toMatchObject({confirmedMarks:null,unresolvedMarks:criterion.maxMarks,
+   rows:[{suggestedMarks:correct.length-1,resolved:false,method:"hsb-labelled-answer-review-required"}]});
+ }
+});
+
+test("HSB V2 leaves the simplified 2026 meiosis-stage labels for review",()=>{
+ const id="hsb-2026-mj-p2-q4-p5";
+ const part=hsbPaper2026.questions.flatMap(question=>question.parts).find(item=>item.id===id);
+ expect(HSB_P2_LABELLED_RULES[id]).toBeUndefined();
+ expect(part.guidance).toContain("do not show enough detail");
+ const criterion={id,maxMarks:3,sourceFormat:"human-social-biology"};
+ const result=example("human-and-social-biology",hsbPaper2026.id,[criterion],{[id]:"Anaphase I, Prophase I, Metaphase I"});
+ expect(result).toMatchObject({confirmedMarks:null,unresolvedMarks:3,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB historical Paper 2 exact one-mark answers pass source-specific V2 fixtures",()=>{
+ expect(Object.keys(HSB_P2_EXACT_RULES)).toHaveLength(386);
+ for(const [criterionId,rule] of Object.entries(HSB_P2_EXACT_RULES)){
+  const paper=HSB_ARCHIVE.find(item=>item.id===rule.paperId);
+  const sourcePart=paper?.questions.flatMap(question=>question.parts).find(part=>part.id===criterionId);
+  expect(sourcePart).toMatchObject({marks:1});
+  expect(sourcePart.guidance.trim()).not.toBe("");
+  const criterion={id:criterionId,maxMarks:1,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+  const paperId=rule.paperId;
+  const fixtures=fixturesForCriterion({subjectId:"human-and-social-biology",paperId,criterion});
+  expect(fixtures.blocked).toBeUndefined();
+  const result=verifyCriterion({subjectId:"human-and-social-biology",paperId,
+   criteria:[criterion],criterionId,kind:"written",fixtures:fixtures.fixtures});
+  if(!result.verified)throw new Error(`${criterionId}: ${JSON.stringify({failures:result.failures,missing:result.missingClasses,uncommitted:result.uncommittedClasses})}`);
+ }
+});
+
+test("HSB June 2007 alcohol symptom accepts checked additional symptoms and excludes symptoms already stated",()=>{
+ const id="hsb-2007-mj-p2-q7-p3",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ for(const answer of rule.accepted){
+  const result=example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+  expect(result.rows[0]).toMatchObject({suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"});
+ }
+ for(const answer of rule.confirmedIncorrect){
+  const result=example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+  expect(result.rows[0]).toMatchObject({suggestedMarks:0,resolved:true,method:"hsb-confirmed-source-incorrect"});
+ }
+ const unlisted=example("human-and-social-biology",rule.paperId,[criterion],{[id]:"hallucinations"});
+ expect(unlisted.rows[0]).toMatchObject({suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"});
+});
+
+test("HSB January 2019 sweet-potato variation key awards mutation and leaves other causes for review",()=>{
+ const id="hsb-2019-jan-p2-q6-p5",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("mutation")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("dry growing conditions")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB January 2019 karyotype answer requires both X contributions and does not force an incomplete parent answer",()=>{
+ const id="hsb-2019-jan-p2-q4-p4",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("Both parents")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("The mother")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB January 2025 nutrition-label choice awards Snack A and reviews other choices",()=>{
+ const id="hsb-2025-jan-p2-q1-p4",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("Snack A")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("B")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB enumerated and labelled source rules pass V2 criterion fixtures",()=>{
+ for(const [criterionId,rule] of Object.entries(HSB_P2_ENUMERATED_RULES)){
+  const criterion={id:criterionId,maxMarks:rule.expectedCount,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+  const fixtures=fixturesForCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,criterion});
+  expect(fixtures.blocked).toBeUndefined();
+  const result=verifyCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,
+   criteria:[criterion],criterionId,kind:"written",fixtures:fixtures.fixtures});
+  if(!result.verified)throw new Error(`${criterionId}: ${JSON.stringify({failures:result.failures,missing:result.missingClasses,uncommitted:result.uncommittedClasses})}`);
+ }
+ for(const [criterionId,rule] of Object.entries(HSB_P2_LABELLED_RULES)){
+  const criterion={id:criterionId,maxMarks:rule.fields.reduce((total,field)=>total+(field.marks??1),0),sourceFormat:"human-social-biology",
+   sourceMarking:{hsbLabelled:{version:HSB_P2_LABELLED_RULE_VERSION}}};
+  const fixtures=fixturesForCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,criterion});
+  expect(fixtures.blocked).toBeUndefined();
+  const result=verifyCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,
+   criteria:[criterion],criterionId,kind:"written",fixtures:fixtures.fixtures});
+  if(!result.verified)throw new Error(`${criterionId}: ${JSON.stringify({failures:result.failures,missing:result.missingClasses,uncommitted:result.uncommittedClasses})}`);
+ }
+});
+
+test("HSB definition lists recognise complete natural herbivore and carnivore sentences",()=>{
+ expect(hsbEnumeratedAnswerScore("A herbivore is an animal that feeds on plants.",
+  HSB_P2_ENUMERATED_RULES["hsb-2006-mj-p2-q11-p2"]))
+  .toMatchObject({marks:2,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+ expect(hsbEnumeratedAnswerScore("A carnivore is an animal that eats other animals.",
+  HSB_P2_ENUMERATED_RULES["hsb-2006-mj-p2-q11-p3"]))
+  .toMatchObject({marks:2,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+});
+
+test("HSB bounded Paper 2 comparison and explanation keys accept source-backed wording and abstain on unknown terms",()=>{
+ const cases=[
+  ["hsb-2019-jan-p2-q4-p1","Conrad is XY and April is XX"],
+  ["hsb-2019-mj-p2-q1-p3","contraception prevents conception and abortion ends an established pregnancy"],
+  ["hsb-2015-mj-p2-q4-p6","human insulin gene is inserted into a microorganism and the cultured microorganisms produce human insulin"],
+  ["hsb-2017-mj-p2-q4-p3","high blood glucose stimulates the pancreas to release insulin and insulin promotes glucose uptake by cells and storage as glycogen"],
+  ["hsb-2017-mj-p2-q4-p4","low blood glucose stimulates the pancreas to release glucagon and glucagon makes the liver break down glycogen and release glucose"],
+  ["hsb-2016-mj-p2-q1-p8","vitamin A and carrots"],
+  ["hsb-2016-mj-p2-q2-p5","the water level in the beaker falls and water moves by osmosis into the concentrated sugar solution"],
+  ["hsb-2019-mj-p2-q4-p3","heat is energy transferred because of a temperature difference and body temperature measures the thermal state of the body"],
+  ["hsb-2019-mj-p2-q4-p6","cold receptors signal the hypothalamus which triggers shivering and muscle contractions generate heat"],
+  ["hsb-2019-jan-p2-q1-p3","biceps contracts and shortens while triceps relaxes and lengthens"],
+  ["hsb-2018-mj-p2-q1-p5","breathing rate rises during exercise and the unfit person's breathing rate is higher than the fit person's"],
+  ["hsb-2018-jan-p2-q2-p5","physical dependence involves bodily adaptation to the drug and psychological dependence involves craving or a felt need for the drug"],
+  ["hsb-2020-jan-p2-q4-p1","hyperopia and rays focus behind the retina"],
+  ["hsb-2019-jan-p2-q3-p1","central nervous system and peripheral nervous system"],
+  ["hsb-2018-mj-p2-q3-p5","bubbles are produced and oxygen forms the bubbles"],
+  ["hsb-2017-mj-p2-q2-p5","plasma contains clotting proteins and serum lacks fibrinogen and most clotting factors"],
+  ["hsb-2015-mj-p2-q2-p6","energy is lost as heat during respiration and some biomass is not eaten or digested"],
+  ["hsb-2013-mj-p2-q4-p5","one homologous chromosome comes from each parent and crossing over increases genetic variation in gametes"],
+  ["hsb-2012-mj-p2-q3-p1","central nervous system and peripheral nervous system"],
+  ["hsb-2012-mj-p2-q3-p6","walking and heartbeat"],
+  ["hsb-2012-mj-p2-q3-p8","neurotransmitter diffuses across the synaptic cleft and binds to receptors on the next cell and transmits the impulse"],
+  ["hsb-2011-mj-p2-q1-p1","aedes aegypti is the dengue vector and infected female anopheles mosquito"],
+  ["hsb-2011-mj-p2-q4-p4","delivers more oxygen and glucose to working muscles and carries away carbon dioxide and heat"],
+  ["hsb-2021-mj-p2-q2-p3","organism y is the primary consumer and organism x is the producer"],
+  ["hsb-2024-jan-p2-q2-p4","high solute concentration lowers the water potential of the blood and water moves out of tissue cells into the blood by osmosis"],
+  ["hsb-2024-jan-p2-q2-p6","increases the volume of circulating blood and increases pressure on artery walls"],
+  ["hsb-2024-jan-p2-q3-p6","burning fossil fuels and combustion releases carbon dioxide into the atmosphere"],
+  ["hsb-2024-jan-p2-q4-p2","fertilizer and chemical effluent"],
+  ["hsb-2024-jan-p2-q4-p6","air pollutants form acid rain and acid rain acidifies rivers and harms fish and plants"],
+  ["hsb-2024-mj-p2-q4-p2","prevents blood from flowing backward from the left ventricle into the left atrium when the left ventricle contracts"],
+  ["hsb-2023-mj-p2-q2-p4","meiosis halves the chromosome number and meiosis produces genetic variation"],
+  ["hsb-2023-mj-p2-q4-p3","fruits and vegetables"],
+  ["hsb-2023-jan-p2-q2-p4","ovum contains abundant cytoplasm and nutrient reserves and supports development of the early embryo before implantation"],
+  ["hsb-2023-jan-p2-q2-p5","luteinizing hormone and follicle stimulating hormone"],
+  ["hsb-2022-jan-p2-q1-p5","vegetable matter and paper bag"],
+  ["hsb-2022-jan-p2-q1-p6","glass bottle and nylon fabric"],
+  ["hsb-2022-jan-p2-q4-p1","carbon dioxide and oxygen"],
+  ["hsb-2022-jan-p2-q4-p2","chlorophyll and chloroplast"],
+  ["hsb-2022-jan-p2-q4-p3","osmosis and diffusion"],
+  ["hsb-2021-mj-p2-q6-p1","height and ABO blood group"],
+  ["hsb-2021-jan-p2-q5-p1","appropriate amount of energy and all essential nutrients in appropriate amounts"],
+  ["hsb-2015-mj-p2-q1-p2","appropriate amounts of energy and essential nutrients in appropriate proportions"],
+  ["hsb-2012-mj-p2-q4-p1","deliberately changing an organism's genetic material and inserting, removing or modifying genes using biotechnology"],
+  ["hsb-2011-jan-p2-q3-p6","fatty plaques build up in artery walls and the artery becomes narrowed reducing blood flow"],
+  ["hsb-2015-mj-p2-q3-p3","moves air into and out of the lungs and removes carbon dioxide from the body"],
+  ["hsb-2007-mj-p2-q9-p1","a person who harbours the cholera pathogen and can transmit cholera to others"],
+  ["hsb-2024-mj-p2-q1-p3","chicken and lentil peas"],
+  ["hsb-2025-jan-p2-q2-p1","removes metabolic wastes produced by the body and removes undigested food from the digestive tract"],
+  ["hsb-2025-jan-p2-q2-p5","too large to pass through the glomerular filtration barrier and remain in the blood"],
+  ["hsb-2024-mj-p2-q2-p5","glucose and oxygen; carbon dioxide and water"],
+ ];
+ for(const [id,response] of cases){
+  expect(hsbEnumeratedAnswerScore(response,HSB_P2_ENUMERATED_RULES[id]))
+   .toMatchObject({marks:2,resolved:true,method:"hsb-enumerated-distinct-source-answers"});
+  expect(hsbEnumeratedAnswerScore(`${response} with xylophone`,HSB_P2_ENUMERATED_RULES[id]))
+   .toMatchObject({resolved:false,method:"hsb-enumerated-unmatched-wording"});
+ }
+});
+
+test("HSB source-voided Paper 2 parts award full credit for every response",()=>{
+ for(const [criterionId,rule] of Object.entries(HSB_P2_CREDIT_ALL_RULES)){
+  const paper=HSB_ARCHIVE.find(item=>item.id===rule.paperId);
+  const sourcePart=paper?.questions.flatMap(question=>question.parts).find(part=>part.id===criterionId);
+  expect(sourcePart).toMatchObject({marks:rule.marks});
+  expect(sourcePart.guidance.toLowerCase()).toMatch(/credit|award/);
+  const criterion={id:criterionId,maxMarks:rule.marks,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbCreditAll:{version:HSB_P2_CREDIT_ALL_RULE_VERSION}}};
+  const fixtures=fixturesForCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,criterion});
+  expect(fixtures.blocked).toBeUndefined();
+  const result=verifyCriterion({subjectId:"human-and-social-biology",paperId:rule.paperId,
+   criteria:[criterion],criterionId,kind:"written",fixtures:fixtures.fixtures});
+  if(!result.verified)throw new Error(JSON.stringify(result));
+  for(const response of ["", "An incorrect answer", "Unrelated response"]){
+   expect(example("human-and-social-biology",rule.paperId,[criterion],{[criterionId]:response}))
+    .toMatchObject({confirmedMarks:rule.marks,unresolvedMarks:0,
+     rows:[{suggestedMarks:rule.marks,resolved:true,method:"hsb-source-item-credited-to-all"}]});
+  }
+ }
+});
+
+test("HSB genotype labels preserve the dominant and recessive allele case",()=>{
+ const rule=HSB_P2_LABELLED_RULES["hsb-2023-jan-p2-q4-p3"];
+ expect(hsbLabelledAnswerScore(["XʰY","XᴴY"],rule)).toMatchObject({marks:2,resolved:true});
+ expect(hsbLabelledAnswerScore(["XhY","XHY"],rule)).toMatchObject({marks:2,resolved:true});
+ expect(hsbLabelledAnswerScore(["XHY","XhY"],rule)).toMatchObject({marks:0,resolved:true});
+});
+
+test("HSB May/June 2005 active-transport example follows the examiner report",()=>{
+ const id="hsb-2005-mj-p2-q1-p3",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("Na+/K+ ATPase pump")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("root hair cell")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB January 2021 oxygen-debt answer follows the broken graph axis",()=>{
+ const id="hsb-2021-jan-p2-q1-p7",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("30 minutes")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("9 minutes")).toMatchObject({confirmedMarks:0,unresolvedMarks:0,
+  rows:[{suggestedMarks:0,resolved:true,method:"hsb-confirmed-source-incorrect"}]});
+ expect(mark("25 minutes")).toMatchObject({confirmedMarks:null,unresolvedMarks:1,
+  rows:[{suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"}]});
+});
+
+test("HSB May/June 2020 variation answer excludes fertilisation from meiosis daughter-cell variation",()=>{
+ const id="hsb-2020-mj-p2-q4-p3",rule=HSB_P2_EXACT_RULES[id];
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ const mark=answer=>example("human-and-social-biology",rule.paperId,[criterion],{[id]:answer});
+ expect(mark("crossing over")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("independent assortment")).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+  rows:[{suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"}]});
+ expect(mark("random fertilisation")).toMatchObject({confirmedMarks:0,unresolvedMarks:0,
+  rows:[{suggestedMarks:0,resolved:true,method:"hsb-confirmed-source-incorrect"}]});
+});
+
+test("HSB exact-answer registry migration matches the checked rules and remains draft-only",()=>{
+ const sql=fs.readFileSync("supabase/migrations/20261122040327_hsb_p2_exact_answer_rubrics.sql","utf8");
+ const batchSql=fs.readFileSync("supabase/migrations/20261128190000_hsb_p2_2007_june_symptom_rule.sql","utf8");
+ const tableBatchSql=fs.readFileSync("supabase/migrations/20261128200000_hsb_p2_2021_may_birth_table_rule.sql","utf8");
+ const waterBatchSql=fs.readFileSync("supabase/migrations/20261128210000_hsb_p2_2021_may_water_steps_table_rule.sql","utf8");
+ const staticBatchSql=fs.readFileSync("supabase/migrations/20261128220000_hsb_p2_static_fields_rule_batch.sql","utf8");
+ const wordBatchSql=fs.readFileSync("supabase/migrations/20261128230000_hsb_p2_structured_word_list_rules.sql","utf8");
+ const inspirationBatchSql=fs.readFileSync("supabase/migrations/20261128240000_hsb_p2_inspiration_and_nervous_system_tables.sql","utf8");
+ const bloodBatchSql=fs.readFileSync("supabase/migrations/20261128250000_hsb_p2_2017_blood_table_rule.sql","utf8");
+ const wordBatch2Sql=fs.readFileSync("supabase/migrations/20261128260000_hsb_p2_drug_and_sewage_fields.sql","utf8");
+ const reproductiveBatchSql=fs.readFileSync("supabase/migrations/20261128270000_hsb_p2_2018_reproductive_table_rule.sql","utf8");
+ const waterCycleBatchSql=fs.readFileSync("supabase/migrations/20261128280000_hsb_p2_2025_january_water_cycle_rule.sql","utf8");
+ const structuredBatchSql=fs.readFileSync("supabase/migrations/20261128290000_hsb_p2_structured_fields_batch.sql","utf8");
+ const currentBatchSql=fs.readFileSync("supabase/migrations/20261128293000_hsb_p2_current_paper_suggestions.sql","utf8");
+ const equationsCellsBatchSql=fs.readFileSync("supabase/migrations/20261128300000_hsb_p2_2008_equations_and_cells.sql","utf8");
+ const healthFieldsBatchSql=fs.readFileSync("supabase/migrations/20261128310000_hsb_p2_2023_2024_health_fields.sql","utf8");
+ const oldFieldsBatchSql=fs.readFileSync("supabase/migrations/20261128320000_hsb_p2_2009_fixed_fields_batch.sql","utf8");
+ const heartHomeostasisBatchSql=fs.readFileSync("supabase/migrations/20261128330000_hsb_p2_2009_heart_and_homeostasis.sql","utf8");
+ const sourcePointBatch1Sql=fs.readFileSync("supabase/migrations/20261128340000_hsb_p2_v2_source_points_batch_1.sql","utf8");
+ const sourcePointBatch2Sql=fs.readFileSync("supabase/migrations/20261128350000_hsb_p2_v2_source_points_batch_2.sql","utf8");
+ const sourceLabelledPointBatch3Sql=fs.readFileSync("supabase/migrations/20261128360000_hsb_p2_v2_labelled_points_batch_3.sql","utf8");
+ const gridBatch4Sql=fs.readFileSync("supabase/migrations/20261128370000_hsb_p2_v2_table_fields_batch_4.sql","utf8");
+ const tableAndListBatch5Sql=fs.readFileSync("supabase/migrations/20261128380000_hsb_p2_v2_table_and_list_batch_5.sql","utf8");
+ const methodAndProcessBatch6Sql=fs.readFileSync("supabase/migrations/20261128390000_hsb_p2_v2_explained_methods_batch_6.sql","utf8");
+ const distinctArchiveBatch7Sql=fs.readFileSync("supabase/migrations/20261128400000_hsb_p2_v2_archive_examples_batch_7.sql","utf8");
+ const groupedListBatch8Sql=fs.readFileSync("supabase/migrations/20261128410000_hsb_p2_v2_grouped_list_batch_8.sql","utf8");
+ const visualAndStructuredBatch9Sql=fs.readFileSync("supabase/migrations/20261128420000_hsb_p2_v2_diagram_fields_batch_9.sql","utf8");
+ const archiveFieldsBatch10Sql=fs.readFileSync("supabase/migrations/20261128430000_hsb_p2_v2_archive_fields_batch_10.sql","utf8");
+ const shortAnswerBatch11Sql=fs.readFileSync("supabase/migrations/20261128440000_hsb_p2_v2_short_answer_batch_11.sql","utf8");
+ const shortAnswerBatch12Sql=fs.readFileSync("supabase/migrations/20261128450000_hsb_p2_v2_short_answer_batch_12.sql","utf8");
+ const shortAnswerBatch13Sql=fs.readFileSync("supabase/migrations/20261128460000_hsb_p2_v2_short_answer_batch_13.sql","utf8");
+ const sourceRulesBatch14Sql=fs.readFileSync("supabase/migrations/20261128470000_hsb_p2_v2_source_rules_batch_14.sql","utf8");
+ const sourceRulesBatch15Sql=fs.readFileSync("supabase/migrations/20261128480000_hsb_p2_v2_source_rules_batch_15.sql","utf8");
+ const sourceRulesBatch16Sql=fs.readFileSync("supabase/migrations/20261128490000_hsb_p2_v2_source_rules_batch_16.sql","utf8");
+ const sourceRulesBatch17Sql=fs.readFileSync("supabase/migrations/20261128500000_hsb_p2_v2_source_rules_batch_17.sql","utf8");
+ const draftRows=[...sql.matchAll(/(\[\s*\{[\s\S]*?\]\x27::jsonb)/g)]
+  .map(match=>JSON.parse(match[1].slice(0,-8).replace(/''/g,"'")));
+ const registered=new Map(draftRows.flat().map(criterion=>[criterion.id,criterion]));
+ for(const batchSql of [sourcePointBatch1Sql,sourcePointBatch2Sql,sourceLabelledPointBatch3Sql,gridBatch4Sql,tableAndListBatch5Sql,methodAndProcessBatch6Sql,distinctArchiveBatch7Sql,groupedListBatch8Sql,visualAndStructuredBatch9Sql,archiveFieldsBatch10Sql,shortAnswerBatch11Sql,shortAnswerBatch12Sql,shortAnswerBatch13Sql,sourceRulesBatch14Sql,sourceRulesBatch15Sql,sourceRulesBatch16Sql,sourceRulesBatch17Sql]){
+  const payload=batchSql.match(/jsonb_to_recordset\('([\s\S]*?)'::jsonb\)/)?.[1] ?? batchSql.match(/jsonb_to_recordset\(\$rules\$([\s\S]*?)\$rules\$::jsonb\)/)?.[1] ?? batchSql.match(/patches jsonb := \$rules\$([\s\S]*?)\$rules\$::jsonb/)?.[1];
+  expect(payload).toBeTruthy();
+  for(const patch of JSON.parse(payload.replace(/''/g,"'"))){
+   const criterion=registered.get(patch.criterion_id);
+   expect(criterion).toBeTruthy();
+   criterion.sourceMarking={...(criterion.sourceMarking||{}),[patch.metadata_key]:patch.metadata};
+  }
+ }
+ const sourceParts=HSB_ARCHIVE.filter(paper=>paper.paper===2).flatMap(paper=>paper.questions.flatMap(question=>question.parts));
+ expect(draftRows).toHaveLength(HSB_ARCHIVE.filter(paper=>paper.paper===2).length);
+ expect(registered.size).toBe(sourceParts.length);
+ for(const part of sourceParts)expect(registered.get(part.id)).toMatchObject({maxMarks:part.marks,sourceFormat:"human-social-biology"});
+ for(const [id,rule] of Object.entries(HSB_P2_EXACT_RULES)){
+  const criterion=registered.get(id);
+  if(id==="hsb-2007-mj-p2-q7-p3"){
+   expect(criterion).toMatchObject({maxMarks:1,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(batchSql).toContain("hsb-2007-mj-p2-q7-p3");
+   expect(batchSql).toContain("impaired judgement");
+   continue;
+  }
+  if(id==="hsb-2021-mj-p2-q1-p1"){
+   expect(criterion).toMatchObject({maxMarks:4,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(tableBatchSql).toContain("hsb-2021-mj-p2-q1-p1");
+   expect(tableBatchSql).toContain("Order: baby expelled head first");
+   continue;
+  }
+  expect(criterion).toMatchObject({maxMarks:1,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION,accepted:rule.accepted,confirmedIncorrect:rule.confirmedIncorrect}}});
+ }
+ for(const [id,rule] of Object.entries(HSB_P2_ENUMERATED_RULES)){
+  const criterion=registered.get(id);
+  if(["hsb-2026-mj-p2-q1-p8","hsb-2026-mj-p2-q3-p5","hsb-2026-mj-p2-q6-p6"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:3,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(currentBatchSql).toContain(id);
+   continue;
+  }
+  if(id==="hsb-2025-jan-p2-q6-p1"){
+   expect(criterion).toMatchObject({maxMarks:3,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(waterCycleBatchSql).toContain(id);
+   expect(waterCycleBatchSql).toContain("water-cycle-e-precipitation");
+   continue;
+  }
+  expect(criterion).toMatchObject({maxMarks:rule.expectedCount,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION,paperId:rule.paperId,
+    expectedCount:rule.expectedCount,accepted:rule.accepted,confirmedIncorrect:rule.confirmedIncorrect}}});
+ }
+ for(const [id,rule] of Object.entries(HSB_P2_LABELLED_RULES)){
+  const criterion=registered.get(id);
+  if(id==="hsb-2021-mj-p2-q1-p1"){
+   expect(criterion).toMatchObject({maxMarks:4,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(tableBatchSql).toContain("hsb-2021-mj-p2-q1-p1");
+   expect(tableBatchSql).toContain("Order: placenta expelled");
+   continue;
+  }
+  if(id==="hsb-2021-mj-p2-q4-p1"){
+   expect(criterion).toMatchObject({maxMarks:4,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(waterBatchSql).toContain("hsb-2021-mj-p2-q4-p1");
+   expect(waterBatchSql).toContain("Supplied order: grit and sand settle");
+   continue;
+  }
+  if(["hsb-2024-mj-p2-q2-p1","hsb-2009-jan-p2-q8-p1","hsb-2009-mj-p2-q5-p4"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(staticBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2012-mj-p2-q2-p5","hsb-2011-mj-p2-q4-p2","hsb-2005-mj-p2-q1-p1","hsb-2005-mj-p2-q1-p5","hsb-2005-mj-p2-q7-p1","hsb-2006-mj-p2-q2-p1","hsb-2008-mj-p2-q8-p1","hsb-2009-jan-p2-q2-p1","hsb-2009-jan-p2-q4-p1","hsb-2009-mj-p2-q7-p4"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(wordBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2011-jan-p2-q2-p1","hsb-2007-jan-p2-q5-p1"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.reduce((sum,field)=>sum+(field.marks??1),0),sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(inspirationBatchSql).toContain(id);
+   continue;
+  }
+  if(id==="hsb-2017-mj-p2-q2-p3"){
+   expect(criterion).toMatchObject({maxMarks:3,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(bloodBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2022-mj-p2-q4-p2","hsb-2014-jan-p2-q4-p1"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(wordBatch2Sql).toContain(id);
+   continue;
+  }
+  if(id==="hsb-2018-mj-p2-q2-p1"){
+   expect(criterion).toMatchObject({maxMarks:4,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(reproductiveBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2024-mj-p2-q1-p1","hsb-2023-mj-p2-q6-p1","hsb-2009-jan-p2-q12-p2","hsb-2009-mj-p2-q4-p3","hsb-2010-mj-p2-q3-p1","hsb-2010-mj-p2-q14-p2","hsb-2009-mj-p2-q8-p2"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(structuredBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2008-jan-p2-q5-p1","hsb-2008-mj-p2-q1-p1","hsb-2008-mj-p2-q2-p3","hsb-2008-mj-p2-q5-p1"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(equationsCellsBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2024-mj-p2-q2-p6","hsb-2024-mj-p2-q2-p7","hsb-2023-mj-p2-q3-p5"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(healthFieldsBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2009-jan-p2-q6-p1","hsb-2009-jan-p2-q11-p1","hsb-2009-jan-p2-q14-p1","hsb-2009-mj-p2-q9-p1","hsb-2009-mj-p2-q11-p2"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.length,sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(oldFieldsBatchSql).toContain(id);
+   continue;
+  }
+  if(["hsb-2009-jan-p2-q4-p2","hsb-2009-jan-p2-q7-p1","hsb-2009-jan-p2-q7-p3"].includes(id)){
+   expect(criterion).toMatchObject({maxMarks:rule.fields.reduce((sum,field)=>sum+(field.marks??1),0),sourceFormat:"human-social-biology"});
+   expect(criterion.sourceMarking).toBeUndefined();
+   expect(heartHomeostasisBatchSql).toContain(id);
+   continue;
+  }
+  expect(criterion).toMatchObject({maxMarks:rule.fields.reduce((total,field)=>total+(field.marks??1),0),sourceFormat:"human-social-biology",
+   sourceMarking:{hsbLabelled:{version:HSB_P2_LABELLED_RULE_VERSION,paperId:rule.paperId,fields:rule.fields}}});
+ }
+ for(const [id,rule] of Object.entries(HSB_P2_GRID_RULES)){
+  expect(registered.get(id)).toMatchObject({maxMarks:rule.fields.reduce((sum,field)=>sum+(field.marks??1),0),sourceFormat:"human-social-biology",
+   sourceMarking:{hsbGrid:{version:HSB_P2_GRID_RULE_VERSION,paperId:rule.paperId,fields:rule.fields}}});
+  expect(`${gridBatch4Sql}\n${tableAndListBatch5Sql}`).toContain(id);
+ }
+ for(const [id,rule] of Object.entries(HSB_P2_CREDIT_ALL_RULES)){
+  expect(registered.get(id)).toMatchObject({maxMarks:rule.marks,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbCreditAll:{version:HSB_P2_CREDIT_ALL_RULE_VERSION,marks:rule.marks,note:rule.sourceNote}}});
+ }
+ expect((sql.match(/false, 'draft'/g)||[])).toHaveLength(draftRows.length);
+ expect(sql).toContain("Do not activate any row or publish scores");
+});
+
+test("HSB V2 scores clear archive table grids by their source-bound fields",()=>{
+ for(const [id,rule] of Object.entries(HSB_P2_GRID_RULES)){
+  const criterion={id,maxMarks:rule.fields.reduce((sum,field)=>sum+(field.marks??1),0),sourceFormat:"human-social-biology",
+   sourceMarking:{hsbGrid:{version:HSB_P2_GRID_RULE_VERSION,paperId:rule.paperId,fields:rule.fields}}};
+  const correct=rule.fields.map(field=>field.accepted[0]);
+  const mark=value=>examine({subjectId:"human-and-social-biology",paperId:rule.paperId,criteria:[criterion],responses:{[id]:JSON.stringify(value)}});
+  expect(mark(correct)).toMatchObject({confirmedMarks:criterion.maxMarks,unresolvedMarks:0,
+   rows:[{suggestedMarks:criterion.maxMarks,resolved:true,method:"hsb-labelled-source-fields"}]});
+  const blank=rule.fields.map(()=>"");
+  expect(mark(blank)).toMatchObject({confirmedMarks:0,unresolvedMarks:0,
+   rows:[{suggestedMarks:0,resolved:true,method:"hsb-labelled-source-fields"}]});
+  const unclear=[...correct]; unclear[0]="an unfamiliar but possibly correct answer";
+  expect(mark(unclear)).toMatchObject({confirmedMarks:null,unresolvedMarks:criterion.maxMarks,
+   rows:[{resolved:false,method:"hsb-labelled-answer-review-required"}]});
+ }
+ const rule=HSB_P2_GRID_RULES["hsb-2025-jan-p2-q3-p5"];
+ expect(hsbGridAnswerScore(JSON.stringify(rule.fields.map(field=>field.accepted[0])),rule))
+  .toMatchObject({marks:4,resolved:true});
+ expect(hsbGridAnswerScore(JSON.stringify(["yes","influenza is bacterial","no","syphilis is viral"]),rule))
+  .toMatchObject({marks:0,resolved:true});
+});
+
+test("HSB V2 credits only distinct checked examples for source list questions",()=>{
+ const ids=["hsb-2008-jan-p2-q11-p3","hsb-2009-jan-p2-q14-p3","hsb-2011-jan-p2-q8-p3","hsb-2011-jan-p2-q9-p6"];
+ for(const id of ids){
+  const rule=HSB_P2_ENUMERATED_RULES[id];
+  const criterion={id,maxMarks:rule.expectedCount,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+  const selected=rule.accepted.slice(0,rule.expectedCount).map(item=>item.aliases[0]);
+  const mark=value=>examine({subjectId:"human-and-social-biology",paperId:rule.paperId,criteria:[criterion],responses:{[id]:value}});
+  expect(mark(selected.join(" and "))).toMatchObject({confirmedMarks:rule.expectedCount,unresolvedMarks:0,
+   rows:[{suggestedMarks:rule.expectedCount,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+  expect(mark(selected[0])).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+   rows:[{suggestedMarks:1,resolved:true}]});
+  expect(mark(`${selected[0]} and xylophone`)).toMatchObject({confirmedMarks:null,unresolvedMarks:rule.expectedCount,
+   rows:[{suggestedMarks:0,resolved:false}]});
+ }
+});
+
+test("HSB V2 awards explained methods only when the source-linked action is present",()=>{
+ const ids=["hsb-2008-jan-p2-q5-p3","hsb-2008-mj-p2-q14-p3","hsb-2008-mj-p2-q9-p3","hsb-2011-jan-p2-q12-p3","hsb-2010-mj-p2-q13-p2"];
+ for(const id of ids){
+  const rule=HSB_P2_ENUMERATED_RULES[id],criterion={id,maxMarks:rule.expectedCount,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+  const select=[];let sum=0;for(const item of rule.accepted){if(sum>=rule.expectedCount)break;select.push(item.aliases[0]);sum+=item.marks??1;}
+  const mark=value=>examine({subjectId:"human-and-social-biology",paperId:rule.paperId,criteria:[criterion],responses:{[id]:value}});
+  expect(mark(select.join(" and "))).toMatchObject({confirmedMarks:rule.expectedCount,unresolvedMarks:0,
+   rows:[{suggestedMarks:rule.expectedCount,resolved:true,method:"hsb-enumerated-distinct-source-answers"}]});
+  expect(mark(select[0])).toMatchObject({confirmedMarks:rule.accepted[0].marks??1,unresolvedMarks:0,
+   rows:[{suggestedMarks:rule.accepted[0].marks??1,resolved:true}]});
+  expect(mark(`${select[0]} and xylophone`)).toMatchObject({confirmedMarks:null,unresolvedMarks:rule.expectedCount,
+   rows:[{suggestedMarks:0,resolved:false}]});
+ }
+});
+
+test("HSB V2 credits checked housefly routes and dump pathways as distinct marks",()=>{
+ const ids=["hsb-2009-jan-p2-q14-p4","hsb-2009-mj-p2-q12-p3"];
+ for(const id of ids){
+  const rule=HSB_P2_ENUMERATED_RULES[id],criterion={id,maxMarks:rule.expectedCount,sourceFormat:"human-social-biology",
+   sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+  const answers=rule.accepted.slice(0,rule.expectedCount).map(item=>item.aliases[0]);
+  const mark=value=>examine({subjectId:"human-and-social-biology",paperId:rule.paperId,criteria:[criterion],responses:{[id]:value}});
+  expect(mark(answers.join(" and "))).toMatchObject({confirmedMarks:rule.expectedCount,unresolvedMarks:0,
+   rows:[{suggestedMarks:rule.expectedCount,resolved:true}]});
+  expect(mark(answers[0])).toMatchObject({confirmedMarks:1,unresolvedMarks:0,
+   rows:[{suggestedMarks:1,resolved:true}]});
+  expect(mark(`${answers[0]} and xylophone`)).toMatchObject({confirmedMarks:null,unresolvedMarks:rule.expectedCount,
+   rows:[{suggestedMarks:0,resolved:false}]});
+ }
+});
+
+test("HSB V2 keeps disease examples and non-drug therapies in their requested groups",()=>{
+ const id="hsb-2010-mj-p2-q11-p1",rule=HSB_P2_ENUMERATED_RULES[id];
+ const criterion={id,maxMarks:5,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbEnumerated:{version:HSB_P2_ENUMERATED_RULE_VERSION}}};
+ const mark=value=>examine({subjectId:"human-and-social-biology",paperId:rule.paperId,criteria:[criterion],responses:{[id]:value}});
+ expect(mark("asthma, cancer, hypertension; supervised exercise and physiotherapy"))
+  .toMatchObject({confirmedMarks:5,unresolvedMarks:0,rows:[{suggestedMarks:5,resolved:true}]});
+ expect(mark("asthma, cancer, arthritis, COPD, hypertension"))
+  .toMatchObject({confirmedMarks:3,unresolvedMarks:0,rows:[{suggestedMarks:3,resolved:true}]});
+ expect(mark("supervised exercise and counselling"))
+  .toMatchObject({confirmedMarks:2,unresolvedMarks:0,rows:[{suggestedMarks:2,resolved:true}]});
+ expect(mark("asthma, cancer, high blood pressure, physiotherapy, unfamiliar therapy"))
+  .toMatchObject({confirmedMarks:null,unresolvedMarks:5,rows:[{resolved:false}]});
+});
+
+test("HSB exact-answer source registry contains no duplicate criterion IDs",()=>{
+ const source=fs.readFileSync("src/grading/v2Fixtures/hsbPaper2ExactAnswers.js","utf8");
+ const exactRegistry=source.split("export const HSB_P2_EXACT_RULES")[1].split("export const HSB_P2_ENUMERATED_RULES")[0];
+ const ids=[...exactRegistry.matchAll(/^\s*"([^"]+)": Object\.freeze\(/gm)].map(match=>match[1]);
+ expect(new Set(ids).size).toBe(ids.length);
+});
+
+test("HSB 2012 atherosclerosis rule preserves all checked source phrasings",()=>{
+ const id="hsb-2012-mj-p2-q4-p4";
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ for(const answer of ["Form plaques in artery walls.","Fat builds up on artery walls."]){
+  const result=example("human-and-social-biology","hsb-2012-mj-p2",[criterion],{[id]:answer});
+  expect(result.rows[0]).toMatchObject({suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"});
+ }
+ const rejected=example("human-and-social-biology","hsb-2012-mj-p2",[criterion],{[id]:"Fat is deposited in the heart chambers."});
+ expect(rejected.rows[0]).toMatchObject({suggestedMarks:0,resolved:true,method:"hsb-confirmed-source-incorrect"});
+});
+
+test("HSB 2019 population pyramid accepts only its first approximate-match age band",()=>{
+ const id="hsb-2019-mj-p2-q1-p8";
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ for(const answer of ["75 years","age 75","75–79 years"]){
+  const result=example("human-and-social-biology","hsb-2019-mj-p2",[criterion],{[id]:answer});
+  expect(result.rows[0]).toMatchObject({suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"});
+ }
+ const unresolved=example("human-and-social-biology","hsb-2019-mj-p2",[criterion],{[id]:"about 70 years"});
+ expect(unresolved.rows[0]).toMatchObject({suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"});
+});
+
+test("HSB 2007 red-cell carbon-dioxide item accepts the reversible reaction only",()=>{
+ const id="hsb-2007-mj-p2-q4-p2";
+ const criterion={id,maxMarks:1,sourceFormat:"human-social-biology",
+  sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}};
+ for(const answer of ["reversible reaction","the reaction is reversible","reversible"]){
+  const result=example("human-and-social-biology","hsb-2007-mj-p2",[criterion],{[id]:answer});
+  expect(result.rows[0]).toMatchObject({suggestedMarks:1,resolved:true,method:"hsb-exact-source-answer"});
+ }
+ const unresolved=example("human-and-social-biology","hsb-2007-mj-p2",[criterion],{[id]:"carbon dioxide combines with water"});
+ expect(unresolved.rows[0]).toMatchObject({suggestedMarks:0,resolved:false,method:"hsb-rubric-review-required"});
+});
+
+test("HSB exact-answer rules add only checked marks and keep the rest of Paper 2 provisional",()=>{
+ const mapped=mapHumanSocialBiologyPaper2({questions:hsbPaper2026.questions,expectedMarks:90});
+ const criteria=mapped.criteria.map(criterion=>HSB_P2_EXACT_RULES[criterion.id]
+  ?{...criterion,sourceMarking:{hsbExact:{version:HSB_P2_EXACT_RULE_VERSION}}}:criterion);
+ const responses=Object.fromEntries(criteria.map(criterion=>[criterion.id,""]));
+ const examples={
+  "hsb-2026-mj-p2-q2-p1":"Upper-arm bone",
+  "hsb-2026-mj-p2-q2-p5":"Osteoarthritis.",
+  "hsb-2026-mj-p2-q4-p2":"sex cells",
+  "hsb-2026-mj-p2-q4-p4":"variation increases the chance that some individuals survive and reproduce",
+  "hsb-2026-mj-p2-q6-p3":"hemophilia",
+  "hsb-2026-mj-p2-q6-p4":"thrombocytes",
+ };
+ Object.assign(responses,examples);
+ responses["hsb-2026-mj-p2-q1-p1"]="A reasonable answer that does not match an exact one-mark key.";
+ const result=example("human-and-social-biology",hsbPaper2026.id,criteria,responses);
+ expect(result.suggestedMarks).toBe(Object.keys(examples).length);
+ expect(result.rows.filter(row=>row.resolved&&row.suggestedMarks>0)).toHaveLength(6);
+ expect(result.canPublishFinalScore).toBe(false);
+ expect(result.confirmedMarks).toBeNull();
+ expect(result.unresolvedMarks).toBeGreaterThan(0);
 });

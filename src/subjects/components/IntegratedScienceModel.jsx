@@ -355,7 +355,7 @@ export default function IntegratedScienceModel({ model }) {
           return <HardWaterExplorer key={model.id || "hard-water"} />;
         }
         if (model?.type === "water-uses") {
-          return <WaterUsesExplorer key={model.id || "water-uses"} />;
+          return <WaterUsesExplorer key={model.id || "water-uses"} initialView={model.initialView} />;
         }
         if (model?.type === "fishing-methods") {
           return <FishingMethodsExplorer key={model.id || "fishing-methods"} />;

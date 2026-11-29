@@ -78,6 +78,8 @@ const removedIntegratedScienceDiagramTemplates = new Set([
   "human-heart",
 ]);
 
+const scienceMediaSubjects = new Set(["integrated-science", "human-and-social-biology"]);
+
 const integratedScienceReferenceOnlyDiagrams = {
   "bean-seed": { diagramId:"0263", hideCaption:true },
   "male-reproductive-system": { diagramId:"0265", hideCaption:false },
@@ -107,7 +109,7 @@ function interactiveDiagrams(topic = {},subjectId = "") {
 }
 
 function referenceDiagrams(topic = {},subjectId = "") {
-  if (subjectId !== "integrated-science") return [];
+  if (!scienceMediaSubjects.has(subjectId)) return [];
   return lessonDiagrams(topic)
     .map(diagram => {
       const reference = integratedScienceReferenceOnlyDiagrams[diagram?.template];
@@ -162,7 +164,7 @@ export function GenericLessonContent({
   completedActivityKeys = new Set(),
   onActivityComplete,
 }) {
-  const DiagramActivity = subjectId === "integrated-science" ? IntegratedScienceLabelDiagram : InteractiveLabelDiagram;
+  const DiagramActivity = scienceMediaSubjects.has(subjectId) ? IntegratedScienceLabelDiagram : InteractiveLabelDiagram;
   const lesson = lessonData(topic);
   const blocks = lessonSections(topic);
   const points = keyPoints(topic);
@@ -172,7 +174,7 @@ export function GenericLessonContent({
   const references = referenceDiagrams(topic,subjectId);
   const models = interactiveModels(topic);
   const intro = String(lesson.introduction || topic?.description || "").trim();
-  const renderLessonText = value => subjectId === "integrated-science"
+  const renderLessonText = value => scienceMediaSubjects.has(subjectId)
     ? <IntegratedScienceText>{String(value ?? "")}</IntegratedScienceText>
     : String(value ?? "");
   const summary = String(lesson.summary || "").trim();
@@ -289,6 +291,11 @@ export function GenericLessonContent({
       })}
 
       {socialVisuals && <SocialStudiesReferenceMedia topicId={topic.id}/>}
+      {subjectId === "human-and-social-biology" && lesson.sources?.length > 0 && <section className="spark-generic-lesson-section">
+        <h3>Further reading</h3><ul>{lesson.sources.filter(source => /^https:\/\//.test(source.url)).map(source => <li key={source.url}>
+          <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+        </li>)}</ul>
+      </section>}
       {hasFnhMedia && <FnhReferenceMedia topicId={topic.id}/>}
       {isEditorial&&hasExplore&&<div id="spark-lesson-explore" className="spark-editorial-scroll-anchor" aria-hidden="true"/>}
       {hasChemistryVisuals && <ChemistryReferenceDiagrams topicId={topic.id}/>}
@@ -313,7 +320,7 @@ export function GenericLessonContent({
         <details className="poa-lesson-tools"><summary>Open the accounting workspace</summary><AccountingWorkspace key={userId||'guest'} userId={userId} topic={topic} onActivityComplete={onActivityComplete}/></details>
       </>}
       {models.map(model => (
-        subjectId === "integrated-science"
+        scienceMediaSubjects.has(subjectId)
           ? <div className="spark-integrated-science-model" key={model.id || model.type}><IntegratedScienceModel model={model} /></div>
           : subjectId === "chemistry"
           ? <ChemistryInteractiveLab

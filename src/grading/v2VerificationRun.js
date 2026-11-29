@@ -52,6 +52,7 @@ import {poaMethodFixtures} from "./v2Fixtures/principlesOfAccountsMethods";
 import {pobOriginalSourceFixtures} from "./v2Fixtures/principlesOfBusinessOriginal";
 import {socialOriginalSourceFixtures} from "./v2Fixtures/socialStudiesOriginal";
 import {socialEssaySourceFixtures} from "./v2Fixtures/socialStudiesEssays";
+import {hsbPaper2ExactAnswerFixtures} from "./v2Fixtures/hsbPaper2ExactAnswers";
 import {englishSummaryFixtures} from "./v2Fixtures/englishASummary";
 import {englishExtendedFixtures} from "./v2Fixtures/englishAExtended";
 import {physicsFixtures} from "./v2Fixtures/physics";
@@ -91,6 +92,7 @@ function itContext(paperId,criterionId){
 
 /** Returns {kind, fixtures, sourceAnswer, alternatives, ruleId} or {blocked}. */
 export function fixturesForCriterion({subjectId,paperId,criterion}){
+ if(subjectId==="human-and-social-biology")return hsbPaper2ExactAnswerFixtures({paperId,criterion});
  if(subjectId==="office-administration")return oaSourceFixtures({paperId,criterion});
  if(subjectId==="english-a")return criterion.sourceMarking?.kind==="summary"
   ?englishSummaryFixtures({paperId,criterion}):englishExtendedFixtures({paperId,criterion});

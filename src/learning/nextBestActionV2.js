@@ -19,6 +19,7 @@ import {
 } from "../socialStudies/data/socialStudiesCourse";
 import { CHEMISTRY_TOPICS } from "../chemistry/data/chemistryCourse";
 import { GEOGRAPHY_TOPICS } from "../geography/data/geographyCourse";
+import { HSB_ID, HSB_TOPICS } from "../humanSocialBiology/data/hsbCourse";
 import { recommendedDeckIdsForSkills } from "./flashcards";
 import { writeSparkNestedRoute } from "../routing/sparkRoutingV270";
 import { displaySkillLabel, studentRecommendationReasons } from "./learnerIntelligenceV2";
@@ -745,6 +746,57 @@ function geographyTarget(skill, actionType, sourceRows) {
   };
 }
 
+function hsbTarget(skill, actionType, sourceRows = []) {
+  const matched = bestMatch(skill, HSB_TOPICS, topic => `${topic.id} ${topic.title} ${topic.description || ""} ${(topic.metadata?.syllabus?.objectives || []).join(" ")}`);
+  const completed = new Set((sourceRows || [])
+    .filter(row => lower(row.subject_id) === HSB_ID && lower(row.activity_type) === "lesson" && row.completed)
+    .map(row => row.topic_id || String(row.activity_key || "").replace(/^lesson:/, "")));
+  const nextTopic = HSB_TOPICS.find(item => !completed.has(item.id)) || HSB_TOPICS[0];
+  const practiceTopic = matched?.item || nextTopic;
+  if (!practiceTopic) return { subjectId:HSB_ID, view:"generic-study", path:`/study/${HSB_ID}`, params:{}, kind:"lesson", label:"Human and Social Biology study", exact:false };
+
+  if (["targeted_practice", "baseline", "assessment"].includes(actionType)) {
+    return {
+      subjectId:HSB_ID,
+      view:`practice-${HSB_ID}`,
+      path:`/practice/${HSB_ID}`,
+      params:{ view:"topic", topic:practiceTopic.id },
+      kind:"topic_quiz",
+      label:practiceTopic.title,
+      exact:Boolean(matched),
+      scoringMode:"learner-self-assessment",
+      outcomeScope:{ sectionId:practiceTopic.sectionId, topicId:practiceTopic.id },
+    };
+  }
+
+  if (actionType === "flashcards") {
+    return {
+      subjectId:HSB_ID,
+      view:"dashboard",
+      path:`/dashboard/flashcards/${HSB_ID}`,
+      params:{},
+      special:"dashboard-flashcards",
+      kind:"flashcards",
+      label:"Human and Social Biology flashcards",
+      exact:false,
+    };
+  }
+
+  const matchIndex = matched ? HSB_TOPICS.findIndex(item => item.id === matched.item.id) : -1;
+  const matchUnlocked = matchIndex === 0 || (matchIndex > 0 && HSB_TOPICS.slice(0, matchIndex).every(item => completed.has(item.id)));
+  const lessonTopic = matched && matchUnlocked ? matched.item : nextTopic;
+  return {
+    subjectId:HSB_ID,
+    view:"generic-study",
+    path:`/study/${HSB_ID}`,
+    params:{ section:lessonTopic.sectionId, topic:lessonTopic.id },
+    kind:"lesson",
+    label:lessonTopic.title,
+    exact:Boolean(matched && matchUnlocked),
+    outcomeScope:{ sectionId:lessonTopic.sectionId, topicId:lessonTopic.id },
+  };
+}
+
 export function exactTargetForAction(subjectId, skill, actionType, options = {}) {
   const id = lower(subjectId);
 
@@ -772,6 +824,7 @@ export function exactTargetForAction(subjectId, skill, actionType, options = {})
   if (id === "english-a") return englishATarget(skill, actionType);
   if (id === "chemistry") return chemistryTarget(skill, actionType);
   if (id === "geography") return geographyTarget(skill, actionType, options.sourceRows || []);
+  if (id === HSB_ID) return hsbTarget(skill, actionType, options.sourceRows || []);
 
   if (id && actionType === "flashcards") {
     return {
@@ -996,7 +1049,11 @@ function wordingForCandidate(subjectId, state, actionType, target) {
 
 function makeCandidate(subjectId, state, actionType, options = {}) {
   const target = exactTargetForAction(subjectId, state.skill, actionType, options);
-  const wording = subjectId === "geography" && target.kind === "lesson"
+  const wording = subjectId === HSB_ID && target.kind === "topic_quiz"
+    ? {title:`Quick self-check: ${target.label}`,detail:"Try the topic prompts, check each answer and rate how you did. Your ratings help you choose what to review; they are not used as exam marks.",expectedMinutes:10}
+    : subjectId === HSB_ID && target.kind === "lesson"
+      ? {title:`Review ${target.label}`,detail:"Read the lesson and use its quick checks to see which ideas you want to revisit.",expectedMinutes:15}
+      : subjectId === "geography" && target.kind === "lesson"
     ? {title:`Review ${target.label}`,detail:"Read the explanation and try the worked example and quick check.",expectedMinutes:15}
     : subjectId === "geography" && target.kind === "exam"
       ? {title:"Try Geography Paper 2",detail:"Practise map reading and structured questions on natural and human systems.",expectedMinutes:150}

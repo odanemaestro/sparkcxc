@@ -40,11 +40,11 @@ export function parseSparkHashValue(hashValue = "") {
   const path = normalizePath(queryIndex >= 0 ? raw.slice(0, queryIndex) : raw);
   const query = queryIndex >= 0 ? raw.slice(queryIndex + 1) : "";
   const params = new URLSearchParams(query);
-  const geographyPaper = path.match(/^\/practice\/geography\/paper-([123])$/);
-  if (geographyPaper) {
+  const coursePaper = path.match(/^\/practice\/(geography|human-and-social-biology)\/paper-(1|2|3|032)$/);
+  if (coursePaper) {
     if (!params.has("view")) params.set("view", "library");
-    if (!params.has("paper")) params.set("paper", geographyPaper[1]);
-    return { path:"/practice/geography", params, routable:true };
+    if (!params.has("paper")) params.set("paper", coursePaper[2] === "032" ? "3" : coursePaper[2]);
+    return { path:`/practice/${coursePaper[1]}`, params, routable:true };
   }
   return { path, params, routable: true };
 }
