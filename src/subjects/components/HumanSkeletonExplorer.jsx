@@ -180,6 +180,7 @@ function FunctionsView(){
     <article><span>PROTECTION</span><h4>Shield vital organs</h4><p>The skull protects the brain, vertebrae protect the spinal cord, and ribs plus sternum protect the heart and lungs.</p></article>
     <article><span>MOVEMENT</span><h4>Levers for muscles</h4><p>Muscles pull on bones across joints to produce movement.</p></article>
     <article><span>BREATHING</span><h4>Rib-cage movement</h4><p>Ribs move during ventilation while continuing to protect thoracic organs.</p></article>
+    <article><span>BLOOD CELL FORMATION</span><h4>Red bone marrow</h4><p>Red marrow inside certain bones produces red blood cells, white blood cells and platelets.</p></article>
   </div>;
 }
 

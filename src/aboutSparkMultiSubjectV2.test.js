@@ -29,14 +29,14 @@ describe("About SPARK multi-subject update", () => {
     const {runtimeSubjectCatalog} = require("./subjects/subjectCatalog");
     const base = getSparkSubjectRegistry({physicsEnabled:true});
     expect(base.find(subject=>subject.id==="office-administration")).toMatchObject({enabled:true,status:"live"});
-    // Keep this catalogue fixture at the point before Office Administration's release.
-    const productionRows = base.filter(subject=>!["office-administration", "caribbean-history", "geography"].includes(subject.id)).map(subject => ({
+    // Keep this catalogue fixture before the newer course launches.
+    const productionRows = base.filter(subject=>!["office-administration", "caribbean-history", "geography", "human-and-social-biology"].includes(subject.id)).map(subject => ({
       id: subject.id, name: subject.name, short_name: subject.shortName,
       enabled: true, status: "live", sort_order: subject.sortOrder,
       capabilities: subject.capabilities,
     }));
     const live = runtimeSubjectCatalog(base,productionRows,{catalogAvailable:true})
-      .filter(subject => subject.capabilities?.study !== false);
+      .filter(subject => subject.enabled && subject.status === "live" && subject.capabilities?.study !== false);
     expect(live).toHaveLength(10);
     expect(live.map(x => x.id)).toEqual(expect.arrayContaining([
       "food-nutrition-and-health", "principles-of-accounts"
@@ -48,14 +48,14 @@ describe("About SPARK multi-subject update", () => {
     const afterOfficePublish=runtimeSubjectCatalog(base,[...productionRows,{
       id:office.id,name:office.name,short_name:office.shortName,enabled:true,status:"live",
       sort_order:office.sortOrder,capabilities:office.capabilities,
-    }],{catalogAvailable:true}).filter(subject=>subject.capabilities?.study!==false);
+    }],{catalogAvailable:true}).filter(subject=>subject.enabled&&subject.status==="live"&&subject.capabilities?.study!==false);
     expect(afterOfficePublish).toHaveLength(live.length+1);
     expect(afterOfficePublish.map(subject=>subject.id)).toContain("office-administration");
     const afterUnpublish = productionRows.map(row =>
       row.id === "principles-of-accounts" ? {...row,enabled:false,status:"draft"} : row
     );
     const revised = runtimeSubjectCatalog(base,afterUnpublish,{catalogAvailable:true})
-      .filter(subject => subject.capabilities?.study !== false);
+      .filter(subject => subject.enabled && subject.status === "live" && subject.capabilities?.study !== false);
     expect(revised).toHaveLength(9);
     expect(about).toContain("const availableSubjects = catalogLoaded && catalogAvailable");
     expect(about).toContain("subject.status === \"live\"");

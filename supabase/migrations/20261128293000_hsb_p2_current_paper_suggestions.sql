@@ -1,0 +1,60 @@
+-- Add source-reviewed enumerated rules to inactive HSB draft rubrics.
+-- Unrecognized answers remain provisional for human review.
+begin;
+do $$
+declare updated_rows integer; missing_rules text;
+begin
+  with patches(paper_id, part_id, marking) as (
+    values
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q1-p8', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"household-conflict-or-stress","aliases":["drug misuse can cause conflict and stress at home","misusing drugs creates stress and conflict in a household","family conflict caused by drug misuse"]},{"id":"reduced-household-income","aliases":["drug misuse reduces household income","money needed for household expenses is spent on drugs","drug misuse leaves less money for family needs"]},{"id":"neglected-responsibilities","aliases":["drug misuse can lead to neglect of household responsibilities","family responsibilities may be neglected because of drug misuse"]},{"id":"unsafe-driving-risk","aliases":["drug misuse may lead to unsafe driving and put family members at risk","driving under the influence can endanger the household"]},{"id":"violence-at-home","aliases":["drug misuse may increase the risk of violence at home","substance misuse can contribute to family violence"]},{"id":"child-wellbeing-harm","aliases":["drug misuse can harm a child''s wellbeing and safety","a child may be neglected or harmed because of drug misuse"]}],"confirmedIncorrect":["no answer"],"note":"Award up to three distinct negative effects on Ethan''s household that are clearly linked to drug misuse. The accepted list is deliberately narrow; unfamiliar or context-dependent wording remains for human review."}}'::jsonb),
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q3-p5', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"proper-waste-disposal","aliases":["dispose of household waste properly so it does not enter waterways","use proper rubbish disposal instead of dumping waste near rivers","put waste into collection and recycling rather than drains or streams"]},{"id":"reduce-chemical-use","aliases":["reduce the use of fertilizers and other chemicals near waterways","apply fertilizers carefully to reduce runoff","limit pesticides and cleaning chemicals entering drains"]},{"id":"maintain-septic-systems","aliases":["maintain septic tanks to prevent leakage into groundwater","service septic systems so sewage does not enter rivers","repair leaking septic tanks"]},{"id":"conserve-water","aliases":["conserve water to reduce wastewater","use water efficiently to reduce wastewater entering waterways"]},{"id":"keep-grease-and-medicines-out-of-drains","aliases":["keep grease and medicines out of sinks and drains","do not pour oil or medicines down drains"]},{"id":"community-cleanup-and-reporting","aliases":["join community cleanups and report illegal dumping","organise cleanups and report pollution to the authorities"]}],"confirmedIncorrect":["no answer"],"note":"The current-paper guide lists these practical actions to reduce water contamination in Caribbean communities. Award distinct actions only; generic slogans and unlisted strategies remain for human review."}}'::jsonb),
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q6-p6', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"prescribed-antihypertensive-treatment","aliases":["take prescribed antihypertensive medicine as directed","follow the doctor''s prescription for blood pressure medicine","adhere to prescribed hypertension treatment"]},{"id":"reduce-excess-salt","aliases":["reduce excess salt in the diet","limit salty processed foods","lower sodium intake"]},{"id":"limit-alcohol","aliases":["limit alcohol consumption","reduce alcohol intake"]},{"id":"stop-smoking","aliases":["stop smoking","quit smoking","avoid tobacco use"]},{"id":"maintain-healthy-weight","aliases":["maintain a healthy body weight","lose excess weight with professional guidance"]},{"id":"manage-stress","aliases":["manage stress","use healthy stress-management strategies"]},{"id":"clinical-follow-up","aliases":["attend regular medical follow-up","have blood pressure monitored by a health professional","follow up with her doctor"]}],"confirmedIncorrect":["no answer"],"note":"The guide accepts evidence-based management approaches including prescribed care, reducing excess salt, limiting alcohol, not smoking, healthy weight, stress management and follow-up. These are general educational examples, not individualized medical advice."}}'::jsonb)
+  ), patch_counts as (select paper_id, count(*) as patch_count from patches group by paper_id), candidates as (
+    select rubric.subject_id, rubric.rubric_version, rubric.paper_id,
+      rubric.source_sha256, rubric.expected_total_marks, patch_counts.patch_count,
+      count(patch.part_id) as target_count,
+      jsonb_agg(case when patch.part_id is not null
+        then item.part || jsonb_build_object('sourceMarking', patch.marking)
+        else item.part end order by item.ordinality) as criteria
+    from spark_grading_private.rubrics_v2 as rubric
+    join patch_counts on patch_counts.paper_id = rubric.paper_id
+    cross join lateral jsonb_array_elements(rubric.criteria) with ordinality as item(part, ordinality)
+    left join patches as patch on patch.paper_id = rubric.paper_id and patch.part_id = item.part->>'id'
+    where rubric.subject_id = 'human-and-social-biology'
+      and rubric.rubric_version = 'hsb-p2-source-draft-v1'
+      and rubric.active = false and rubric.verification_status = 'draft'
+    group by rubric.subject_id, rubric.rubric_version, rubric.paper_id,
+      rubric.source_sha256, rubric.expected_total_marks, patch_counts.patch_count
+  )
+  update spark_grading_private.rubrics_v2 as rubric
+  set criteria = candidate.criteria,
+      source_sha256 = encode(pg_catalog.sha256(convert_to(candidate.criteria::text, 'UTF8')), 'hex'),
+      expected_total_marks = candidate.expected_total_marks
+  from candidates as candidate
+  where rubric.subject_id = candidate.subject_id
+    and rubric.rubric_version = candidate.rubric_version and rubric.paper_id = candidate.paper_id
+    and candidate.target_count = candidate.patch_count and rubric.source_sha256 is not distinct from candidate.source_sha256
+    and not exists (select 1 from jsonb_array_elements(rubric.criteria) as item(part) join patches as patch
+      on patch.paper_id = rubric.paper_id and patch.part_id = item.part->>'id' where item.part ? 'sourceMarking');
+  get diagnostics updated_rows = row_count;
+  with patches(paper_id, part_id, marking) as (
+    values
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q1-p8', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"household-conflict-or-stress","aliases":["drug misuse can cause conflict and stress at home","misusing drugs creates stress and conflict in a household","family conflict caused by drug misuse"]},{"id":"reduced-household-income","aliases":["drug misuse reduces household income","money needed for household expenses is spent on drugs","drug misuse leaves less money for family needs"]},{"id":"neglected-responsibilities","aliases":["drug misuse can lead to neglect of household responsibilities","family responsibilities may be neglected because of drug misuse"]},{"id":"unsafe-driving-risk","aliases":["drug misuse may lead to unsafe driving and put family members at risk","driving under the influence can endanger the household"]},{"id":"violence-at-home","aliases":["drug misuse may increase the risk of violence at home","substance misuse can contribute to family violence"]},{"id":"child-wellbeing-harm","aliases":["drug misuse can harm a child''s wellbeing and safety","a child may be neglected or harmed because of drug misuse"]}],"confirmedIncorrect":["no answer"],"note":"Award up to three distinct negative effects on Ethan''s household that are clearly linked to drug misuse. The accepted list is deliberately narrow; unfamiliar or context-dependent wording remains for human review."}}'::jsonb),
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q3-p5', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"proper-waste-disposal","aliases":["dispose of household waste properly so it does not enter waterways","use proper rubbish disposal instead of dumping waste near rivers","put waste into collection and recycling rather than drains or streams"]},{"id":"reduce-chemical-use","aliases":["reduce the use of fertilizers and other chemicals near waterways","apply fertilizers carefully to reduce runoff","limit pesticides and cleaning chemicals entering drains"]},{"id":"maintain-septic-systems","aliases":["maintain septic tanks to prevent leakage into groundwater","service septic systems so sewage does not enter rivers","repair leaking septic tanks"]},{"id":"conserve-water","aliases":["conserve water to reduce wastewater","use water efficiently to reduce wastewater entering waterways"]},{"id":"keep-grease-and-medicines-out-of-drains","aliases":["keep grease and medicines out of sinks and drains","do not pour oil or medicines down drains"]},{"id":"community-cleanup-and-reporting","aliases":["join community cleanups and report illegal dumping","organise cleanups and report pollution to the authorities"]}],"confirmedIncorrect":["no answer"],"note":"The current-paper guide lists these practical actions to reduce water contamination in Caribbean communities. Award distinct actions only; generic slogans and unlisted strategies remain for human review."}}'::jsonb),
+      ('hsb-2026-mj-p2', 'hsb-2026-mj-p2-q6-p6', '{"hsbEnumerated":{"version":"hsb-p2-enumerated-answer-v1","paperId":"hsb-2026-mj-p2","expectedCount":3,"accepted":[{"id":"prescribed-antihypertensive-treatment","aliases":["take prescribed antihypertensive medicine as directed","follow the doctor''s prescription for blood pressure medicine","adhere to prescribed hypertension treatment"]},{"id":"reduce-excess-salt","aliases":["reduce excess salt in the diet","limit salty processed foods","lower sodium intake"]},{"id":"limit-alcohol","aliases":["limit alcohol consumption","reduce alcohol intake"]},{"id":"stop-smoking","aliases":["stop smoking","quit smoking","avoid tobacco use"]},{"id":"maintain-healthy-weight","aliases":["maintain a healthy body weight","lose excess weight with professional guidance"]},{"id":"manage-stress","aliases":["manage stress","use healthy stress-management strategies"]},{"id":"clinical-follow-up","aliases":["attend regular medical follow-up","have blood pressure monitored by a health professional","follow up with her doctor"]}],"confirmedIncorrect":["no answer"],"note":"The guide accepts evidence-based management approaches including prescribed care, reducing excess salt, limiting alcohol, not smoking, healthy weight, stress management and follow-up. These are general educational examples, not individualized medical advice."}}'::jsonb)
+  ) select string_agg(patch.part_id, ', ' order by patch.part_id) into missing_rules
+    from patches as patch where not exists (
+      select 1 from spark_grading_private.rubrics_v2 as rubric
+      cross join lateral jsonb_array_elements(rubric.criteria) as item(part)
+      where rubric.subject_id = 'human-and-social-biology'
+        and rubric.rubric_version = 'hsb-p2-source-draft-v1' and rubric.paper_id = patch.paper_id
+        and rubric.active = false and rubric.verification_status = 'draft'
+        and rubric.source_sha256 = encode(pg_catalog.sha256(convert_to(rubric.criteria::text, 'UTF8')), 'hex')
+        and item.part->>'id' = patch.part_id
+        and item.part->'sourceMarking'->'hsbEnumerated' = patch.marking->'hsbEnumerated'
+    );
+  if updated_rows > 3 or missing_rules is not null then
+    raise exception 'HSB enumerated draft rule patch failed: rows updated %, missing %', updated_rows, missing_rules;
+  end if;
+end $$;
+commit;

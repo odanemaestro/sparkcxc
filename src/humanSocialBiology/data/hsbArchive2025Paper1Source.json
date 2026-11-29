@@ -1,0 +1,790 @@
+[
+  {
+    "number": 1,
+    "prompt": "The ability of a living organism to detect and respond to changes in its environment is referred to as",
+    "options": [
+      "nutrition",
+      "excretion",
+      "irritability",
+      "movement"
+    ],
+    "sourcePage": 2
+  },
+  {
+    "number": 2,
+    "prompt": "An example of simple diffusion is the movement of",
+    "options": [
+      "sodium across cell membranes",
+      "glucose from the digestive tract to the villi",
+      "oxygen from the alveoli to the capillaries",
+      "sucrose from phloem tubes to companion cells"
+    ],
+    "sourcePage": 2
+  },
+  {
+    "number": 3,
+    "prompt": "The organism labelled I is",
+    "options": [
+      "a herbivore",
+      "an omnivore",
+      "a primary consumer",
+      "a secondary consumer"
+    ],
+    "sourcePage": 2,
+    "figure": "freshwater-food-chain"
+  },
+  {
+    "number": 4,
+    "prompt": "Which of the following cell structures traps energy from sunlight to help in production of simple sugars?",
+    "options": [
+      "Nucleus",
+      "Cell wall",
+      "Chloroplast",
+      "Mitochondrion"
+    ],
+    "sourcePage": 2
+  },
+  {
+    "number": 5,
+    "prompt": "The structure labelled X is involved in",
+    "options": [
+      "storage of fats",
+      "production of proteins",
+      "breaking down of substances",
+      "packaging of substances transport out of the cell"
+    ],
+    "sourcePage": 2,
+    "figure": "animal-cell"
+  },
+  {
+    "number": 6,
+    "prompt": "Which of the following vitamins is the body involved in producing?",
+    "options": [
+      "Vitamin A",
+      "Vitamin B",
+      "Vitamin C",
+      "Vitamin D"
+    ],
+    "sourcePage": 2
+  },
+  {
+    "number": 7,
+    "prompt": "To which of the following food group oats belong?",
+    "options": [
+      "Fruits",
+      "Staples",
+      "Legumes",
+      "Vegetables"
+    ],
+    "sourcePage": 2
+  },
+  {
+    "number": 8,
+    "prompt": "The process by which undigested food is eliminated from the body is called",
+    "options": [
+      "egestion",
+      "ingestion",
+      "excretion",
+      "deamination"
+    ],
+    "sourcePage": 3
+  },
+  {
+    "number": 9,
+    "prompt": "Kwashiorkor is a deficiency disease caused by a lack of",
+    "options": [
+      "fats",
+      "protein",
+      "glycogen",
+      "carbohydrates"
+    ],
+    "sourcePage": 3
+  },
+  {
+    "number": 10,
+    "prompt": "Which of the labelled parts above supplies the tooth with nutrients?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sourcePage": 3,
+    "figure": "tooth-section",
+    "sourceIntro": "Item 10 refers to the following diagram which shows the structure of a typical tooth.",
+    "optionsAreReferences": true
+  },
+  {
+    "number": 11,
+    "prompt": "Which of the following graphs BEST represents the effect of pH on the activity of the enzyme, salivary amylase, in the digestive process?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sourcePage": 3,
+    "figure": "amylase-ph-graphs",
+    "optionsAreReferences": true
+  },
+  {
+    "number": 12,
+    "prompt": "In digestion, the role of teeth is to",
+    "options": [
+      "form a bolus",
+      "allow peristalsis to occur",
+      "break down starch in the mouth",
+      "grind food to increase its surface area"
+    ],
+    "sourcePage": 4
+  },
+  {
+    "number": 13,
+    "prompt": "Which of the labelled structures above is primarily responsible for the digestion of protein?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sourcePage": 4,
+    "figure": "digestive-system",
+    "sourceIntro": "Item 13 refers to the following diagram which shows a part of the human digestive tract.",
+    "optionsAreReferences": true
+  },
+  {
+    "number": 14,
+    "prompt": "Which of the following vitamins is NOT fat soluble?",
+    "options": [
+      "Vitamin A",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin E"
+    ],
+    "sourcePage": 4
+  },
+  {
+    "number": 15,
+    "prompt": "Step 3 indicates the presence of",
+    "options": [
+      "fat",
+      "starch",
+      "protein",
+      "glucose"
+    ],
+    "sourcePage": 5,
+    "figure": "protein-food-test"
+  },
+  {
+    "number": 16,
+    "prompt": "Which of the following represents the equation for anaerobic respiration?",
+    "options": [
+      "Glucose →\\rightarrow→ lactic acid + energy",
+      "Glucose + oxygen →\\rightarrow→ lactic acid + energy",
+      "Glucose + carbon dioxide →\\rightarrow→ lactic acid + energy",
+      "Glucose + oxygen →\\rightarrow→ lactic acid + water + energy"
+    ],
+    "sourcePage": 5
+  },
+  {
+    "number": 17,
+    "prompt": "Which of the following structures is NOT part of the respiratory system?",
+    "options": [
+      "Oesophagus",
+      "Trachea",
+      "Nostril",
+      "Lung"
+    ],
+    "sourcePage": 5
+  },
+  {
+    "number": 18,
+    "prompt": "Which of the labelled parts represents the diaphragm?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "sourcePage": 5,
+    "figure": "breathing-model"
+  },
+  {
+    "number": 19,
+    "prompt": "Which of the following rows correctly identifies I, II, III and IV?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sourcePage": 6,
+    "optionsAreReferences": true,
+    "sourceIntro": "The original question provides an incomplete table of blood vessels and the organs they supply.",
+    "tables": [
+      {
+        "caption": "Blood vessels and organs supplied",
+        "rowHeading": "",
+        "columns": [
+          "Blood vessel",
+          "Organ supplied"
+        ],
+        "rows": [
+          [
+            "I",
+            "Lung"
+          ],
+          [
+            "Hepatic artery",
+            "II"
+          ],
+          [
+            "III",
+            "Intestine"
+          ],
+          [
+            "Renal artery",
+            "IV"
+          ]
+        ]
+      }
+    ],
+    "optionsTable": {
+      "caption": "Rows identifying I, II, III and IV",
+      "rowHeading": "Option",
+      "columns": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "rows": [
+        [
+          "A",
+          "Iliac artery",
+          "Liver",
+          "Carotid artery",
+          "Kidney"
+        ],
+        [
+          "B",
+          "Carotid artery",
+          "Kidney",
+          "Iliac artery",
+          "Liver"
+        ],
+        [
+          "C",
+          "Pulmonary artery",
+          "Liver",
+          "Mesenteric artery",
+          "Kidney"
+        ],
+        [
+          "D",
+          "Mesenteric artery",
+          "Kidney",
+          "Pulmonary artery",
+          "Liver"
+        ]
+      ]
+    }
+  },
+  {
+    "number": 20,
+    "prompt": "Which of the following is the correct sequence of events in mouth-to-mouth resuscitation?\nI. Pinch the person's nostrils.\nII. Place your mouth over the person's mouth and blow gently.\nIII. Remove your mouth from the person's mouth.\nIV. Tilt the person's head backward.",
+    "options": [
+      "I, II, III, IV",
+      "I, IV, II, III",
+      "IV, I, II, III",
+      "IV, II, III, I"
+    ],
+    "sourcePage": 6
+  },
+  {
+    "number": 21,
+    "prompt": "Blood pressure is HIGHEST in the",
+    "options": [
+      "veins",
+      "arteries",
+      "arterioles",
+      "capillaries"
+    ],
+    "sourcePage": 6
+  },
+  {
+    "number": 22,
+    "prompt": "Which of the following vitamins assists the process of blood clotting?",
+    "options": [
+      "Vitamin A",
+      "Vitamin B",
+      "Vitamin D",
+      "Vitamin K"
+    ],
+    "sourcePage": 6
+  },
+  {
+    "number": 23,
+    "prompt": "Which of the following is NOT transported in plasma?",
+    "options": [
+      "Urea from the kidneys out of the body",
+      "Carbon dioxide from all cells to the lungs",
+      "Digested foods to the liver and then to body cells",
+      "Hormones from the endocrine glands to the target organs"
+    ],
+    "sourcePage": 6
+  },
+  {
+    "number": 24,
+    "prompt": "The double pumping of the heart allows blood rich in",
+    "options": [
+      "oxygen to be taken to the lungs during the first pump",
+      "oxygen to be taken to the body during the second pump",
+      "carbon dioxide to be taken to the body during the first pump",
+      "carbon dioxide to be taken to the lungs during the second pump"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 25,
+    "prompt": "The pair of bones that rotates the MOST while manually sharpening a pencil is the",
+    "options": [
+      "tibia and fibula",
+      "radius and ulna",
+      "pelvis and femur",
+      "humerus and scapula"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 26,
+    "prompt": "Muscle groups that oppose each other to produce movement are described as",
+    "options": [
+      "synergistic",
+      "contracting",
+      "antagonistic",
+      "counteracting"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 27,
+    "prompt": "The function of the marrow in long bones is to",
+    "options": [
+      "store iron",
+      "reduce friction",
+      "make blood plasma",
+      "make red blood cells"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 28,
+    "prompt": "Bones act as levers, while cartilage assists with",
+    "options": [
+      "movement at a joint",
+      "holding joints together",
+      "connecting muscles to bone",
+      "reducing friction at the joints"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 29,
+    "prompt": "A small volume of urine will MOST likely be produced after",
+    "options": [
+      "excessive exercise",
+      "a high water intake",
+      "eating a diet low in salt",
+      "being in a cold room for a long time"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 30,
+    "prompt": "Which labelled part represents the sweat pore?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "sourcePage": 7,
+    "figure": "skin-section",
+    "optionsAreReferences": true
+  },
+  {
+    "number": 31,
+    "prompt": "Which of the following responses occurs in the body when a marathon runner consumes too little water?",
+    "options": [
+      "Less ADH secreted, decreases urine concentration",
+      "More ADH secreted, increases reabsorption of water",
+      "More ADH secreted, decreases reabsorption of water",
+      "Less ADH secreted, increases urine concentration"
+    ],
+    "sourcePage": 7
+  },
+  {
+    "number": 32,
+    "prompt": "Which of the following hormones is responsible for causing the liver to convert excess sugar to glycogen?",
+    "options": [
+      "Insulin",
+      "Glucagon",
+      "Adrenalin",
+      "Antidiuretic hormone"
+    ],
+    "sourcePage": 8
+  },
+  {
+    "number": 33,
+    "prompt": "Which of the following statements is NOT true about the endocrine and nervous systems?",
+    "options": [
+      "They both respond to stimuli.",
+      "They are both responsible for coordination and control of the body.",
+      "They both have specialized cells for transmitting and receiving information.",
+      "They both have the same response time for transmitting and receiving information."
+    ],
+    "sourcePage": 8
+  },
+  {
+    "number": 34,
+    "prompt": "Which of the following actions occurs to bring about accommodation in the eye?",
+    "options": [
+      "Tightening of suspensory ligaments through relaxation of the ciliary muscles",
+      "Loosening of suspensory ligaments through relaxation of the ciliary muscles",
+      "Tightening of suspensory ligaments with no change in the ciliary muscles",
+      "Loosening of suspensory ligaments with no change in the ciliary muscles"
+    ],
+    "sourcePage": 8
+  },
+  {
+    "number": 35,
+    "prompt": "The cell above is known as a",
+    "options": [
+      "spinal nerve",
+      "cranial nerve",
+      "motor neurone",
+      "sensory neurone"
+    ],
+    "sourcePage": 8,
+    "figure": "sensory-neurone",
+    "sourceIntro": "Item 35 refers to the following diagram which illustrates a nerve cell conducting an impulse from the sense organs to the central nervous system."
+  },
+  {
+    "number": 36,
+    "prompt": "Which of the following statements about astigmatism is correct?",
+    "options": [
+      "The ciliary muscle is relaxed.",
+      "The eyeball is too short so the image is formed behind the retina.",
+      "The eyeball is too long so the image is formed in front of the retina.",
+      "The cornea is uneven, bending the light so it does not converge on the retina."
+    ],
+    "sourcePage": 9
+  },
+  {
+    "number": 37,
+    "prompt": "The part labelled X is the",
+    "options": [
+      "iris",
+      "cornea",
+      "ciliary muscle",
+      "circular muscle"
+    ],
+    "sourcePage": 9,
+    "figure": "human-eye",
+    "sourceIntro": "Item 37 refers to the following diagram of a longitudinal section through a human eye."
+  },
+  {
+    "number": 38,
+    "prompt": "During which part of her cycle is she MOST likely to become pregnant?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "sourcePage": 10,
+    "figure": "menstrual-cycle-chart",
+    "sourceIntro": "Item 38 refers to the following diagram which represents one month on the calendar Tanya uses to chart her menstrual cycle."
+  },
+  {
+    "number": 39,
+    "prompt": "Fertilization occurs in the oviduct when",
+    "options": [
+      "sperms are released",
+      "the ovum is released",
+      "sexual intercourse takes place",
+      "the sperm fuses with the ovum"
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 40,
+    "prompt": "Sexual reproduction is defined as the",
+    "options": [
+      "fusion of zygotes",
+      "fusion of gametes",
+      "fission of gametes",
+      "production of offspring by mitosis"
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 41,
+    "prompt": "Which of the following methods of birth control is LEAST effective in preventing pregnancy?",
+    "options": [
+      "Barrier",
+      "Natural",
+      "Surgical",
+      "Hormonal"
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 42,
+    "prompt": "During asexual reproduction, an organism produces new organisms that are identical to the parent by the process of",
+    "options": [
+      "mitosis",
+      "meiosis",
+      "parthenogenesis",
+      "reduction division"
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 43,
+    "prompt": "In which of the following structures is an allele for eye colour located?",
+    "options": [
+      "Chromosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Endoplasmic reticulum"
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 44,
+    "prompt": "Which of the following statements about meiosis is true?",
+    "options": [
+      "It occurs in the uterus.",
+      "Four daughter cells are produced.",
+      "It produces genetically identical cells.",
+      "Daughter cells have the same number of chromosomes as the parent cell."
+    ],
+    "sourcePage": 10
+  },
+  {
+    "number": 45,
+    "prompt": "What is a possible DISADVANTAGE of producing useful proteins in this way?\n(A) Production of protein is inexpensive.\n(B) Large amounts of proteins can be made.\n(C) Production of protein is very rapid as bacteria multiply.\n(D) Use of bacteria in this process can be hazardous to health.",
+    "options": [
+      "Production of protein is inexpensive.",
+      "Large amounts of proteins can be made.",
+      "Production of protein is very rapid as bacteria multiply.",
+      "Use of bacteria in this process can be hazardous to health."
+    ],
+    "sourcePage": 11,
+    "figure": "genetic-engineering",
+    "sourceIntro": "Item 45 refers to the following illustration of genetic engineering that is used to produce a useful\nprotein.\nPlant produces\ntiny amounts of\nuseful protein\nDNA is extracted\nand placed into\nbacteria\nProtein is extracted\nin large amounts\nBacteria\nmultiply\nin large numbers"
+  },
+  {
+    "number": 46,
+    "prompt": "Which of the following is an example of a nutritional deficiency disease?",
+    "options": [
+      "Rickets",
+      "Diabetes",
+      "Hypertension",
+      "Gastroenteritis"
+    ],
+    "sourcePage": 11
+  },
+  {
+    "number": 47,
+    "prompt": "Natural passive immunity involves",
+    "options": [
+      "a long-lived immunity",
+      "exposure to the pathogen",
+      "antibodies being passed to a child via the placenta",
+      "antibodies being passed to a mother via the placenta"
+    ],
+    "sourcePage": 11
+  },
+  {
+    "number": 48,
+    "prompt": "Antibiotics are chemicals which can safely be taken into the body. They do not harm human cells but they destroy",
+    "options": [
+      "fungi",
+      "moulds",
+      "viruses",
+      "bacteria"
+    ],
+    "sourcePage": 11
+  },
+  {
+    "number": 49,
+    "prompt": "Infected persons display signs and symptoms of diseases. Which of the following signs and symptoms are correctly classified?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sourcePage": 11,
+    "optionsAreReferences": true,
+    "optionsTable": {
+      "caption": "Signs and symptoms",
+      "rowHeading": "Option",
+      "columns": [
+        "Sign",
+        "Symptom"
+      ],
+      "rows": [
+        [
+          "A",
+          "Headache",
+          "Shivering"
+        ],
+        [
+          "B",
+          "Sore throat",
+          "Headache"
+        ],
+        [
+          "C",
+          "Shivering",
+          "Sore throat"
+        ],
+        [
+          "D",
+          "Headache",
+          "Sore throat"
+        ]
+      ]
+    }
+  },
+  {
+    "number": 50,
+    "prompt": "Which stage is prevented by keeping household refuse properly covered?",
+    "options": [
+      "Adult",
+      "Eggs",
+      "Larvae",
+      "Pupae"
+    ],
+    "sourcePage": 12,
+    "figure": "housefly-life-cycle",
+    "sourceIntro": "Item 50 refers to the following diagram showing the life cycle of the housefly.\n(A) Adult\n(D) Pupae\n(C) Larvae\n(B) Eggs"
+  },
+  {
+    "number": 51,
+    "prompt": "Which of the following CANNOT be prevented by healthy lifestyle choices?",
+    "options": [
+      "Influenza",
+      "Sickle-cell anaemia",
+      "Chronic heart disease",
+      "Iron-deficiency anaemia"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 52,
+    "prompt": "Seema has the following signs and symptoms: constriction of bronchial tubes, coughing and wheezing. She is MOST likely suffering from",
+    "options": [
+      "asthma",
+      "malaria",
+      "typhoid",
+      "tuberculosis"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 53,
+    "prompt": "Which of the following diseases is NOT transmitted by the Aedes aegypti mosquito?",
+    "options": [
+      "Zika",
+      "Malaria",
+      "Yellow fever",
+      "Dengue fever"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 54,
+    "prompt": "Which of the following gases contributes MOST to the greenhouse effect?",
+    "options": [
+      "Carbon dioxide",
+      "Sulphur dioxide",
+      "Nitrogen dioxide",
+      "Carbon monoxide"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 55,
+    "prompt": "Compaction is done at landfills in order to",
+    "options": [
+      "control the dust",
+      "control the smells",
+      "get rid of spaces that may harbour pests",
+      "recover materials that are sent to be recycled"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 56,
+    "prompt": "Chlorine bleach can be added to drinking water to",
+    "options": [
+      "improve the taste",
+      "prepare it for filtration",
+      "destroy microorganisms",
+      "remove unpleasant smells"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 57,
+    "prompt": "Which of the following are effects of releasing untreated sewage into rivers and lakes?\nI. Death of fishes\nII. Increase in bacteria\nIII. Decrease in oxygen",
+    "options": [
+      "I and II only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "sourcePage": 12
+  },
+  {
+    "number": 58,
+    "prompt": "In large-scale water purification, the formation of acid which destroys organisms is achieved by the process of",
+    "options": [
+      "filtration",
+      "screening",
+      "chlorination",
+      "sedimentation"
+    ],
+    "sourcePage": 13
+  },
+  {
+    "number": 59,
+    "prompt": "Which of the following labels indicates the process of evaporation?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "sourcePage": 13,
+    "figure": "water-cycle",
+    "sourceIntro": "Item 59 refers to the following diagram of the water cycle.",
+    "optionsAreReferences": true
+  },
+  {
+    "number": 60,
+    "prompt": "Which of the following substances is biodegradable?",
+    "options": [
+      "Wood",
+      "Plastic",
+      "Concrete",
+      "Styrofoam"
+    ],
+    "sourcePage": 13
+  }
+]

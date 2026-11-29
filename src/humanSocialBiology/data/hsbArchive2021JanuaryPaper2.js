@@ -1,0 +1,170 @@
+import figures from "./hsbArchiveFigures.json";
+import { HSB_2021_JAN_P2_MARKING_CRITERIA } from "./hsbArchive2021JanuaryPaper2AuthoredScheme";
+
+const sitting = "2021-jan-p2";
+const art = figures[sitting];
+const answerGuidance = [
+  [
+    "Process A is ventilation (breathing air into and out of the lungs); Process B is gas exchange by diffusion between alveolar air and capillary blood.",
+    "Credit a very thin, moist wall, large surface area, rich capillary supply, or steep concentration gradient. Link each feature to rapid diffusion.",
+    "At A, energy from respiration is used to add phosphate to ADP, storing energy in ATP. At B, ATP is broken down to ADP and phosphate and usable energy is released; follow the arrows in the cropped figure if their letter placement differs.",
+    "Read the first point where oxygen uptake falls below the oxygen requirement curve; report its x-axis time in minutes. The answer is read from this specific graph, not calculated from general exercise knowledge.",
+    "At exercise onset, muscle ATP demand rises faster than oxygen delivery and aerobic respiration can respond, so oxygen supply temporarily falls short of demand.",
+    "Accept anaerobic respiration in muscle, with temporary lactate production, alongside faster breathing and heart rate to increase oxygen delivery.",
+    "Read the point where oxygen uptake returns to the required level after exercise, using the graph's x-axis. Do not confuse this with the start of recovery.",
+    "Extra oxygen supports oxidation/removal of lactate, restoration of ATP and phosphocreatine stores, and replenishment of oxygen stores. Accept the syllabus term ‘repay oxygen debt’ with a correct explanation.",
+  ],
+  [
+    "Use the label positions in Figure 5: identify the two marked structures from the lymphatic-system diagram. Accept the structure names that match the arrows; do not infer from label order alone.",
+    "The spleen filters blood, removes aged red cells, stores some blood cells, and supports immune responses by housing lymphocytes. Any one accurate function earns the point.",
+    "Blood pressure forces some plasma out through capillary walls to form tissue fluid. Most returns at the venous end; excess enters lymph capillaries and is returned to the bloodstream through lymphatic vessels.",
+    "Coronavirus is caused by a virus; antibiotics act against bacteria, not viruses. Unnecessary antibiotic use can cause side effects and select for antibiotic-resistant bacteria.",
+    "Vaccination gives artificially acquired active immunity: the person's immune system responds to vaccine antigen and forms immune memory.",
+    "A vaccine does not give immediate or perfect protection. Ravi may have been exposed before immunity developed, may have an incomplete response, or may have influenza or another illness; vaccination reduces risk/severity rather than guaranteeing prevention.",
+    "Exposure does not always cause infection or symptoms. Rishi may have avoided an infectious dose, cleared infection, or had immune protection; asymptomatic infection is also possible, so exposure alone cannot establish what happened.",
+  ],
+  [
+    "Cell differentiation is the process by which an unspecialized cell develops structures and functions suited to a particular role.",
+    "Identify Cell A from its visible shape and state the matching function. The figure crop is controlling evidence; common specialized cells include red blood cells for oxygen transport and nerve cells for impulse transmission.",
+    "Identify Cell B from Figure 8 and give its specialized role. Match the response to the photographed cell rather than assuming that the two figures show a familiar pair.",
+    "For the completed fatigue example, mitochondria make most ATP during aerobic respiration. A wilted plant points to water loss/turgor and may involve vacuole function; carbon dioxide uptake for photosynthesis involves chloroplasts. Name the cell structure asked for in each blank.",
+    "Myelin insulates the axon and speeds impulse conduction. Loss of myelin slows or disrupts signals from the brain to arm muscles, causing weakness, poor coordination, or reduced movement.",
+    "Use four life processes (for example nutrition, respiration, growth, excretion, sensitivity, reproduction, or movement). A pinwheel may move when blown but does not carry out the processes through living cells, grow, metabolize, or reproduce itself.",
+  ],
+  [
+    "AIDS is caused by human immunodeficiency virus (HIV). HIV is the virus; AIDS is the advanced syndrome that can result from untreated HIV infection.",
+    "Accept a valid prevention measure: condoms used correctly and consistently, testing and treatment, avoiding shared needles, or prevention of mother-to-child transmission with appropriate care.",
+    "Accept sexually transmitted infections such as syphilis and gonorrhoea/chlamydia, which can harm a fetus or newborn. Give two distinct STIs; do not include non-STIs such as rubella.",
+    "Possible effects include congenital infection, eye or neurological damage, pneumonia, low birth weight, prematurity, or stillbirth. Credit two distinct effects and avoid implying every STI causes each outcome.",
+    "Country Z has 70 births per thousand. Withdrawal can fail if timing is inaccurate and does not protect against STIs; the table shows association only and cannot prove this method alone caused the rate.",
+    "Country X's condom method is the most effective of those shown when used correctly and consistently, and it also reduces transmission of many STIs. The table itself reports birth rates rather than controlled method effectiveness, so accept a reasoned comparison.",
+    "Possible explanations include inconsistent or incorrect condom use, differences in access or education, population/context differences, or the ecological table not isolating method effects. Do not claim condoms inherently cause more pregnancies than rhythm use.",
+    "Condoms reduce the risk of many sexually transmitted infections when used correctly and consistently.",
+    "Accept highly effective reversible methods such as implants or IUDs, and hormonal methods such as injections or pills with correct use. Explain that effectiveness and eligibility depend on the method and individual; condoms remain important for STI protection.",
+  ],
+  [
+    "A balanced diet provides appropriate amounts of energy and nutrients for health, growth, and activity, with needs varying by person.",
+    "Use the named Caribbean food guide represented in class: energy-giving staple foods generally occupy the largest share, while foods high in fats, oils, salt, and sugar are limited. Accept equivalent labels from regional guides.",
+    "Fibre supports bowel movement and helps prevent constipation; some fibre-rich foods also support fullness and healthy blood cholesterol/glucose. Give two distinct benefits.",
+    "A vitamin-A gene is identified and inserted into a bacterial plasmid; the recombinant plasmid is introduced into plant cells; transformed cells are selected and grown into plants that express the gene and make beta-carotene/vitamin A precursor. Credit a coherent gene-transfer sequence; bacteria are vectors, not the vitamin source itself.",
+    "Potential advantages include addressing vitamin A deficiency, improving nutritional value of staple crops, or increasing food availability. Benefits depend on safe assessment, access, acceptance, and local suitability.",
+    "Examples include pest/disease resistance, improved nutrient content, tolerance to drought/salinity, or longer storage life. Explain the food-production benefit and avoid treating genetic engineering as risk-free or universally appropriate.",
+  ],
+  [
+    "Accept boiling water after it reaches a rolling boil and is cooled/stored safely, or an approved household treatment such as correctly dosed chlorine/filtration. Give two methods with enough detail; unclear water may need settling/filtering first.",
+    "Compare colony counts on the two plates in Figure 10 and name the sample with fewest and the sample with most colonies. Do not infer safety from appearance alone; the culture indicates only organisms able to grow under the test conditions.",
+    "Contamination may enter from sewage or animal waste, runoff, leaking pipes, unsafe storage, or dirty hands/containers. Explain two routes to the sampled water; do not handle or culture unknown environmental microbes outside supervised safe lab conditions.",
+    "A failed treatment plant can release pathogens and untreated sewage into water or living areas, causing diarrhoeal and other infections, contaminating food/water, and harming ecosystems. Mention exposure route and health consequence.",
+    "Primary treatment removes solids by screening/sedimentation; secondary treatment uses microorganisms to break down dissolved/organic waste. Some systems also use tertiary disinfection or nutrient removal, but the two main stages requested are primary and secondary.",
+  ],
+];
+const questions = [
+  { parts: [
+    ["(a)(i)", "Figure 1 and Figure 2 show two processes, A and B, occurring in the lungs during respiration. Identify EACH process shown.", 2, { figures: [art.ventilation, art["alveolus-gas-exchange"]], responseLabels: ["Process A", "Process B"] }],
+    ["(a)(ii)", "State TWO characteristics of the alveolus and capillary walls which make them suitable for carrying out Process B shown in Figure 2.", 2],
+    ["(b)", "Figure 3 shows a diagram of the ATP/ADP cycle. State what happens to the energy at Point A and Point B.", 2, { figures: [art["atp-adp-cycle"]], responseLabels: ["Point A", "Point B"] }],
+    ["(c)(i)", "Use Figure 4 to determine the time, in minutes, at which the oxygen deficit begins.", 1, { figures: [art["oxygen-uptake-graph"]] }],
+    ["(c)(ii)", "Explain why an oxygen deficit would have developed at the beginning of strenuous exercise.", 3],
+    ["(c)(iii)", "State ONE way in which the body would have coped with the deficit in oxygen.", 1],
+    ["(c)(iv)", "Use Figure 4 to determine the time, in minutes, at which the oxygen debt is repaid.", 1],
+    ["(c)(v)", "Explain why the oxygen debt needs to be repaid during the recovery period.", 3],
+  ] },
+  { parts: [
+    ["(a)(i)", "Figure 5 shows a diagram of the lymphatic system. Identify EACH structure labelled A and B.", 2, { figures: [art["lymphatic-system"]], responseLabels: ["Structure A", "Structure B"] }],
+    ["(a)(ii)", "State ONE function of the spleen.", 1],
+    ["(b)", "Figure 6 shows blood flowing from an artery to a vein via a capillary bed. With the aid of Figure 6, describe how tissue fluid and lymph are formed.", 3, { figures: [art["capillary-bed"]] }],
+    ["(c)(i)", "The influenza season has begun and, as a result of the coronavirus epidemic, Ravi decides to take a course of antibiotics to prevent himself from contracting coronavirus. To further protect himself, he decides to become vaccinated against coronavirus. Explain why taking antibiotics is NOT a wise course of action.", 2],
+    ["(c)(ii)", "Name the specific type of immunity that Ravi would have developed after his vaccination against coronavirus.", 1],
+    ["(c)(iii)", "After receiving the vaccine, Ravi falls ill a few days later. Explain why Ravi becomes ill in spite of being vaccinated.", 3],
+    ["(c)(iv)", "Ravi’s friend Rishi was exposed to coronavirus but did not contract the viral infection or develop symptoms. Explain why Rishi did NOT develop symptoms though he had been exposed to the virus.", 3],
+  ] },
+  { parts: [
+    ["(a)", "Define the term ‘cell differentiation’.", 2],
+    ["(b)(i)", "Figure 7 and Figure 8 show photographs of two types of cells, A and B. Identify Cell A and state its function.", 2, { figures: [art["cell-a"], art["cell-b"]], responseLabels: ["Cell A", "Function of Cell A"] }],
+    ["(b)(ii)", "Identify Cell B shown in Figure 8 and state its function.", 2, { responseLabels: ["Cell B", "Function of Cell B"] }],
+    ["(c)", "Complete the table by naming the correct cell structure for EACH scenario. The first row has been completed for you.", 2, { responseGrid: {
+      caption: "Cell structures in different scenarios", rowHeading: "Scenario", columns: ["Cell structure"], rows: [
+        { label: "Bindi is suffering from extreme fatigue due to the failure of her cells to produce ATP. Which cell organelle is MOST likely defective?", cells: ["Mitochondria"] },
+        { label: "Dr Wong has observed that his houseplant is wilted. Which cell organelle is MOST likely impacted?", cells: [null] },
+        { label: "Aaron hopes to remove carbon dioxide from the air by stimulating the growth of plants. Which cell organelle would be important in reducing carbon dioxide levels?", cells: [null] },
+      ],
+    } }],
+    ["(d)", "The motor neurons in an arm have lost their myelin sheaths. Explain how this loss will affect the movement of the arm.", 3],
+    ["(e)", "By referencing any FOUR characteristics of life, explain why a sunflower pinwheel is NOT alive.", 4, { figures: [art["sunflower-pinwheels"]] }],
+  ] },
+  { parts: [
+    ["(a)(i)", "Name the causative agent of AIDS.", 1],
+    ["(a)(ii)", "State ONE method that can be used to limit the spread of AIDS.", 1],
+    ["(b)(i)", "Identify TWO sexually transmitted infections that could result in birth defects.", 2],
+    ["(b)(ii)", "State TWO effects that sexually transmitted infections may have on a newborn baby.", 2],
+    ["(c)(i)", "Table 1 shows birth-control methods and births per thousand in three countries. Identify the country with the HIGHEST number of births per thousand and state ONE likely reason why the associated method resulted in the highest birth rate.", 2, { table: {
+      caption: "Table 1: Births per thousand with different birth-control methods", rowHeading: "Country", columns: ["Birth-control method", "Number of births per thousand"], rows: [["X", "Condom", "45"], ["Y", "Rhythm method", "65"], ["Z", "Withdrawal of penis", "70"]],
+    } }],
+    ["(c)(ii)", "Identify the birth-control method in Table 1 that is MOST effective at preventing pregnancy. State ONE reason why it is the most effective.", 2],
+    ["(c)(iii)", "Suggest TWO reasons why the number of births per thousand when using condoms in Country X is still relatively high compared with use of the rhythm method in Country Y.", 2],
+    ["(c)(iv)", "Apart from having lower birth rates, state ONE other benefit associated with the use of condoms during sexual intercourse.", 1],
+    ["(c)(v)", "Suggest TWO other non-surgical methods of birth control that would be MOST effective for reducing the incidence of pregnancy.", 2],
+  ] },
+  { parts: [
+    ["(a)(i)", "Explain what is meant by a ‘balanced diet’.", 2],
+    ["(a)(ii)", "Identify the Caribbean food group that should be consumed in the LARGEST amount and the food group that should be consumed in the SMALLEST amount.", 2, { responseLabels: ["Largest amount", "Smallest amount"] }],
+    ["(b)", "State TWO benefits of including fibre in the diet.", 2],
+    ["(c)(i)", "Explain how genetic engineering could be used to produce vitamin A. Include the terms plasmid, plant cell with vitamin A gene, DNA and bacteria in your response.", 5],
+    ["(c)(ii)", "State TWO advantages of using genetic engineering to produce vitamin A.", 2],
+    ["(c)(iii)", "Suggest TWO ways in which genetic engineering could be used to improve food production.", 2],
+  ] },
+  { parts: [
+    ["(a)", "Describe TWO ways in which water can be purified in the home.", 4],
+    ["(b)(i)", "Figure 10 shows agar plates at the end of an experiment testing water samples for bacteria. Identify the samples with the LEAST and GREATEST numbers of bacterial colonies.", 2, { figures: [art["agar-plates"]], responseLabels: ["Least number", "Greatest number"] }],
+    ["(b)(ii)", "Explain TWO ways in which the water sample with the GREATEST number of bacterial colonies could have become contaminated.", 4],
+    ["(b)(iii)", "Discuss how the breakdown of a wastewater facility could pose major health problems for members of a community.", 3],
+    ["(b)(iv)", "State the TWO methods used in the treatment of sewage.", 2],
+  ] },
+];
+
+export default {
+  id: `hsb-${sitting}`, paper: 2, year: 2021, session: "JAN", title: "January 2021 · Paper 2",
+  duration: 120, totalMarks: 90, allQuestions: true,
+  instructions: "Answer all six questions. Each question is worth 15 marks. Use the diagrams and table where indicated.",
+  source: {
+    filename: "CSEC Human and Social Biology P2 2021 JAN.pdf",
+    supplementalSourcePages: [17, 23],
+    uniqueQuestionPdfPages: [[4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14], [15, 16, 17], [18, 19, 20], [21, 22, 23, 24]],
+    omittedNonQuestionPdfPages: [1, 2, 3, 25, 26, 27, 28],
+    transcriptionVerified: true, figuresVerified: true, gradingVerified: true, answerKeyAuthored: true,
+    authoredSchemeId: "HSB-P2-2021-JAN-SPARK-AUTHORED",
+    scientificReviewSources: [
+      { url: "https://www.who.int/news-room/fact-sheets/detail/condoms", publisher: "World Health Organization", reviewed: "2026-11-28", appliesTo: "4(b), 4(f-h)", note: "Correct and consistent condom use reduces pregnancy and STI risk; protection is not absolute." },
+      { url: "https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-%28STIs%29", publisher: "World Health Organization", reviewed: "2026-11-28", appliesTo: "4(c-d)", note: "Maternal STI transmission can cause pregnancy and neonatal complications; avoid presenting every effect as universal." },
+      { url: "https://www.who.int/news-room/questions-and-answers/item/HIV-AIDS", publisher: "World Health Organization", reviewed: "2026-11-28", appliesTo: "4(a-b)", note: "Distinguishes HIV infection from AIDS and describes prevention and care." },
+      { url: "https://www.who.int/publications/i/item/WHO-FWC-WSH-15.02", publisher: "World Health Organization", reviewed: "2026-11-28", appliesTo: "6(a)", note: "Rolling-boil water treatment inactivates pathogenic bacteria, viruses and protozoa; safe storage matters." },
+      { url: "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-COVID-19", publisher: "World Health Organization", reviewed: "2026-11-28", appliesTo: "2(d)", note: "Antibiotics do not act against viruses; only use them for bacterial infections when clinically directed." },
+    ],
+    editorialNotes: [
+      "The supplied scan omitted printed pages 17 and 23. Both pages were recovered from a complete alternate scan, visually checked for their CXC 2021 page codes, and incorporated. The exam wording and figures now cover all six questions and 90 marks.",
+      "The source uses coronavirus-era vaccination language. Preserve it as historical question context; feedback must distinguish vaccine protection from guaranteed immediate or complete prevention of infection and explain that antibiotics do not prevent viral infections.",
+      "Question 3(c)'s completed example identifies mitochondria. The wilted-plant and carbon-dioxide scenarios are answered with the relevant plant-cell structures. The pinwheel prompt asks for characteristics of life, not merely motion or reproduction.",
+      "Question 4's birth-rate table is a small comparison and does not establish that the contraceptive method alone caused the rates. Condoms also reduce transmission of many sexually transmitted infections when used correctly and consistently; avoid implying that another method protects against STIs.",
+      "Question 5 uses ‘Caribbean food group’ terminology. Accept the named groupings used in the relevant regional food guide rather than requiring one country's exact labels.",
+      "Question 6(c)(iv) asks for two sewage-treatment methods but does not identify a particular local facility. Explain primary and secondary treatment appropriately without implying that untreated wastewater is safe.",
+      "SPARK-authored feedback is supplied for all 41 response parts. It is a teaching guide, not an official CXC mark scheme; written-response grading remains disabled pending V2 calibration.",
+    ],
+  },
+  questions: questions.map(({ parts, ...question }, index) => ({
+    ...question, id: `hsb-${sitting}-q${index + 1}`, number: index + 1, group: index < 4 ? 1 : 2,
+    parts: parts.map(([label, prompt, marks, response], partIndex) => ({
+      id: `hsb-${sitting}-q${index + 1}-p${partIndex + 1}`,
+      label,
+      prompt,
+      marks,
+      guidance: answerGuidance[index][partIndex],
+      authoredMarkingCriteria: (HSB_2021_JAN_P2_MARKING_CRITERIA[`q${index + 1}-p${partIndex + 1}`] || []).map(rule => ({
+        marks: 1,
+        rule,
+        authoredBySpark: true,
+        sourceSchemeVerified: false,
+      })),
+      ...response,
+    })),
+  })),
+};

@@ -1,4 +1,4 @@
-import {mapSocialStudiesPaper2,mapMathematicsPaper2} from "./paper2RemainingAdaptersV2";
+import {mapSocialStudiesPaper2,mapMathematicsPaper2,mapHumanSocialBiologyPaper2} from "./paper2RemainingAdaptersV2";
 test("social studies structured keys match exam response storage",()=>{
  const r=mapSocialStudiesPaper2({questions:[{id:"ss-p2-q1",type:"structured",parts:[{marks:2},{marks:4}]}],responses:{"ss-p2-q1:part:1":"Answer"}});
  expect(r.criteria.map(c=>[c.id,c.maxMarks])).toEqual([["ss-p2-q1:part:0",2],["ss-p2-q1:part:1",4]]);
@@ -46,4 +46,26 @@ test("Mathematics adapter preserves nested response evidence and exact source ce
  expect(converted.responses["p2-q7-v5::b"]).toEqual(response);
  expect(converted.responses["p2-q7-v5::a"]).toBeNull();
  expect(converted.criteria.every(c=>c.acceptedPhrases.length===0)).toBe(true);
+});
+
+test("HSB preserves source part IDs, diagram strokes and the full Paper 2 ceiling",()=>{
+ const paper={questions:[
+  {id:"hsb-q1",parts:[{id:"hsb-q1-p1",marks:2},{id:"hsb-q1-p2",marks:3,responseType:"diagram-labels"}]},
+  {id:"hsb-q2",parts:[{id:"hsb-q2-p1",marks:5}]},
+ ]};
+ const drawing={strokes:["M1,2 L3,4"],labels:["femur"]};
+ const mapped=mapHumanSocialBiologyPaper2({questions:paper.questions,
+  answers:{"hsb-q1-p1":"Name one function.","hsb-q1-p2:drawing":drawing,"hsb-q2-p1":""},expectedMarks:10});
+ expect(mapped.criteria.map(item=>[item.id,item.maxMarks])).toEqual([
+  ["hsb-q1-p1",2],["hsb-q1-p2",3],["hsb-q2-p1",5],
+ ]);
+ expect(mapped.responses["hsb-q1-p2"]).toEqual({answer:null,drawing});
+ expect(mapped.responses["hsb-q1-p1"]).toBe("Name one function.");
+ expect(mapped.criteria.every(item=>item.sourceFormat==="human-social-biology"&&item.acceptedPhrases.length===0)).toBe(true);
+});
+
+test("HSB rejects duplicated source parts and incorrect paper totals",()=>{
+ const questions=[{id:"q1",parts:[{id:"q1-p1",marks:2},{id:"q1-p1",marks:3}]}];
+ expect(()=>mapHumanSocialBiologyPaper2({questions})).toThrow(/duplicate/);
+ expect(()=>mapHumanSocialBiologyPaper2({questions:[{id:"q1",parts:[{id:"q1-p1",marks:2}]}],expectedMarks:3})).toThrow(/total mismatch/);
 });

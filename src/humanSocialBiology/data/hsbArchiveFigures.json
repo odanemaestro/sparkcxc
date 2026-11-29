@@ -1,0 +1,4588 @@
+{
+  "2026-mj-p2": {
+    "skeleton": {
+      "src": "human-and-social-biology/archive/2026-mj-p2/skeleton.webp",
+      "alt": "Human skeleton viewed from the front, with two leader lines labelled A and B.",
+      "caption": "Figure 2. Human skeleton",
+      "sourcePage": 2,
+      "crop": [
+        0.34,
+        0.11,
+        0.67,
+        0.55
+      ],
+      "width": 508,
+      "height": 924
+    },
+    "drug-use": {
+      "src": "human-and-social-biology/archive/2026-mj-p2/drug-use.webp",
+      "alt": "Bar graph comparing seven drug categories, with a horizontal percentage axis.",
+      "caption": "Figure 1. Percentage of adults, 21 and older, who use drugs in Country X",
+      "sourcePage": 1,
+      "crop": [
+        0.322,
+        0.332,
+        0.85,
+        0.633
+      ],
+      "width": 745,
+      "height": 632
+    },
+    "meiosis-stages": {
+      "src": "human-and-social-biology/archive/2026-mj-p2/meiosis-stages.webp",
+      "alt": "Four cell-division drawings arranged from left to right. The fourth is labelled Telophase.",
+      "caption": "Figure 3. Four stages of meiosis",
+      "sourcePage": 10,
+      "crop": [
+        0.17,
+        0.137,
+        0.95,
+        0.278
+      ],
+      "width": 1213,
+      "height": 296
+    }
+  },
+  "2026-mj-p1": {
+    "red-blood-cells": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/red-blood-cells.webp",
+      "alt": "Two red blood cell drawings labelled I and II, before one hour and after one hour.",
+      "sourcePage": 2,
+      "crop": [
+        0.129,
+        0.181,
+        0.472,
+        0.306
+      ],
+      "width": 477,
+      "height": 263
+    },
+    "visking-tube": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/visking-tube.webp",
+      "alt": "Apparatus with a Visking tube in a beaker. The solutions are labelled 20% sugar solution and 40% sugar solution.",
+      "sourcePage": 2,
+      "crop": [
+        0.295,
+        0.498,
+        0.735,
+        0.626
+      ],
+      "width": 613,
+      "height": 269
+    },
+    "food-composition": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/food-composition.webp",
+      "alt": "Stacked bars for foods A to D with a percentage-by-weight axis and a key for protein, fat, carbohydrate and water.",
+      "sourcePage": 3,
+      "crop": [
+        0.16,
+        0.522,
+        0.865,
+        0.75
+      ],
+      "width": 1018,
+      "height": 479
+    },
+    "leg-bones": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/leg-bones.webp",
+      "alt": "Part of a human skeleton showing the pelvis and both legs, with leader lines X, Y and Z.",
+      "sourcePage": 6,
+      "crop": [
+        0.225,
+        0.447,
+        0.401,
+        0.677
+      ],
+      "width": 243,
+      "height": 483
+    },
+    "biceps": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/biceps.webp",
+      "alt": "Arm bones and a muscle, with the printed labels Humerus, Biceps, Radius and Ulna.",
+      "sourcePage": 6,
+      "crop": [
+        0.63,
+        0.153,
+        0.94,
+        0.399
+      ],
+      "width": 429,
+      "height": 517
+    },
+    "kidney-tubule": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/kidney-tubule.webp",
+      "alt": "Simplified kidney tubule drawing with four labelled parts A, B, C and D and arrows showing fluid movement.",
+      "sourcePage": 7,
+      "crop": [
+        0.159,
+        0.143,
+        0.457,
+        0.376
+      ],
+      "width": 430,
+      "height": 490
+    },
+    "motor-neurone": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/motor-neurone.webp",
+      "alt": "Motor neurone drawing with leader lines I, II, III and IV.",
+      "sourcePage": 7,
+      "crop": [
+        0.151,
+        0.597,
+        0.837,
+        0.734
+      ],
+      "width": 991,
+      "height": 287
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/eye.webp",
+      "alt": "Longitudinal section through a human eye with a leader line labelled X.",
+      "sourcePage": 8,
+      "crop": [
+        0.289,
+        0.328,
+        0.715,
+        0.523
+      ],
+      "width": 605,
+      "height": 409
+    },
+    "blood-group-cross": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/blood-group-cross.webp",
+      "alt": "Genetic cross with parental genotypes AO and BO, gametes A, O, B and O, and offspring positions K, L, M and N.",
+      "sourcePage": 10,
+      "crop": [
+        0.31,
+        0.191,
+        0.7,
+        0.35
+      ],
+      "width": 555,
+      "height": 334
+    },
+    "mosquito-cycle": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/mosquito-cycle.webp",
+      "alt": "Four mosquito life-cycle drawings linked by arrows, with stages labelled I, II, III and IV.",
+      "sourcePage": 11,
+      "crop": [
+        0.056,
+        0.293,
+        0.477,
+        0.619
+      ],
+      "width": 603,
+      "height": 685
+    },
+    "water-cycle": {
+      "src": "human-and-social-biology/archive/2026-mj-p1/water-cycle.webp",
+      "alt": "Water-cycle diagram linking water vapour, rainfall, soil, groundwater, surface water, plants and animals. Four leader lines are labelled I to IV.",
+      "sourcePage": 12,
+      "crop": [
+        0.276,
+        0.519,
+        0.721,
+        0.751
+      ],
+      "excludePageRegions": [
+        [
+          0,
+          0.738,
+          0.43,
+          0.8
+        ]
+      ],
+      "width": 709,
+      "height": 487
+    }
+  },
+  "2018-mj-p2": {
+    "respiratory-system": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/respiratory-system.webp",
+      "alt": "Diagram of the human respiratory system with three leader lines labelled A, B and C.",
+      "caption": "Figure 1. Diagram of the human respiratory system",
+      "sourcePage": 2,
+      "crop": [
+        0.292,
+        0.213,
+        0.711,
+        0.644
+      ],
+      "width": 622,
+      "height": 905
+    },
+    "chest-x-rays": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/chest-x-rays.webp",
+      "alt": "Two chest X-ray images labelled X-ray D and X-ray E.",
+      "caption": "Figure 2. Chest X-ray images",
+      "sourcePage": 3,
+      "crop": [
+        0.205,
+        0.172,
+        0.904,
+        0.452
+      ],
+      "width": 1038,
+      "height": 588
+    },
+    "air-intake": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/air-intake.webp",
+      "alt": "Horizontal bar graph showing volume of air inhaled by children during five activities.",
+      "caption": "Figure 3. Graph of the volume of air children inhale during activities",
+      "sourcePage": 4,
+      "crop": [
+        0.171,
+        0.15,
+        0.906,
+        0.454
+      ],
+      "width": 1091,
+      "height": 638
+    },
+    "breathing-rate": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/breathing-rate.webp",
+      "alt": "Line graph comparing the breathing rate response to exercise of fit and unfit persons.",
+      "caption": "Figure 4. Graph showing the breathing rates of fit and unfit persons",
+      "sourcePage": 5,
+      "crop": [
+        0.238,
+        0.13,
+        0.883,
+        0.408
+      ],
+      "width": 958,
+      "height": 584
+    },
+    "female-reproductive-system": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/female-reproductive-system.webp",
+      "alt": "Front view of the female reproductive system with leader lines labelled A and B.",
+      "caption": "Figure 5. Front view of the female reproductive system",
+      "sourcePage": 6,
+      "crop": [
+        0.277,
+        0.145,
+        0.735,
+        0.378
+      ],
+      "width": 680,
+      "height": 490
+    },
+    "ovulation": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/ovulation.webp",
+      "alt": "Part of the female reproductive system during ovulation, with two unknown processes labelled C and D.",
+      "caption": "Figure 6. Diagram of female reproductive system during ovulation",
+      "sourcePage": 7,
+      "crop": [
+        0.25,
+        0.138,
+        0.89,
+        0.418
+      ],
+      "width": 951,
+      "height": 588
+    },
+    "animal-cell": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/animal-cell.webp",
+      "alt": "Cross-section of an animal cell with three leader lines labelled A, B and C.",
+      "caption": "Figure 7. Diagram of the cross-section of an animal cell",
+      "sourcePage": 12,
+      "crop": [
+        0.299,
+        0.389,
+        0.796,
+        0.6
+      ],
+      "width": 738,
+      "height": 443
+    },
+    "pit-latrine": {
+      "src": "human-and-social-biology/archive/2018-mj-p2/pit-latrine.webp",
+      "alt": "Cross-section of a pit latrine with labelled features and three unknown parts A, B and C.",
+      "caption": "Figure 8. Diagram of a pit latrine",
+      "sourcePage": 18,
+      "crop": [
+        0.274,
+        0.156,
+        0.85,
+        0.553
+      ],
+      "width": 855,
+      "height": 833
+    }
+  },
+  "2005-mj-p2": {
+    "femur": {
+      "src": "human-and-social-biology/archive/2005-mj-p2/femur.webp",
+      "alt": "Section through the head of a femur, with no part labels supplied.",
+      "caption": "Figure 1. Section through the head of a femur",
+      "sourcePage": 3,
+      "crop": [
+        0.415,
+        0.095,
+        0.648,
+        0.273
+      ],
+      "width": 311,
+      "height": 373
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2005-mj-p2/eye.webp",
+      "alt": "Horizontal section through the eye with four leader lines labelled A, B, C and D.",
+      "caption": "Figure 2. Horizontal section through the eye",
+      "sourcePage": 4,
+      "crop": [
+        0.32,
+        0.111,
+        0.74,
+        0.342
+      ],
+      "width": 561,
+      "height": 485
+    },
+    "blood-cells": {
+      "src": "human-and-social-biology/archive/2005-mj-p2/blood-cells.webp",
+      "alt": "Three groups of blood cells labelled X, Y and Z, with nuclei indicated.",
+      "caption": "Figure 3. Blood cells",
+      "sourcePage": 5,
+      "crop": [
+        0.337,
+        0.36,
+        0.695,
+        0.558
+      ],
+      "width": 501,
+      "height": 416
+    },
+    "alimentary-canal": {
+      "src": "human-and-social-biology/archive/2005-mj-p2/alimentary-canal.webp",
+      "alt": "Parts of the alimentary canal with four leader lines labelled E, F, G and H.",
+      "caption": "Figure 4. Parts of the alimentary canal",
+      "sourcePage": 8,
+      "crop": [
+        0.34,
+        0.118,
+        0.69,
+        0.398
+      ],
+      "width": 468,
+      "height": 588
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2005-mj-p2/heart.webp",
+      "alt": "Simplified human heart drawing with four leader lines labelled A, B, C and D.",
+      "caption": "Figure 5. Simplified drawing of a human heart",
+      "sourcePage": 13,
+      "crop": [
+        0.32,
+        0.364,
+        0.686,
+        0.54
+      ],
+      "width": 489,
+      "height": 370
+    }
+  },
+  "2006-mj-p2": {
+    "animal-cell": {
+      "src": "human-and-social-biology/archive/2006-mj-p2/animal-cell.webp",
+      "alt": "Animal cell drawing with leader lines labelled X and Y.",
+      "caption": "Figure 1. Drawing of an animal cell",
+      "sourcePage": 2,
+      "crop": [
+        0.35,
+        0.212,
+        0.66,
+        0.442
+      ],
+      "width": 436,
+      "height": 483
+    },
+    "foetus": {
+      "src": "human-and-social-biology/archive/2006-mj-p2/foetus.webp",
+      "alt": "Diagram of a developing foetus in the uterus, with no part labels supplied.",
+      "caption": "Figure 2. Developing foetus",
+      "sourcePage": 14,
+      "crop": [
+        0.355,
+        0.17,
+        0.645,
+        0.423
+      ],
+      "width": 408,
+      "height": 531
+    },
+    "pit-latrines": {
+      "src": "human-and-social-biology/archive/2006-mj-p2/pit-latrines.webp",
+      "alt": "Sections through pit latrines K and L, with a one-metre scale and mesh and concrete labels.",
+      "caption": "Figure 3. Section through two pit latrines",
+      "sourcePage": 15,
+      "crop": [
+        0.142,
+        0.127,
+        0.89,
+        0.418
+      ],
+      "width": 989,
+      "height": 611
+    }
+  },
+  "2007-mj-p2": {
+    "long-bone": {
+      "src": "human-and-social-biology/archive/2007-mj-p2/long-bone.webp",
+      "alt": "Long bone shown in section with three leader lines labelled A, B and C.",
+      "caption": "Figure 1. Structure of a long bone",
+      "sourcePage": 3,
+      "crop": [
+        0.443,
+        0.15,
+        0.56,
+        0.335
+      ],
+      "width": 164,
+      "height": 389
+    },
+    "sewage-treatment": {
+      "src": "human-and-social-biology/archive/2007-mj-p2/sewage-treatment.webp",
+      "alt": "Sewage treatment plant flow diagram, with treatment stages A, B and C and the original flow arrows and labels.",
+      "caption": "Figure 2. Sewage treatment plant",
+      "sourcePage": 9,
+      "crop": [
+        0.038,
+        0.115,
+        0.998,
+        0.318
+      ],
+      "width": 1270,
+      "height": 426
+    }
+  },
+  "2008-jan-p2": {
+    "mosquito-cycle": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/mosquito-cycle.webp",
+      "alt": "Incomplete circular life-cycle diagram, with Egg given at the top and three empty stage labels.",
+      "caption": "Figure 1. Incomplete life cycle of the mosquito",
+      "sourcePage": 7,
+      "crop": [
+        0.325,
+        0.16,
+        0.655,
+        0.338
+      ],
+      "width": 489,
+      "height": 374
+    },
+    "water-cycle": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/water-cycle.webp",
+      "alt": "Water cycle showing sun, clouds, rain, animals, trees and water stores, with processes A to E left unidentified.",
+      "caption": "Figure 2. The water cycle",
+      "sourcePage": 8,
+      "crop": [
+        0.22,
+        0.17,
+        0.825,
+        0.455
+      ],
+      "width": 894,
+      "height": 599
+    },
+    "mitosis-a": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/mitosis-a.webp",
+      "alt": "Cell drawing A, with chromosomes aligned inside the cell.",
+      "caption": "Figure 3 â€” A: the chromosomes line up across the middle of the cell",
+      "sourcePage": 10,
+      "crop": [
+        0.381,
+        0.383,
+        0.461,
+        0.441
+      ],
+      "width": 118,
+      "height": 122
+    },
+    "mitosis-b": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/mitosis-b.webp",
+      "alt": "Cell drawing B, with leader lines labelled chromatids and centromere.",
+      "caption": "Figure 3 â€” B: each chromosome produces a replica of itself",
+      "sourcePage": 10,
+      "crop": [
+        0.374,
+        0.468,
+        0.557,
+        0.533
+      ],
+      "width": 270,
+      "height": 136,
+      "excludePageRegions": [
+        [
+          0.466,
+          0.501,
+          0.56,
+          0.533
+        ]
+      ]
+    },
+    "mitosis-c": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/mitosis-c.webp",
+      "alt": "Cell drawing C, with separating chromosome material and arrows leading to two daughter cells.",
+      "caption": "Figure 3 â€” C: the chromatids separate and move to opposite ends of the cell and the cell starts to split into two",
+      "sourcePage": 10,
+      "crop": [
+        0.329,
+        0.563,
+        0.511,
+        0.722
+      ],
+      "width": 268,
+      "height": 334,
+      "excludePageRegions": [
+        [
+          0.47,
+          0.568,
+          0.52,
+          0.61
+        ]
+      ]
+    },
+    "mitosis-d": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/mitosis-d.webp",
+      "alt": "Cell drawing D, showing chromosomes within a circular region.",
+      "caption": "Figure 3 â€” D: the chromosomes become visible",
+      "sourcePage": 10,
+      "crop": [
+        0.381,
+        0.751,
+        0.461,
+        0.809
+      ],
+      "width": 118,
+      "height": 122
+    },
+    "molar": {
+      "src": "human-and-social-biology/archive/2008-jan-p2/molar.webp",
+      "alt": "Section through a molar tooth with the original Enamel, Dentine, Pulp, Cement and Root labels.",
+      "caption": "Figure 4. A molar tooth",
+      "sourcePage": 17,
+      "crop": [
+        0.385,
+        0.134,
+        0.72,
+        0.383
+      ],
+      "width": 496,
+      "height": 523
+    }
+  },
+  "2023-jan-p3": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2023-jan-p3/graph-grid.webp",
+      "alt": "Blank graph grid for the bar chart in Question 8.",
+      "sourcePage": 7,
+      "crop": [
+        0.103,
+        0.133,
+        0.879,
+        0.848
+      ],
+      "width": 1151,
+      "height": 1502
+    }
+  },
+  "2016-mj-p2": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2016-mj-p2/graph-grid.webp",
+      "alt": "Blank graph grid for the diet-related disease data in Question 1.",
+      "sourcePage": 5,
+      "crop": [
+        0.09,
+        0.145,
+        0.915,
+        0.565
+      ],
+      "width": 1225,
+      "height": 882
+    },
+    "molecule-movement": {
+      "src": "human-and-social-biology/archive/2016-mj-p2/molecule-movement.webp",
+      "alt": "Three beakers joined by arrows, showing the sequence in Figure 1.",
+      "sourcePage": 6,
+      "crop": [
+        0.245,
+        0.335,
+        0.76,
+        0.425
+      ],
+      "width": 765,
+      "height": 188,
+      "caption": "Figure 1. Experiment on movement of molecules"
+    },
+    "osmosis-experiment": {
+      "src": "human-and-social-biology/archive/2016-mj-p2/osmosis-experiment.webp",
+      "alt": "Experimental apparatus with the original Water and Concentrated sugar labels.",
+      "sourcePage": 6,
+      "crop": [
+        0.335,
+        0.465,
+        0.67,
+        0.653
+      ],
+      "width": 498,
+      "height": 395,
+      "caption": "Figure 2. Experiment on movement of molecules"
+    },
+    "rib-cages": {
+      "src": "human-and-social-biology/archive/2016-mj-p2/rib-cages.webp",
+      "alt": "Two rib cage drawings labelled A and B, with the original backbone, sternum, vertebral column and pivot labels.",
+      "sourcePage": 8,
+      "crop": [
+        0.21,
+        0.395,
+        0.8,
+        0.625
+      ],
+      "width": 876,
+      "height": 482,
+      "caption": "Figure 3. Position of the rib cage during breathing"
+    },
+    "cell-division": {
+      "src": "human-and-social-biology/archive/2016-mj-p2/cell-division.webp",
+      "alt": "A parent cell linked by arrows to four cells, with the original chromosome drawings.",
+      "sourcePage": 10,
+      "crop": [
+        0.145,
+        0.141,
+        0.855,
+        0.362
+      ],
+      "width": 1055,
+      "height": 464,
+      "caption": "Figure 4. Diagrammatic representation of cell division in humans"
+    }
+  },
+  "2015-mj-p2": {
+    "long-bone": {
+      "src": "human-and-social-biology/archive/2015-mj-p2/long-bone.webp",
+      "alt": "Section through a long bone with label lines A and B.",
+      "caption": "Figure 1. Diagram of a long bone",
+      "sourcePage": 5,
+      "crop": [
+        0.16,
+        0.145,
+        0.84,
+        0.246
+      ],
+      "width": 1009,
+      "height": 213
+    },
+    "food-web": {
+      "src": "human-and-social-biology/archive/2015-mj-p2/food-web.webp",
+      "alt": "The original food web showing named organisms and arrows between them.",
+      "caption": "Figure 2. A food web",
+      "sourcePage": 6,
+      "crop": [
+        0.22,
+        0.145,
+        0.795,
+        0.585
+      ],
+      "width": 854,
+      "height": 924
+    },
+    "blood-glucose": {
+      "src": "human-and-social-biology/archive/2015-mj-p2/blood-glucose.webp",
+      "alt": "Blood glucose graphs for Axel and Golda with the original scales, meal labels and annotations.",
+      "caption": "Figure 3. Relationship between blood glucose levels and meals, for two persons",
+      "sourcePage": 11,
+      "crop": [
+        0.2,
+        0.145,
+        0.805,
+        0.435
+      ],
+      "width": 898,
+      "height": 610
+    },
+    "housefly-cycle": {
+      "src": "human-and-social-biology/archive/2015-mj-p2/housefly-cycle.webp",
+      "alt": "The housefly life cycle with A, B and intervals I to IV indicated.",
+      "caption": "Figure 4. Life cycle of the housefly",
+      "sourcePage": 14,
+      "crop": [
+        0.12,
+        0.16,
+        0.875,
+        0.4
+      ],
+      "width": 1121,
+      "height": 504
+    }
+  },
+  "2014-mj-p2": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/graph-grid.webp",
+      "alt": "Blank graph grid for the deaths data in Question 1.",
+      "sourcePage": 5,
+      "crop": [
+        0.115,
+        0.103,
+        0.885,
+        0.45
+      ],
+      "width": 1143,
+      "height": 729,
+      "caption": "Figure 1. Deaths due to AIDS in some Caribbean countries"
+    },
+    "plant-cell": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/plant-cell.webp",
+      "alt": "Plant cell with the original label lines A, B, C and D.",
+      "sourcePage": 6,
+      "crop": [
+        0.32,
+        0.13,
+        0.68,
+        0.397
+      ],
+      "width": 535,
+      "height": 561,
+      "caption": "Figure 2. A typical plant cell"
+    },
+    "human-cells": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/human-cells.webp",
+      "alt": "Three human cell drawings labelled W, X and Y.",
+      "sourcePage": 7,
+      "crop": [
+        0.14,
+        0.36,
+        0.86,
+        0.5
+      ],
+      "width": 1069,
+      "height": 294,
+      "caption": "Figure 3. Types of cells found in the human body"
+    },
+    "alimentary-canal": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/alimentary-canal.webp",
+      "alt": "Human alimentary canal with A, B, Pancreas and Anus labels.",
+      "sourcePage": 9,
+      "crop": [
+        0.345,
+        0.127,
+        0.655,
+        0.45
+      ],
+      "width": 461,
+      "height": 678,
+      "caption": "Figure 4. Diagram of the human alimentary canal"
+    },
+    "amylase-experiment": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/amylase-experiment.webp",
+      "alt": "Three labelled test tubes in a water bath with the original contents and temperature labels.",
+      "sourcePage": 10,
+      "crop": [
+        0.29,
+        0.347,
+        0.71,
+        0.648
+      ],
+      "width": 623,
+      "height": 632,
+      "caption": "Figure 5. Experiment to demonstrate the digestion of starch by amylase"
+    },
+    "menstrual-cycle": {
+      "src": "human-and-social-biology/archive/2014-mj-p2/menstrual-cycle.webp",
+      "alt": "The original menstrual cycle chart showing days 1 to 28, hormone curves and changes in the uterine lining.",
+      "sourcePage": 13,
+      "crop": [
+        0.1,
+        0.16,
+        0.9,
+        0.455
+      ],
+      "width": 1188,
+      "height": 620,
+      "caption": "Figure 6. The menstrual cycle in humans"
+    }
+  },
+  "2014-jan-p2": {
+    "respiratory-system": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/respiratory-system.webp",
+      "alt": "Part of the respiratory system with the original label lines A, B and C.",
+      "sourcePage": 3,
+      "crop": [
+        0.3,
+        0.255,
+        0.705,
+        0.58
+      ],
+      "width": 601,
+      "height": 682,
+      "caption": "Figure 1. Part of the human respiratory system"
+    },
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/graph-grid.webp",
+      "alt": "Blank grid for the asthma cases bar graph in Question 1.",
+      "sourcePage": 5,
+      "crop": [
+        0.28,
+        0.1,
+        0.725,
+        0.482
+      ],
+      "width": 661,
+      "height": 802
+    },
+    "asthma-and-dust": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/asthma-and-dust.webp",
+      "alt": "Graph with the original asthma attacks and Sahara dust curves, legend, month labels and vertical scale.",
+      "sourcePage": 6,
+      "crop": [
+        0.11,
+        0.16,
+        0.89,
+        0.57
+      ],
+      "width": 1159,
+      "height": 861,
+      "caption": "Figure 2. Average number of asthma attacks and level of Sahara dust particles"
+    },
+    "blood-cells": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/blood-cells.webp",
+      "alt": "Micrograph of blood cells with labels A and B and the original scale bar.",
+      "sourcePage": 7,
+      "crop": [
+        0.185,
+        0.16,
+        0.82,
+        0.447
+      ],
+      "width": 943,
+      "height": 603,
+      "caption": "Figure 3. A micrograph of blood cells"
+    },
+    "normal-artery": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/normal-artery.webp",
+      "alt": "Transverse section of an artery with the original fibrous layer, lumen, endothelium, and muscle and elastic layer labels.",
+      "sourcePage": 8,
+      "crop": [
+        0.275,
+        0.285,
+        0.725,
+        0.44
+      ],
+      "width": 669,
+      "height": 326,
+      "caption": "Figure 4. Transverse section through a normal artery"
+    },
+    "artery-outline": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/artery-outline.webp",
+      "alt": "Incomplete outline of an artery for the student drawing in Question 2.",
+      "sourcePage": 8,
+      "crop": [
+        0.35,
+        0.57,
+        0.65,
+        0.73
+      ],
+      "width": 445,
+      "height": 336,
+      "caption": "Figure 5. Incomplete drawing of an artery"
+    },
+    "nephron": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/nephron.webp",
+      "alt": "Nephron with the original labels A, B, glomerulus, arterioles and loop of Henle.",
+      "sourcePage": 11,
+      "crop": [
+        0.195,
+        0.13,
+        0.805,
+        0.405
+      ],
+      "width": 905,
+      "height": 577,
+      "caption": "Figure 6. Diagram of a nephron"
+    },
+    "dialysis-machine": {
+      "src": "human-and-social-biology/archive/2014-jan-p2/dialysis-machine.webp",
+      "alt": "Dialysis diagram with the original blood and dialysis-fluid flow arrows, fluid composition and membrane labels.",
+      "sourcePage": 12,
+      "crop": [
+        0.18,
+        0.3,
+        0.835,
+        0.525
+      ],
+      "width": 973,
+      "height": 472,
+      "caption": "Figure 7. Simple representation of the inside of a kidney dialysis machine"
+    }
+  },
+  "2012-mj-p2": {
+    "respiratory-system": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/respiratory-system.webp",
+      "alt": "Respiratory system diagram with original W, X and Y label lines and the printed anatomical labels.",
+      "caption": "Figure 1. The human respiratory system",
+      "sourcePage": 3,
+      "crop": [
+        0.27,
+        0.235,
+        0.73,
+        0.525
+      ],
+      "width": 683,
+      "height": 608
+    },
+    "smokers": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/smokers.webp",
+      "alt": "Bar chart of male and female smokers from 1970 to 2010, retaining the scale in thousands and the legend.",
+      "caption": "Figure 2. Number of male and female smokers, 1970â€“2010",
+      "sourcePage": 4,
+      "crop": [
+        0.085,
+        0.16,
+        0.91,
+        0.35
+      ],
+      "width": 1225,
+      "height": 399
+    },
+    "lung-cancer": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/lung-cancer.webp",
+      "alt": "Bar chart of lung cancer incidence from 1970 to 2010 with the original scale in thousands and male/female legend.",
+      "caption": "Figure 3. Incidence of lung cancer, 1970â€“2010",
+      "sourcePage": 4,
+      "crop": [
+        0.17,
+        0.405,
+        0.915,
+        0.55
+      ],
+      "width": 1107,
+      "height": 305
+    },
+    "carbon-cycle": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/carbon-cycle.webp",
+      "alt": "Carbon cycle with the original plants, animals, atmospheric carbon dioxide and labelled process arrows.",
+      "caption": "Figure 4. Part of the carbon cycle",
+      "sourcePage": 7,
+      "crop": [
+        0.245,
+        0.22,
+        0.755,
+        0.385
+      ],
+      "width": 757,
+      "height": 346
+    },
+    "neurone": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/neurone.webp",
+      "alt": "Neurone with the original X and Y label lines, sensory receptor, dendron, node and sheath labels.",
+      "caption": "Figure 5. Diagram of a neurone",
+      "sourcePage": 8,
+      "crop": [
+        0.195,
+        0.23,
+        0.805,
+        0.38
+      ],
+      "width": 905,
+      "height": 315
+    },
+    "endocrine-glands": {
+      "src": "human-and-social-biology/archive/2012-mj-p2/endocrine-glands.webp",
+      "alt": "Human body showing endocrine glands with the original labels A and B.",
+      "caption": "Figure 6. Position of the endocrine glands in the human body",
+      "sourcePage": 12,
+      "crop": [
+        0.365,
+        0.225,
+        0.64,
+        0.57
+      ],
+      "width": 408,
+      "height": 725
+    }
+  },
+  "2011-mj-p2": {
+    "tourist-arrivals": {
+      "src": "human-and-social-biology/archive/2011-mj-p2/tourist-arrivals.webp",
+      "alt": "Tourist arrivals line graph for Country X and Country Y, with the original months, scale in thousands and legend.",
+      "caption": "Figure 1. Tourist arrivals for Country X and Country Y",
+      "sourcePage": 4,
+      "crop": [
+        0.17,
+        0.13,
+        0.84,
+        0.37
+      ],
+      "width": 995,
+      "height": 504
+    },
+    "flu-graph": {
+      "src": "human-and-social-biology/archive/2011-mj-p2/flu-graph.webp",
+      "alt": "Graph grid with the given Country Y flu line, original monthly scale, vertical units in hundreds, and Country X/Country Y key.",
+      "caption": "Figure 2. Number of persons affected by the flu virus each month",
+      "sourcePage": 5,
+      "crop": [
+        0.115,
+        0.11,
+        0.9,
+        0.835
+      ],
+      "width": 1165,
+      "height": 1523
+    },
+    "alimentary-tract": {
+      "src": "human-and-social-biology/archive/2011-mj-p2/alimentary-tract.webp",
+      "alt": "Alimentary tract with original A and B label lines, thoracic cavity, diaphragm, liver, gall bladder, pancreatic duct and anus labels.",
+      "caption": "Figure 3. Diagram of part of the human alimentary tract",
+      "sourcePage": 6,
+      "crop": [
+        0.2,
+        0.51,
+        0.79,
+        0.858
+      ],
+      "width": 876,
+      "height": 731
+    },
+    "respiratory-system": {
+      "src": "human-and-social-biology/archive/2011-mj-p2/respiratory-system.webp",
+      "alt": "Part of the respiratory system with original A, B and C label lines, heart and intercostal muscle labels.",
+      "caption": "Figure 4. Part of the respiratory system of a human being",
+      "sourcePage": 10,
+      "crop": [
+        0.175,
+        0.15,
+        0.85,
+        0.382
+      ],
+      "width": 1002,
+      "height": 487
+    },
+    "reproductive-systems": {
+      "src": "human-and-social-biology/archive/2011-mj-p2/reproductive-systems.webp",
+      "alt": "The original female and male reproductive diagrams side by side, with the printed bladder label.",
+      "caption": "Figure 5. Diagram of part of the human female reproductive system. Figure 6. Diagram of part of the human male reproductive system.",
+      "sourcePage": 12,
+      "crop": [
+        0.115,
+        0.25,
+        0.92,
+        0.51
+      ],
+      "width": 1195,
+      "height": 546
+    }
+  },
+  "2019-jan-p2": {
+    "upper-limb": {
+      "src": "human-and-social-biology/archive/2019-jan-p2/upper-limb.webp",
+      "alt": "Upper limb image with the original muscle label A.",
+      "sourcePage": 4,
+      "crop": [
+        0.38,
+        0.23,
+        0.63,
+        0.435
+      ],
+      "width": 372,
+      "height": 431,
+      "caption": "Figure 1. Skeletal muscles of an upper limb"
+    },
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2019-jan-p2/graph-grid.webp",
+      "alt": "Blank grid for the disease cases bar graph in Question 1.",
+      "sourcePage": 7,
+      "crop": [
+        0.13,
+        0.13,
+        0.915,
+        0.845
+      ],
+      "width": 1166,
+      "height": 1501
+    },
+    "excretory-system": {
+      "src": "human-and-social-biology/archive/2019-jan-p2/excretory-system.webp",
+      "alt": "Excretory system diagram with the original labels A, B, C, D and E.",
+      "sourcePage": 9,
+      "crop": [
+        0.38,
+        0.27,
+        0.67,
+        0.57
+      ],
+      "width": 431,
+      "height": 630,
+      "caption": "Figure 2. Structures of the excretory system"
+    },
+    "karyotype": {
+      "src": "human-and-social-biology/archive/2019-jan-p2/karyotype.webp",
+      "alt": "The source karyotype with numbered chromosome groups, a circled group 21 and X/Y positions.",
+      "sourcePage": 14,
+      "crop": [
+        0.265,
+        0.414,
+        0.74,
+        0.655
+      ],
+      "width": 705,
+      "height": 507,
+      "caption": "Figure 3. Karyotype of genetic disorder"
+    }
+  },
+  "2011-jan-p2": {
+    "brain": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/brain.webp",
+      "alt": "The original unlabelled brain drawing for placing X.",
+      "caption": "Figure 1. The human brain",
+      "sourcePage": 3,
+      "crop": [
+        0.36,
+        0.493,
+        0.63,
+        0.68
+      ],
+      "width": 401,
+      "height": 393
+    },
+    "alveoli": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/alveoli.webp",
+      "alt": "Gas exchange structures with original A, B and C label lines and Blood capillaries label.",
+      "caption": "Figure 2. Gaseous exchange in the lung",
+      "sourcePage": 5,
+      "crop": [
+        0.21,
+        0.612,
+        0.825,
+        0.812
+      ],
+      "width": 913,
+      "height": 420
+    },
+    "birth-stages": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/birth-stages.webp",
+      "alt": "Three birth-stage diagrams with original Stage I, Stage II, Stage III, Placenta and Cervix labels.",
+      "caption": "Figure 3. Stages of the birth process",
+      "sourcePage": 8,
+      "crop": [
+        0.232,
+        0.251,
+        0.752,
+        0.523
+      ],
+      "width": 772,
+      "height": 571
+    },
+    "height-cross": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/height-cross.webp",
+      "alt": "The original genetic-cross diagram with Cc parents, C/c gametes, connecting lines and Nadia, Nigel, Nisha and Nick answer positions.",
+      "caption": "Figure 4. A genetic cross showing inheritance of height",
+      "sourcePage": 10,
+      "crop": [
+        0.24,
+        0.145,
+        0.75,
+        0.34
+      ],
+      "width": 758,
+      "height": 410
+    },
+    "osmosis": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/osmosis.webp",
+      "alt": "Osmosis diagram retaining A and B compartments and the original water, sugar and membrane labels.",
+      "caption": "Figure 5. An illustration of osmosis",
+      "sourcePage": 13,
+      "crop": [
+        0.255,
+        0.25,
+        0.76,
+        0.419
+      ],
+      "width": 750,
+      "height": 355
+    },
+    "diabetes-obesity": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/diabetes-obesity.webp",
+      "alt": "The original diabetes mellitus and obesity graph from 1980 to 2005, retaining percentages, year scale and line labels.",
+      "caption": "Figure 6. Relationship between obesity and diabetes mellitus, 1980 to 2005",
+      "sourcePage": 14,
+      "crop": [
+        0.19,
+        0.355,
+        0.92,
+        0.62
+      ],
+      "width": 1084,
+      "height": 556
+    },
+    "nephron": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/nephron.webp",
+      "alt": "Nephron drawing with the original A, B and C label lines, region boundaries and labelled vessels and tubules.",
+      "caption": "Figure 7. Structure of a nephron",
+      "sourcePage": 16,
+      "crop": [
+        0.25,
+        0.158,
+        0.755,
+        0.375
+      ],
+      "width": 750,
+      "height": 456
+    },
+    "male-reproductive-system": {
+      "src": "human-and-social-biology/archive/2011-jan-p2/male-reproductive-system.webp",
+      "alt": "Male reproductive system with all original anatomical labels.",
+      "caption": "Figure 8. Diagram of the human male reproductive system",
+      "sourcePage": 17,
+      "crop": [
+        0.25,
+        0.405,
+        0.785,
+        0.69
+      ],
+      "width": 795,
+      "height": 599
+    }
+  },
+  "2013-mj-p2": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2013-mj-p2/graph-grid.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.282,
+        0.144,
+        0.718,
+        0.486
+      ],
+      "width": 647,
+      "height": 719,
+      "alt": "Blank square graph grid supplied for constructing a bar graph.",
+      "caption": "Graph grid for Question 1"
+    },
+    "specialized-cell": {
+      "src": "human-and-social-biology/archive/2013-mj-p2/specialized-cell.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.228,
+        0.578,
+        0.75,
+        0.623
+      ],
+      "width": 775,
+      "height": 94,
+      "alt": "Unlabelled specialized cell in Figure 1.",
+      "caption": "Figure 1. Diagram of a specialized cell"
+    },
+    "enzyme-graphs": {
+      "src": "human-and-social-biology/archive/2013-mj-p2/enzyme-graphs.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.076,
+        0.565,
+        0.924,
+        0.801
+      ],
+      "width": 1259,
+      "height": 496,
+      "alt": "Two supplied graphs of amylase reaction rate against temperature and pH, with axes and scales.",
+      "caption": "Figure 2. Rate of reaction of amylase over a range of temperatures\nFigure 3. Rate of reaction of amylase at different pH levels"
+    },
+    "menstrual-cycle": {
+      "src": "human-and-social-biology/archive/2013-mj-p2/menstrual-cycle.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.14,
+        0.152,
+        0.94,
+        0.414
+      ],
+      "width": 1188,
+      "height": 550,
+      "alt": "Menstrual-cycle diagram showing days, ovary, uterus and hormone levels.",
+      "caption": "Figure 4. The menstrual cycle of a human female"
+    }
+  },
+  "2017-mj-p2": {
+    "heart": {
+      "src": "human-and-social-biology/archive/2017-mj-p2/heart.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.253,
+        0.132,
+        0.71,
+        0.403
+      ],
+      "width": 651,
+      "height": 569,
+      "alt": "Section of the human heart with the source labels X and Y.",
+      "caption": "Figure 1. Diagram of the human heart"
+    },
+    "upper-arm": {
+      "src": "human-and-social-biology/archive/2017-mj-p2/upper-arm.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.32,
+        0.132,
+        0.63,
+        0.355
+      ],
+      "width": 440,
+      "height": 469,
+      "alt": "Upper-arm bones, muscles and joints with source labels A to G.",
+      "caption": "Figure 2. Diagram showing muscles, bones and joints of the upper arm"
+    },
+    "drop-latrine": {
+      "src": "human-and-social-biology/archive/2017-mj-p2/drop-latrine.webp",
+      "sourcePage": 19,
+      "crop": [
+        0.23,
+        0.135,
+        0.73,
+        0.399
+      ],
+      "width": 706,
+      "height": 554,
+      "alt": "Drop latrine above a stream, showing the original stream label.",
+      "caption": "Figure 3. Diagram of a drop latrine"
+    }
+  },
+  "2018-jan-p2": {
+    "weight-graphs": {
+      "src": "human-and-social-biology/archive/2018-jan-p2/weight-graphs.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.232,
+        0.154,
+        0.9,
+        0.373
+      ],
+      "width": 992,
+      "height": 460,
+      "alt": "Two supplied weight survey bar charts with percentages, category labels and patterned legends.",
+      "caption": "Figure 1. Weight data for boys and girls\nFigure 2. Weight data ten years later"
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2018-jan-p2/eye.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.28,
+        0.125,
+        0.815,
+        0.383
+      ],
+      "width": 795,
+      "height": 542,
+      "alt": "Cross-section of a human eye with original labels A to H.",
+      "caption": "Figure 3. Cross-section of a human eye"
+    }
+  },
+  "2022-jan-p2": {
+    "mitosis": {
+      "src": "human-and-social-biology/archive/2022-jan-p2/mitosis.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.14,
+        0.375,
+        0.872,
+        0.573
+      ],
+      "width": 1188,
+      "height": 415,
+      "alt": "Four cell-division images labelled I, II, III and IV.",
+      "caption": "Figure 1. Stages of mitosis"
+    },
+    "prostate": {
+      "src": "human-and-social-biology/archive/2022-jan-p2/prostate.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.235,
+        0.32,
+        0.85,
+        0.565
+      ],
+      "width": 999,
+      "height": 514,
+      "alt": "Normal and cancerous prostate diagrams with the original bladder, prostate, seminal-vesicle and urethra labels.",
+      "caption": "Figure 2. A normal prostate gland versus a cancerous prostate gland"
+    },
+    "adult-teeth": {
+      "src": "human-and-social-biology/archive/2022-jan-p2/adult-teeth.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.255,
+        0.136,
+        0.77,
+        0.362
+      ],
+      "width": 836,
+      "height": 474,
+      "alt": "Upper adult tooth row with labels A and B and front/back orientation.",
+      "caption": "Figure 3. Upper half of a set of human adult teeth"
+    },
+    "decaying-teeth": {
+      "src": "human-and-social-biology/archive/2022-jan-p2/decaying-teeth.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.16,
+        0.137,
+        0.84,
+        0.325
+      ],
+      "width": 1103,
+      "height": 394,
+      "alt": "Two decaying tooth sections, with enamel and jawbone labels.",
+      "caption": "Figure 4. Decaying Tooth X\nFigure 5. Decaying Tooth Y"
+    }
+  },
+  "2022-mj-p2": {
+    "blood-smear": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/blood-smear.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.357,
+        0.166,
+        0.706,
+        0.383
+      ],
+      "width": 518,
+      "height": 455,
+      "alt": "Blood-smear image with the original arrow labelled A.",
+      "caption": "Figure 1. Blood smear"
+    },
+    "carbon-cycle": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/carbon-cycle.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.1,
+        0.24,
+        0.89,
+        0.683
+      ],
+      "width": 1174,
+      "height": 930,
+      "alt": "Carbon-cycle diagram with sunlight, atmospheric carbon dioxide, consumers, decomposition, fossil fuels and labels X, Y and Z.",
+      "caption": "Figure 2. Carbon cycle"
+    },
+    "mitosis": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/mitosis.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.32,
+        0.145,
+        0.704,
+        0.447
+      ],
+      "width": 570,
+      "height": 635,
+      "alt": "Four cell-division diagrams labelled A, B, C and D, with original X and Y labels retained.",
+      "caption": "Figure 3. Process of mitosis"
+    },
+    "contraceptive-graph": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/contraceptive-graph.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.188,
+        0.126,
+        0.93,
+        0.457
+      ],
+      "width": 1102,
+      "height": 695,
+      "alt": "Grouped bar chart comparing five contraceptive methods, with numbers of women and pregnancies shown using patterned bars.",
+      "caption": "Figure 4. Comparison of contraceptive methods used and the number of pregnancies in women aged 15â€“40 years"
+    },
+    "smoking-vaping": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/smoking-vaping.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.302,
+        0.174,
+        0.794,
+        0.445
+      ],
+      "width": 731,
+      "height": 569,
+      "alt": "Cigarette-smoking and vaping percentage trends, with year and percentage axes and original data labels.",
+      "caption": "Figure 5. Trends in cigarette smoking and vaping among secondary school students"
+    },
+    "brain": {
+      "src": "human-and-social-biology/archive/2022-mj-p2/brain.webp",
+      "sourcePage": 17,
+      "crop": [
+        0.28,
+        0.123,
+        0.79,
+        0.362
+      ],
+      "width": 757,
+      "height": 502,
+      "alt": "Internal view of a human brain with the original Cerebrum label and labels A and B.",
+      "caption": "Figure 6. Internal view of the human brain\nSource: https://cdn.pixabay.com/photo/2013/07/12/16/28/brain-150952_960_720.png"
+    }
+  },
+  "2020-mj-p2": {
+    "artery": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/artery.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.33544303797468356,
+        0.20271493212669683,
+        0.6835443037974683,
+        0.34932126696832577
+      ],
+      "width": 523,
+      "height": 308,
+      "alt": "Artery section with the original plaque label.",
+      "caption": "Figure 1. Diseased artery"
+    },
+    "death-causes": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/death-causes.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.12531645569620253,
+        0.13489208633093525,
+        0.9240506329113924,
+        0.42985611510791366
+      ],
+      "width": 1192,
+      "height": 620,
+      "alt": "Two horizontal bar charts of causes of death in 1900 and 2000, with percentages, labels and scales.",
+      "caption": "Figure 2. Graph showing the leading causes of death during 1900 and 2000, by percentage"
+    },
+    "photosynthesis": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/photosynthesis.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.16116248348745046,
+        0.4744852282900627,
+        0.9339498018494056,
+        0.6293643688451208
+      ],
+      "width": 1100,
+      "height": 326,
+      "alt": "Two labelled aquatic-plant experiment setups, A with a lamp and B without the illustrated lamp.",
+      "caption": "Figure 3. Photosynthesis investigation"
+    },
+    "endocrine": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/endocrine.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.389873417721519,
+        0.13157894736842105,
+        0.6810126582278481,
+        0.4455535390199637
+      ],
+      "width": 438,
+      "height": 660,
+      "alt": "Body outline showing endocrine glands, with source labels A and B.",
+      "caption": "Figure 4. Endocrine glands"
+    },
+    "meiosis": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/meiosis.webp",
+      "sourcePage": 11,
+      "crop": [
+        0.20675675675675675,
+        0.3348254252461952,
+        0.7675675675675676,
+        0.5201432408236347
+      ],
+      "width": 780,
+      "height": 389,
+      "alt": "Meiosis sequence retaining the cells, chromosome symbols, arrows and labels A, B and C.",
+      "caption": "Figure 5. Process of meiosis"
+    },
+    "thumbs": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/thumbs.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.25316455696202533,
+        0.12737127371273713,
+        0.8202531645569621,
+        0.2827461607949413
+      ],
+      "width": 850,
+      "height": 327,
+      "alt": "Straight and bent thumb illustrations, with the original thumb-angle label.",
+      "caption": "Figure 6. Straight thumb\nFigure 7. Hitchhikerâ€™s thumb"
+    },
+    "punnett-square": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/punnett-square.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.4620253164556962,
+        0.5772357723577236,
+        0.7506329113924051,
+        0.7831978319783198
+      ],
+      "width": 432,
+      "height": 433,
+      "alt": "Blank two-by-two square supplied for the genetic cross.",
+      "caption": "Punnett square for Question 4(d)(ii)"
+    },
+    "thumb-angle": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/thumb-angle.webp",
+      "sourcePage": 13,
+      "crop": [
+        0.3086092715231788,
+        0.1647269471799463,
+        0.8675496688741722,
+        0.40734109221128023
+      ],
+      "width": 793,
+      "height": 509,
+      "alt": "Histogram of thumb angles with the original horizontal scale and number-of-thumbs axis.",
+      "caption": "Figure 8. Data for hitchhikerâ€™s thumb"
+    },
+    "transport-emissions": {
+      "src": "human-and-social-biology/archive/2020-mj-p2/transport-emissions.webp",
+      "sourcePage": 17,
+      "crop": [
+        0.3620253164556962,
+        0.1388638412984671,
+        0.6962025316455697,
+        0.37330928764652843
+      ],
+      "width": 500,
+      "height": 492,
+      "alt": "Pie chart of transport carbon dioxide: home town travelling 19%, daily commute 32% and vacation travelling 49%.",
+      "caption": "Figure 9. Percentage of carbon dioxide produced"
+    }
+  },
+  "2021-mj-p2": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2021-mj-p2/graph-grid.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.13291139240506328,
+        0.10663082437275985,
+        0.9240506329113924,
+        0.8315412186379928
+      ],
+      "width": 1175,
+      "height": 1522,
+      "alt": "Blank graph grid supplied for plotting two antenatal-care data series.",
+      "caption": "Graph grid for Question 1(c)(i)"
+    },
+    "food-chain": {
+      "src": "human-and-social-biology/archive/2021-mj-p2/food-chain.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.20759493670886076,
+        0.1335125448028674,
+        0.8113924050632911,
+        0.20967741935483872
+      ],
+      "width": 898,
+      "height": 160,
+      "alt": "Food-chain diagram with organisms X, Y and Z, arrows A and B, and oxygen/carbon-dioxide labels.",
+      "caption": "Figure 1. Food chain"
+    },
+    "skin": {
+      "src": "human-and-social-biology/archive/2021-mj-p2/skin.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.27341772151898736,
+        0.12096774193548387,
+        0.8037974683544303,
+        0.4175627240143369
+      ],
+      "width": 788,
+      "height": 623,
+      "alt": "Skin cross-section retaining epidermis, dermis and subcutaneous-tissue labels and labels A and B.",
+      "caption": "Figure 2. Cross-section of the skin"
+    }
+  },
+  "2023-mj-p2": {
+    "division": {
+      "src": "human-and-social-biology/archive/2023-mj-p2/division.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.19240506329113924,
+        0.1643835616438356,
+        0.8658227848101265,
+        0.4315068493150685
+      ],
+      "width": 1093,
+      "height": 561,
+      "alt": "Source comparison of meiosis and mitosis, retaining chromosome drawings, arrows and 1N/2N labels.",
+      "caption": "Figure 1. Processes of meiosis and mitosis"
+    },
+    "human-cells": {
+      "src": "human-and-social-biology/archive/2023-mj-p2/human-cells.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.2291139240506329,
+        0.15362035225048923,
+        0.8253164556962025,
+        0.36203522504892366
+      ],
+      "width": 967,
+      "height": 437,
+      "alt": "Two human cell diagrams labelled Cell A and Cell B.",
+      "caption": "Figure 2. Human cells"
+    },
+    "dalmatian-parents": {
+      "src": "human-and-social-biology/archive/2023-mj-p2/dalmatian-parents.webp",
+      "sourcePage": 7,
+      "crop": [
+        0.13670886075949368,
+        0.15753424657534246,
+        0.910126582278481,
+        0.3532289628180039
+      ],
+      "width": 1255,
+      "height": 411,
+      "alt": "Left: a brown-spotted female Dalmatian labelled homozygous. Right: a black-spotted male Dalmatian labelled heterozygous.",
+      "caption": "Female parent (homozygous) â€” left; Male parent (heterozygous) â€” right.\nFigure 3. Male and female Dalmatian dogs",
+      "preserveColour": true
+    },
+    "blood-cells": {
+      "src": "human-and-social-biology/archive/2023-mj-p2/blood-cells.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.31645569620253167,
+        0.3816046966731898,
+        0.8354430379746836,
+        0.5998043052837574
+      ],
+      "width": 842,
+      "height": 459,
+      "alt": "The supplied photograph of Deonâ€™s blood cells, including curved and other cells.",
+      "caption": "Figure 4. Deonâ€™s blood cells",
+      "preserveColour": true
+    }
+  },
+  "2024-mj-p2": {
+    "graph-grid": {
+      "src": "human-and-social-biology/archive/2024-mj-p2/graph-grid.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.11026615969581749,
+        0.12354521038495972,
+        0.8846641318124208,
+        0.8343777976723367
+      ],
+      "width": 1149,
+      "height": 1493,
+      "alt": "The original blank graph grid for the nutritional-deficiency bar graph.",
+      "caption": "Figure 1. Graph of nutritional diseases in children (per 100) in Countries X and Y"
+    },
+    "tissues": {
+      "src": "human-and-social-biology/archive/2024-mj-p2/tissues.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.2423469387755102,
+        0.1369740376007162,
+        0.8290816326530612,
+        0.468218442256043
+      ],
+      "width": 865,
+      "height": 695,
+      "alt": "Four supplied human tissue drawings labelled A, B, C and D.",
+      "caption": "Figure 2. Types of human tissue"
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2024-mj-p2/heart.webp",
+      "sourcePage": 14,
+      "crop": [
+        0.369620253164557,
+        0.14798206278026907,
+        0.7620253164556962,
+        0.37488789237668163
+      ],
+      "width": 584,
+      "height": 476,
+      "alt": "The source cross-section of the heart with pointer lines and labels A, B and C.",
+      "caption": "Figure 3. Cross-section of the human heart"
+    },
+    "aquatic-ecosystem": {
+      "src": "human-and-social-biology/archive/2024-mj-p2/aquatic-ecosystem.webp",
+      "sourcePage": 17,
+      "crop": [
+        0.21012658227848102,
+        0.353099730458221,
+        0.839240506329114,
+        0.6684636118598383
+      ],
+      "width": 938,
+      "height": 662,
+      "alt": "The supplied aquatic ecosystem showing phytoplankton, algal bloom, aquatic plants, plant decay and fish.",
+      "caption": "Figure 4. An aquatic ecosystem"
+    }
+  },
+  "2023-jan-p2": {
+    "disasters": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/disasters.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.21546261089987326,
+        0.1539838854073411,
+        0.9036755386565273,
+        0.5380483437779767
+      ],
+      "width": 1021,
+      "height": 807,
+      "alt": "The supplied comparative bar graph with disaster categories, vertical scale and keys for 2000 and 2020.",
+      "caption": "Figure 1. Weather climate disasters occurring between 2000 and 2020"
+    },
+    "male-reproductive": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/male-reproductive.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.2598225602027883,
+        0.1459265890778872,
+        0.7604562737642585,
+        0.4547896150402865
+      ],
+      "width": 743,
+      "height": 649,
+      "alt": "The source male reproductive-system diagram with labels A, B, C and D.",
+      "caption": "Figure 2. Male reproductive system"
+    },
+    "gametes": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/gametes.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.19011406844106463,
+        0.13249776186213072,
+        0.8048162230671736,
+        0.36078782452999103
+      ],
+      "width": 912,
+      "height": 480,
+      "alt": "Source human sperm and ovum drawings with their printed labels.",
+      "caption": "Figure 3. Human sperm and ovum"
+    },
+    "menstrual-cycle": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/menstrual-cycle.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.22433460076045628,
+        0.1486123545210385,
+        0.9036755386565273,
+        0.4700089525514772
+      ],
+      "width": 1008,
+      "height": 675,
+      "alt": "Source menstrual-cycle graph showing temperature, FSH, LH, ovarian hormones, uterine lining, phases and day labels.",
+      "caption": "Figure 4. The menstrual cycle and its associated hormones"
+    },
+    "water-pollution": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/water-pollution.webp",
+      "sourcePage": 13,
+      "crop": [
+        0.13307984790874525,
+        0.1369740376007162,
+        0.899873257287706,
+        0.4888093106535363
+      ],
+      "width": 1138,
+      "height": 738,
+      "alt": "The original water-pollution diagram retaining its labelled sources, arrows and groundwater features.",
+      "caption": "Figure 5. Sources of water pollution"
+    },
+    "punnett-grid": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/punnett-grid.webp",
+      "sourcePage": 15,
+      "crop": [
+        0.2674271229404309,
+        0.1504028648164727,
+        0.8048162230671736,
+        0.3455684870188004
+      ],
+      "width": 797,
+      "height": 410,
+      "alt": "The original blank Punnett square with Genotype of Mother and Genotype of Father headings.",
+      "caption": "Figure 6. Punnett square"
+    },
+    "hearts": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/hearts.webp",
+      "sourcePage": 18,
+      "crop": [
+        0.22813688212927757,
+        0.1432408236347359,
+        0.9024081115335868,
+        0.42256042972247093
+      ],
+      "width": 1000,
+      "height": 586,
+      "alt": "Two source hearts labelled Heart A and Heart B, with blood-flow arrows, left atrium, left ventricle and X.",
+      "caption": "Figure 7. Hearts in systole and diastole"
+    },
+    "dinner-table": {
+      "src": "human-and-social-biology/archive/2023-jan-p2/dinner-table.webp",
+      "sourcePage": 19,
+      "crop": [
+        0.11660329531051965,
+        0.13339301700984782,
+        0.8631178707224335,
+        0.4923903312444047
+      ],
+      "width": 1108,
+      "height": 754,
+      "alt": "The source cartoon showing a man at a dinner table with the pictured food, drinks and other items.",
+      "caption": "Figure 8. A man sitting at a dinner table"
+    }
+  },
+  "2019-mj-p2": {
+    "population": {
+      "src": "human-and-social-biology/archive/2019-mj-p2/population.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.17721518987341772,
+        0.15362035225048923,
+        0.8291139240506329,
+        0.5430528375733855
+      ],
+      "width": 1058,
+      "height": 817,
+      "alt": "Source population pyramid for Country X with ages, male/female sides, population scale and with/without AIDS key.",
+      "caption": "Figure 1. Predicted population pyramid for Country X"
+    },
+    "potatoes": {
+      "src": "human-and-social-biology/archive/2019-mj-p2/potatoes.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.20632911392405062,
+        0.18101761252446183,
+        0.8924050632911392,
+        0.38649706457925637
+      ],
+      "width": 1113,
+      "height": 432,
+      "alt": "The source potato osmosis apparatus, retaining the living/boiled descriptions, Potato A/B labels and sugar-solution levels.",
+      "caption": "Figure 2. Apparatus to investigate the movement of water in potato tissue"
+    },
+    "villus": {
+      "src": "human-and-social-biology/archive/2019-mj-p2/villus.webp",
+      "sourcePage": 11,
+      "crop": [
+        0.34177215189873417,
+        0.149706457925636,
+        0.6531645569620254,
+        0.4021526418786693
+      ],
+      "width": 505,
+      "height": 531,
+      "alt": "The source villus diagram with epithelium, venule, arteriole, lacteal and capillary labels.",
+      "caption": "Figure 3. Villus"
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2019-mj-p2/eye.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.2708860759493671,
+        0.12915851272015655,
+        0.7367088607594937,
+        0.3943248532289628
+      ],
+      "width": 756,
+      "height": 557,
+      "alt": "The source eye cross-section with pointer lines A, B, C and D.",
+      "caption": "Figure 4. Cross-section of the eye"
+    },
+    "retinal-image": {
+      "src": "human-and-social-biology/archive/2019-mj-p2/retinal-image.webp",
+      "sourcePage": 13,
+      "crop": [
+        0.17721518987341772,
+        0.13307240704500978,
+        0.8151898734177215,
+        0.33659491193737767
+      ],
+      "width": 1035,
+      "height": 428,
+      "alt": "The source tree and eye diagram retaining the light rays and inverted retinal image.",
+      "caption": "Figure 5. Image of tree formed on retina"
+    }
+  },
+  "2020-jan-p2": {
+    "pyramid": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/pyramid.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.1518987341772152,
+        0.16046966731898238,
+        0.7531645569620253,
+        0.4863013698630137
+      ],
+      "width": 975,
+      "height": 684,
+      "alt": "Source pyramid retaining trophic levels, numbers of organisms and energy values in joules.",
+      "caption": "Figure 1. Biomass pyramid"
+    },
+    "nutrients": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/nutrients.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.17974683544303796,
+        0.18101761252446183,
+        0.7632911392405063,
+        0.40313111545988256
+      ],
+      "width": 947,
+      "height": 467,
+      "alt": "The supplied beef/soya nutrient bar chart with numerical values, patterned legend and scale.",
+      "caption": "Figure 2. Percentage of nutrients in beef and soya beans per 100 grams",
+      "excludePageRegions": [
+        [
+          0.7025316455696202,
+          0.18590998043052837,
+          0.7632911392405063,
+          0.3542074363992172
+        ]
+      ]
+    },
+    "arm": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/arm.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.24050632911392406,
+        0.13992172211350293,
+        0.6658227848101266,
+        0.3659491193737769
+      ],
+      "width": 691,
+      "height": 474,
+      "alt": "The source bent-arm drawing retaining arrows A and B.",
+      "caption": "Figure 3. Muscles in the arm"
+    },
+    "feet": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/feet.webp",
+      "sourcePage": 7,
+      "crop": [
+        0.19367088607594937,
+        0.1506849315068493,
+        0.7215189873417721,
+        0.4187866927592955
+      ],
+      "width": 857,
+      "height": 563,
+      "alt": "Two source foot X-rays: Figure 4 on the left and Figure 5 on the right.",
+      "caption": "Figure 4. Normal foot — left; Figure 5. Damaged foot — right"
+    },
+    "endocrine": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/endocrine.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.3987341772151899,
+        0.14579256360078277,
+        0.7,
+        0.5195694716242661
+      ],
+      "width": 489,
+      "height": 785,
+      "alt": "The supplied endocrine-system drawing with pointers A, B and C.",
+      "caption": "Figure 6. Organs of the endocrine system"
+    },
+    "eye-defect": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/eye-defect.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.30759493670886073,
+        0.15949119373776907,
+        0.7822784810126582,
+        0.3111545988258317
+      ],
+      "width": 771,
+      "height": 318,
+      "alt": "The source eye ray diagram with arrowed light paths and their focal point.",
+      "caption": "Figure 7. Light rays passing through an eye with a defect"
+    },
+    "cataract": {
+      "src": "human-and-social-biology/archive/2020-jan-p2/cataract.webp",
+      "sourcePage": 14,
+      "crop": [
+        0.34177215189873417,
+        0.16634050880626222,
+        0.739240506329114,
+        0.38747553816046965
+      ],
+      "width": 645,
+      "height": 465,
+      "alt": "The source eye diagram illustrating the movement of light through Erica’s left eye.",
+      "caption": "Figure 8. Movement of light through Erica’s left eye"
+    }
+  },
+  "2007-jan-p2": {
+    "arm": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/arm.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.2893401015228426,
+        0.135183527305282,
+        0.8083756345177665,
+        0.4270367054610564
+      ],
+      "width": 769,
+      "height": 613,
+      "alt": "The source upper-arm drawing retaining Muscle X, Muscle Y, Joint W, Joint Z and the movement arrow.",
+      "caption": "Figure 1: Diagram of the upper arm"
+    },
+    "reflex-outline": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/reflex-outline.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.16370558375634517,
+        0.42256042972247093,
+        0.8756345177664975,
+        0.6902417188898836
+      ],
+      "width": 1055,
+      "height": 563,
+      "alt": "The supplied incomplete spinal reflex outline with a touch receptor in skin and a muscle.",
+      "caption": "Figure 2: Diagram of parts of the nervous system"
+    },
+    "glands": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/glands.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.3053435114503817,
+        0.1369740376007162,
+        0.7086513994910941,
+        0.4816472694717995
+      ],
+      "width": 596,
+      "height": 723,
+      "alt": "The supplied body outline showing two glands and pointer labels A and B.",
+      "caption": "Figure 3: Sketch of the human body"
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/heart.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.2641025641025641,
+        0.4270367054610564,
+        0.7576923076923077,
+        0.7099373321396598
+      ],
+      "width": 724,
+      "height": 594,
+      "alt": "The original external heart drawing retaining X and Y pointer lines.",
+      "caption": "Figure 4: External structure of the heart"
+    },
+    "kidney": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/kidney.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.3443456162642948,
+        0.12891674127126232,
+        0.6645489199491741,
+        0.3258728737690242
+      ],
+      "width": 474,
+      "height": 413,
+      "alt": "Source kidney section retaining A, B, blood vessels and blood-flow arrows.",
+      "caption": "Figure 5: Section through a mammalian kidney"
+    },
+    "nitrogen-cycle": {
+      "src": "human-and-social-biology/archive/2007-jan-p2/nitrogen-cycle.webp",
+      "sourcePage": 15,
+      "crop": [
+        0.36213468869123255,
+        0.5693822739480752,
+        0.6632782719186785,
+        0.720680393912265
+      ],
+      "width": 445,
+      "height": 317,
+      "alt": "The supplied partial nitrogen-cycle diagram with atmosphere/soil boxes, arrows and A, B and C.",
+      "caption": "Figure 6: Part of the nitrogen cycle"
+    }
+  },
+  "2008-mj-p2": {
+    "leaf": {
+      "src": "human-and-social-biology/archive/2008-mj-p2/leaf.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.4505347593582888,
+        0.5255147717099373,
+        0.6216577540106952,
+        0.612354521038496
+      ],
+      "width": 241,
+      "height": 182,
+      "alt": "The supplied leaf drawing with the foil strip covering its middle.",
+      "caption": "Figure 1. Leaf used in experiment"
+    },
+    "female-reproductive": {
+      "src": "human-and-social-biology/archive/2008-mj-p2/female-reproductive.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.2883522727272727,
+        0.11817367949865712,
+        0.6832386363636364,
+        0.2945389435989257
+      ],
+      "width": 523,
+      "height": 371,
+      "alt": "The original female reproductive tract retaining X, Y and Uterus labels.",
+      "caption": "Figure 2. Reproductive tract of the human female"
+    },
+    "food-test": {
+      "src": "human-and-social-biology/archive/2008-mj-p2/food-test.webp",
+      "sourcePage": 16,
+      "crop": [
+        0.2713903743315508,
+        0.36794986571172783,
+        0.7834224598930482,
+        0.5264100268576545
+      ],
+      "width": 719,
+      "height": 332,
+      "alt": "Two source test tubes labelled A and B with their solution levels and Benedict’s-solution annotations.",
+      "caption": "Figure 3. Food test"
+    }
+  },
+  "2009-jan-p2": {
+    "osmosis": {
+      "src": "human-and-social-biology/archive/2009-jan-p2/osmosis.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.10814249363867684,
+        0.1450313339301701,
+        0.9223918575063613,
+        0.23992837958818264
+      ],
+      "width": 1203,
+      "height": 199,
+      "alt": "The supplied potato osmosis experiment with start/three-hour labels and sugar-molecule/sugar-solution annotations.",
+      "caption": "Figure 1. Experiment to demonstrate osmosis"
+    },
+    "nerve-neurone": {
+      "src": "human-and-social-biology/archive/2009-jan-p2/nerve-neurone.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.1272264631043257,
+        0.35094001790510293,
+        0.9134860050890585,
+        0.658012533572068
+      ],
+      "width": 1161,
+      "height": 645,
+      "alt": "The source nervous-system drawings labelled Structure I and Structure II, retaining pointer A.",
+      "caption": "Figure 2. Parts of the nervous system in humans"
+    },
+    "lung": {
+      "src": "human-and-social-biology/archive/2009-jan-p2/lung.webp",
+      "sourcePage": 7,
+      "crop": [
+        0.1272264631043257,
+        0.1611459265890779,
+        0.9033078880407125,
+        0.3303491495076097
+      ],
+      "width": 1146,
+      "height": 356,
+      "alt": "The original lung detail retaining X, Y, pulmonary blood-flow labels and capillaries.",
+      "caption": "Figure 3. Detailed structure of part of a lung"
+    },
+    "glucose-graph": {
+      "src": "human-and-social-biology/archive/2009-jan-p2/glucose-graph.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.2749360613810742,
+        0.41629364368845123,
+        0.7237851662404092,
+        0.6732318710832588
+      ],
+      "width": 660,
+      "height": 540,
+      "alt": "The supplied blood-glucose line graph retaining the time scale and mg per 100 cubic centimetres axis.",
+      "caption": "Figure 4. Blood glucose levels after breakfast"
+    }
+  },
+  "2009-mj-p2": {
+    "carbon-cycle": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/carbon-cycle.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.1692111959287532,
+        0.24619516562220234,
+        0.9211195928753181,
+        0.5523724261414503
+      ],
+      "width": 1111,
+      "height": 643,
+      "alt": "The original partial carbon cycle with arrows, Plants, Animals, Feeding, atmospheric carbon dioxide and blanks I and II.",
+      "caption": "Figure 1. Part of the carbon cycle"
+    },
+    "glands": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/glands.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.354140127388535,
+        0.12981199641897942,
+        0.6993630573248407,
+        0.37242614145031333
+      ],
+      "width": 510,
+      "height": 509,
+      "alt": "The source body outline retaining labels A, B and C and the given brain, kidney and pancreas labels.",
+      "caption": "Figure 2. Outline of part of the human body"
+    },
+    "greenhouse": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/greenhouse.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.23469387755102042,
+        0.5416293643688451,
+        0.8533163265306123,
+        0.8388540734109221
+      ],
+      "width": 912,
+      "height": 625,
+      "alt": "The printed greenhouse-effect schematic retaining its Sun label, carbon-dioxide layer, arrows and ground.",
+      "caption": "Figure 3. The greenhouse effect"
+    },
+    "bacteria-experiment": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/bacteria-experiment.webp",
+      "sourcePage": 14,
+      "crop": [
+        0.1372299872935197,
+        0.40196956132497763,
+        0.9161372299872935,
+        0.4897045658012534
+      ],
+      "width": 1153,
+      "height": 184,
+      "alt": "The four source experimental drawings, left to right: Steps 1, 2, 3 and 4. The accompanying descriptions are digital.",
+      "caption": "Figure 4. Experiment to demonstrate the presence of bacteria. Left to right: Steps 1–4."
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/heart.webp",
+      "sourcePage": 21,
+      "crop": [
+        0.3384223918575064,
+        0.20769919427036707,
+        0.7531806615776081,
+        0.4762757385854969
+      ],
+      "width": 613,
+      "height": 564,
+      "alt": "The original heart and major vessels with blood-flow arrows and labels A, B, C, D and E.",
+      "caption": "Figure 5. Diagram of the heart"
+    },
+    "artery": {
+      "src": "human-and-social-biology/archive/2009-mj-p2/artery.webp",
+      "sourcePage": 22,
+      "crop": [
+        0.35368956743002544,
+        0.170993733213966,
+        0.6424936386768448,
+        0.34735899731423453
+      ],
+      "width": 427,
+      "height": 370,
+      "alt": "The source transverse artery diagram retaining Fat, Lumen and Muscular wall labels.",
+      "caption": "Figure 6. An artery with atherosclerosis"
+    }
+  },
+  "2010-mj-p2": {
+    "growth": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/growth.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.25063291139240507,
+        0.36203522504892366,
+        0.8164556962025317,
+        0.8835616438356164
+      ],
+      "width": 918,
+      "height": 1095,
+      "alt": "The original weight-versus-age graph with solid line Y, dashed line X, axes, units and complete scales.",
+      "caption": "Figure 1. Growth pattern of two persons"
+    },
+    "cell": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/cell.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.37468354430379747,
+        0.4452054794520548,
+        0.6481012658227848,
+        0.7475538160469667
+      ],
+      "width": 444,
+      "height": 635,
+      "alt": "The unlabelled source animal-cell drawing for adding a label line.",
+      "caption": "Figure 2. A typical animal cell"
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/eye.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.30253164556962026,
+        0.14090019569471623,
+        0.7569620253164557,
+        0.5048923679060665
+      ],
+      "width": 738,
+      "height": 764,
+      "alt": "The original eye section with pointer lines and labels A, B and C.",
+      "caption": "Figure 3. A section of the human eye"
+    },
+    "football": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/football.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.4468354430379747,
+        0.20841487279843443,
+        0.6455696202531646,
+        0.3561643835616438
+      ],
+      "width": 323,
+      "height": 310,
+      "alt": "The original drawing of Roger kicking a football, for marking the location of a joint.",
+      "caption": "Figure 4. A boy kicking a ball"
+    },
+    "energy": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/energy.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.4215189873417722,
+        0.6976516634050881,
+        0.6683544303797468,
+        0.776908023483366
+      ],
+      "width": 401,
+      "height": 167,
+      "alt": "The original ATP–ADP cycle with both arrow directions and the + P and − P labels.",
+      "caption": "Figure 5. Energy transfer cycle"
+    },
+    "amylase": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/amylase.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.3493670886075949,
+        0.363013698630137,
+        0.7468354430379747,
+        0.550880626223092
+      ],
+      "width": 645,
+      "height": 395,
+      "alt": "The source salivary-amylase and pancreatic-amylase activity curves, labels, relative-activity axis and pH scale.",
+      "caption": "Figure 6. Activity of two enzymes at different pH levels"
+    },
+    "male": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/male.webp",
+      "sourcePage": 12,
+      "crop": [
+        0.3911392405063291,
+        0.18786692759295498,
+        0.8075949367088607,
+        0.4500978473581213
+      ],
+      "width": 676,
+      "height": 550,
+      "alt": "The original male reproductive diagram with labels A, B and C and the given bladder, ureter, seminal vesicle, prostate gland and urethra labels.",
+      "caption": "Figure 7. Reproductive tract of the human male"
+    },
+    "housefly": {
+      "src": "human-and-social-biology/archive/2010-mj-p2/housefly.webp",
+      "sourcePage": 19,
+      "crop": [
+        0.3810126582278481,
+        0.17221135029354206,
+        0.640506329113924,
+        0.37181996086105673
+      ],
+      "width": 422,
+      "height": 419,
+      "alt": "The original incomplete housefly life cycle with Eggs, A, B, C and arrows.",
+      "caption": "Figure 8. Incomplete life cycle of the housefly"
+    }
+  },
+  "2010-mj-p1": {
+    "breathing-a": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/breathing-a.webp",
+      "sourcePage": 5,
+      "sourceImage": "Im16.png",
+      "sourceImageSha256": "99418dbf66c45ff52570d162c162af931ee82c2235c09bd07c8e6a5caf02cc76",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 261,
+      "height": 217,
+      "alt": "Breathing model A: balloon and piston, retaining the printed piston-direction arrow."
+    },
+    "breathing-b": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/breathing-b.webp",
+      "sourcePage": 5,
+      "sourceImage": "Im17.png",
+      "sourceImageSha256": "069d9e152ff424f5e8e465da4aa2aff36b596ba1a83ff10b5afb8adfa7274b72",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 249,
+      "height": 219,
+      "alt": "Breathing model B: balloon and piston, retaining the printed piston-direction arrow."
+    },
+    "breathing-c": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/breathing-c.webp",
+      "sourcePage": 5,
+      "sourceImage": "Im18.png",
+      "sourceImageSha256": "ea20c04fda302301eb9973b91d6f618b0eabc092e3c8f4cf63c28dac0c568ab1",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 249,
+      "height": 227,
+      "alt": "Breathing model C: balloon and piston, retaining the printed piston-direction arrow."
+    },
+    "breathing-d": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/breathing-d.webp",
+      "sourcePage": 5,
+      "sourceImage": "Im19.png",
+      "sourceImageSha256": "7d429fe62c0650ff5dffa085f66b09885cb985a1f03b9c153a083170710381eb",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 252,
+      "height": 219,
+      "alt": "Breathing model D: balloon and piston, retaining the printed piston-direction arrow."
+    },
+    "glands": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/glands.webp",
+      "sourcePage": 6,
+      "sourceImage": "Im27.png",
+      "sourceImageSha256": "af4b826e17aafa9c4e1548adc34468cdd1997d7011b20fecceddf3d2f1236147",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 580,
+      "height": 1115,
+      "alt": "The original body outline with endocrine-gland pointers A, B, C and D."
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/heart.webp",
+      "sourcePage": 6,
+      "sourceImage": "Im28.jpg",
+      "sourceImageSha256": "d70e9928f40232ad633c43903aeaf8e343d79c01ba6b0b20fa21336c51a728f0",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 223,
+      "height": 185,
+      "alt": "The source heart section with vessel labels 1, 2, 3 and 4."
+    },
+    "blood-a": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/blood-a.webp",
+      "sourcePage": 6,
+      "sourceImage": "Im29.jpg",
+      "sourceImageSha256": "612aa7b05816ec5c4983ec0caea93b06ae369f10661bd49dd2ff743532e5e054",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 94,
+      "height": 87,
+      "alt": "Blood structure A, as printed."
+    },
+    "blood-b": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/blood-b.webp",
+      "sourcePage": 6,
+      "sourceImage": "Im30.png",
+      "sourceImageSha256": "ab7337782061896e98d13b3bf2f458bf624835bb5135dcefcbb94006ee02930e",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 124,
+      "height": 120,
+      "alt": "Blood structure B, as printed."
+    },
+    "blood-c": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/blood-c.webp",
+      "sourcePage": 7,
+      "sourceImage": "Im36.png",
+      "sourceImageSha256": "8860aac3cd806c8cd786cd2e7237f61b3e66a3eb216ce7176d19cc61a2c98c5a",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 152,
+      "height": 146,
+      "alt": "Blood structure C, as printed."
+    },
+    "blood-d": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/blood-d.webp",
+      "sourcePage": 7,
+      "sourceImage": "Im37.jpg",
+      "sourceImageSha256": "9c256263a65eada8f509ad0e28a9225a4b321af0c35a0931e18191478cc31ba9",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 112,
+      "height": 114,
+      "alt": "Blood structure D, as printed."
+    },
+    "blood-parts": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/blood-parts.webp",
+      "sourcePage": 7,
+      "sourceImage": "Im38.png",
+      "sourceImageSha256": "e279f7f74f0c41c85ad1ed4d516178c9b3241b0f0210a2028ae8108b659de2c2",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 440,
+      "height": 162,
+      "alt": "The source four blood components numbered 1 to 4 with their given identifying features."
+    },
+    "skin": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/skin.webp",
+      "sourcePage": 8,
+      "sourceImage": "Im44.jpg",
+      "sourceImageSha256": "5167db3e8f6e4f5e47af5ac9a5bed732b0cc4317159c23d177efe88455c668da",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 427,
+      "height": 323,
+      "alt": "The source skin section retaining all five numbered pointers."
+    },
+    "bones": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/bones.webp",
+      "sourcePage": 8,
+      "sourceImage": "Im45.png",
+      "sourceImageSha256": "783939073622cea955b7446f50e9b248c83caa36ce1e1cb3515cfb80faca5c0a",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 408,
+      "height": 229,
+      "alt": "The original three forelimb bones with numbered pointers 1 to 5."
+    },
+    "brain": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/brain.webp",
+      "sourcePage": 9,
+      "sourceImage": "Im50.png",
+      "sourceImageSha256": "5a7c6de36ac225b56adebfbb8c6df3b68cfe75273dceb14642b94a80ed10040d",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 275,
+      "height": 174,
+      "alt": "The original brain section retaining labelled pointers A, B, C and D."
+    },
+    "synapse": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/synapse.webp",
+      "sourcePage": 10,
+      "sourceImage": "Im55.png",
+      "sourceImageSha256": "68957a3cbe64daf92485e3c94c583dd716126009aa3b8fcb9c0487d8231644d8",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 296,
+      "height": 295,
+      "alt": "The original synapse diagram with arrows 1 and 2 and given neurone and synapse labels."
+    },
+    "eye": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/eye.webp",
+      "sourcePage": 10,
+      "sourceImage": "Im56.png",
+      "sourceImageSha256": "fd6a39b5a773cf0293057f17ca7630fd88959318ba861848f13fe304f383878c",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 399,
+      "height": 261,
+      "alt": "The original eye section with all labelled pointers A, B, C and D."
+    },
+    "tooth": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/tooth.webp",
+      "sourcePage": 11,
+      "sourceImage": "Im62.png",
+      "sourceImageSha256": "146e2d07312af8ef98ea1aca62d1f144c3621db2c377533981d5572807618cea",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 321,
+      "height": 251,
+      "alt": "The original molar section retaining the pointer and label X."
+    },
+    "vasectomy": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/vasectomy.webp",
+      "sourcePage": 11,
+      "sourceImage": "Im63.jpg",
+      "sourceImageSha256": "dfb5350228d5f200e7e5a1313f19d6503d9382bc475d64c4efc4da2087be8fd9",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 353,
+      "height": 340,
+      "alt": "The original male reproductive diagram retaining pointers A, B, C and D."
+    },
+    "placenta": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/placenta.webp",
+      "sourcePage": 12,
+      "sourceImage": "Im68.png",
+      "sourceImageSha256": "51c854f23a88f09bb4e0429fbd74c4f96c30de6434d8abbf2179d2180e3234e4",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 512,
+      "height": 348,
+      "alt": "The complete embedded placenta diagram, retaining blood-flow arrows 1 and 2 and all given labels."
+    },
+    "contraception": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/contraception.webp",
+      "sourcePage": 12,
+      "sourceImage": "Im69.png",
+      "sourceImageSha256": "b744465ee4c1a822fed648c0a529d24c405bf78d553728c1a3cb5d3a9052324b",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 443,
+      "height": 219,
+      "alt": "The complete embedded female reproductive diagram retaining all given labels and pointer X."
+    },
+    "female": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/female.webp",
+      "sourcePage": 13,
+      "sourceImage": "Im75.png",
+      "sourceImageSha256": "4fb1f02d4db3d6edffddfb8007a12ee8d73aa5c4cda16a45a0ad298e7fd87702",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 410,
+      "height": 217,
+      "alt": "The original female reproductive tract with numbered pointers 1, 2 and 3."
+    },
+    "male": {
+      "src": "human-and-social-biology/archive/2010-mj-p1/male.webp",
+      "sourcePage": 13,
+      "sourceImage": "Im76.png",
+      "sourceImageSha256": "249be0c560545d849fdecc3c2f4b72a59eb8b71494eaa01526fecd0f728ba4dd",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "width": 261,
+      "height": 242,
+      "alt": "The original male reproductive and urinary diagram retaining pointer X."
+    }
+  },
+  "2013-mj-p1": {
+    "cell-a": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/cell-a.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.16455696202531644,
+        0.1424390243902439,
+        0.3050632911392405,
+        0.2546341463414634
+      ],
+      "width": 228,
+      "height": 236,
+      "alt": "Specialised cell A, as printed."
+    },
+    "cell-b": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/cell-b.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.4291139240506329,
+        0.15902439024390244,
+        0.4810126582278481,
+        0.34146341463414637
+      ],
+      "width": 84,
+      "height": 383,
+      "alt": "Specialised cell B, as printed."
+    },
+    "cell-c": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/cell-c.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.579746835443038,
+        0.11707317073170732,
+        0.7,
+        0.424390243902439
+      ],
+      "width": 194,
+      "height": 645,
+      "alt": "Specialised cell C, as printed."
+    },
+    "cell-d": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/cell-d.webp",
+      "sourcePage": 2,
+      "crop": [
+        0.7531645569620253,
+        0.1551219512195122,
+        0.8987341772151899,
+        0.27121951219512197
+      ],
+      "width": 236,
+      "height": 244,
+      "alt": "Specialised cells D, as printed."
+    },
+    "digestion": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/digestion.webp",
+      "sourcePage": 3,
+      "crop": [
+        0.5873417721518988,
+        0.16878048780487806,
+        0.9493670886075949,
+        0.36878048780487804
+      ],
+      "width": 586,
+      "height": 420,
+      "alt": "The original partial digestive tract retaining the labelled pointers A, B, C and D."
+    },
+    "spirometer": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/spirometer.webp",
+      "sourcePage": 4,
+      "crop": [
+        0.5443037974683544,
+        0.14341463414634145,
+        0.9443037974683545,
+        0.344390243902439
+      ],
+      "width": 648,
+      "height": 422,
+      "alt": "The original spirometer trace retaining both axes, units, tick marks and all brackets and labels I, II, III and IV."
+    },
+    "phagocyte": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/phagocyte.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.17468354430379746,
+        0.3170731707317073,
+        0.3658227848101266,
+        0.4575609756097561
+      ],
+      "width": 309,
+      "height": 295,
+      "alt": "The original unlabelled cell drawing."
+    },
+    "joint": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/joint.webp",
+      "sourcePage": 5,
+      "crop": [
+        0.6063291139240506,
+        0.1473170731707317,
+        0.8468354430379746,
+        0.39902439024390246
+      ],
+      "width": 389,
+      "height": 529,
+      "alt": "The source joint section retaining all four pointers and Roman-numeral labels."
+    },
+    "arm": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/arm.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.13291139240506328,
+        0.1404878048780488,
+        0.49746835443037973,
+        0.4273170731707317
+      ],
+      "width": 590,
+      "height": 602,
+      "alt": "The source arm drawing retaining scapula, biceps, triceps, radius and ulna labels."
+    },
+    "posture": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/posture.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.19240506329113924,
+        0.6224390243902439,
+        0.4088607594936709,
+        0.8380487804878048
+      ],
+      "width": 350,
+      "height": 453,
+      "alt": "The original side view of the person and ground line."
+    },
+    "kidney": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/kidney.webp",
+      "sourcePage": 6,
+      "crop": [
+        0.5531645569620253,
+        0.15804878048780488,
+        0.9493670886075949,
+        0.40780487804878046
+      ],
+      "width": 641,
+      "height": 524,
+      "alt": "The source kidney section with its given cortex, medulla, pelvis and ureter labels."
+    },
+    "brain": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/brain.webp",
+      "sourcePage": 7,
+      "crop": [
+        0.11139240506329114,
+        0.30341463414634146,
+        0.5126582278481012,
+        0.5239024390243903
+      ],
+      "width": 650,
+      "height": 463,
+      "alt": "The original brain diagram retaining cerebrum, hypothalamus, cerebellum and medulla oblongata labels."
+    },
+    "eyes": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/eyes.webp",
+      "sourcePage": 8,
+      "crop": [
+        0.20126582278481012,
+        0.14536585365853658,
+        0.8987341772151899,
+        0.35317073170731705
+      ],
+      "width": 1129,
+      "height": 437,
+      "alt": "The two source side-view eye sections with pupil, lens and ciliary-muscle pointers. The Distant and Near captions are digital.",
+      "caption": "Left: Distant. Right: Near."
+    },
+    "glands": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/glands.webp",
+      "sourcePage": 9,
+      "crop": [
+        0.15949367088607594,
+        0.1746341463414634,
+        0.43924050632911393,
+        0.4995121951219512
+      ],
+      "width": 453,
+      "height": 682,
+      "alt": "The original outline of hormone-producing organs retaining pointer S."
+    },
+    "pedigree": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/pedigree.webp",
+      "sourcePage": 10,
+      "crop": [
+        0.2,
+        0.36585365853658536,
+        0.4810126582278481,
+        0.49365853658536585
+      ],
+      "width": 455,
+      "height": 269,
+      "alt": "The source family pedigree with all five symbols and relationship lines. The four-symbol key is digital."
+    },
+    "incidence": {
+      "src": "human-and-social-biology/archive/2013-mj-p1/incidence.webp",
+      "sourcePage": 11,
+      "crop": [
+        0.5417721518987342,
+        0.1521951219512195,
+        0.9518987341772152,
+        0.4897560975609756
+      ],
+      "width": 664,
+      "height": 708,
+      "alt": "The source incidence graph with all years, counts, axes, labels and scale retained."
+    }
+  },
+  "2021-jan-p2": {
+    "ventilation": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/ventilation.png",
+      "sourcePage": 4,
+      "crop": [
+        0.3235294117647059,
+        0.23454545454545456,
+        0.37058823529411766,
+        0.28454545454545455
+      ],
+      "width": 630,
+      "height": 626,
+      "alt": "Two torso diagrams showing inhalation and exhalation with air-movement arrows.",
+      "caption": "Figure 1. Process A"
+    },
+    "alveolus-gas-exchange": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/alveolus-gas-exchange.png",
+      "sourcePage": 4,
+      "crop": [
+        0.375,
+        0.61,
+        0.875,
+        0.92
+      ],
+      "width": 810,
+      "height": 638,
+      "alt": "An alveolus surrounded by a capillary with arrows for air, oxygen and carbon dioxide movement; original labels retained.",
+      "caption": "Figure 2. Process B"
+    },
+    "atp-adp-cycle": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/atp-adp-cycle.png",
+      "sourcePage": 3,
+      "crop": [
+        0.35,
+        0.48,
+        0.683,
+        0.739
+      ],
+      "width": 540,
+      "height": 544,
+      "alt": "ATP and ADP cycle diagram with energy arrows labelled A and B.",
+      "caption": "Figure 3. ATP/ADP cycle"
+    },
+    "oxygen-uptake-graph": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/oxygen-uptake-graph.png",
+      "sourcePage": 6,
+      "crop": [
+        0.18823529411764706,
+        0.1709090909090909,
+        0.6647058823529411,
+        0.32545454545454544
+      ],
+      "width": 1130,
+      "height": 716,
+      "alt": "Graph of oxygen uptake before, during and after strenuous exercise, including oxygen deficit and recovery period.",
+      "caption": "Figure 4. Oxygen uptake graph"
+    },
+    "lymphatic-system": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/lymphatic-system.png",
+      "sourcePage": 8,
+      "crop": [
+        0.27058823529411763,
+        0.15454545454545454,
+        0.4823529411764706,
+        0.4590909090909091
+      ],
+      "width": 820,
+      "height": 1010,
+      "alt": "Lymphatic-system diagram with labels A and B and the spleen label retained.",
+      "caption": "Figure 5. Lymphatic system"
+    },
+    "capillary-bed": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/capillary-bed.png",
+      "sourcePage": 9,
+      "crop": [
+        0.2235294117647059,
+        0.14545454545454545,
+        0.5529411764705883,
+        0.2727272727272727
+      ],
+      "width": 940,
+      "height": 600,
+      "alt": "Capillary-bed diagram showing an arteriole, venule, tissue cells and lymph capillary with original labels.",
+      "caption": "Figure 6. Flow of blood via a capillary bed"
+    },
+    "cell-a": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/cell-a.png",
+      "sourcePage": 10,
+      "crop": [
+        0.155,
+        0.36,
+        0.545,
+        0.64
+      ],
+      "width": 630,
+      "height": 560,
+      "alt": "Grayscale photograph of the elongated cells labelled Cell A.",
+      "caption": "Figure 7. Cell A"
+    },
+    "cell-b": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/cell-b.png",
+      "sourcePage": 10,
+      "crop": [
+        0.56,
+        0.36,
+        0.96,
+        0.64
+      ],
+      "width": 640,
+      "height": 560,
+      "alt": "Grayscale photograph of the irregular cells labelled Cell B.",
+      "caption": "Figure 8. Cell B"
+    },
+    "sunflower-pinwheels": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/sunflower-pinwheels.png",
+      "sourcePage": 14,
+      "crop": [
+        0.33176470588235296,
+        0.19090909090909092,
+        0.35294117647058826,
+        0.25272727272727274
+      ],
+      "width": 600,
+      "height": 556,
+      "alt": "Two flower-shaped sunflower pinwheels on stems, one with leaves.",
+      "caption": "Figure 9. Sunflower pinwheels"
+    },
+    "agar-plates": {
+      "src": "human-and-social-biology/archive/2021-jan-p2/agar-plates.png",
+      "sourcePage": 22,
+      "crop": [
+        0.2,
+        0.18363636363636363,
+        0.711764705882353,
+        0.41363636363636364
+      ],
+      "width": 1210,
+      "height": 910,
+      "alt": "Six agar plates labelled A to F with different bacterial-colony densities.",
+      "caption": "Figure 10. Agar plates at the end of the experiment"
+    }
+  },
+  "2015-jan-p1": {
+    "tooth": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/tooth.png",
+      "sourcePage": 3,
+      "width": 406,
+      "height": 399,
+      "alt": "Tooth section with the source pointers A to D.",
+      "crop": [
+        0.2033271719038817,
+        0.14523809523809525,
+        0.4534812076401725,
+        0.3352380952380952
+      ]
+    },
+    "digestive-tract": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/digestive-tract.png",
+      "sourcePage": 3,
+      "width": 568,
+      "height": 441,
+      "alt": "Partial digestive tract with the source pointers A to D.",
+      "crop": [
+        0.18484288354898337,
+        0.46904761904761905,
+        0.5348120764017252,
+        0.679047619047619
+      ]
+    },
+    "cigarette-risk-graph": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/cigarette-risk-graph.png",
+      "sourcePage": 4,
+      "width": 714,
+      "height": 693,
+      "alt": "Graph of increased lung-cancer risk by number of cigarettes smoked per day.",
+      "crop": [
+        0.1971657424522489,
+        0.3904761904761905,
+        0.6370918052988294,
+        0.7204761904761905
+      ]
+    },
+    "heart": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/heart.png",
+      "sourcePage": 5,
+      "width": 633,
+      "height": 378,
+      "alt": "Heart diagram with source pointers A to D.",
+      "crop": [
+        0.2033271719038817,
+        0.38095238095238093,
+        0.5933456561922366,
+        0.560952380952381
+      ]
+    },
+    "cell": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/cell.png",
+      "sourcePage": 5,
+      "width": 390,
+      "height": 315,
+      "alt": "Unlabelled cell diagram used in the source question.",
+      "crop": [
+        0.15711645101663585,
+        0.6833333333333333,
+        0.3974121996303142,
+        0.8333333333333334
+      ]
+    },
+    "leg-bones": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/leg-bones.png",
+      "sourcePage": 5,
+      "width": 552,
+      "height": 735,
+      "alt": "Lower-limb bones with source labels X, Y and Z.",
+      "crop": [
+        0.5945779420825632,
+        0.3952380952380952,
+        0.9346888478126926,
+        0.7452380952380953
+      ]
+    },
+    "arm-muscles": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/arm-muscles.png",
+      "sourcePage": 6,
+      "width": 633,
+      "height": 609,
+      "alt": "Flexed arm muscles with labelled biceps, triceps, radius and ulna.",
+      "crop": [
+        0.1971657424522489,
+        0.13095238095238096,
+        0.5871842267406038,
+        0.42095238095238097
+      ]
+    },
+    "skin": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/skin.png",
+      "sourcePage": 6,
+      "width": 633,
+      "height": 504,
+      "alt": "Skin section with the source pointer X.",
+      "crop": [
+        0.600739371534196,
+        0.4380952380952381,
+        0.9907578558225508,
+        0.6780952380952381
+      ]
+    },
+    "adh-feedback": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/adh-feedback.png",
+      "sourcePage": 7,
+      "width": 487,
+      "height": 462,
+      "alt": "ADH feedback diagram with branches S and N.",
+      "crop": [
+        0.18484288354898337,
+        0.12380952380952381,
+        0.4849044978434997,
+        0.3438095238095238
+      ]
+    },
+    "motor-neurone": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/motor-neurone.png",
+      "sourcePage": 8,
+      "width": 1120,
+      "height": 315,
+      "alt": "Motor neurone diagram labelled I to IV.",
+      "crop": [
+        0.1971657424522489,
+        0.14285714285714285,
+        0.8872458410351202,
+        0.29285714285714287
+      ]
+    },
+    "eye-image": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/eye-image.png",
+      "sourcePage": 8,
+      "width": 682,
+      "height": 378,
+      "alt": "Eye diagram showing object rays and the image on the retina.",
+      "crop": [
+        0.16635859519408502,
+        0.4380952380952381,
+        0.5865680837954406,
+        0.6180952380952381
+      ]
+    },
+    "endocrine-glands": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/endocrine-glands.png",
+      "sourcePage": 8,
+      "width": 519,
+      "height": 630,
+      "alt": "Body outline showing endocrine glands and pointer S.",
+      "crop": [
+        0.609981515711645,
+        0.41904761904761906,
+        0.9297597042513863,
+        0.719047619047619
+      ]
+    },
+    "sperm-cell": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/sperm-cell.png",
+      "sourcePage": 9,
+      "width": 471,
+      "height": 420,
+      "alt": "Sperm cell diagram with pointers A to D.",
+      "crop": [
+        0.1971657424522489,
+        0.42857142857142855,
+        0.48736906962415283,
+        0.6285714285714286
+      ]
+    },
+    "blood-group-cross": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/blood-group-cross.png",
+      "sourcePage": 10,
+      "width": 730,
+      "height": 336,
+      "alt": "ABO inheritance cross with offspring K, L, M and N.",
+      "crop": [
+        0.10474430067775724,
+        0.10238095238095238,
+        0.5545286506469501,
+        0.2623809523809524
+      ]
+    },
+    "mosquito-cycle": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/mosquito-cycle.png",
+      "sourcePage": 10,
+      "width": 649,
+      "height": 504,
+      "alt": "Mosquito life cycle with stages I to IV.",
+      "crop": [
+        0.5914972273567468,
+        0.43333333333333335,
+        0.9913739987677141,
+        0.6733333333333333
+      ]
+    },
+    "leptospirosis-map": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/leptospirosis-map.png",
+      "sourcePage": 11,
+      "width": 1120,
+      "height": 756,
+      "alt": "Local area map with housing, swamp, food storage warehouse and sewage works.",
+      "crop": [
+        0.15403573629081946,
+        0.11428571428571428,
+        0.8441158348736907,
+        0.4742857142857143
+      ]
+    },
+    "river-oxygen-graph": {
+      "src": "human-and-social-biology/archive/2015-jan-p1/river-oxygen-graph.png",
+      "sourcePage": 12,
+      "width": 958,
+      "height": 378,
+      "alt": "Dissolved oxygen concentration over five weeks with both axis labels and scale.",
+      "crop": [
+        0.18484288354898337,
+        0.12380952380952381,
+        0.7751078250154035,
+        0.3038095238095238
+      ]
+    }
+  },
+  "2016-mj-p1": {
+    "cell-x": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/cell-x.png",
+      "sourcePage": 2,
+      "alt": "Animal cell diagram with the source label X pointing to the rough endoplasmic reticulum.",
+      "width": 470,
+      "height": 230,
+      "crop": [
+        0.2033271719038817,
+        0.15714285714285714,
+        0.4929143561306223,
+        0.26666666666666666
+      ]
+    },
+    "food-chain": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/food-chain.png",
+      "sourcePage": 2,
+      "alt": "Freshwater food chain with a plant, small aquatic animal, fish labelled I, and a heron.",
+      "width": 490,
+      "height": 610,
+      "crop": [
+        0.585335797905114,
+        0.12380952380952381,
+        0.8872458410351202,
+        0.4142857142857143
+      ]
+    },
+    "nitrogen-cycle": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/nitrogen-cycle.png",
+      "sourcePage": 2,
+      "alt": "Nitrogen-cycle diagram labelled I to IV, showing nitrogen in air, soil nitrates, plants, animals and dead organic matter.",
+      "width": 730,
+      "height": 425,
+      "crop": [
+        0.5422057917436846,
+        0.580952380952381,
+        0.9919901417128774,
+        0.7833333333333333
+      ]
+    },
+    "diet-pie-chart": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/diet-pie-chart.png",
+      "sourcePage": 3,
+      "alt": "Pie chart showing food groups in a person’s diet: staples, fruits, vegetables, legumes and fats.",
+      "width": 435,
+      "height": 430,
+      "crop": [
+        0.585335797905114,
+        0.15,
+        0.8533579790511399,
+        0.3547619047619048
+      ]
+    },
+    "balanced-meal-chart": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/balanced-meal-chart.png",
+      "sourcePage": 4,
+      "width": 990,
+      "height": 410,
+      "alt": "Pie chart showing proportions in a balanced meal, with a printed key for carbohydrates, fruit and vegetables, protein and fats.",
+      "crop": [
+        0.1971657424522489,
+        0.16666666666666666,
+        0.807147258163894,
+        0.3380952380952381
+      ]
+    },
+    "tooth-labels": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/tooth-labels.png",
+      "sourcePage": 4,
+      "width": 430,
+      "height": 410,
+      "alt": "Tooth cross-section with the source labels I, II, III and IV.",
+      "crop": [
+        0.2033271719038817,
+        0.5619047619047619,
+        0.4682686383240912,
+        0.7571428571428571
+      ]
+    },
+    "digestive-organs": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/digestive-organs.png",
+      "sourcePage": 5,
+      "width": 635,
+      "height": 500,
+      "alt": "Digestive-system diagram labelling the liver as 1, the stomach as 2, and the small intestine as 3; the pancreas is also identified.",
+      "crop": [
+        0.1756007393715342,
+        0.14285714285714285,
+        0.5668515095508219,
+        0.38095238095238093
+      ]
+    },
+    "atp-cycle": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/atp-cycle.png",
+      "sourcePage": 5,
+      "width": 600,
+      "height": 160,
+      "alt": "ATP and ADP cycle: energy produced converts ADP plus phosphate to ATP; energy required by the body converts ATP back to ADP plus phosphate.",
+      "crop": [
+        0.18484288354898337,
+        0.7714285714285715,
+        0.5545286506475663,
+        0.8476190476190476
+      ]
+    },
+    "heart-x-y": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/heart-x-y.png",
+      "sourcePage": 6,
+      "width": 560,
+      "height": 480,
+      "alt": "Section of the heart showing blood-flow arrows. X points to the right ventricle and Y to the thick-walled left ventricle.",
+      "crop": [
+        0.2285890326555761,
+        0.6,
+        0.5730129390018484,
+        0.8285714285714286
+      ]
+    },
+    "chd-smoking-chart": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/chd-smoking-chart.png",
+      "sourcePage": 7,
+      "width": 560,
+      "height": 475,
+      "alt": "Bar chart showing annual coronary heart disease deaths per 100,000 men at about 125 for nonsmokers, 225 for 1–14 cigarettes per day, 375 for 15–24 and 400 for 25 or more.",
+      "crop": [
+        0.16635859519408502,
+        0.19523809523809524,
+        0.5113986444855206,
+        0.42142857142857143
+      ]
+    },
+    "leg-bones-x": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/leg-bones-x.png",
+      "sourcePage": 7,
+      "width": 480,
+      "height": 790,
+      "alt": "Unlabelled pelvis and leg bones with X pointing to the slender fibula in the lower leg.",
+      "crop": [
+        0.5730129390018484,
+        0.1357142857142857,
+        0.8687615526802218,
+        0.5119047619047619
+      ]
+    },
+    "arm-tendons": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/arm-tendons.png",
+      "sourcePage": 8,
+      "width": 590,
+      "height": 455,
+      "alt": "Upper-arm diagram showing the biceps and triceps with tendons X attached at their origins and tendons Y at their insertions.",
+      "crop": [
+        0.18484288354898337,
+        0.1738095238095238,
+        0.5489833641404805,
+        0.3904761904761905
+      ]
+    },
+    "nephron": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/nephron.png",
+      "sourcePage": 8,
+      "width": 650,
+      "height": 660,
+      "alt": "Simplified nephron and glomerulus labelled A to D: A is the afferent arteriole, B the glomerular capsule, C the renal tubule and D the efferent arteriole.",
+      "crop": [
+        0.585335797905114,
+        0.14047619047619048,
+        0.9858287122612446,
+        0.45476190476190476
+      ]
+    },
+    "short-sight-lenses": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/short-sight-lenses.png",
+      "sourcePage": 10,
+      "width": 560,
+      "height": 940,
+      "alt": "Four ray diagrams labelled A to D comparing convex and concave corrective lenses with the eye; options C and D show concave lenses.",
+      "crop": [
+        0.6161429451632779,
+        0.16428571428571428,
+        0.9611836105976586,
+        0.611904761904762
+      ]
+    },
+    "glucose-graph": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/glucose-graph.png",
+      "sourcePage": 9,
+      "width": 700,
+      "height": 330,
+      "alt": "Graph of blood glucose concentration from 6 a.m. to noon, rising after breakfast and falling during fasting before rising again.",
+      "crop": [
+        0.10474430067775722,
+        0.1738095238095238,
+        0.5354282193476587,
+        0.33095238095238094
+      ]
+    },
+    "brain-w": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/brain-w.png",
+      "sourcePage": 9,
+      "width": 600,
+      "height": 535,
+      "alt": "Side section of the brain with W pointing to the cerebrum.",
+      "crop": [
+        0.5631546521873075,
+        0.16666666666666666,
+        0.9328404189772027,
+        0.42142857142857143
+      ]
+    },
+    "sensory-neurone": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/sensory-neurone.png",
+      "sourcePage": 9,
+      "width": 800,
+      "height": 310,
+      "alt": "Sensory neurone diagram with a long axon labelled I, terminal branches labelled II, myelin sheath labelled III and cell body labelled IV; impulse direction is shown.",
+      "crop": [
+        0.16635859519408502,
+        0.7047619047619048,
+        0.6592730129390019,
+        0.8523809523809524
+      ]
+    },
+    "antibiotic-resistance-graph": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/antibiotic-resistance-graph.png",
+      "sourcePage": 12,
+      "width": 610,
+      "height": 380,
+      "alt": "Line graph showing bacterial population rising, falling sharply after an antibiotic is administered, reaching a minimum at X, then growing again.",
+      "crop": [
+        0.19408502772643252,
+        0.16666666666666666,
+        0.5705483672211953,
+        0.3476190476190476
+      ]
+    },
+    "water-cycle": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/water-cycle.png",
+      "sourcePage": 13,
+      "width": 650,
+      "height": 465,
+      "alt": "Water-cycle diagram showing evaporation from surface water, transpiration from plants (II), condensation, rainfall, infiltration and groundwater flow.",
+      "crop": [
+        0.5237215033887862,
+        0.580952380952381,
+        0.9242144177449175,
+        0.8023809523809524
+      ]
+    }
+  },
+  "2024-jan-p2": {
+    "eye-accommodation": {
+      "src": "human-and-social-biology/archive/2024-jan-p2/eye-accommodation.png",
+      "alt": "Two ray diagrams show light passing through the cornea and lens, with rays focused at different positions relative to the retina. They are labelled Figure 1 and Figure 2.",
+      "caption": "Figures 1 and 2. Light rays passing through the eye",
+      "sourcePage": 3,
+      "crop": [
+        0.19,
+        0.16,
+        0.88,
+        0.305
+      ],
+      "width": 1088,
+      "height": 304
+    },
+    "diabetes-hypertension-deaths": {
+      "src": "human-and-social-biology/archive/2024-jan-p2/diabetes-hypertension-deaths.png",
+      "alt": "Bar graph comparing deaths from diabetes and hypertension by age group and gender. The vertical axis shows number of deaths; solid bars represent males and hatched bars females.",
+      "caption": "Figure 3. Number of deaths per disease by age and gender",
+      "sourcePage": 4,
+      "crop": [
+        0.12,
+        0.17,
+        0.89,
+        0.43
+      ],
+      "width": 1155,
+      "height": 546
+    }
+  },
+  "2025-jan-p2": {
+    "nutrition-labels": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/nutrition-labels.png",
+      "sourcePage": 3,
+      "width": 985,
+      "height": 868,
+      "alt": "The complete source nutrition facts labels for Snacks A and B, with serving sizes, nutrient amounts, percentages and captions.",
+      "caption": "Figures 1 and 2. Nutrition facts for Snacks A and B",
+      "crop": [
+        0.2093,
+        0.1566,
+        0.8744,
+        0.5697
+      ]
+    },
+    "nephron": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/nephron.png",
+      "sourcePage": 6,
+      "width": 744,
+      "height": 798,
+      "alt": "The source nephron drawing with Bowman's capsule, glomerulus, artery, vein and the complete tubule pathway.",
+      "caption": "Figure 3. Nephron of a kidney",
+      "crop": [
+        0.25,
+        0.13,
+        0.75,
+        0.51
+      ]
+    },
+    "children": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/children.png",
+      "sourcePage": 9,
+      "width": 1054,
+      "height": 504,
+      "alt": "The complete source image of five children used to identify examples of continuous and discontinuous variation.",
+      "caption": "Figure 4. Five different children",
+      "crop": [
+        0.2,
+        0.13,
+        0.91,
+        0.37
+      ]
+    },
+    "sweet-potato-plants": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/sweet-potato-plants.png",
+      "sourcePage": 13,
+      "width": 1172,
+      "height": 504,
+      "alt": "The full source diagrams of sweet potato variety A with non-variegated leaves and variety B with variegated leaves, including their roots, leaves and figure captions.",
+      "caption": "Figures 5 and 6. Sweet potato varieties A and B",
+      "crop": [
+        0.1,
+        0.16,
+        0.89,
+        0.4
+      ]
+    },
+    "water-cycle": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/water-cycle.png",
+      "sourcePage": 16,
+      "width": 1158,
+      "height": 609,
+      "alt": "The source water-cycle diagram with labels A to E, arrows, sea, clouds, vegetation, animals and rainfall.",
+      "caption": "Figure 7. Water cycle",
+      "crop": [
+        0.12,
+        0.13,
+        0.9,
+        0.42
+      ]
+    },
+    "pollution-pie-charts": {
+      "src": "human-and-social-biology/archive/2025-jan-p2/pollution-pie-charts.png",
+      "sourcePage": 17,
+      "width": 1195,
+      "height": 458,
+      "alt": "Both source pie charts showing animal feed, detergents, fertilizers and sewage as pollution sources at Locations X and Y, with all percentages and keys.",
+      "caption": "Figures 8 and 9. Sources of pollutants at Locations X and Y",
+      "crop": [
+        0.1007,
+        0.1575,
+        0.8993,
+        0.3755
+      ]
+    }
+  },
+  "2020-jan-p1": {
+    "trophic-pyramid": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/trophic-pyramid.png",
+      "sourcePage": 2,
+      "crop": [
+        0.49,
+        0.105,
+        0.79,
+        0.215
+      ],
+      "width": 487,
+      "height": 231,
+      "alt": "Three-level trophic pyramid labelled producers, herbivores and carnivores.",
+      "caption": "Figure 1. Trophic pyramid"
+    },
+    "molar-tooth": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/molar-tooth.png",
+      "sourcePage": 3,
+      "crop": [
+        0.51,
+        0.17,
+        0.92,
+        0.35
+      ],
+      "width": 665,
+      "height": 378,
+      "alt": "Vertical section of a molar tooth with parts labelled P, Q and R and a blood vessel.",
+      "caption": "Figure 2. Molar tooth"
+    },
+    "digestive-system": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/digestive-system.png",
+      "sourcePage": 4,
+      "crop": [
+        0.08,
+        0.05,
+        0.39,
+        0.28
+      ],
+      "width": 503,
+      "height": 483,
+      "alt": "Source digestive-system diagram showing the stomach, liver, pancreas and intestines, with the stomach labelled X.",
+      "caption": "Figure 3. Part of the human digestive system"
+    },
+    "breathing-model": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/breathing-model.png",
+      "sourcePage": 4,
+      "crop": [
+        0.4,
+        0.07,
+        0.9,
+        0.31
+      ],
+      "width": 812,
+      "height": 504,
+      "alt": "Bell-jar breathing model labelled with the trachea, bell jar, balloons representing lungs and rubber sheet representing the diaphragm.",
+      "caption": "Figure 4. Model of breathing"
+    },
+    "long-bone": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/long-bone.png",
+      "sourcePage": 6,
+      "crop": [
+        0.13,
+        0.17,
+        0.41,
+        0.35
+      ],
+      "width": 454,
+      "height": 378,
+      "alt": "Typical long bone diagram with regions labelled I, II, III and IV.",
+      "caption": "Figure 5. Long bone"
+    },
+    "forelimb-extension": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/forelimb-extension.png",
+      "sourcePage": 6,
+      "crop": [
+        0.52,
+        0.18,
+        0.91,
+        0.4
+      ],
+      "width": 633,
+      "height": 462,
+      "alt": "Forelimb during extension, showing the biceps, triceps and labelled attachment points I to IV.",
+      "caption": "Figure 6. Forelimb during extension"
+    },
+    "brain-regions": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/brain-regions.png",
+      "sourcePage": 7,
+      "crop": [
+        0.48,
+        0.37,
+        0.86,
+        0.57
+      ],
+      "width": 617,
+      "height": 420,
+      "alt": "Side view of the human brain labelled I, II, III and IV.",
+      "caption": "Figure 7. Human brain"
+    },
+    "male-reproductive-system": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/male-reproductive-system.png",
+      "sourcePage": 8,
+      "crop": [
+        0.08,
+        0.48,
+        0.48,
+        0.63
+      ],
+      "width": 649,
+      "height": 315,
+      "alt": "Side section of the male reproductive system with structures labelled I to IV.",
+      "caption": "Figure 8. Male reproductive system"
+    },
+    "greenhouse-gases": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/greenhouse-gases.png",
+      "sourcePage": 10,
+      "crop": [
+        0.18,
+        0.17,
+        0.7,
+        0.39
+      ],
+      "width": 844,
+      "height": 462,
+      "alt": "Pie chart showing greenhouse-gas contributors, including industrial processes, power stations, waste, transport, residential sources and agricultural by-products.",
+      "caption": "Figure 9. Contributors to greenhouse gases"
+    },
+    "respiratory-disease-graph": {
+      "src": "human-and-social-biology/archive/2020-jan-p1/respiratory-disease-graph.png",
+      "sourcePage": 11,
+      "crop": [
+        0.52,
+        0.45,
+        0.9,
+        0.67
+      ],
+      "width": 617,
+      "height": 462,
+      "alt": "Bar graph of respiratory disease cases by year from 1970 to 2010, with a vertical number-of-persons scale.",
+      "caption": "Figure 10. Respiratory disease cases near a landfill"
+    }
+  },
+  "2021-jan-p1": {
+    "potassium-diffusion": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/potassium-diffusion.png",
+      "sourcePage": 2,
+      "crop": [
+        0.27,
+        0.31,
+        0.82,
+        0.44
+      ],
+      "width": 893,
+      "height": 273,
+      "alt": "Beaker with potassium manganate(VII) crystals at the bottom and colour diffusing through the water.",
+      "caption": "Figure 1. Diffusion in water"
+    },
+    "leaf-starch-test": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/leaf-starch-test.png",
+      "sourcePage": 3,
+      "crop": [
+        0.1,
+        0.2,
+        0.5,
+        0.37
+      ],
+      "width": 649,
+      "height": 357,
+      "alt": "Leaf partly covered with foil and labelled X, used to test whether light is needed to make starch.",
+      "caption": "Figure 2. Leaf with part covered by foil"
+    },
+    "digestive-system": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/digestive-system.png",
+      "sourcePage": 4,
+      "crop": [
+        0.52,
+        0.17,
+        0.92,
+        0.42
+      ],
+      "width": 649,
+      "height": 525,
+      "alt": "Diagram of the digestive system with stomach Y and pancreas labelled.",
+      "caption": "Figure 3. Part of the digestive system"
+    },
+    "smoking-oxygen-graph": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/smoking-oxygen-graph.png",
+      "sourcePage": 5,
+      "crop": [
+        0.2,
+        0.17,
+        0.89,
+        0.39
+      ],
+      "width": 1120,
+      "height": 462,
+      "alt": "Graph of oxyhaemoglobin saturation against oxygen pressure for smokers and non-smokers, with both curves and a key.",
+      "caption": "Figure 4. Oxyhaemoglobin saturation"
+    },
+    "mouth-to-mouth-resuscitation": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/mouth-to-mouth-resuscitation.png",
+      "sourcePage": 5,
+      "crop": [
+        0.41,
+        0.54,
+        0.66,
+        0.68
+      ],
+      "width": 406,
+      "height": 294,
+      "alt": "Illustration of a rescuer giving mouth-to-mouth resuscitation to a person lying on their back.",
+      "caption": "Figure 5. Mouth-to-mouth resuscitation"
+    },
+    "respiratory-system": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/respiratory-system.png",
+      "sourcePage": 6,
+      "crop": [
+        0.36,
+        0.27,
+        0.72,
+        0.62
+      ],
+      "width": 584,
+      "height": 735,
+      "alt": "Lungs, trachea, bronchi and diaphragm labelled I to IV.",
+      "caption": "Figure 6. Human respiratory system",
+      "excludePageRegions": [
+        [
+          0.36,
+          0.27,
+          0.72,
+          0.3
+        ]
+      ]
+    },
+    "nephron": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/nephron.png",
+      "sourcePage": 8,
+      "crop": [
+        0.14,
+        0.18,
+        0.47,
+        0.4
+      ],
+      "width": 536,
+      "height": 462,
+      "alt": "Kidney nephron diagram with the glomerulus, Bowman’s capsule and tubules, and a label X.",
+      "caption": "Figure 7. Kidney nephron"
+    },
+    "male-reproductive-system": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/male-reproductive-system.png",
+      "sourcePage": 9,
+      "crop": [
+        0.54,
+        0.18,
+        0.94,
+        0.33
+      ],
+      "width": 649,
+      "height": 315,
+      "alt": "Male reproductive system in section with structures labelled I to IV.",
+      "caption": "Figure 8. Human male reproductive system"
+    },
+    "embryo-development": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/embryo-development.png",
+      "sourcePage": 10,
+      "crop": [
+        0.14,
+        0.2,
+        0.94,
+        0.29
+      ],
+      "width": 1298,
+      "height": 189,
+      "alt": "Flow diagram from zygote formation through mitotic division and stage P to placenta development.",
+      "caption": "Figure 9. Stages in embryo development"
+    },
+    "heart-risk-graph": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/heart-risk-graph.png",
+      "sourcePage": 11,
+      "crop": [
+        0.18,
+        0.45,
+        0.88,
+        0.63
+      ],
+      "width": 1136,
+      "height": 378,
+      "alt": "Bar chart comparing relative heart attack or stroke risk for lean, normal and obese fit and unfit persons.",
+      "caption": "Figure 10. Fitness, body mass and cardiovascular risk",
+      "excludePageRegions": [
+        [
+          0.18,
+          0.45,
+          0.88,
+          0.48
+        ]
+      ]
+    },
+    "housefly-life-cycle": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/housefly-life-cycle.png",
+      "sourcePage": 12,
+      "crop": [
+        0.15,
+        0.36,
+        0.52,
+        0.57
+      ],
+      "width": 601,
+      "height": 441,
+      "alt": "Circular housefly life cycle showing adult, eggs, larva and pupa stages labelled A to D.",
+      "caption": "Figure 11. Housefly life cycle",
+      "excludePageRegions": [
+        [
+          0.15,
+          0.36,
+          0.52,
+          0.39
+        ]
+      ]
+    },
+    "respiratory-disease-graph": {
+      "src": "human-and-social-biology/archive/2021-jan-p1/respiratory-disease-graph.png",
+      "sourcePage": 13,
+      "crop": [
+        0.3,
+        0.3,
+        0.72,
+        0.46
+      ],
+      "width": 682,
+      "height": 336,
+      "alt": "Bar graph of respiratory disease cases near a landfill for 1970 to 2010, with number of persons and year axes.",
+      "caption": "Figure 12. Respiratory disease cases near a landfill"
+    }
+  },
+  "2019-mj-p1": {
+    "red-blood-cell-osmosis": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/red-blood-cell-osmosis.png",
+      "sourcePage": 2,
+      "crop": [
+        0.1,
+        0.68,
+        0.46,
+        0.83
+      ],
+      "width": 572,
+      "height": 315,
+      "alt": "Red blood cell before and after one hour in concentrated salt solution, with stages I and II labelled.",
+      "caption": "Figure 1. Red blood cell in concentrated salt solution"
+    },
+    "balanced-meal-pie-chart": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/balanced-meal-pie-chart.png",
+      "sourcePage": 3,
+      "crop": [
+        0.18,
+        0.17,
+        0.75,
+        0.4
+      ],
+      "width": 889,
+      "height": 483,
+      "alt": "Pie chart showing food-group proportions in a balanced meal with a patterned key for carbohydrates, fruits and vegetables, protein and fats.",
+      "caption": "Figure 2. Food groups in a balanced meal"
+    },
+    "digestive-tract": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/digestive-tract.png",
+      "sourcePage": 4,
+      "crop": [
+        0.27,
+        0.17,
+        0.7,
+        0.36
+      ],
+      "width": 640,
+      "height": 399,
+      "alt": "Part of the human digestive tract with structures A to D labelled.",
+      "caption": "Figure 3. Part of the human digestive tract"
+    },
+    "cell-diagram": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/cell-diagram.png",
+      "sourcePage": 5,
+      "crop": [
+        0.64,
+        0.34,
+        0.89,
+        0.49
+      ],
+      "width": 383,
+      "height": 315,
+      "alt": "Irregular cell outline containing a lobed nucleus and granular cytoplasm.",
+      "caption": "Figure 4. Cell"
+    },
+    "pelvic-girdle-options": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/pelvic-girdle-options.png",
+      "sourcePage": 7,
+      "crop": [
+        0.13,
+        0.15,
+        0.44,
+        0.78
+      ],
+      "width": 512,
+      "height": 1323,
+      "alt": "Four labelled skeletal diagrams, options A to D, for identifying the pelvic girdle.",
+      "caption": "Figure 5. Skeletal diagrams A to D"
+    },
+    "kidney-tubule": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/kidney-tubule.png",
+      "sourcePage": 7,
+      "crop": [
+        0.52,
+        0.32,
+        0.84,
+        0.59
+      ],
+      "width": 529,
+      "height": 567,
+      "alt": "Simplified kidney tubule and glomerulus diagram with labelled parts A to D and arrows showing filtration and blood flow.",
+      "caption": "Figure 6. Simplified kidney tubule"
+    },
+    "male-reproductive-system": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/male-reproductive-system.png",
+      "sourcePage": 9,
+      "crop": [
+        0.35,
+        0.17,
+        0.73,
+        0.43
+      ],
+      "width": 565,
+      "height": 546,
+      "alt": "Front view of the male reproductive system with structures 1 to 4 labelled.",
+      "caption": "Figure 7. Male reproductive system"
+    },
+    "mitosis-process": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/mitosis-process.png",
+      "sourcePage": 10,
+      "crop": [
+        0.2,
+        0.36,
+        0.85,
+        0.55
+      ],
+      "width": 976,
+      "height": 399,
+      "alt": "Diagram of DNA replication and cell division producing two diploid cells.",
+      "caption": "Figure 8. Cell division in humans"
+    },
+    "blood-group-cross": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/blood-group-cross.png",
+      "sourcePage": 11,
+      "crop": [
+        0.02,
+        0.25,
+        0.47,
+        0.4
+      ],
+      "width": 757,
+      "height": 315,
+      "alt": "Blood-group inheritance diagram showing AO and BO parental genotypes, gametes and offspring labelled K to N.",
+      "caption": "Figure 9. Blood-group inheritance cross"
+    },
+    "mosquito-life-cycle": {
+      "src": "human-and-social-biology/archive/2019-mj-p1/mosquito-life-cycle.png",
+      "sourcePage": 12,
+      "crop": [
+        0.08,
+        0.21,
+        0.48,
+        0.6
+      ],
+      "width": 628,
+      "height": 819,
+      "alt": "Mosquito life cycle showing adult, eggs, larva and pupa labelled I to IV with arrows between stages.",
+      "caption": "Figure 10. Mosquito life cycle"
+    }
+  },
+  "2020-mj-p1": {
+    "digestive-system": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/digestive-system.png",
+      "sourcePage": 3,
+      "crop": [
+        0.36,
+        0.14,
+        0.7,
+        0.37
+      ],
+      "width": 505,
+      "height": 483,
+      "alt": "Part of the digestive system with structures I, II and III labelled.",
+      "caption": "Figure 1. Part of the digestive system"
+    },
+    "tooth-section": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/tooth-section.png",
+      "sourcePage": 4,
+      "crop": [
+        0.16,
+        0.14,
+        0.5,
+        0.4
+      ],
+      "width": 505,
+      "height": 546,
+      "alt": "Labelled section of a tooth showing crown, gum and root and parts I to IV.",
+      "caption": "Figure 2. Section through a tooth"
+    },
+    "breathing-model": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/breathing-model.png",
+      "sourcePage": 4,
+      "crop": [
+        0.63,
+        0.14,
+        0.91,
+        0.34
+      ],
+      "width": 416,
+      "height": 420,
+      "alt": "Bottle model of breathing with plasticine, balloons and parts I to IV labelled.",
+      "caption": "Figure 3. Model used to demonstrate breathing"
+    },
+    "cell-diagram": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/cell-diagram.png",
+      "sourcePage": 5,
+      "crop": [
+        0.63,
+        0.59,
+        0.85,
+        0.72
+      ],
+      "width": 327,
+      "height": 273,
+      "alt": "Irregular cell with a lobed nucleus and granular interior.",
+      "caption": "Figure 4. Cell"
+    },
+    "human-arm": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/human-arm.png",
+      "sourcePage": 6,
+      "crop": [
+        0.12,
+        0.13,
+        0.52,
+        0.42
+      ],
+      "width": 595,
+      "height": 609,
+      "alt": "Human arm diagram identifying the scapula, biceps, triceps, ulna and radius.",
+      "caption": "Figure 5. Muscles and bones of the arm"
+    },
+    "skin-section": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/skin-section.png",
+      "sourcePage": 6,
+      "crop": [
+        0.55,
+        0.14,
+        0.95,
+        0.39
+      ],
+      "width": 595,
+      "height": 525,
+      "alt": "Section through human skin showing labelled layers, glands, hair and a sweat pore.",
+      "caption": "Figure 6. Section through the skin"
+    },
+    "motor-neurone": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/motor-neurone.png",
+      "sourcePage": 7,
+      "crop": [
+        0.15,
+        0.4,
+        0.87,
+        0.54
+      ],
+      "width": 1070,
+      "height": 294,
+      "alt": "Motor neurone diagram showing the cell body, myelinated axon and terminal branches labelled I to IV.",
+      "caption": "Figure 7. Motor neurone"
+    },
+    "human-kidney": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/human-kidney.png",
+      "sourcePage": 8,
+      "crop": [
+        0.11,
+        0.16,
+        0.52,
+        0.41
+      ],
+      "width": 610,
+      "height": 525,
+      "alt": "Longitudinal section through the human kidney with cortex, medulla, pelvis and ureter labelled.",
+      "caption": "Figure 8. Section through the kidney"
+    },
+    "human-eye": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/human-eye.png",
+      "sourcePage": 8,
+      "crop": [
+        0.54,
+        0.16,
+        0.96,
+        0.36
+      ],
+      "width": 625,
+      "height": 420,
+      "alt": "Longitudinal section through a human eye with structure X labelled.",
+      "caption": "Figure 9. Section through the eye"
+    },
+    "breastfeeding": {
+      "src": "human-and-social-biology/archive/2020-mj-p1/breastfeeding.png",
+      "sourcePage": 10,
+      "crop": [
+        0.2,
+        0.48,
+        0.49,
+        0.74
+      ],
+      "width": 431,
+      "height": 546,
+      "alt": "Illustration of a mother breastfeeding her baby.",
+      "caption": "Figure 10. Breastfeeding"
+    }
+  },
+  "2025-mj-p1": {
+    "freshwater-food-chain": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/freshwater-food-chain.png",
+      "sourcePage": 2,
+      "crop": [
+        0.3089171974522293,
+        0.5166666666666667,
+        0.6210191082802548,
+        0.7857142857142857
+      ],
+      "width": 490,
+      "height": 565,
+      "alt": "Freshwater food chain showing aquatic plants, a small aquatic animal, fish I and a heron, joined by arrows.",
+      "caption": "Figure: freshwater food chain"
+    },
+    "tooth-section": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/tooth-section.png",
+      "sourcePage": 3,
+      "crop": [
+        0.18139841688654354,
+        0.46190476190476193,
+        0.521108179419525,
+        0.7214285714285714
+      ],
+      "width": 515,
+      "height": 545,
+      "alt": "Section through a tooth labelled A to D, including crown, root and pulp.",
+      "caption": "Figure: tooth section"
+    },
+    "amylase-ph-graphs": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/amylase-ph-graphs.png",
+      "sourcePage": 3,
+      "crop": [
+        0.5738786279683378,
+        0.1880952380952381,
+        0.8740105540897097,
+        0.85
+      ],
+      "width": 455,
+      "height": 1390,
+      "alt": "Four candidate graphs showing salivary amylase activity across pH values 4 to 10.",
+      "caption": "Figure: amylase ph graphs"
+    },
+    "digestive-system": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/digestive-system.png",
+      "sourcePage": 4,
+      "crop": [
+        0.19820971867007672,
+        0.35714285714285715,
+        0.5338874680306905,
+        0.5380952380952381
+      ],
+      "width": 525,
+      "height": 380,
+      "alt": "Diagram of the stomach, pancreas, liver and bile duct labelled A to D.",
+      "caption": "Figure: digestive system"
+    },
+    "protein-food-test": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/protein-food-test.png",
+      "sourcePage": 5,
+      "crop": [
+        0.1119942196531792,
+        0.1523809523809524,
+        0.986271676300578,
+        0.37857142857142856
+      ],
+      "width": 1210,
+      "height": 475,
+      "alt": "Three steps of the Biuret food test, including egg white, sodium hydroxide, copper sulfate and the lilac-to-purple result.",
+      "caption": "Figure: protein food test"
+    },
+    "breathing-model": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/breathing-model.png",
+      "sourcePage": 5,
+      "crop": [
+        0.6069364161849711,
+        0.5857142857142857,
+        0.9465317919075145,
+        0.7880952380952381
+      ],
+      "width": 470,
+      "height": 425,
+      "alt": "Bottle model of breathing, with the bottle cap, plasticine, balloons, bottle and base labelled.",
+      "caption": "Figure: breathing model"
+    },
+    "skin-section": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/skin-section.png",
+      "sourcePage": 7,
+      "crop": [
+        0.5610098176718092,
+        0.30238095238095236,
+        0.9607293127629734,
+        0.569047619047619
+      ],
+      "width": 570,
+      "height": 560,
+      "alt": "Cross-section of human skin labelled I to IV, including the sweat pore and receptor.",
+      "caption": "Figure: skin section"
+    },
+    "sensory-neurone": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/sensory-neurone.png",
+      "sourcePage": 8,
+      "crop": [
+        0.3037230568256042,
+        0.6357142857142857,
+        0.9895493141737427,
+        0.8047619047619048
+      ],
+      "width": 1050,
+      "height": 355,
+      "alt": "Sensory neurone diagram showing receptor, dendron, cell body, axon, sheath and dendrite.",
+      "caption": "Figure: sensory neurone"
+    },
+    "human-eye": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/human-eye.png",
+      "sourcePage": 9,
+      "crop": [
+        0.32894736842105265,
+        0.2857142857142857,
+        0.775623268698061,
+        0.5095238095238095
+      ],
+      "width": 645,
+      "height": 470,
+      "alt": "Longitudinal section through the human eye with structure X labelled.",
+      "caption": "Figure: human eye"
+    },
+    "menstrual-cycle-chart": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/menstrual-cycle-chart.png",
+      "sourcePage": 10,
+      "crop": [
+        0.19723865877712032,
+        0.16666666666666666,
+        0.9861932938856016,
+        0.319047619047619
+      ],
+      "width": 1200,
+      "height": 320,
+      "alt": "Menstrual-cycle chart comparing oestrogen and progesterone levels over days 0 to 28, divided into phases I to IV.",
+      "caption": "Figure: menstrual cycle chart"
+    },
+    "genetic-engineering": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/genetic-engineering.png",
+      "sourcePage": 11,
+      "crop": [
+        0.1499659168370825,
+        0.16666666666666666,
+        0.9475119291070211,
+        0.4166666666666667
+      ],
+      "width": 1170,
+      "height": 525,
+      "alt": "Flow diagram showing a plant protein gene inserted into bacteria, followed by bacterial multiplication and protein extraction.",
+      "caption": "Figure: genetic engineering"
+    },
+    "housefly-life-cycle": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/housefly-life-cycle.png",
+      "sourcePage": 12,
+      "crop": [
+        0.15119549929676512,
+        0.1619047619047619,
+        0.4957805907172996,
+        0.38571428571428573
+      ],
+      "width": 490,
+      "height": 470,
+      "alt": "Housefly life cycle showing adult, eggs, larvae and pupae labelled A to D.",
+      "caption": "Figure: housefly life cycle"
+    },
+    "water-cycle": {
+      "src": "human-and-social-biology/archive/2025-mj-p1/water-cycle.png",
+      "sourcePage": 13,
+      "crop": [
+        0.18227305218012865,
+        0.29523809523809524,
+        0.9077912794853467,
+        0.6047619047619047
+      ],
+      "width": 1015,
+      "height": 650,
+      "alt": "Water-cycle diagram with trees, clouds, the sea and processes labelled I to IV.",
+      "caption": "Figure: water cycle"
+    },
+    "animal-cell": {
+      "src": "human-and-social-biology/archive/2016-mj-p1/cell-x.png",
+      "sourcePage": 2,
+      "crop": [
+        0.2033271719038817,
+        0.15714285714285714,
+        0.4929143561306223,
+        0.26666666666666666
+      ],
+      "width": 470,
+      "height": 230,
+      "alt": "Animal cell diagram matching the 2025 source, with X pointing to rough endoplasmic reticulum.",
+      "caption": "Figure: animal cell",
+      "reuseFrom": "human-and-social-biology/archive/2016-mj-p1/cell-x.png",
+      "reuseSha256": "640223057d1d858ccaf68b390af05a88221a7d5122918f2edbadc49faa4d0254"
+    }
+  }
+}

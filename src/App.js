@@ -30,6 +30,7 @@ import "./studyPracticeSemanticsV261";
 import React, { lazy, Suspense, useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { useMathLessonRoute, writeSparkNestedRoute } from "./routing/sparkRoutingV270";
+import { attachSparkPageScrollReset } from "./routing/sparkPageScrollReset";
 // SPARK_PHYSICS_SECTION_A_RC1_IMPORTS
 import SubjectSelectionView, { SubjectChangeButton } from "./subjects/SubjectSelectionView";
 import { getSparkSubjectRegistry, subjectsForCapability, getSparkSubject, enabledSparkSubjects, subjectsForEnrollmentIds } from "./subjects/subjectRegistry";
@@ -199,6 +200,7 @@ const VIEW_ROUTE_PATHS = Object.freeze({
   "practice-office-administration":"/practice/office-administration",
   "practice-caribbean-history":"/practice/caribbean-history",
   "practice-geography":"/practice/geography",
+  "practice-human-and-social-biology":"/practice/human-and-social-biology",
   "practice-principles-of-business":"/practice/principles-of-business",
   // SPARK_PHYSICS_SECTION_A_RC1_ROUTES
   physics: "/study/physics",
@@ -237,6 +239,7 @@ const ROUTE_PATH_VIEWS = Object.freeze({
   "/practice/office-administration":"practice-office-administration",
   "/practice/caribbean-history":"practice-caribbean-history",
   "/practice/geography":"practice-geography",
+  "/practice/human-and-social-biology":"practice-human-and-social-biology",
   "/practice/principles-of-business":"practice-principles-of-business",
   "/study/physics": PHYSICS_SECTION_A_ENABLED ? "physics" : "home",
   "/physics": PHYSICS_SECTION_A_ENABLED ? "physics" : "home",
@@ -308,6 +311,7 @@ function viewFromBrowserHash() {
   if (normalizedPath === "/practice/office-administration" || normalizedPath.startsWith("/practice/office-administration/")) return "practice-office-administration";
   if (normalizedPath === "/practice/caribbean-history" || normalizedPath.startsWith("/practice/caribbean-history/")) return "practice-caribbean-history";
   if (normalizedPath === "/practice/geography" || normalizedPath.startsWith("/practice/geography/")) return "practice-geography";
+  if (normalizedPath === "/practice/human-and-social-biology" || normalizedPath.startsWith("/practice/human-and-social-biology/")) return "practice-human-and-social-biology";
   if (normalizedPath === "/practice/principles-of-accounts" || normalizedPath.startsWith("/practice/principles-of-accounts/")) return "practice-principles-of-accounts";
   if (normalizedPath === "/practice/principles-of-business" || normalizedPath.startsWith("/practice/principles-of-business/")) return "practice-principles-of-business";
   return ROUTE_PATH_VIEWS[normalizedPath] || "home";
@@ -7210,48 +7214,9 @@ useEffect(() => () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [view]);
-  // SPARK_NESTED_SUBJECT_SCROLL_RESET
-  // Main-view changes already reset scroll above. Subject routes may also
-  // change inside the same mounted shell, so reset the document when a nested
-  // subject page is entered, restored or reached with browser Back/Forward.
-  useLayoutEffect(() => {
-    const resetNestedSubjectScroll = () => {
-      const path = normalizedSparkPathFromBrowserHash();
-      const isNestedSubjectRoute =
-        path === "/physics" ||
-        path === "/information-technology" ||
-        path?.startsWith("/study/physics") ||
-        path?.startsWith("/practice/physics") ||
-        path?.startsWith("/study/information-technology") ||
-        path?.startsWith("/practice/information-technology") ||
-        path?.startsWith("/study/english-a") ||
-        path?.startsWith("/practice/english-a") ||
-        path?.startsWith("/dashboard/flashcards/english-a");
-
-      if (!isNestedSubjectRoute) return;
-
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "auto",
-      });
-    };
-
-    // Covers direct entry and hard refresh.
-    resetNestedSubjectScroll();
-
-    // Covers browser navigation, direct hash changes and SPARK's pushState
-    // nested routing.
-    window.addEventListener("popstate", resetNestedSubjectScroll);
-    window.addEventListener("hashchange", resetNestedSubjectScroll);
-    window.addEventListener("spark:routechange", resetNestedSubjectScroll);
-
-    return () => {
-      window.removeEventListener("popstate", resetNestedSubjectScroll);
-      window.removeEventListener("hashchange", resetNestedSubjectScroll);
-      window.removeEventListener("spark:routechange", resetNestedSubjectScroll);
-    };
-  }, []);
+  // New routes start at the top across all subjects, including routes that
+  // change inside the mounted app shell and browser Back/Forward navigation.
+  useLayoutEffect(() => attachSparkPageScrollReset(), []);
 
   useEffect(() => {
     // SPARK_K753_CLEAR_ABANDONED_TUTOR_SEED
@@ -7659,6 +7624,7 @@ const handleLogout = async () => {
   const appHasOfficeAdministration=appStudentEnrolledSubjectIds.has("office-administration");
   const appHasCaribbeanHistory=appStudentEnrolledSubjectIds.has("caribbean-history");
   const appHasGeography=appStudentEnrolledSubjectIds.has("geography");
+  const appHasHumanSocialBiology=appStudentEnrolledSubjectIds.has("human-and-social-biology");
   const appHasPrinciplesOfAccounts=appStudentEnrolledSubjectIds.has("principles-of-accounts");
   const appGenericStudySubjectId = view === "generic-study"
     ? genericStudySubjectFromBrowserHash()
@@ -7862,7 +7828,7 @@ if (loading || authenticatedRolePending) {
           CSEC Physics study is available from a student account.
         </div>
       )}
-      {(view === "practice" || view === "practice-math" || view === "practice-physics" || view === "practice-information-technology" || view === "practice-integrated-science" || view === "practice-social-studies" || view === "practice-english-a" || view === "practice-chemistry" || view === "practice-food-nutrition-and-health" || view === "practice-principles-of-business" || view === "practice-principles-of-accounts" || view === "practice-office-administration" || view === "practice-caribbean-history" || view === "practice-geography") && session && profile?.role === "student" && (
+      {(view === "practice" || view === "practice-math" || view === "practice-physics" || view === "practice-information-technology" || view === "practice-integrated-science" || view === "practice-social-studies" || view === "practice-english-a" || view === "practice-chemistry" || view === "practice-food-nutrition-and-health" || view === "practice-principles-of-business" || view === "practice-principles-of-accounts" || view === "practice-office-administration" || view === "practice-caribbean-history" || view === "practice-geography" || view === "practice-human-and-social-biology") && session && profile?.role === "student" && (
         appSubjectAccessPending
           ? <SparkLoader variant="section" label="Loading your practice subjects" />
           : (view === "practice-math" && !appHasMathematics)
@@ -7887,6 +7853,8 @@ if (loading || authenticatedRolePending) {
                 ? <SubjectEnrollmentRequiredView subjectName="Office Administration" onManageSubjects={openMySubjects} onBack={() => setView("practice")}/>
               : (view === "practice-caribbean-history" && !appHasCaribbeanHistory)
                 ? <SubjectEnrollmentRequiredView subjectName="Caribbean History" onManageSubjects={openMySubjects} onBack={() => setView("practice")}/>
+              : (view === "practice-human-and-social-biology" && !appHasHumanSocialBiology)
+                ? <SubjectEnrollmentRequiredView subjectName="Human and Social Biology" onManageSubjects={openMySubjects} onBack={() => setView("practice")}/>
               : (view === "practice-geography" && !appHasGeography)
                 ? <SubjectEnrollmentRequiredView subjectName="Geography" onManageSubjects={openMySubjects} onBack={() => setView("practice")}/>
               : (view === "practice-principles-of-accounts" && !appHasPrinciplesOfAccounts)
@@ -7902,7 +7870,7 @@ if (loading || authenticatedRolePending) {
                       physicsEnabled={PHYSICS_SECTION_A_ENABLED}
                       enrolledSubjectIds={POB_DEV_PREVIEW ? [...appSubjectEnrollmentIds,"principles-of-business"] : appSubjectEnrollmentIds}
                       subjects={POB_DEV_PREVIEW ? [...runtimeSparkSubjects,{...getSparkSubject(SPARK_SUBJECTS,"principles-of-business"),enabled:true,status:"live"}] : runtimeSparkSubjects}
-                      initialSubject={view === "practice-math" ? "mathematics" : view === "practice-physics" ? "physics" : view === "practice-information-technology" ? "information-technology" : view === "practice-integrated-science" ? "integrated-science" : view === "practice-social-studies" ? "social-studies" : view === "practice-english-a" ? "english-a" : view === "practice-chemistry" ? "chemistry" : view === "practice-food-nutrition-and-health" ? "food-nutrition-and-health" : view === "practice-principles-of-business" ? "principles-of-business" : view === "practice-principles-of-accounts" ? "principles-of-accounts" : view === "practice-office-administration" ? "office-administration" : view === "practice-caribbean-history" ? "caribbean-history" : view === "practice-geography" ? "geography" : null}
+                      initialSubject={view === "practice-math" ? "mathematics" : view === "practice-physics" ? "physics" : view === "practice-information-technology" ? "information-technology" : view === "practice-integrated-science" ? "integrated-science" : view === "practice-social-studies" ? "social-studies" : view === "practice-english-a" ? "english-a" : view === "practice-chemistry" ? "chemistry" : view === "practice-food-nutrition-and-health" ? "food-nutrition-and-health" : view === "practice-principles-of-business" ? "principles-of-business" : view === "practice-principles-of-accounts" ? "principles-of-accounts" : view === "practice-office-administration" ? "office-administration" : view === "practice-caribbean-history" ? "caribbean-history" : view === "practice-geography" ? "geography" : view === "practice-human-and-social-biology" ? "human-and-social-biology" : null}
                       onSubjectActivity={event => {
                         recordSparkSubjectActivity({ supabase, event }).then(result => {
                           if (result?.error && !["PGRST202", "42P01", "42883"].includes(result.error.code)) {

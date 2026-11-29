@@ -1,0 +1,1163 @@
+{
+  "syllabus": "CXC 35/G/SYLL 20, updated July 2025",
+  "sourceManifest": "official-reference-manifest.json",
+  "scope": "Current syllabus through January 2028; do not apply these codes to the amended 2028 modules.",
+  "specificObjectiveCount": 173,
+  "auditState": "in-progress",
+  "contentReviewState": "complete",
+  "groups": [
+    {
+      "objectiveCodes": [
+        "A1"
+      ],
+      "lessonIds": [
+        "hsb-living-organisms-and-specialised-cells"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-19",
+      "sourcePdfPages": [
+        11
+      ],
+      "reviewNote": "All seven characteristics are explained, with sensitivity/irritability, respiration versus breathing, excretion versus egestion, and limits of non-living analogies."
+    },
+    {
+      "objectiveCodes": [
+        "A2",
+        "A3"
+      ],
+      "lessonIds": [
+        "hsb-animal-and-plant-cells",
+        "hsb-selected-microbes",
+        "hsb-observing-cells-and-tissues"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        11
+      ],
+      "reviewNote": "Checked the cell and selected-microbe objectives against the current syllabus. The lessons explain cell structures and functions, include interactive labelled plant and animal cell diagrams, and teach bacterial, viral-particle and fungal examples with labelled structural views. The practical guide adds safe prepared-slide or micrograph observation and drawing; it does not ask students to prepare human tissue. Viruses are explicitly described as acellular; bacterial and fungal cell walls are distinguished. Browser layout sign-off remains separate."
+    },
+    {
+      "objectiveCodes": [
+        "A4",
+        "A5"
+      ],
+      "lessonIds": [
+        "hsb-living-organisms-and-specialised-cells",
+        "hsb-observing-cells-and-tissues"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        11
+      ],
+      "reviewNote": "Checked against the syllabus examples of epithelial, sperm, egg, nerve, muscle and connective-tissue cells, and the role of differentiation in tissues, organs and systems. The lesson connects visible features to function; a labelled interactive overview covers all six examples. The practical guide adds safe observation and biological drawing from prepared slides or micrographs. Browser layout sign-off remains separate."
+    },
+    {
+      "objectiveCodes": [
+        "A6",
+        "A7"
+      ],
+      "lessonIds": [
+        "hsb-diffusion-osmosis-active-transport",
+        "hsb-investigating-osmosis-and-diffusion"
+      ],
+      "reviewState": "reviewed",
+      "reviewNote": "Definitions and plant/animal examples checked. Added complete potato mass investigation, variables, replicates, percentage change, zero-net-movement interpretation, diffusion versus bulk mixing and model-membrane limits. Corrected the airborne ash/smoke example.",
+      "reviewedOn": "2026-11-19",
+      "sourcePdfPages": [
+        12
+      ]
+    },
+    {
+      "objectiveCodes": [
+        "A8",
+        "A9"
+      ],
+      "lessonIds": [
+        "hsb-photosynthesis-energy",
+        "hsb-food-tests-and-enzyme-investigations",
+        "hsb-testing-light-and-chlorophyll"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-19",
+      "sourcePdfPages": [
+        12
+      ],
+      "reviewNote": "Word/chemical equations, chloroplast site, glucose and oxygen fates checked. Added controlled covered/variegated-leaf methods, destarching check, safe starch-test sequence and interpretation of unexpected patterns. Light/dark reaction details remain outside current syllabus scope."
+    },
+    {
+      "objectiveCodes": [
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "lessonIds": [
+        "hsb-energy-environment",
+        "hsb-field-study-and-variation-data"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        12
+      ],
+      "reviewNote": "Reviewed producer dependence, feeding roles, energy transfer, decomposers, numbers and biomass pyramids, bioaccumulation and human-health effects. Added explicit web-construction steps and stated terrestrial, freshwater and marine teaching models; the practical guide supports a teacher-approved, low-impact local habitat sample without collecting wildlife. Examples and numerical data are labelled illustrative. Primary OpenStax and EPA references checked. Browser visual sign-off remains separate."
+    },
+    {
+      "objectiveCodes": [
+        "A13"
+      ],
+      "lessonIds": [
+        "hsb-carbon-water-cycles-and-human-impact"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        12
+      ],
+      "reviewNote": "Expanded the carbon and water-cycle application to explicitly address food security, land security and health as required by the syllabus. Added a Caribbean small-island example, response pathways, qualifications about local variation and adaptation options, with official IPCC sources."
+    },
+    {
+      "objectiveCodes": [
+        "B1.1",
+        "B1.2",
+        "B1.3",
+        "B1.4",
+        "B1.5"
+      ],
+      "lessonIds": [
+        "hsb-nutrients-and-deficiency-diseases",
+        "hsb-food-energy-nutrition"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        14,
+        15
+      ],
+      "reviewNote": "Checked macronutrient and micronutrient definitions, food sources and functions against the current syllabus. Expanded the notes with simple chemical and physical properties of carbohydrates, lipids and proteins; Caribbean food examples; fat- and water-soluble vitamin groups; sources of the listed minerals; hidden sugar and salt; and cause, signs and cause-specific treatment examples for the four named deficiency diseases. Added CXC, OpenStax, WHO and NIH references."
+    },
+    {
+      "objectiveCodes": [
+        "B1.6"
+      ],
+      "lessonIds": [
+        "hsb-food-tests-and-enzyme-investigations"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15
+      ],
+      "reviewNote": "Checked the practical objective against the syllabus list of starch, reducing sugar, non-reducing sugar, protein and fat. The lesson gives reagents, procedures and positive results, requires controls and clean apparatus, and includes supervised-heating safety. Enzyme investigations are reviewed separately under A9."
+    },
+    {
+      "objectiveCodes": [
+        "B1.7",
+        "B1.8",
+        "B1.9",
+        "B1.10",
+        "B1.11",
+        "B1.12",
+        "B1.13"
+      ],
+      "lessonIds": [
+        "hsb-food-energy-nutrition",
+        "hsb-nutrients-and-deficiency-diseases",
+        "hsb-tables-graphs-and-data-interpretation",
+        "hsb-nutrition-status-bmi-and-data"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15,
+        16
+      ],
+      "reviewNote": "Added a dedicated lesson covering water, fibre, constipation and diarrhoea; balanced diets and changing needs; overnutrition, undernutrition and eating disorders; BMI calculation and age limits; waist measurement; obesity factors and implications; and charting nutrition prevalence and trends. It uses a dated WHO Grenada childhood-obesity estimate with its uncertainty interval and links to the WHO data source."
+    },
+    {
+      "objectiveCodes": [
+        "B1.14",
+        "B1.15",
+        "B1.16",
+        "B1.17",
+        "B1.18",
+        "B1.19"
+      ],
+      "lessonIds": [
+        "hsb-teeth-structure-function"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        16
+      ],
+      "reviewNote": "Checked the tooth objectives and explanatory notes. Expanded primary/adult dentition comparison, food-processing roles, tooth tissues including cementum, the bacteria-sugar acid pathway, sugar-sweetened and acidic-drink effects, and syllabus dental-care guidance. Added cementum to the interactive tooth diagram and referenced NIDCR and ADA oral-health sources."
+    },
+    {
+      "objectiveCodes": [
+        "B1.20",
+        "B1.21"
+      ],
+      "lessonIds": [
+        "hsb-food-tests-and-enzyme-investigations"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        16,
+        17
+      ],
+      "reviewNote": "Expanded enzyme properties and substrate specificity, the production sites of digestive enzymes, and the effects of temperature and pH. Added separate controlled methods for amylase and catalase, repeated measurements, reaction-rate graphs and a clear note that catalase is cellular protection enzyme rather than an alimentary digestive enzyme."
+    },
+    {
+      "objectiveCodes": [
+        "B1.22",
+        "B1.23",
+        "B1.24",
+        "B1.25",
+        "B1.26",
+        "B1.27"
+      ],
+      "lessonIds": [
+        "hsb-human-digestion",
+        "hsb-villi-absorption-and-assimilation",
+        "hsb-excretion-egestion"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        16,
+        17
+      ],
+      "reviewNote": "Checked digestive-tract labels and organ functions, mechanical and chemical digestion, absorption routes and transport processes, hepatic-portal flow, nutrient fates and assimilation, villus adaptations, and egestion versus excretion. Expanded the diagram labels to include the pharynx, duodenum, rectum and anus, and added a learner-labelled villus activity."
+    },
+    {
+      "objectiveCodes": [
+        "B2.1",
+        "B2.2",
+        "B2.3",
+        "B2.4",
+        "B2.5",
+        "B2.6",
+        "B2.7"
+      ],
+      "lessonIds": [
+        "hsb-breathing-mechanism",
+        "hsb-gaseous-exchange",
+        "hsb-effects-exercise",
+        "hsb-breathing-model-and-exercise-investigation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        17,
+        18
+      ],
+      "reviewNote": "Expanded breathing-rate factors (exercise, anxiety, altitude, smoke/pollution, drugs and body mass), the definition and interpretation of vital capacity, and distinctions among breathing, gaseous exchange and respiration. A practical lesson models inhalation/exhalation, gives a low-exertion before/after breathing-rate procedure with a seated or dataset alternative, and states the safety and interpretation limits. The interactive tract labels the nasal cavity through the alveoli; the exchange explorer illustrates the alveolus, thin barrier, moist surface, capillary supply and diffusion directions."
+    },
+    {
+      "objectiveCodes": [
+        "B2.8",
+        "B2.9"
+      ],
+      "lessonIds": [
+        "hsb-respiration-energy",
+        "hsb-aerobic-anaerobic"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Reviewed definitions, sites, word and balanced equations, energy-yield comparison, yeast and human-muscle anaerobic products, fermentation uses, oxygen-debt terminology and the ATP/ADP energy-transfer cycle. The lesson distinguishes current physiological context from the conventional CSEC human-muscle equation."
+    },
+    {
+      "objectiveCodes": [
+        "B2.10"
+      ],
+      "lessonIds": [
+        "hsb-adult-cpr-and-emergency-response"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Reviewed recognition, emergency activation, adult compressions, rescue breaths, AED use and the syllabus-required disposable one-way-valve barrier device. The lesson explicitly says this online explanation does not replace supervised manikin practice with a qualified instructor."
+    },
+    {
+      "objectiveCodes": [
+        "B2.11"
+      ],
+      "lessonIds": [
+        "hsb-smoking-gaseous-exchange"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Expanded the lesson to cover cigarette smoke, nicotine dependence, second-hand smoke, e-cigarette aerosol, smoked cannabis and hookah/waterpipe. Added airway and alveolar damage, carbon-monoxide effects on haemoglobin, cancer and cardiovascular links including blood pressure, plus a sourced relative-risk example with population and individual-risk cautions."
+    },
+    {
+      "objectiveCodes": [
+        "B2.12"
+      ],
+      "lessonIds": [
+        "hsb-tables-graphs-and-data-interpretation",
+        "hsb-effects-exercise"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Checked the general table, chart and graph-selection lesson and added an explicitly illustrative breathing-rate recovery dataset. The student instructions specify axes, units, scale, ordered points and a cautious interpretation that avoids treating one person's pattern as a universal norm."
+    },
+    {
+      "objectiveCodes": [
+        "B3.1",
+        "B3.2",
+        "B3.3",
+        "B3.4",
+        "B3.5",
+        "B3.6",
+        "B3.7",
+        "B3.8"
+      ],
+      "lessonIds": [
+        "hsb-need-for-transport-systems",
+        "hsb-transport-structures-functions",
+        "hsb-blood-pressure-and-cardiovascular-health"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        14,
+        15
+      ],
+      "reviewNote": "Checked transport need/materials, blood components including serum versus plasma, blood-cell and vessel structure, heart chambers/valves/circulation, systole and diastole, and natural/artificial pacemakers. Added a labelled SA-node target. Blood-pressure risks now include salt, fat, alcohol, smoking and stress. Caribbean examples distinguish the Bahamas cross-sectional adolescent snapshot, a modelled under-20 DALY count and rate attributable to high systolic blood pressure (with uncertainty), and a Trinidad and Tobago school-child obesity trend review with method/sample caveats."
+    },
+    {
+      "objectiveCodes": [
+        "B3.9"
+      ],
+      "lessonIds": [
+        "hsb-blood-groups"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15
+      ],
+      "reviewNote": "Checked all four ABO antigen/antibody combinations, agglutination, school-model red-cell compatibility, Rh typing and cross-matching, inheritance, Rh sensitisation in pregnancy, anti-D prevention, and safe blood handling. Added source links for ABO/Rh testing and anti-D precautions."
+    },
+    {
+      "objectiveCodes": [
+        "B3.10"
+      ],
+      "lessonIds": [
+        "hsb-clotting-tissue-fluid-and-lymph"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15
+      ],
+      "reviewNote": "Expanded the simplified syllabus sequence from platelet plug through thromboplastin, calcium, prothrombin, thrombin, fibrinogen and fibrin; explained vitamin K's role in clotting-protein production and haemophilia A/B factor deficiencies. Explicitly labels the sequence as a learning model rather than the complete clinical cascade and includes verified references."
+    },
+    {
+      "objectiveCodes": [
+        "B3.11",
+        "B3.12"
+      ],
+      "lessonIds": [
+        "hsb-blood-pressure-and-cardiovascular-health",
+        "hsb-non-communicable-disease",
+        "hsb-tables-graphs-and-data-interpretation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15
+      ],
+      "reviewNote": "Explains hypertension, atherosclerosis, coronary thrombosis, heart attack, stroke and obesity-related cardiovascular risk without implying diagnosis from body size. Added a graph-construction exercise using the published Bahamas adolescent sample, with axes, units, sample/date caption, rounding note and explicit cross-sectional/causality limits."
+    },
+    {
+      "objectiveCodes": [
+        "B3.13",
+        "B3.14"
+      ],
+      "lessonIds": [
+        "hsb-clotting-tissue-fluid-and-lymph"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15,
+        16
+      ],
+      "reviewNote": "Explains capillary filtration and return, defines tissue fluid and lymph at the transition into lymphatic capillaries, and describes vessel valves, lymph-node locations and immune filtering, lymph return to veins, and lacteals. Added an original simplified labelled lymphatic-route activity plus OpenStax references."
+    },
+    {
+      "objectiveCodes": [
+        "B4.1",
+        "B4.2",
+        "B4.3",
+        "B4.4",
+        "B4.5",
+        "B4.6",
+        "B4.7",
+        "B4.8",
+        "B4.9",
+        "B4.10",
+        "B4.11",
+        "B4.12"
+      ],
+      "lessonIds": [
+        "hsb-human-skeleton",
+        "hsb-long-bones-joints-and-muscle-types",
+        "hsb-skeletal-muscle-movement"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        15
+      ],
+      "reviewNote": "Checked all named major bones, the skeleton's support/protection/movement/breathing/blood-cell roles, and the digital skeleton and spinal-region views. Added a labelled internal long-bone activity covering cartilage, spongy/compact bone, cavity, periosteum and red marrow; clarified cartilage versus bone. Joint definitions, locations and movement, tendon/ligament differences, muscle origin/insertion, antagonistic actions, muscle tone, locomotion, posture, poorly fitting footwear, injury and osteoporosis are taught with checked references."
+    },
+    {
+      "objectiveCodes": [
+        "B5.1",
+        "B5.2",
+        "B5.3",
+        "B5.4"
+      ],
+      "lessonIds": [
+        "hsb-excretion-egestion",
+        "hsb-human-excretion-mechanisms"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        16,
+        17
+      ],
+      "reviewNote": "Checked the definition and importance of excretion, metabolic-waste origins, organ roles and excretion-versus-egestion distinction. The lessons explain kidney gross structure, nephron parts, renal filtration and selective reabsorption, urine composition, and dialysis, with labelled diagrams and checks."
+    },
+    {
+      "objectiveCodes": [
+        "B5.5",
+        "B5.6",
+        "B5.7",
+        "B5.8"
+      ],
+      "lessonIds": [
+        "hsb-kidneys-water-balance-and-feedback",
+        "hsb-endocrine-system"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        17
+      ],
+      "reviewNote": "Checked homeostasis and feedback, including carbon-dioxide regulation by chemoreceptor input to the respiratory centres, and glucose control by insulin and glucagon. Water balance is explained through ADH, osmoreceptor response and urine concentration."
+    },
+    {
+      "objectiveCodes": [
+        "B5.9",
+        "B5.10"
+      ],
+      "lessonIds": [
+        "hsb-body-temperature"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        17
+      ],
+      "reviewNote": "Checked the distinction between heat and temperature and the hypothalamic negative-feedback responses to hot and cold conditions, including sweat evaporation, vasodilation, vasoconstriction and shivering. Added humidity and dehydration applications with scope-appropriate explanations."
+    },
+    {
+      "objectiveCodes": [
+        "B6.1",
+        "B6.2",
+        "B6.3",
+        "B6.4",
+        "B6.5",
+        "B6.6",
+        "B6.7"
+      ],
+      "lessonIds": [
+        "hsb-nervous-system",
+        "hsb-reflex-and-reaction-time-investigation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        17
+      ],
+      "reviewNote": "Checked the central and peripheral nervous systems, cranial/spinal nerves and autonomic division; brain and spinal-cord roles; neurone versus nerve; irritability/conductivity; sensory, relay and motor pathways; myelin and chemical synapses; spinal withdrawal and knee-jerk reflexes, cranial pupil reflex, voluntary action and involuntary control. The practical guide distinguishes a reflex from a visual ruler-drop response and adds voluntary participation, gentle teacher-led demonstration and non-diagnostic limits. The existing nervous-system explorer supports the labelled brain and pathway learning."
+    },
+    {
+      "objectiveCodes": [
+        "B6.8"
+      ],
+      "lessonIds": [
+        "hsb-sense-organs-functions"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        17
+      ],
+      "reviewNote": "Checked the five sense organs and their stimuli, receptor response and nerve impulses, and the roles of photoreceptors, mechanoreceptors and chemoreceptors. The lesson also explains smell/taste interaction and differences in skin receptor density."
+    },
+    {
+      "objectiveCodes": [
+        "B6.9",
+        "B6.10",
+        "B6.11",
+        "B6.12"
+      ],
+      "lessonIds": [
+        "hsb-mammalian-eye",
+        "hsb-sight-defects"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Checked internal eye structures and their functions, image formation, iris response to bright/dim light, accommodation, and refractive defects (short/long sight and astigmatism) with the appropriate lens corrections. Cataract and glaucoma are distinguished from focusing errors. The study lesson includes a labelled eye diagram and dedicated sight-defect explorer."
+    },
+    {
+      "objectiveCodes": [
+        "B6.13",
+        "B6.14",
+        "B6.15"
+      ],
+      "lessonIds": [
+        "hsb-endocrine-system",
+        "hsb-nervous-system"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        18
+      ],
+      "reviewNote": "Checked nervous versus hormonal control, labelled gland sites, and the syllabus hormone list: pituitary ADH, growth hormone, FSH and LH; thyroid thyroxine; pancreatic insulin and glucagon; adrenal adrenaline; ovarian oestrogen/progesterone; and testicular testosterone. The lesson gives a concise action for each and links hormone targets to blood transport."
+    },
+    {
+      "objectiveCodes": [
+        "B7.1",
+        "B7.2"
+      ],
+      "lessonIds": [
+        "hsb-human-reproductive-organs",
+        "hsb-meiosis-gametes-and-sex-inheritance",
+        "hsb-cancers-of-reproductive-organs"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        19
+      ],
+      "reviewNote": "Checked sexual versus asexual reproduction, human male and female organ structures/functions and pathways, sperm/ovum structures, and the syllabus-linked ovarian, cervical and prostate cancers. Interactive reproductive-system diagrams are included; cancer notes distinguish prevention, screening and diagnosis."
+    },
+    {
+      "objectiveCodes": [
+        "B7.3"
+      ],
+      "lessonIds": [
+        "hsb-menstrual-cycle"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        19
+      ],
+      "reviewNote": "Checked menstrual bleeding, lining changes, ovulation and the roles of all four named hormones: FSH supports follicle development, LH triggers ovulation, oestrogen helps rebuild the lining and progesterone helps maintain it. The interactive graph treats the 28-day cycle as a teaching example and explains natural variation."
+    },
+    {
+      "objectiveCodes": [
+        "B7.4",
+        "B7.5",
+        "B7.6"
+      ],
+      "lessonIds": [
+        "hsb-stages-pregnancy",
+        "hsb-prenatal-postnatal-care"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        19,
+        20
+      ],
+      "reviewNote": "Checked fertilisation-to-implantation sequence, embryo/foetus distinction, placenta, umbilical cord, amnion and amniotic fluid, separation of maternal/foetal blood, labour stages, antenatal and postnatal care, breastfeeding benefits and newborn care. Interactive foetus-in-uterus and pregnancy-stage views are included."
+    },
+    {
+      "objectiveCodes": [
+        "B7.7",
+        "B7.8"
+      ],
+      "lessonIds": [
+        "hsb-birth-control-methods"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        20
+      ],
+      "reviewNote": "Checked natural/fertility-awareness, barrier, hormonal and surgical methods; how they reduce pregnancy risk; relevant advantages/limitations; permanent versus temporary methods; and condom use for STI risk reduction. The lesson avoids promising perfect effectiveness and distinguishes older IUD exam language from current mechanism descriptions."
+    },
+    {
+      "objectiveCodes": [
+        "B7.9",
+        "B7.10"
+      ],
+      "lessonIds": [
+        "hsb-family-planning-and-pregnancy-decisions"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        20
+      ],
+      "reviewNote": "Reviewed miscarriage versus induced abortion with respectful, non-stigmatising language; distinguishes biological facts, ethical perspectives and jurisdiction-specific law; and presents health, social and personal considerations without coercive conclusions. Links to current WHO family-planning and abortion-care information."
+    },
+    {
+      "objectiveCodes": [
+        "B7.11"
+      ],
+      "lessonIds": [
+        "hsb-tables-graphs-and-data-interpretation",
+        "hsb-cancers-of-reproductive-organs"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        20
+      ],
+      "reviewNote": "The data-skills lesson teaches title and unit labels, appropriate chart selection, scale and plotting, summary calculations and evidence-based interpretation. It also cautions against causal claims from association and against overgeneralising a sample."
+    },
+    {
+      "objectiveCodes": [
+        "C1",
+        "C2"
+      ],
+      "lessonIds": [
+        "hsb-dna-genes-chromosomes-and-mitosis",
+        "hsb-modelling-dna-chromosomes-and-cell-division"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Checked the definitions and relationship of DNA, chromosome, gene and allele; chromosome replication and sister-chromatid movement in mitosis; and the importance of producing matching daughter cells for growth, repair and asexual reproduction. Added an original interactive chromosome sequence and a low-cost DNA/chromosome and mitosis model activity with clear scale and mechanism limits."
+    },
+    {
+      "objectiveCodes": [
+        "C3"
+      ],
+      "lessonIds": [
+        "hsb-meiosis-gametes-and-sex-inheritance",
+        "hsb-modelling-dna-chromosomes-and-cell-division"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Checked chromosome replication, movement and separation during meiosis, with homologous chromosomes separating in the first division and sister chromatids in the second. Added a simplified interactive two-pair sequence diagram; it states that only a small number of chromosomes are shown."
+    },
+    {
+      "objectiveCodes": [
+        "C4"
+      ],
+      "lessonIds": [
+        "hsb-meiosis-gametes-and-sex-inheritance"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Checked why meiosis halves the chromosome number to form haploid gametes, how fertilisation restores the diploid number, and how independent assortment and crossing over introduce variation into gametes. Added worked retrieval checks and a model-building activity that distinguishes homologous chromosome separation in meiosis I from sister-chromatid separation in meiosis II."
+    },
+    {
+      "objectiveCodes": [
+        "C5"
+      ],
+      "lessonIds": [
+        "hsb-variation-natural-selection-and-genetic-engineering",
+        "hsb-field-study-and-variation-data"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Explains why inherited variation in a population matters when environments change, with antibiotic resistance as an example of selection acting on existing variants. It distinguishes population change over generations from purposeful change in individual organisms and links to OpenStax biology."
+    },
+    {
+      "objectiveCodes": [
+        "C6"
+      ],
+      "lessonIds": [
+        "hsb-monohybrid-inheritance-and-punnett-squares"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Checked DNA/RNA and chromosome/gene/allele vocabulary, dominant/recessive and homozygous/heterozygous terms, genotype/phenotype, and monohybrid examples for albinism, sickle-cell inheritance and tongue rolling. Added sex-linked haemophilia and colour-vision deficiency, with an X-linked recessive cross and probability interpretation. Classroom simplifications are clearly qualified."
+    },
+    {
+      "objectiveCodes": [
+        "C7"
+      ],
+      "lessonIds": [
+        "hsb-meiosis-gametes-and-sex-inheritance"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21
+      ],
+      "reviewNote": "Explains the usual XX/XY sex-chromosome model, the formation of X-bearing eggs and X- or Y-bearing sperm, the role of the sperm in the simplified cross, and the approximately equal probability per fertilisation. It also makes clear that human sex development is more varied than this introductory model."
+    },
+    {
+      "objectiveCodes": [
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "lessonIds": [
+        "hsb-variation-natural-selection-and-genetic-engineering"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        21,
+        22
+      ],
+      "reviewNote": "Checked inherited/environmental and continuous/discontinuous variation, mutation and the syllabus examples; explained why variation matters to populations and how natural selection acts over generations. A practical guide adds anonymous, voluntary measurement and charting of a non-sensitive continuous trait, with clear limits on genetic claims. Deepened the recombinant-DNA insulin example and balanced potential crop benefits and concerns with application-specific evaluation."
+    },
+    {
+      "objectiveCodes": [
+        "C13"
+      ],
+      "lessonIds": [
+        "hsb-tables-graphs-and-data-interpretation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        22
+      ],
+      "reviewNote": "Checked table construction and graph choice/labels/scales, and added a worked example using heredity and variation data. The lesson distinguishes categories (bar chart) from continuous measurements (histogram) and cautions that a classroom tongue-rolling sample cannot establish a single-gene inheritance model."
+    },
+    {
+      "objectiveCodes": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "lessonIds": [
+        "hsb-health-and-disease",
+        "hsb-communicable-disease",
+        "hsb-non-communicable-disease"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked the WHO physical, mental and social well-being definition, communicable/non-communicable classifications, chronic/degenerative/nutritional-deficiency/inherited categories, and the distinction between observable signs and reported symptoms. The language treats mental-health conditions respectfully and does not present the historical paper's broad term 'neurosis' as a current diagnosis."
+    },
+    {
+      "objectiveCodes": [
+        "D4"
+      ],
+      "lessonIds": [
+        "hsb-respiratory-diseases-and-airway-health"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked the respiratory objective against the asthma, influenza and bronchitis lesson. It traces asthma inflammation, airway-muscle tightening and mucus to narrowed airways; distinguishes asthma from viral influenza and acute bronchitis; and links prevention and treatment to the cause. Includes a Caribbean school smoke-exposure example and cautions that symptoms alone do not diagnose a condition."
+    },
+    {
+      "objectiveCodes": [
+        "D5"
+      ],
+      "lessonIds": [
+        "hsb-gastrointestinal-infections-and-rehydration"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked the faecal–oral transmission sequence, Vibrio cholerae as the cause of cholera, watery diarrhoea and dehydration, broader infectious causes of gastroenteritis, fluid/electrolyte loss, ORS preparation and the separate roles of rehydration and sanitation. Includes flood-related Caribbean context without implying that flooding creates a pathogen."
+    },
+    {
+      "objectiveCodes": [
+        "D6"
+      ],
+      "lessonIds": [
+        "hsb-sexually-transmitted-infections"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked the syllabus STI examples, bacterial versus viral causes, possible signs and asymptomatic infection, testing, treatment distinctions, prevention routes, and the pregnancy implications included in the lesson. Language is non-judgmental and avoids diagnosing from appearance or symptoms alone."
+    },
+    {
+      "objectiveCodes": [
+        "D7"
+      ],
+      "lessonIds": [
+        "hsb-hiv-aids-and-immune-defence"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked the HIV cause and effects on immune defence, transmission routes and non-routes, prevention, antiretroviral treatment, continuing care and possible side effects. It distinguishes HIV from AIDS, explains why symptoms alone cannot diagnose HIV, and avoids stigmatizing wording."
+    },
+    {
+      "objectiveCodes": [
+        "D8"
+      ],
+      "lessonIds": [
+        "hsb-sexually-transmitted-infections",
+        "hsb-prenatal-postnatal-care"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Added an explicit comparison of STI effects in pregnancy: syphilis can cross the placenta, while gonorrhoea and genital herpes can expose the baby during birth. Covers possible fetal/newborn outcomes, asymptomatic infection, antenatal testing and infection-specific care without blaming the pregnant person."
+    },
+    {
+      "objectiveCodes": [
+        "D9"
+      ],
+      "lessonIds": [
+        "hsb-non-communicable-disease",
+        "hsb-blood-pressure-and-cardiovascular-health",
+        "hsb-nutrients-and-deficiency-diseases"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-20",
+      "sourcePdfPages": [
+        23
+      ],
+      "reviewNote": "Checked type 1 versus type 2 diabetes, obesity as a multifactorial risk, hypertension and its complications, coronary heart disease/heart attack, and the roles of diet and activity. Clarified the syllabus's obesity/secondary-hypertension phrasing without equating body weight alone with a clinical diagnosis of secondary hypertension."
+    },
+    {
+      "objectiveCodes": [
+        "D10"
+      ],
+      "lessonIds": [
+        "hsb-cancers-of-reproductive-organs",
+        "hsb-lung-and-colorectal-cancers"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        32
+      ],
+      "reviewNote": "Checked the reproductive, lung and colorectal cancer lessons for distinct risks and possible effects, risk reduction, screening versus diagnosis, and treatment choices. Warning signs are not presented as diagnoses, screening is not overstated, and the lessons use current National Cancer Institute and WHO references."
+    },
+    {
+      "objectiveCodes": [
+        "D11"
+      ],
+      "lessonIds": [
+        "hsb-health-and-disease",
+        "hsb-communicable-disease"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        32
+      ],
+      "reviewNote": "Added and checked endemic, epidemic and pandemic distinctions; separated new cases from prevalence; and added a population-size/rate comparison. The lesson traces household income, school/work absence, clinic pressure, service disruption and Caribbean tourism/employment effects, with a cause-to-impact explanation structure."
+    },
+    {
+      "objectiveCodes": [
+        "D12",
+        "D13"
+      ],
+      "lessonIds": [
+        "hsb-pests-vectors"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Checked vector effects for mosquitoes and houseflies and added a comparison of both four-stage life cycles with breeding sites and feeding/nonfeeding stages. The study view now includes labelled mosquito and housefly stage diagrams; source reduction is connected to water containers for mosquitoes and moist waste for houseflies."
+    },
+    {
+      "objectiveCodes": [
+        "D14"
+      ],
+      "lessonIds": [
+        "hsb-mosquito-borne-disease-profiles"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Checked mosquito-borne disease profiles: dengue serotypes and warning signs, Plasmodium malaria and female Anopheles transmission, and the differentiated Zika/chikungunya effects. The lesson links symptoms, appropriate care and Aedes source reduction while warning that symptom lists cannot diagnose disease or imply identical Caribbean malaria risk."
+    },
+    {
+      "objectiveCodes": [
+        "D15"
+      ],
+      "lessonIds": [
+        "hsb-pest-control",
+        "hsb-mosquito-borne-disease-profiles"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Checked environmental/source reduction, mechanical barriers and removal, suitable biological control, approved targeted larvicides/adult control, and limitations including resistance and non-target effects. The historical oil-film mechanism is clearly labelled as an exam explanation rather than environmental advice."
+    },
+    {
+      "objectiveCodes": [
+        "D16"
+      ],
+      "lessonIds": [
+        "hsb-personal-hygiene",
+        "hsb-teeth-structure-function"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Checked the current syllabus note and both mapped lessons. Personal hygiene now covers body odour and social comfort without stigma, infection prevention including ringworm, dental-caries prevention through the linked tooth-care lesson, genital hygiene, and circumcision as a cultural, religious or medical choice rather than a cleanliness requirement. Added safe foreskin-care guidance and NHS/CDC references."
+    },
+    {
+      "objectiveCodes": [
+        "D17",
+        "D18"
+      ],
+      "lessonIds": [
+        "hsb-food-preservation",
+        "hsb-food-microorganisms",
+        "hsb-personal-hygiene"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Reviewed the separate D17 and D18 requirements. The food-preservation lesson now explains pasteurisation versus UHT, autoclaving, boiling limits, canning, disinfection and antisepsis. It distinguishes living tissue from non-living surfaces and adds safe chlorine-product use. CDC definitions and glossary are linked."
+    },
+    {
+      "objectiveCodes": [
+        "D19"
+      ],
+      "lessonIds": [
+        "hsb-selected-microbes",
+        "hsb-communicable-disease",
+        "hsb-immunisation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        33
+      ],
+      "reviewNote": "Checked antimicrobial agents and linked immune definitions. Notes explain penicillin and antibiotics for susceptible bacterial infections, why antibiotics do not treat viruses or suit every bacterial illness, antibiotic resistance, clotrimazole as an antifungal example, and the definitions of antigen, antibody and antitoxin. The antitoxin is correctly distinguished as toxin-neutralising ready-made antibody/passive immunity. Added CDC and NHS references."
+    },
+    {
+      "objectiveCodes": [
+        "D20",
+        "D21"
+      ],
+      "lessonIds": [
+        "hsb-immunisation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        34
+      ],
+      "reviewNote": "Checked natural/active, natural/passive, artificial/active and artificial/passive immunity. Added explicit definitions that distinguish immunity, immunisation, a vaccine and vaccination, supported by worked examples and retrieval practice. The lesson also connects this group to the syllabus antibody and antitoxin definitions."
+    },
+    {
+      "objectiveCodes": [
+        "D22",
+        "D23"
+      ],
+      "lessonIds": [
+        "hsb-drug-use"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        34
+      ],
+      "reviewNote": "Checked all drug examples in the current syllabus and the requested individual, family and community effects. The lesson distinguishes medicine use from misuse, notes local variation for medicinal cannabis, explains the overdose danger of combining opioids with alcohol/sedatives, and includes a clearly fictional service-report dataset with percentages and sampling/cause limits. CDC and NIDA sources are linked."
+    },
+    {
+      "objectiveCodes": [
+        "D24"
+      ],
+      "lessonIds": [
+        "hsb-tables-graphs-and-data-interpretation",
+        "hsb-health-and-disease"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        34
+      ],
+      "reviewNote": "Reviewed the data-skills and health-impact lessons against D24. Students choose and construct appropriate bar charts, histograms, line graphs, pie charts and scatter plots; label axes and units; calculate and interpret rates and percentages; and describe disease trends with sample, time-period and causation limits. Disease examples connect household, school, work and community impacts."
+    },
+    {
+      "objectiveCodes": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "lessonIds": [
+        "hsb-water-pollution",
+        "hsb-air-pollution",
+        "hsb-sewage-waste-and-environmental-health",
+        "hsb-mammalian-ear"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        35
+      ],
+      "reviewNote": "Checked pollutant and pollution definitions; domestic, industrial and agricultural water sources; thermal/heavy-metal/oil hazards; sewage and combustion; health, ecosystem, social and economic effects; and controls. Added pollution-source and control explanations, Caribbean fisheries/tourism/household impacts, renewable-energy and emission controls, and noise/land control pathways. Added EPA and WHO references."
+    },
+    {
+      "objectiveCodes": [
+        "E5"
+      ],
+      "lessonIds": [
+        "hsb-carbon-water-cycles-and-human-impact"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        35
+      ],
+      "reviewNote": "Checked all named water-cycle processes, including evaporation, condensation, run-off, transpiration, respiration and filtration through limestone. Added the Caribbean aquifer context and limits of natural filtration, plus a labelled water-cycle explorer that opens directly on the cycle diagram."
+    },
+    {
+      "objectiveCodes": [
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "lessonIds": [
+        "hsb-water-purification",
+        "hsb-water-treatment-and-bacterial-testing"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        35,
+        36
+      ],
+      "reviewNote": "Reviewed household methods, supervised water-bacteria testing and full-scale treatment. Added safe use limits for approved purification tablets/chlorine products, screening-through-chlorination process order, and a supervised agar-plate investigation with sealing, labelling, interpretation limits and no opening of unknown cultures. The water-purification explorer supplies the labelled process visual."
+    },
+    {
+      "objectiveCodes": [
+        "E9",
+        "E10"
+      ],
+      "lessonIds": [
+        "hsb-water-pollution",
+        "hsb-gastrointestinal-infections-and-rehydration"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        36
+      ],
+      "reviewNote": "Checked how human activities affect water supply and why contaminated water harms people. The mapped lessons connect sewage, fertiliser, erosion and waste to water quality, describe exposure through drinking, washing, fishing and recreation, and link pathogens to gastrointestinal illness and dehydration. Includes limitations of visual clarity and sample evidence."
+    },
+    {
+      "objectiveCodes": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "lessonIds": [
+        "hsb-sewage-waste-and-environmental-health",
+        "hsb-community-hygiene"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        36,
+        37
+      ],
+      "reviewNote": "Reviewed proper/improper sewage disposal, pit latrines, septic tanks, biological filters, activated sludge, and domestic refuse options. Added the dump/landfill distinction, landfill operating steps and controls, small-island siting and cost considerations, community consent, and an explicitly fictional refuse audit with an interpretation check. EPA, UNEP and Trinidad and Tobago SWMCOL references are linked."
+    },
+    {
+      "objectiveCodes": [
+        "E18",
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "lessonIds": [
+        "hsb-plastics",
+        "hsb-sewage-waste-and-environmental-health",
+        "hsb-air-pollution"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        37
+      ],
+      "reviewNote": "Reviewed solid-waste impacts and control measures across waste, plastics, air and Caribbean climate lessons. Covers recycling-centre operations, refuse/reduce/reuse/recycle, biodegradable versus persistent materials, risks to drains and marine life, and links among environmental change, food security, land security and health."
+    },
+    {
+      "objectiveCodes": [
+        "E22"
+      ],
+      "lessonIds": [
+        "hsb-tables-graphs-and-data-interpretation"
+      ],
+      "reviewState": "reviewed",
+      "reviewedOn": "2026-11-21",
+      "sourcePdfPages": [
+        37
+      ],
+      "reviewNote": "Checked table/graph/chart construction and interpretation, including display choice, title, axes, units, scales, percentages, rates, sample limits and causal restraint. Added a clearly fictional environmental-health dataset about a clean-up action with a worked percentage decrease and a limitation prompt."
+    }
+  ]
+}

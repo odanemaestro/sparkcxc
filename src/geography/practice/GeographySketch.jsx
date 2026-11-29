@@ -7,7 +7,7 @@ const readStrokes = value => {
   } catch { return []; }
 };
 
-export default function GeographySketch({ value, onChange, readOnly = false, background }) {
+export default function GeographySketch({ value, onChange, readOnly = false, background, ariaLabel, instructions = "Draw with a mouse or touch. Use the answer box to add labels or describe your sketch." }) {
   const svg = useRef(null);
   const path = useRef("");
   const [preview, setPreview] = useState("");
@@ -38,10 +38,10 @@ export default function GeographySketch({ value, onChange, readOnly = false, bac
     setPreview("");
   }
   return <div className="geo-sketch">
-    {!readOnly && <p>Draw with a mouse or touch. Use the answer box to add labels or describe your sketch.</p>}
+    {!readOnly && <p>{instructions}</p>}
     <svg ref={svg} className={readOnly ? "" : "geo-sketch-edit"} width="600" height={height} viewBox={`0 0 600 ${height}`}
       style={{"--geo-sketch-max-width": `${Math.min(600, Math.round(620 * 600 / height))}px`}}
-      role="img" aria-label={background?.alt || "Geography sketch grid"}
+      role="img" aria-label={ariaLabel || background?.alt || "Geography sketch grid"}
       onPointerDown={start} onPointerMove={draw} onPointerUp={finish} onPointerCancel={finish}>
       <defs><pattern id={grid} width="30" height="30" patternUnits="userSpaceOnUse">
         <path d="M 30 0 L 0 0 L 0 30" fill="none" stroke="#cedae5" />

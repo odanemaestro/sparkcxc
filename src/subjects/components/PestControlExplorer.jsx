@@ -8,6 +8,11 @@ const VIEWS={
     title:"Control works best when you know which life stage is being targeted",
     note:"Mosquito eggs are laid near or on water, larvae and pupae develop in water, and adults leave the water to fly and feed.",
   },
+  flyCycle:{
+    label:"Housefly life cycle",
+    title:"Remove moist breeding material before new adults emerge",
+    note:"Houseflies lay eggs in moist decaying material. Larvae (maggots) feed there, then form a nonfeeding pupa before the adult emerges.",
+  },
   larvae:{
     label:"Larval control",
     title:"Source reduction removes the habitat before adults emerge",
@@ -25,16 +30,21 @@ const VIEWS={
   },
 };
 
-function LifeCycleScene(){
-  const stages=[
+function LifeCycleScene({housefly=false}){
+  const stages=housefly?[
+    {x:110,y:250,label:"EGGS",sub:"moist organic material"},
+    {x:350,y:250,label:"LARVA",sub:"feeding maggot"},
+    {x:590,y:250,label:"PUPA",sub:"nonfeeding stage"},
+    {x:830,y:250,label:"ADULT",sub:"may carry pathogens"},
+  ]:[
     {x:110,y:250,label:"EGGS",sub:"near or on water"},
     {x:350,y:250,label:"LARVA",sub:"aquatic feeding stage"},
     {x:590,y:250,label:"PUPA",sub:"aquatic transition stage"},
     {x:830,y:250,label:"ADULT",sub:"flying stage"},
   ];
-  return(
-    <ReviewedScienceDiagram site="PestControlExplorer.jsx:35"><svg viewBox="0 0 960 500" role="img" aria-label="Mosquito life cycle from egg to larva pupa and adult">
-      <path className="pc-water" d="M35 325Q160 300 285 325T535 325T785 325T925 325V440H35Z"/>
+  const diagram=(
+    <svg viewBox="0 0 960 500" role="img" aria-label={housefly?"Housefly life cycle from egg to feeding larva, nonfeeding pupa and adult":"Mosquito life cycle from egg to larva pupa and adult"}>
+      {housefly?<path className="pc-organic" d="M35 325Q160 300 285 325T535 325T785 325T925 325V440H35Z"/>:<path className="pc-water" d="M35 325Q160 300 285 325T535 325T785 325T925 325V440H35Z"/>}
       {stages.map((s,i)=>(
         <g key={s.label}>
           <circle className={"pc-stage s"+i} cx={s.x} cy={s.y} r="72"/>
@@ -43,9 +53,10 @@ function LifeCycleScene(){
           {i<stages.length-1&&<path className="pc-arrow" d={"M"+(s.x+78)+" "+s.y+"H"+(stages[i+1].x-78)}/>}
         </g>
       ))}
-      <text className="pc-small dark" x="480" y="465" textAnchor="middle">larvae and pupae depend on water, adults are controlled above the water stage</text>
-    </svg></ReviewedScienceDiagram>
+      <text className="pc-small dark" x="480" y="465" textAnchor="middle">{housefly?"feeding maggots develop in moist waste; sanitation removes their food and breeding site":"larvae and pupae depend on water, adults are controlled above the water stage"}</text>
+    </svg>
   );
+  return housefly ? diagram : <ReviewedScienceDiagram diagramId="0348">{diagram}</ReviewedScienceDiagram>;
 }
 
 function LarvalScene(){
@@ -104,8 +115,9 @@ export default function PestControlExplorer(){
       <div className="spark-pest-control-tabs">
         {Object.entries(VIEWS).map(([key,item])=><button type="button" key={key} className={view===key?"active":""} onClick={()=>setView(key)}>{item.label}</button>)}
       </div>
-      <div className={view==="cycle"?"spark-pest-control-stage":"spark-pest-control-stage cards"}>
+      <div className={view==="cycle"||view==="flyCycle"?"spark-pest-control-stage":"spark-pest-control-stage cards"}>
         {view==="cycle"&&<LifeCycleScene/>}
+        {view==="flyCycle"&&<LifeCycleScene housefly/>}
         {view==="larvae"&&<LarvalScene/>}
         {view==="adults"&&<AdultScene/>}
         {view==="compare"&&<CompareScene/>}

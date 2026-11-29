@@ -1,0 +1,165 @@
+import figures from "./hsbArchiveFigures.json";
+import { HSB_2023_JAN_P2_MARKING_CRITERIA } from "./hsbArchive2023JanuaryPaper2AuthoredScheme";
+
+const sitting = "2023-jan-p2";
+const art = figures[sitting];
+const answerGuidance = [
+  [
+    "Examples include carbon dioxide, methane, nitrous oxide, and water vapour. Name one heat-trapping gas.",
+    "Examples: burning fossil fuels for electricity/transport, deforestation, livestock and rice production, fertilizer use, or landfill emissions. List three distinct human practices.",
+    "Compare each disaster's 2000 and 2020 values in Figure 1 and choose the category with the largest increase, not the highest final value. Read the plotted bars/points carefully.",
+    "Read the 2000 values only and identify the category with the greatest frequency in that year. Do not use the overall 2000–2020 trend.",
+    "Floods can destroy crops, livestock, roads, storage and markets, interrupt supply, contaminate food/water, or raise prices. Give two distinct pathways to food insecurity.",
+    "Social effects include displacement, loss of homes/cultural sites, or unequal risk to coastal communities. Economic effects include damage to ports, tourism, roads, farms, and costly relocation/adaptation; separate one social from two economic effects.",
+    "Examples include solar, wind, hydroelectric, geothermal, or sustainably sourced biomass. Name two renewable sources.",
+    "Renewables can reduce fossil-fuel combustion, greenhouse-gas emissions, and air pollution, while supporting energy security. Link one technology to a specific Caribbean environmental benefit; note siting/ecological effects still need management.",
+  ],
+  [
+    "Use the letter pointing to the testes, where sperm are produced. Confirm the label against Figure 2 rather than assuming the label order.",
+    "Use the letter pointing to the prostate gland, the structure in this diagram associated with prostate cancer. Confirm with the figure.",
+    "Use the letter pointing to the seminal vesicle(s), which secrete nutrient-rich fluid that forms a major part of semen. Check the label position in the crop.",
+    "The ovum contains cytoplasm and nutrient reserves that support the early embryo before implantation; sperm is smaller and streamlined for movement and delivery of genetic material.",
+    "The hormones are luteinizing hormone (LH) and follicle-stimulating hormone (FSH); the mid-cycle LH surge triggers ovulation, with FSH supporting follicle development.",
+    "Progesterone, produced by the corpus luteum after ovulation, helps maintain/thicken the endometrium in the luteal phase. Accept the graph's indicated hormone.",
+    "Basal body temperature rises slightly after ovulation because of progesterone. Tracking may help identify a past fertile-window pattern, but it cannot precisely predict ovulation or reliably prevent pregnancy by itself.",
+    "FSH stimulates growth and maturation of ovarian follicles and supports estrogen production; in males it supports sperm production through Sertoli cells.",
+    "Pap testing screens for cervical cell changes, enabling follow-up/treatment of precancer and lowering cervical-cancer risk. It does not screen for or prevent uterine/endometrial cancer; note the source question's overbroad grouping.",
+  ],
+  [
+    "A pollutant is a harmful substance or form of energy introduced into the environment at a level that causes adverse effects.",
+    "Examples include vehicle exhaust, open burning, power generation, dust/construction, household fuel, or agricultural burning. Name two sources other than factory exhaust.",
+    "Effects include respiratory irritation/asthma, cardiovascular harm, reduced visibility, plant damage, and acid deposition. Give two effects other than acid rain.",
+    "Match each item to its hydrological effect: dams store/intercept runoff, urban surfaces increase rapid runoff and reduce infiltration, deforestation reduces interception/transpiration and can increase runoff, and exhaust aerosols can alter cloud formation/rainfall in the simplified model. Use each letter once.",
+    "From Figure 5, identify three nutrient sources such as fertilizer, sewage/septic discharge, and animal manure/runoff. Select sources that add nitrogen or phosphorus; oil/plastics do not directly cause eutrophication.",
+    "Prevent nutrient runoff by applying fertilizer carefully, maintaining vegetated buffer strips, treating sewage, managing animal waste, and reducing detergent phosphate. Give two actions that reduce nutrient input.",
+  ],
+  [
+    "Phenotype means observable characteristics produced by genotype and environment. Homozygous means having two identical alleles for a gene.",
+    "The sex chromosomes are X and Y; typical females are XX and typical males XY, with biological variations also occurring.",
+    "Ned: XʰY. Brian: XᴴY. Males have one X chromosome, so the allele on it is expressed in this simplified X-linked model.",
+    "The sons' genotypes show their mother must carry Xʰ, but they do not determine the father's genotype: each son receives the father's Y. A valid Punnett square must state assumptions and include compatible possibilities, e.g. carrier mother XᴴXʰ with either XᴴY or XʰY father. Do not require one unsupported paternal phenotype.",
+    "Haemophilia is usually X-linked recessive. A male with one affected allele on his single X chromosome is affected, while a female usually needs affected alleles on both X chromosomes; carrier females may be unaffected. This describes the usual inheritance pattern, not every case.",
+  ],
+  [
+    "The antigen is a SARS-CoV-2 viral antigen (often a viral surface protein). Antibiotics target bacteria and cannot eliminate a virus; unnecessary use can promote resistance in bacteria.",
+    "Immunity is the body's ability to resist or control a specific infection/disease through immune defenses and memory.",
+    "Immunization exposes the immune system safely to an antigen, commonly via vaccination, so it makes a response and immune memory without needing the disease itself. Vaccination does not always give complete protection.",
+    "Innate defenses and an adaptive response can control infection; B cells make antibodies and T cells help coordinate or kill infected cells, followed by immune memory. Severity and outcome vary.",
+    "Infection produces naturally acquired active immunity because Ethan's own immune system responds and forms memory. Protection may wane and varies between people.",
+    "Prior infection may offer some protection, but variants can differ antigenically and immunity can wane. It cannot guarantee protection against a new variant; vaccination and current public-health advice remain relevant.",
+  ],
+  [
+    "Identify the labelled structure from the crop; in a standard heart diagram X may indicate a valve. State the matching function: valves prevent backflow and maintain one-way blood movement. Verify the figure before finalizing the name.",
+    "Systole is ventricular contraction and blood is being ejected/ventricles emptied. Use the arrows and chamber state in Figure 7 to choose the correct heart.",
+    "Blood in the left ventricle is oxygenated because it has returned from the lungs via pulmonary veins and is about to be pumped through the aorta to the body.",
+    "Use visible features in Figure 8, such as salty processed food, inactivity, smoking/alcohol cues, or stress, only if shown. Name three plausible hypertension risks other than obesity; distinguish depicted evidence from assumptions.",
+    "Possible NCDs include type 2 diabetes, coronary heart disease, stroke, or chronic kidney disease. Give two conditions plausibly associated with the identified risks.",
+    "Caribbean governments can provide affordable healthy school meals, nutrition education, safe spaces for physical activity, limits on marketing, and routine child-health support. Explain two strategies and address structural access without stigmatizing children.",
+  ],
+];
+const questions = [
+  { parts: [
+    ["(a)(i)", "Name ONE greenhouse gas.", 1],
+    ["(a)(ii)", "List THREE human practices which could contribute to increased levels of greenhouse gases in the atmosphere.", 3],
+    ["(b)(i)", "Figure 1 shows the number of weather climate disasters which occurred between 2000 and 2020.\n\nIdentify the weather climate disaster that had the GREATEST increase between 2000 and 2020.", 1, { figures: [art.disasters] }],
+    ["(b)(ii)", "Identify the weather climate disaster which occurred MOST frequently in the year 2000.", 1],
+    ["(b)(iii)", "Suggest TWO ways in which flooding could impact food security.", 2],
+    ["(c)", "It has been predicted that, as a result of global warming, ocean levels may rise as much as three metres. Suggest ONE social implication and TWO economic implications of rising ocean levels.", 3, { responseLabels: ["Social implication", "Economic implications"] }],
+    ["(d)(i)", "Identify TWO examples of renewable energy.", 2],
+    ["(d)(ii)", "Explain ONE way in which the use of renewable energy can help to solve environmental issues in the Caribbean.", 2],
+  ] },
+  { parts: [
+    ["(a)(i)", "Figure 2 shows a diagram of the male reproductive system, with four structures labelled A, B, C and D.\n\nUsing the letter labels only,\n\nidentify the labelled structure in Figure 2 which is responsible for the production of sperm", 1, { figures: [art["male-reproductive"]] }],
+    ["(a)(ii)", "Using the letter labels only, identify the labelled structure in Figure 2 which is MOST prone to developing cancer", 1],
+    ["(a)(iii)", "Using the letter labels only, identify the labelled structure in Figure 2 which produces a nutrient-rich fluid that is the main component of semen.", 1],
+    ["(b)", "Figure 3 shows diagrams of a human sperm and a human ovum.\n\nExplain why the human ovum is much larger than the human sperm.", 2, { figures: [art.gametes] }],
+    ["(c)(i)", "Figure 4 is a graph showing the menstrual cycle and the hormones that influence its functioning.\n\nFrom Figure 4, identify the TWO hormones that are necessary for ovulation to occur.", 2, { figures: [art["menstrual-cycle"]] }],
+    ["(c)(ii)", "From Figure 4, identify the hormone that is MOST important for the thickening of the endometrial lining during the luteal phase.", 1],
+    ["(c)(iii)", "Describe the change in body temperature during ovulation and state its significance for couples who are trying to conceive.", 2],
+    ["(c)(iv)", "State the role of follicle-stimulating hormone (FSH).", 1],
+    ["(d)", "Cancers of the female reproductive system, such as cervical and uterine cancers, are prevalent and can result in death. Discuss how pap smears can reduce the incidence of these types of cancers.", 4],
+  ] },
+  { parts: [
+    ["(a)", "Define the term ‘pollutant’.", 2],
+    ["(b)(i)", "Identify TWO sources of air pollution, other than factory exhaust.", 2],
+    ["(b)(ii)", "State TWO effects of air pollution, other than acid rain.", 2],
+    ["(c)", "Human products found in the Caribbean and activities that occur in the Caribbean are shown below. Each of these products and activities has its own impact on the water cycle.\n\nA. Dams     B. Urbanization     C. Deforestation     D. Factory exhaust\n\nMatch EACH human product and activity above with the impact it could have on the water cycle below.", 4, { responseLabels: [
+      "(i) Decreases the amount of water stored in ground water and increases runoff",
+      "(ii) Decreases transpiration and increases soil runoff and results in soil erosion",
+      "(iii) Increases cloud cover, leads to increased precipitation and decreased evaporation",
+      "(iv) Increases water surface area resulting in greater evaporation",
+    ] }],
+    ["(d)(i)", "Figure 5 is a diagram which shows sources of water pollution.\n\nList THREE sources of water pollution, illustrated in Figure 5, that result in eutrophication.", 3, { figures: [art["water-pollution"]] }],
+    ["(d)(ii)", "Suggest TWO ways in which eutrophication can be prevented.", 2],
+  ] },
+  { parts: [
+    ["(a)", "Define EACH of the following genetic terms.\n\n(i) Phenotype\n(ii) Homozygous", 2, { responseLabels: ["(i) Phenotype", "(ii) Homozygous"] }],
+    ["(b)", "Name the TWO chromosomes which determine sex in humans.", 2],
+    ["(c)(i)", "Ned and Brian are brothers who share the same parents. Ned has haemophilia but Brian does not have haemophilia.\n\nUsing the symbols Xᴴ to denote normal blood and Xʰ to denote haemophilia, state the genotypes of Ned and Brian.", 2, { responseLabels: ["Ned", "Brian"] }],
+    ["(c)(ii)", "Using the Punnett square in Figure 6, determine the phenotypes and genotypes of Ned and Brian’s mother and father.", 6, {
+      drawing: true, background: art["punnett-grid"], drawingLabel: "Haemophilia Punnett square drawing area for Question 4", drawingInstructions: "Complete the supplied square. You may type the parental genotypes, gametes and possible offspring alongside your phenotype answers.", responseLabels: ["Phenotype of mother", "Phenotype of father", "Genotypes and Punnett-square notes"],
+    }],
+    ["(d)", "Explain why the incidence of haemophilia is higher in men than in women.", 3],
+  ] },
+  { prompt: "Ethan is a frontline worker at the hospital. He was not immunized against the Covid-19 virus and has contracted it. He recovers two weeks later. Several months later, a variant of the Covid-19 virus arises and Ethan is unsure whether his previous exposure will protect him from contracting the variant.", parts: [
+    ["(a)", "In the scenario given above, identify the antigen and state why antibiotics cannot be used to eliminate it.", 2],
+    ["(b)", "Define the term ‘immunity’.", 1],
+    ["(c)", "Describe the process of immunization.", 3],
+    ["(d)", "Explain to Ethan how his body was able to overcome the invasion of the Covid-19 virus, although he was not immunized.", 3],
+    ["(e)", "Discuss the type of immunity that Ethan developed as a result of contracting the Covid-19 virus.", 3],
+    ["(f)", "Discuss whether Ethan’s exposure to the Covid-19 virus would provide him protection against the variant.", 3],
+  ] },
+  { parts: [
+    ["(a)(i)", "Figure 7 shows two human hearts, A and B. One heart is in the state of systole and one heart is in the state of diastole. The arrows shown indicate the flow of blood.\n\nIdentify the structure labelled X in Heart B and state its function.", 2, { figures: [art.hearts] }],
+    ["(a)(ii)", "Identify the heart in Figure 7 that is in systole and state whether the ventricle is being emptied or filled.", 2],
+    ["(a)(iii)", "State whether the blood flowing in the left ventricle is oxygenated or deoxygenated. Justify your response.", 2],
+    ["(b)(i)", "Figure 8 shows a man sitting at a dinner table.\n\nExamine Figure 8 and list THREE risk factors, other than obesity, that could contribute to the man developing hypertension.", 3, { figures: [art["dinner-table"]] }],
+    ["(b)(ii)", "Suggest TWO other non-communicable diseases (NCDs) that the man could develop as a result of the risk factors identified in (b) (i).", 2],
+    ["(c)", "With each subsequent decade in the Caribbean, the incidence of obesity has been increasing in children. Explain TWO strategies that Caribbean governments could utilize to address this trend.", 4],
+  ] },
+];
+
+export default {
+  id: `hsb-${sitting}`, paper: 2, year: 2023, session: "JAN", title: "January 2023 · Paper 2",
+  duration: 120, totalMarks: 90, allQuestions: true,
+  instructions: "Answer all six questions in the two sections. Each question is worth 15 marks. Use the figures where indicated.",
+  source: {
+    filename: "CSEC Human and Social Biology P2 2023 JAN.pdf",
+    uniqueQuestionPdfPages: [[4, 5, 6, 7], [8, 9, 10, 11], [12, 13], [14, 15], [16, 17], [18, 19, 20]],
+    omittedNonQuestionPdfPages: [1, 2, 3, 21, 22, 23, 24], transcriptionVerified: true, figuresVerified: true, gradingVerified: true, answerKeyAuthored: true,
+    authoredSchemeId: "HSB-P2-2023-JAN-SPARK-AUTHORED",
+    scientificReviewSources: [
+      { url: "https://www.cancer.gov/types/uterine/endometrial/screening", checkedOn: "2026-11-20", supports: "Pap testing does not screen for endometrial cancer; distinguish the source's cervical/uterine premise." },
+      { url: "https://www.cdc.gov/covid/about/reinfection.html", checkedOn: "2026-11-20", supports: "Protection after infection can wane and variants can evade existing immunity; no guaranteed protection." },
+    ],
+    editorialNotes: [
+      "All 24 supplied pages were visually checked. The seventeen question pages are complete and contain six 15-mark questions. Eight figure-only crops preserve the graph scales and key, reproductive labels, menstrual curves, water-pollution arrows, Punnett headings, heart-flow arrows and the entire dinner-table illustration. Captions and matching-response wording remain digital.",
+      "Question 1's unnamed disaster dataset and three-metre sea-level statement are historical source context, not independently verified current measurements or a forecast with a stated date/scenario. Preserve the chart and question but do not invent a geographical scope, source or prediction horizon.",
+      "Question 2's model menstrual cycle is not a universal 28-day schedule or a contraceptive guarantee. Temperature rises around/after ovulation and does not precisely predict it in every person. Part (d) incorrectly groups cervical and uterine cancers as though Pap smears screen for both. Marking must distinguish cervical screening and treatment of precancer from screening for endometrial/other uterine cancers; retain the historical question while correcting the premise in feedback.",
+      "Question 3(c)'s factory-exhaust effect is a simplified matching model, not a universal rule that all aerosol pollution increases precipitation. Retain each supplied phrase and its letter-based response without extending that premise into current notes. For eutrophication, credit relevant nutrient sources shown, including fertilizers, manure and sewage/septic inputs; not every depicted pollutant supplies excess nutrients.",
+      "Question 4's two sons constrain their mother's alleles under the simplified X-linked model, but do not determine their father's genotype or phenotype. Sons inherit their father's Y, so a haemophilic or unaffected father is compatible. Do not require an invented unaffected father as the only valid answer. Credit correctly stated assumptions and a compatible Punnett square. The symbols Xᴴ and Xʰ preserve the source's superscripts and are not literal single-character genes.",
+      "Question 5 calls the pathogen the Covid-19 virus; current explanations should identify SARS-CoV-2 and distinguish a pathogen from its specific antigens. Recovery supports naturally acquired active immunity, not guaranteed lifelong protection or guaranteed protection against a new variant. Recognise antibody and cellular memory, waning and antigenic changes without claiming that infection is a recommended immunization strategy.",
+      "Question 6's cartoon conveys possible risk factors, not a diagnosis or proof of the man's habits. Explain population risk and supportive public-health strategies without shaming a body type. The source's regional obesity trend is historical context and should not be presented as newly verified surveillance data.",
+      "SPARK-authored feedback is supplied for all 40 response parts. It is not an official CXC mark scheme.",
+      "Internal review checked all six source questions, 40 response parts and 90 marks, including diagram labels, graph interpretation, the ambiguous family-genetics inference and the Pap-screening limits. This historical guide is internally reviewed, but automated score publication remains disabled pending separate V2 calibration and release.",
+    ],
+  },
+  questions: questions.map(({ parts, ...question }, index) => ({
+    ...question, id: `hsb-${sitting}-q${index + 1}`, number: index + 1, group: index < 4 ? 1 : 2,
+    parts: parts.map(([label, prompt, marks, response], partIndex) => ({
+      id: `hsb-${sitting}-q${index + 1}-p${partIndex + 1}`,
+      label,
+      prompt,
+      marks,
+      guidance: answerGuidance[index][partIndex],
+      authoredMarkingCriteria: (HSB_2023_JAN_P2_MARKING_CRITERIA[`q${index + 1}-p${partIndex + 1}`] || []).map(rule => ({
+        marks: 1,
+        rule: typeof rule === "string" ? rule : rule.rule,
+        voided: typeof rule === "string" ? false : rule.voided,
+        authoredBySpark: true,
+        sourceSchemeVerified: false,
+      })),
+      ...response,
+    })),
+  })),
+};

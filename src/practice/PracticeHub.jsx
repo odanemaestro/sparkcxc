@@ -31,6 +31,7 @@ const FnhPracticeHub=lazy(()=>import("../fnh/practice/FnhPracticeHub"));
 const OaPracticeHub=lazy(()=>import("../officeAdministration/practice/OaPracticeHub.jsx"));
 const HistoryPracticeHub=lazy(()=>import("../caribbeanHistory/practice/HistoryPracticeHub.jsx"));
 const GeographyPracticeHub=lazy(()=>import("../geography/practice/GeographyPracticeHub.jsx"));
+const HsbPracticeHub=lazy(()=>import("../humanSocialBiology/practice/HsbPracticeHub.jsx"));
 const PoaPracticeHub=lazy(()=>import("../principlesOfAccounts/practice/PoaPracticeHub.jsx"));
 const PobPracticeHub=lazy(()=>import("../principlesOfBusiness/practice/PobPracticeHub.jsx"));
 
@@ -117,6 +118,8 @@ export default function PracticeHub({ supabase, userId, setView, physicsEnabled 
                       ? "practice-chemistry"
                     : item.id === "food-nutrition-and-health"
                       ? "practice-food-nutrition-and-health"
+                    : item.id === "human-and-social-biology"
+                      ? "practice-human-and-social-biology"
                     : item.id === "geography"
                       ? "practice-geography"
                     : item.id === "caribbean-history"
@@ -201,6 +204,9 @@ export default function PracticeHub({ supabase, userId, setView, physicsEnabled 
   }
   if (selectedSubject === "geography") {
     return <PracticeLazyBoundary label="Loading Geography practice"><GeographyPracticeHub supabase={supabase} userId={userId} onBack={() => setView?.("practice")}/></PracticeLazyBoundary>;
+  }
+  if (selectedSubject === "human-and-social-biology") {
+    return <PracticeLazyBoundary label="Loading Human and Social Biology practice"><HsbPracticeHub supabase={supabase} userId={userId} onBack={() => setView?.("practice")} /></PracticeLazyBoundary>;
   }
 
   if (selectedSubject === "office-administration") {

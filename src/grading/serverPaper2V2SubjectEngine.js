@@ -61,15 +61,16 @@ import {knownSocialEssayMarks} from "./v2Fixtures/socialStudiesEssays";
 import {gradeSocialStudiesEssay} from "../socialStudies/marking/socialStudiesEssayGrader";
 import {reviewPobHistoricalPaper2} from "../principlesOfBusiness/data/pobHistoricalPaper2RubricReview";
 import {POB_PAPER2_ORIGINAL_01} from "../principlesOfBusiness/data/pobPaper2Original";
+import {HSB_P2_EXACT_RULES,HSB_P2_EXACT_RULE_VERSION,HSB_P2_ENUMERATED_RULES,HSB_P2_ENUMERATED_RULE_VERSION,HSB_P2_LABELLED_RULES,HSB_P2_LABELLED_RULE_VERSION,HSB_P2_GRID_RULES,HSB_P2_GRID_RULE_VERSION,HSB_P2_CREDIT_ALL_RULES,HSB_P2_CREDIT_ALL_RULE_VERSION,hsbNormaliseExactAnswer,hsbEnumeratedAnswerScore,hsbLabelledAnswerScore,hsbGridAnswerScore} from "./v2Fixtures/hsbPaper2ExactAnswers";
 
 // Subjects whose adapters compute criterion certainty themselves. A subject
 // joins this set only once its resolution policy is covered by the
 // criterion verification matrix (src/grading/v2CriterionVerifier.js).
 const resolutionPolicySubjects=new Set(["information-technology","mathematics","chemistry","food-nutrition-and-health",
- "integrated-science","physics","principles-of-accounts","principles-of-business","social-studies","english-a","office-administration"]);
+ "integrated-science","physics","principles-of-accounts","principles-of-business","social-studies","english-a","office-administration","human-and-social-biology"]);
 const subjectIds=new Set([
  "mathematics","physics","information-technology","chemistry","english-a",
- "food-nutrition-and-health","integrated-science","social-studies","principles-of-business","principles-of-accounts","office-administration"
+ "food-nutrition-and-health","integrated-science","social-studies","principles-of-business","principles-of-accounts","office-administration","human-and-social-biology"
 ]);
 const finite=n=>typeof n==="number"&&Number.isFinite(n);
 const object=x=>x&&typeof x==="object"&&!Array.isArray(x);
@@ -106,6 +107,67 @@ const emptyEvidence=(value,depth=0)=>{
  return false;
 };
 const sourceMarking=c=>object(c.sourceMarking)?c.sourceMarking:{};
+
+function humanSocialBiology(rows,responses){
+ return rows.map(row=>{
+  if(row.sourceFormat!=="human-social-biology")
+   throw new Error("Unmapped Human and Social Biology source criterion "+row.id);
+  const answer=read(responses,row.id);
+  const marking=sourceMarking(row);
+  const creditAll=HSB_P2_CREDIT_ALL_RULES[row.id];
+  if(creditAll){
+   if(!row.id.startsWith(`${creditAll.paperId}-`)||marking.hsbCreditAll?.version!==HSB_P2_CREDIT_ALL_RULE_VERSION||
+      creditAll.paperId!==row.id.slice(0,row.id.lastIndexOf("-q"))||row.maxMarks!==creditAll.marks)
+    return cap(row,0,"hsb-rubric-review-required",false);
+   return cap(row,row.maxMarks,"hsb-source-item-credited-to-all",true);
+  }
+  if(blank(answer))return cap(row,0,"hsb-blank-response",true);
+  const exactMarking=marking.hsbExact;
+  const rule=HSB_P2_EXACT_RULES[row.id];
+  const enumeration=HSB_P2_ENUMERATED_RULES[row.id];
+  const enumerationMarking=sourceMarking(row).hsbEnumerated;
+  if(enumeration){
+   if(!row.id.startsWith(`${enumeration.paperId}-`)||enumerationMarking?.version!==HSB_P2_ENUMERATED_RULE_VERSION||
+      row.maxMarks!==enumeration.expectedCount)
+    return cap(row,0,"hsb-rubric-review-required",false);
+   const scored=hsbEnumeratedAnswerScore(text(answer),enumeration);
+   if(scored.marks>row.maxMarks)throw new Error("HSB enumerated source mark mismatch");
+   return cap(row,scored.marks,scored.method,scored.resolved);
+  }
+  const labelled=HSB_P2_LABELLED_RULES[row.id];
+  const labelledMarking=sourceMarking(row).hsbLabelled;
+  if(labelled){
+   const sourceMarks=labelled.fields.reduce((total,field)=>total+(field.marks??1),0);
+   if(!row.id.startsWith(`${labelled.paperId}-`)||labelledMarking?.version!==HSB_P2_LABELLED_RULE_VERSION||
+      row.maxMarks!==sourceMarks)
+    return cap(row,0,"hsb-rubric-review-required",false);
+   const scored=hsbLabelledAnswerScore(text(answer),labelled);
+   if(scored.marks>row.maxMarks)throw new Error("HSB labelled source mark mismatch");
+   return cap(row,scored.marks,scored.method,scored.resolved);
+  }
+  const grid=HSB_P2_GRID_RULES[row.id];
+  const gridMarking=sourceMarking(row).hsbGrid;
+  if(grid){
+   const sourceMarks=grid.fields.reduce((total,field)=>total+(field.marks??1),0);
+   if(!row.id.startsWith(`${grid.paperId}-`)||gridMarking?.version!==HSB_P2_GRID_RULE_VERSION||
+      row.maxMarks!==sourceMarks)
+    return cap(row,0,"hsb-rubric-review-required",false);
+   const scored=hsbGridAnswerScore(text(answer),grid);
+   if(scored.marks>row.maxMarks)throw new Error("HSB grid source mark mismatch");
+   return cap(row,scored.marks,scored.method,scored.resolved);
+  }
+  if(!rule||exactMarking?.version!==HSB_P2_EXACT_RULE_VERSION||row.maxMarks!==1)
+   return cap(row,0,"hsb-rubric-review-required",false);
+  const normalized=hsbNormaliseExactAnswer(text(answer));
+  if(rule.accepted.some(value=>hsbNormaliseExactAnswer(value)===normalized))
+   return cap(row,row.maxMarks,"hsb-exact-source-answer",true);
+  if(rule.confirmedIncorrect.some(value=>hsbNormaliseExactAnswer(value)===normalized))
+   return cap(row,0,"hsb-confirmed-source-incorrect",true);
+  if(["i do not know","no idea","no answer"].includes(normalized))
+   return cap(row,0,"hsb-explicit-no-answer",true);
+  return cap(row,0,"hsb-rubric-review-required",false);
+ });
+}
 
 const sourceDenialKey=value=>String(value??"").trim().toLowerCase()
  .replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/[.!?]+$/,"").trim();
@@ -1315,6 +1377,7 @@ export function evaluateExistingSubjectPaper2V2({subjectId,paperId,criteria,resp
     ({criterionId,maxMarks,suggestedMarks,method,resolved}));
    break;
   case "social-studies":rows=social(criteria,responses,paperId);break;
+  case "human-and-social-biology":rows=humanSocialBiology(criteria,responses);break;
   default:throw new TypeError("Unknown SPARK subject");
  }
  if(rows.length!==criteria.length||rows.reduce((n,r)=>n+r.maxMarks,0)!==maxMarks)
@@ -1322,7 +1385,7 @@ export function evaluateExistingSubjectPaper2V2({subjectId,paperId,criteria,resp
  // No substantive response on the paper is an objectively resolved zero.
  // A heuristic prose grader must never award introduction/format marks to a
  // blank script, even if its baseline scales are non-zero.
- if(emptyEvidence(responses))rows=rows.map(r=>({...r,suggestedMarks:0,resolved:true}));
+ if(emptyEvidence(responses))rows=rows.map(r=>r.method==="hsb-source-item-credited-to-all"?r:{...r,suggestedMarks:0,resolved:true});
  // A legacy grader's resolved flag is not equivalent to approved source evidence.
  // Published V2 credit requires every relevant check to be independently
  // machine-verifiable. Manual review, untyped prose and unsupported graphics

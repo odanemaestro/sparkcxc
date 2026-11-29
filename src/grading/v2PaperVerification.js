@@ -47,6 +47,11 @@ function scenario(name,{subjectId,paperId,criteria},plan,{mustPublish}){
   if(!f)delete responses[id];
   else if(chosen.has(id))responses[id]=chosen.get(id);
  }
+ // A source item explicitly credited to every candidate remains a full-mark
+ // row even in blank, missing-answer and zero-answer scenarios. Treat that
+ // policy as the expected mark baseline instead of assuming blank = zero.
+ for(const c of criteria)if(c.sourceMarking?.hsbCreditAll&& !expected.has(c.id))
+  expected.set(c.id,c.maxMarks);
  const maxMarks=criteria.reduce((n,c)=>n+c.maxMarks,0);
  const failures=[];let out;
  try{out=evaluateExistingSubjectPaper2V2({subjectId,paperId,criteria,responses});}
