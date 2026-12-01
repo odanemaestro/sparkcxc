@@ -1,5 +1,6 @@
 import { GEOGRAPHY_TOPICS } from "../geography/data/geographyCourse";
 import { HSB_TOPICS, HSB_UNITS } from "../humanSocialBiology/data/hsbCourse";
+import { BIOLOGY_TOPICS, BIOLOGY_UNITS } from "../biology/data/biologyCourse";
 
 export const SPARK_SUBJECT_IDS = Object.freeze({
   MATHEMATICS: "mathematics",
@@ -16,6 +17,7 @@ export const SPARK_SUBJECT_IDS = Object.freeze({
   CARIBBEAN_HISTORY: "caribbean-history",
   GEOGRAPHY: "geography",
   HUMAN_AND_SOCIAL_BIOLOGY: "human-and-social-biology",
+  BIOLOGY: "biology",
 });
 
 const BASE_SUBJECTS = Object.freeze({
@@ -280,6 +282,14 @@ const BASE_SUBJECTS = Object.freeze({
     capabilities:Object.freeze({study:true,practice:true,flashcards:true,progress:true,paper1:true,paper2:true,adaptive:false,structured:true,labs:true,sba:true}),
     stats:Object.freeze({sections:HSB_UNITS.length,topics:HSB_TOPICS.length,flashcards:HSB_TOPICS.reduce((total,topic)=>total+(topic.metadata.lesson.flashcards?.length||0),0)}),
   }),
+  biology: Object.freeze({
+    id:"biology", name:"CSEC Biology", shortName:"Biology", qualification:"CSEC", mark:"BI",
+    description:"Build a clear understanding of living things, human biology and inheritance through illustrated lessons, practical skills and exam practice.",
+    enabled:false, status:"draft", sortOrder:55, implementation:"generic", studyView:"study",
+    routes:Object.freeze({study:"/study/biology",practice:"/practice/biology",flashcards:"/dashboard/flashcards/biology",progress:"/dashboard/progress"}),
+    capabilities:Object.freeze({study:true,practice:true,flashcards:true,progress:true,paper1:true,paper2:true,adaptive:false,structured:true,labs:true,sba:true}),
+    stats:Object.freeze({sections:BIOLOGY_UNITS.length,topics:BIOLOGY_TOPICS.length,flashcards:BIOLOGY_TOPICS.reduce((total,topic)=>total+(topic.metadata.lesson.flashcards?.length||0),0),paper1Items:60,paper2PracticeSets:1,paper032PracticeSets:1}),
+  }),
   informationTechnology: Object.freeze({
     id: "information-technology",
     name: "CSEC Information Technology",
@@ -411,7 +421,7 @@ export function getSparkSubjectRegistry({ physicsEnabled = false, mathematics = 
       flashcards:Number(principlesOfBusiness.flashcards||119)
     }
   };
-  return Object.freeze([mathematicsSubject, physicsSubject, informationTechnologySubject, integratedScienceSubject, socialStudiesSubject, chemistrySubject, foodNutritionAndHealthSubject, pobSubject, BASE_SUBJECTS.principlesOfAccounts, englishASubject, BASE_SUBJECTS.officeAdministration, BASE_SUBJECTS.caribbeanHistory, BASE_SUBJECTS.geography, BASE_SUBJECTS.humanAndSocialBiology]);
+  return Object.freeze([mathematicsSubject, physicsSubject, informationTechnologySubject, integratedScienceSubject, socialStudiesSubject, chemistrySubject, foodNutritionAndHealthSubject, pobSubject, BASE_SUBJECTS.principlesOfAccounts, englishASubject, BASE_SUBJECTS.officeAdministration, BASE_SUBJECTS.caribbeanHistory, BASE_SUBJECTS.geography, BASE_SUBJECTS.humanAndSocialBiology, BASE_SUBJECTS.biology]);
 }
 
 export function enabledSparkSubjects(subjects) {
