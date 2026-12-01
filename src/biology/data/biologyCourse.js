@@ -197,18 +197,38 @@ export const BIOLOGY_TOPICS = lessons.map(([unit,slug,title,objectives,introduct
       "Some alleles are codominant: both can affect the phenotype when present together. In the ABO blood-group example, A and B alleles are codominant, while O is recessive to each. This is a teaching model; real blood compatibility decisions require clinical testing.",
     ],
   });
-  if (slug === "membrane-transport") lesson.interactiveModels = [{ id: "biology-membrane-transport", type: "membrane-transport" }];
-  const diagrams = slug === "cells-and-microscopes"
-    ? [sharedDiagram("living-organisms-and-specialised-cells","biology-specialised-cells"),sharedCourseDiagram("plant-cell","biology-plant-cell"),sharedCourseDiagram("animal-cell","biology-animal-cell")]
-    : slug === "food-and-enzymes"
-      ? [sharedDiagram("villi-absorption-and-assimilation","biology-intestinal-villus"),sharedCourseDiagram("human-digestive-system","biology-digestive-system")]
-      : slug === "movement-and-support"
-        ? [sharedDiagram("long-bones-joints-and-muscle-types","biology-long-bone")]
-        : slug === "growth-and-reproduction"
-          ? [sharedCourseDiagram("female-reproductive-system","biology-female-reproductive-system"),sharedCourseDiagram("pregnancy-uterus","biology-pregnancy")]
-        : slug === "cell-division-and-inheritance"
-          ? [sharedDiagram("dna-genes-chromosomes-and-mitosis","biology-mitosis-sequence"),sharedDiagram("meiosis-gametes-and-sex-inheritance","biology-meiosis-sequence")]
-          : [];
+  const modelsByTopic = {
+    "habitats-ecosystems": ["population-growth"],
+    "cycles-conservation": ["soil-erosion-food-production", "environment-energy"],
+    "membrane-transport": ["membrane-transport"],
+    "photosynthesis-plants": ["photosynthesis-energy", "plant-growth-investigation"],
+    "respiration-and-gas-exchange": ["respiration-importance", "gaseous-exchange"],
+    "transport-in-plants-and-humans": ["transport-structures"],
+    "excretion-and-homeostasis": ["human-excretion-mechanisms"],
+    "coordination-and-senses": ["nervous-system", "sense-organs", "endocrine-system"],
+    "growth-and-reproduction": ["menstrual-cycle", "pregnancy-stages"],
+    "disease-and-immunity": ["infectious-disease", "immunisation"],
+    "classification": ["microbes"],
+    "feeding-relationships": ["environment-energy"],
+  };
+  if (modelsByTopic[slug]) lesson.interactiveModels = modelsByTopic[slug].map((type,index) => ({ id:`biology-${slug}-${index+1}`, type }));
+  const diagramsByTopic = {
+    "living-things": [sharedDiagram("living-organisms-and-specialised-cells", "biology-living-cells")],
+    "classification": [sharedCourseDiagram("light-microscope", "biology-classification-microscope")],
+    "cells-and-microscopes": [sharedDiagram("living-organisms-and-specialised-cells","biology-specialised-cells"),sharedCourseDiagram("plant-cell","biology-plant-cell"),sharedCourseDiagram("animal-cell","biology-animal-cell"),sharedCourseDiagram("light-microscope","biology-light-microscope")],
+    "food-and-enzymes": [sharedDiagram("villi-absorption-and-assimilation","biology-intestinal-villus"),sharedCourseDiagram("human-digestive-system","biology-digestive-system"),sharedCourseDiagram("human-tooth","biology-tooth")],
+    "photosynthesis-plants": [sharedCourseDiagram("plant-cell","biology-photosynthesis-cell")],
+    "respiration-and-gas-exchange": [sharedCourseDiagram("human-respiratory-system","biology-respiratory-system")],
+    "transport-in-plants-and-humans": [sharedCourseDiagram("human-heart","biology-heart"),sharedCourseDiagram("human-respiratory-system","biology-circulation-lungs")],
+    "excretion-and-homeostasis": [],
+    "movement-and-support": [sharedDiagram("long-bones-joints-and-muscle-types","biology-long-bone")],
+    "coordination-and-senses": [sharedCourseDiagram("human-brain","biology-brain"),sharedCourseDiagram("mammalian-eye","biology-eye"),sharedCourseDiagram("mammalian-ear","biology-ear"),sharedCourseDiagram("endocrine-system","biology-endocrine-glands")],
+    "growth-and-reproduction": [sharedCourseDiagram("female-reproductive-system","biology-female-reproductive-system"),sharedCourseDiagram("male-reproductive-system","biology-male-reproductive-system"),sharedCourseDiagram("pregnancy-uterus","biology-pregnancy")],
+    "disease-and-immunity": [sharedDiagram("lymphatic-system-and-immunity","biology-immune-system")],
+    "dna-and-inheritance": [sharedDiagram("dna-genes-chromosomes-and-mitosis","biology-dna-chromosomes")],
+    "cell-division-and-inheritance": [sharedDiagram("dna-genes-chromosomes-and-mitosis","biology-mitosis-sequence"),sharedDiagram("meiosis-gametes-and-sex-inheritance","biology-meiosis-sequence")],
+  };
+  const diagrams = diagramsByTopic[slug] || [];
   if (diagrams.length) lesson.interactiveDiagrams = diagrams.filter(Boolean);
   return {
     id, title, description: introduction, sortOrder: index,
