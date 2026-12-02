@@ -173,6 +173,101 @@ const figures = {
       <text x="400" y="170" textAnchor="middle" className="bio-figure-small">A simplified teaching sequence; it does not represent every laboratory method.</text>
     </>,
   },
+  "photosynthesis-plants": {
+    title: "What a leaf needs for photosynthesis",
+    caption: "Light is absorbed by chlorophyll. Carbon dioxide enters through stomata, water arrives in xylem, glucose can be stored or used, and oxygen leaves the leaf.",
+    label: "Leaf diagram showing light, carbon dioxide and water entering for photosynthesis, with glucose and oxygen produced",
+    children: <>
+      <path d="M260 140 C325 35 500 30 575 130 C520 230 340 235 260 140Z" fill="#d9f2df" stroke="#398357" strokeWidth="3" />
+      <path d="M270 142 C365 145 440 135 560 115 M390 140l-35-55 M430 137l20 65 M475 131l58-50" fill="none" stroke="#648e67" strokeWidth="3" />
+      <text x="414" y="128" textAnchor="middle" className="bio-figure-heading">leaf cells</text>
+      <text x="75" y="52" className="bio-figure-heading">Light</text><path d="M115 58 280 102" stroke="#d2952d" strokeWidth="4" markerEnd="url(#bio-arrow)" />
+      <text x="50" y="200" className="bio-figure-heading">Carbon dioxide</text><path d="M190 188 285 157" stroke="#16827a" strokeWidth="3" markerEnd="url(#bio-arrow)" />
+      <text x="360" y="262" className="bio-figure-small">Water arrives in xylem</text><path d="M405 238v-30" stroke="#247ab0" strokeWidth="4" markerEnd="url(#bio-arrow)" />
+      <text x="620" y="83" className="bio-figure-heading">Oxygen released</text><path d="M565 102 610 87" stroke="#16827a" strokeWidth="3" markerEnd="url(#bio-arrow)" />
+      <text x="620" y="185" className="bio-figure-heading">Glucose made</text><path d="M560 158 610 178" stroke="#d2952d" strokeWidth="3" markerEnd="url(#bio-arrow)" />
+    </>,
+  },
+  "respiration-and-gas-exchange": {
+    title: "Gas exchange between an alveolus and blood",
+    caption: "Oxygen diffuses from air in the alveolus into the blood. Carbon dioxide diffuses from blood into the alveolus to be breathed out.",
+    label: "Alveolus beside a capillary with oxygen diffusing into blood and carbon dioxide diffusing into the alveolus",
+    children: <>
+      <circle cx="300" cy="135" r="88" fill="#e7f4fb" stroke="#5292bd" strokeWidth="4" />
+      <text x="300" y="130" textAnchor="middle" className="bio-figure-heading">Alveolus</text><text x="300" y="155" textAnchor="middle" className="bio-figure-small">air space</text>
+      <path d="M500 55 C420 80 420 190 500 215 M500 55 C580 80 580 190 500 215" fill="none" stroke="#c75b58" strokeWidth="22" strokeLinecap="round" />
+      <text x="640" y="137" textAnchor="middle" className="bio-figure-heading">Blood capillary</text>
+      <path d="M390 105h100" stroke="#16827a" strokeWidth="4" markerEnd="url(#bio-arrow)" />
+      <text x="440" y="92" textAnchor="middle" className="bio-figure-small">oxygen</text>
+      <path d="M490 168H390" stroke="#d2952d" strokeWidth="4" markerEnd="url(#bio-arrow)" />
+      <text x="440" y="195" textAnchor="middle" className="bio-figure-small">carbon dioxide</text>
+      <text x="300" y="255" textAnchor="middle" className="bio-figure-small">Thin, moist surface · large area · rich blood supply</text>
+    </>,
+  },
+  "excretion-and-homeostasis": {
+    title: "How a nephron helps form urine",
+    caption: "Filtration moves small substances into the nephron. Selective reabsorption returns useful glucose, ions and much water to the blood; remaining wastes leave as urine.",
+    label: "Simplified nephron process diagram showing filtration, selective reabsorption and urine flow",
+    children: <>
+      <Node x={20} y={65} width={160} label="Blood enters" fill={palette.blue} />
+      <Node x={220} y={65} width={160} label="Filtration" fill={palette.teal} />
+      <Node x={425} y={65} width={175} label="Selective reabsorption" fill={palette.green} />
+      <Node x={645} y={65} width={150} label="Urine leaves" fill={palette.amber} />
+      <Arrow x1={180} y1={94} x2={215} y2={94} />
+      <Arrow x1={380} y1={94} x2={420} y2={94} />
+      <Arrow x1={600} y1={94} x2={640} y2={94} />
+      <path d="M505 132v45H305v-39" fill="none" stroke="#247ab0" strokeWidth="3" markerEnd="url(#bio-arrow)" />
+      <text x="405" y="200" textAnchor="middle" className="bio-figure-small">useful substances return to blood</text>
+      <text x="300" y="245" textAnchor="middle" className="bio-figure-small">Urea + excess salts + excess water remain in the filtrate</text>
+    </>,
+  },
+  "movement-and-support": {
+    title: "An antagonistic pair moves the forearm",
+    caption: "Muscles pull when they contract. To bend the elbow, the biceps contracts while the triceps relaxes; to straighten it, their actions reverse.",
+    label: "Elbow movement diagram showing biceps and triceps acting as an antagonistic pair",
+    children: <>
+      <path d="M390 45 425 125 405 225" fill="none" stroke="#d6b78c" strokeWidth="34" strokeLinecap="round" />
+      <circle cx="423" cy="126" r="26" fill="#f1dba8" stroke="#997647" strokeWidth="3" />
+      <path d="M365 75 C328 95 330 145 370 163" fill="none" stroke="#b85254" strokeWidth="20" strokeLinecap="round" />
+      <path d="M460 78 C495 100 493 145 463 164" fill="none" stroke="#557aa5" strokeWidth="20" strokeLinecap="round" />
+      <text x="220" y="92" className="bio-figure-heading">Biceps contracts</text><text x="220" y="120" className="bio-figure-small">to bend the elbow</text>
+      <text x="530" y="92" className="bio-figure-heading">Triceps relaxes</text><text x="530" y="120" className="bio-figure-small">during this movement</text>
+      <path d="M315 110 348 117 M520 110 485 117" stroke="#17324d" strokeWidth="2" markerEnd="url(#bio-arrow)" />
+      <text x="415" y="260" textAnchor="middle" className="bio-figure-small">Tendons attach muscles to bones · the elbow is a hinge joint</text>
+    </>,
+  },
+  "growth-and-reproduction": {
+    title: "From pollination to seed formation",
+    caption: "Pollination transfers pollen to the stigma. A pollen tube grows down the style; fertilisation occurs when the male nucleus joins the egg nucleus in an ovule.",
+    label: "Flower reproduction sequence from pollen reaching the stigma to fertilisation and seed formation",
+    children: <>
+      <Node x={25} y={65} width={165} label="Pollen reaches stigma" fill={palette.amber} />
+      <Node x={225} y={65} width={165} label="Pollen tube grows" fill={palette.teal} />
+      <Node x={425} y={65} width={165} label="Nuclei fuse in ovule" fill={palette.blue} />
+      <Node x={625} y={65} width={165} label="Ovule becomes seed" fill={palette.green} />
+      <Arrow x1={190} y1={94} x2={220} y2={94} />
+      <Arrow x1={390} y1={94} x2={420} y2={94} />
+      <Arrow x1={590} y1={94} x2={620} y2={94} />
+      <path d="M80 175 C110 143 140 143 170 175 M280 175 C310 143 340 143 370 175 M480 175 C510 143 540 143 570 175 M680 175 C710 143 740 143 770 175" fill="none" stroke="#77917f" strokeWidth="3" />
+      <text x="410" y="225" textAnchor="middle" className="bio-figure-small">Pollination and fertilisation are different steps.</text>
+    </>,
+  },
+  "disease-and-immunity": {
+    title: "Breaking a chain of infection",
+    caption: "Prevention works by interrupting a route of transmission. For mosquito-borne diseases in the Caribbean, removing standing water reduces breeding sites; it does not remove every risk.",
+    label: "Infection chain from pathogen to host showing points where hygiene, sanitation, vaccination and vector control can interrupt spread",
+    children: <>
+      <Node x={20} y={65} width={145} label="Pathogen" fill={palette.amber} />
+      <Node x={190} y={65} width={145} label="Reservoir" fill={palette.blue} />
+      <Node x={360} y={65} width={145} label="Transmission" fill={palette.teal} />
+      <Node x={530} y={65} width={145} label="Entry to host" fill={palette.blue} />
+      <Node x={700} y={65} width={105} label="New host" fill={palette.amber} />
+      <Arrow x1={165} y1={94} x2={185} y2={94} /><Arrow x1={335} y1={94} x2={355} y2={94} />
+      <Arrow x1={505} y1={94} x2={525} y2={94} /><Arrow x1={675} y1={94} x2={695} y2={94} />
+      <text x="430" y="165" textAnchor="middle" className="bio-figure-heading">Interrupt the route</text>
+      <text x="430" y="195" textAnchor="middle" className="bio-figure-small">vector control · safe water · handwashing · vaccination · suitable barriers</text>
+    </>,
+  },
 };
 
 export default function BiologyStudyFigures({ topicId }) {
