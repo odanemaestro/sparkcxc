@@ -52,6 +52,8 @@ import { BIOLOGY_2008_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2008P1
 import { BIOLOGY_2009_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2009P1";
 import { BIOLOGY_2010_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2010P1";
 import { BIOLOGY_2011_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2011P1";
+import { BIOLOGY_HISTORICAL_P032_ARCHIVE } from "../data/biologyHistoricalP032Archive";
+import { BIOLOGY_HISTORICAL_LEGACY_P03 } from "../data/biologyHistoricalLegacyP03";
 import { BIOLOGY_2018_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2018P1";
 import { BIOLOGY_2019_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2019P1";
 import { BIOLOGY_2020_MJ_P1_DIGITIZATION } from "../data/biologyHistorical2020P1";
@@ -89,6 +91,8 @@ const historicalPapers = [
   BIOLOGY_2013_JAN_P1_DIGITIZATION,
   BIOLOGY_2012_MJ_P1_DIGITIZATION,
   BIOLOGY_2011_MJ_P1_DIGITIZATION,
+  ...BIOLOGY_HISTORICAL_P032_ARCHIVE,
+  ...BIOLOGY_HISTORICAL_LEGACY_P03,
   BIOLOGY_2010_MJ_P1_DIGITIZATION,
   BIOLOGY_2009_MJ_P1_DIGITIZATION,
   BIOLOGY_2008_MJ_P1_DIGITIZATION,
@@ -183,7 +187,7 @@ export default function BiologyPracticeHub({userId,supabase,onBack}) {
           <p>Work through a digitized CSEC paper, with its original figures and answer choices.</p></div>
         <div className="bio-historical-list">
           {historicalPapers.map(item=><article className="bio-historical-card" key={item.id}>
-            <div><strong>{item.title}</strong><span>{item.paper === 1 ? "Multiple choice" : "Structured responses"} · {item.questions.length} questions · {item.duration} minutes · {item.totalMarks} marks</span></div>
+            <div><strong>{item.title}</strong><span>{item.paper === 1 ? "Multiple choice" : item.paper === 3 ? "Practical skills" : "Structured responses"} · {item.questions.length} questions · {item.duration} minutes · {item.totalMarks} marks</span></div>
             <button className="oa-primary" type="button" onClick={()=>go({view:"exam",paper:item.paper,source:item.id})}>Open paper</button>
           </article>)}
         </div>

@@ -1,5 +1,5 @@
--- Publish CSEC Biology only after the complete supplied Paper 1/2 archive and
--- the seeded course outline have passed the local archive audit.
+-- Publish CSEC Biology only after the supplied Paper 1, Paper 2 and Paper 032
+-- archive and the seeded course outline have passed the local archive audit.
 begin;
 do $$
 declare
@@ -32,7 +32,7 @@ begin
   update public.spark_subjects
   set enabled = true,
       status = 'live',
-      stats = jsonb_set(coalesce(stats, '{}'::jsonb), '{digitizedHistoricalPapers}', '59'::jsonb, true),
+      stats = jsonb_set(coalesce(stats, '{}'::jsonb), '{digitizedHistoricalPapers}', '70'::jsonb, true),
       learning_config = jsonb_set(
         jsonb_set(coalesce(learning_config, '{}'::jsonb), '{releaseStage}', '"live"'::jsonb, true),
         '{activationGates}', '[]'::jsonb, true
