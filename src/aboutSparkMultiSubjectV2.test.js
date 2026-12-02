@@ -111,4 +111,3 @@ describe("About SPARK multi-subject update", () => {
     expect(css).toContain("@media (max-width: 620px)");
   });
 });
-

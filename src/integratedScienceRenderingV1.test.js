@@ -70,4 +70,3 @@ describe("Integrated Science rendering QA",()=>{
     expect(bad).toEqual([]);
   });
 });
-
