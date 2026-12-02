@@ -30,7 +30,7 @@ describe("About SPARK multi-subject update", () => {
     const base = getSparkSubjectRegistry({physicsEnabled:true});
     expect(base.find(subject=>subject.id==="office-administration")).toMatchObject({enabled:true,status:"live"});
     // Keep this catalogue fixture before the newer course launches.
-    const productionRows = base.filter(subject=>!["office-administration", "caribbean-history", "geography", "human-and-social-biology"].includes(subject.id)).map(subject => ({
+    const productionRows = base.filter(subject=>!["office-administration", "caribbean-history", "geography", "human-and-social-biology", "biology"].includes(subject.id)).map(subject => ({
       id: subject.id, name: subject.name, short_name: subject.shortName,
       enabled: true, status: "live", sort_order: subject.sortOrder,
       capabilities: subject.capabilities,
