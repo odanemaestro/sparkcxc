@@ -14,6 +14,7 @@ import IntegratedScienceLabelDiagram from "./components/IntegratedScienceLabelDi
 import ReviewedScienceDiagram from "./components/ReviewedScienceDiagram";
 import InteractiveLabelDiagram from "./components/InteractiveLabelDiagram";
 import TransportProcessExplorer from "./components/TransportProcessExplorer";
+import BiologyStudyFigures from "../biology/components/BiologyStudyFigures";
 import EnglishALessonExamples from "../englishA/components/EnglishALessonExamples";
 import IntegratedScienceText from "../integratedScience/components/IntegratedScienceText";
 import ChemistryInteractiveLab from "../chemistry/components/ChemistryInteractiveLab";
@@ -78,7 +79,7 @@ const removedIntegratedScienceDiagramTemplates = new Set([
   "human-heart",
 ]);
 
-const scienceMediaSubjects = new Set(["integrated-science", "human-and-social-biology"]);
+const scienceMediaSubjects = new Set(["integrated-science", "human-and-social-biology", "biology"]);
 
 const integratedScienceReferenceOnlyDiagrams = {
   "bean-seed": { diagramId:"0263", hideCaption:true },
@@ -164,7 +165,6 @@ export function GenericLessonContent({
   completedActivityKeys = new Set(),
   onActivityComplete,
 }) {
-  const DiagramActivity = scienceMediaSubjects.has(subjectId) ? IntegratedScienceLabelDiagram : InteractiveLabelDiagram;
   const lesson = lessonData(topic);
   const blocks = lessonSections(topic);
   const points = keyPoints(topic);
@@ -346,8 +346,11 @@ export function GenericLessonContent({
           : null
       ))}
 
-      {diagrams.map(diagram => (
-        <DiagramActivity
+      {diagrams.map(diagram => {
+        const DiagramActivity = scienceMediaSubjects.has(subjectId) && diagram.template !== "specialised-cells"
+          ? IntegratedScienceLabelDiagram
+          : InteractiveLabelDiagram;
+        return <DiagramActivity
           key={diagram.id || diagram.title}
           activity={diagram}
           completed={completedActivityKeys.has(`diagram:${diagram.id}`)}
@@ -356,8 +359,8 @@ export function GenericLessonContent({
             topicId:topic.id,
             sectionId:topic.sectionId,
           })}
-        />
-      ))}
+        />;
+      })}
 
       {references.map(reference => (
         <div className="spark-integrated-science-reference-diagram" key={reference.key}>
@@ -367,6 +370,8 @@ export function GenericLessonContent({
           />
         </div>
       ))}
+
+      {subjectId === "biology" && <BiologyStudyFigures topicId={topic?.id} />}
 
       {subjectId === "english-a" && (
         <EnglishALessonExamples key={topic?.id} topicId={topic?.id} />

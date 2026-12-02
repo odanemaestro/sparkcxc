@@ -20,6 +20,7 @@ import {
 import { CHEMISTRY_TOPICS } from "../chemistry/data/chemistryCourse";
 import { GEOGRAPHY_TOPICS } from "../geography/data/geographyCourse";
 import { HSB_ID, HSB_TOPICS } from "../humanSocialBiology/data/hsbCourse";
+import { BIOLOGY_ID, BIOLOGY_TOPICS } from "../biology/data/biologyCourse";
 import { recommendedDeckIdsForSkills } from "./flashcards";
 import { writeSparkNestedRoute } from "../routing/sparkRoutingV270";
 import { displaySkillLabel, studentRecommendationReasons } from "./learnerIntelligenceV2";
@@ -797,6 +798,35 @@ function hsbTarget(skill, actionType, sourceRows = []) {
   };
 }
 
+function biologyTarget(skill, actionType, sourceRows = []) {
+  const matched=bestMatch(skill,BIOLOGY_TOPICS,topic=>`${topic.id} ${topic.title} ${topic.description||""} ${(topic.metadata?.syllabus?.objectives||[]).join(" ")}`);
+  const completed=new Set((sourceRows||[])
+    .filter(row=>lower(row.subject_id)===BIOLOGY_ID&&lower(row.activity_type)==="lesson"&&row.completed)
+    .map(row=>row.topic_id||String(row.activity_key||"").replace(/^lesson:/,"")));
+  const topic=matched?.item||BIOLOGY_TOPICS.find(item=>!completed.has(item.id))||BIOLOGY_TOPICS[0];
+  if(actionType==="flashcards")return {
+    subjectId:BIOLOGY_ID,view:"dashboard",path:`/dashboard/flashcards/${BIOLOGY_ID}`,params:{},
+    special:"dashboard-flashcards",kind:"flashcards",label:"Biology flashcards",exact:false,
+  };
+  if(actionType==="sba_review")return {
+    subjectId:BIOLOGY_ID,view:`practice-${BIOLOGY_ID}`,path:`/practice/${BIOLOGY_ID}`,
+    params:{view:"library",paper:"3"},kind:"sba_review",label:"Biology practical skills",exact:false,
+  };
+  const lessonAction=["lesson","lesson_review","read_lesson","study"].includes(actionType);
+  if(!lessonAction)return {
+    subjectId:BIOLOGY_ID,view:`practice-${BIOLOGY_ID}`,path:`/practice/${BIOLOGY_ID}`,
+    params:{view:"topic",paper:"1",topic:topic.id},kind:"topic_quiz",
+    label:`${topic.title} practice`,exact:Boolean(matched),outcomeScope:{sectionId:topic.sectionId,topicId:topic.id},
+  };
+  const completedBefore=matched&&BIOLOGY_TOPICS.slice(0,BIOLOGY_TOPICS.indexOf(matched.item)).every(item=>completed.has(item.id));
+  const lesson=matched&&completedBefore?matched.item:topic;
+  return {
+    subjectId:BIOLOGY_ID,view:"generic-study",path:`/study/${BIOLOGY_ID}`,
+    params:{section:lesson.sectionId,topic:lesson.id},kind:"lesson",label:lesson.title,
+    exact:Boolean(matched&&completedBefore),outcomeScope:{sectionId:lesson.sectionId,topicId:lesson.id},
+  };
+}
+
 export function exactTargetForAction(subjectId, skill, actionType, options = {}) {
   const id = lower(subjectId);
 
@@ -825,6 +855,7 @@ export function exactTargetForAction(subjectId, skill, actionType, options = {})
   if (id === "chemistry") return chemistryTarget(skill, actionType);
   if (id === "geography") return geographyTarget(skill, actionType, options.sourceRows || []);
   if (id === HSB_ID) return hsbTarget(skill, actionType, options.sourceRows || []);
+  if (id === BIOLOGY_ID) return biologyTarget(skill, actionType, options.sourceRows || []);
 
   if (id && actionType === "flashcards") {
     return {

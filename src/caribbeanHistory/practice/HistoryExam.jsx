@@ -307,12 +307,13 @@ export default function HistoryExam({ paper, userId, supabase, onBack, subjectId
     if (!review || !supabase || !userId) return;
     recordSubjectActivity({ supabase, activity: {
       subjectId, activityKey: `exam:${paper.id}:${attempt.id}`,
-      activityType: "exam", title: paper.title, completed: true, score, maxScore: total,
+    activityType: "exam", title: paper.title, completed: true, score, maxScore: total,
+    topicId:paper.topicId||null,sectionId:paper.sectionId||null,
       metadata: { paper: paper.paper === 3 ? "032" : `0${paper.paper}`, paper_id: paper.id, source: paper.year ? "historical" : "spark-practice", scorePublicationAllowed: score !== null },
     } }).catch(() => {});
   }, [review, supabase, userId, subjectId, paper, attempt.id, score, total]);
 
-  return <main className={`poa-practice poa-exam oa-practice ch-exam${subjectId === "geography" ? " geo-exam" : subjectId === "human-and-social-biology" ? " hsb-exam" : ""}`}>
+  return <main className={`poa-practice poa-exam oa-practice ch-exam${subjectId === "geography" ? " geo-exam" : subjectId === "human-and-social-biology" ? " hsb-exam" : subjectId === "biology" ? " biology-exam" : ""}`}>
     <button className="poa-back" type="button" onClick={() => active ? setConfirmation("exit") : onBack()}><BackArrowIcon />{active ? "Exit examination" : "Back to paper selection"}</button>
     <header className="poa-exam-heading">
       <div className="poa-exam-title"><h1>{subjectName}</h1><h2>{paper.title}</h2>

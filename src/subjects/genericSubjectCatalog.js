@@ -2,6 +2,7 @@ import {oaLocalStructure} from "../officeAdministration/data/oaCourse";
 import {historyLocalStructure} from "../caribbeanHistory/data/historyCourse";
 import {geographyLocalStructure} from "../geography/data/geographyCourse";
 import {hsbLocalStructure} from "../humanSocialBiology/data/hsbCourse";
+import {biologyLocalStructure} from "../biology/data/biologyCourse";
 import { chemistryLocalStructure } from "../chemistry/data/chemistryCourse";
 import {fnhLocalStructure} from "../fnh/data/fnhCourse";
 import {pobLocalStructure} from "../principlesOfBusiness/data/pobCourse";
@@ -145,6 +146,7 @@ function structureFromRpc(data) {
 export async function loadGenericSubjectStructure({ supabase, subjectId } = {}) {
   const id = cleanId(subjectId);
   if (id === "human-and-social-biology") return {data:hsbLocalStructure(),error:null,source:"local-hsb"};
+  if (id === "biology") return {data:biologyLocalStructure(),error:null,source:"local-biology"};
   if (id === "geography") return {data:geographyLocalStructure(),error:null,source:"local-geography"};
   if (id === "office-administration") return {data:oaLocalStructure(),error:null,source:"local-oa"};
   if (id === "caribbean-history") return {data:historyLocalStructure(),error:null,source:"local-history"};

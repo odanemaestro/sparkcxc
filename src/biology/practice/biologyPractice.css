@@ -1,0 +1,22 @@
+.bio-practice{--bio-teal:#0c7775;--bio-ink:#152b54}
+.bio-eyebrow,.bio-card-kicker{display:block;margin:0 0 .45rem;color:var(--bio-teal);font-size:.77rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.bio-practical-tip{margin-top:1.3rem;padding:1rem 1.15rem;border:1px solid #c9e5e1;border-left:4px solid var(--bio-teal);border-radius:14px;background:#f2faf8;color:var(--bio-ink)}
+.bio-practical-tip p{margin:.3rem 0 0;line-height:1.6}
+.bio-paper-filter{display:grid;gap:.45rem;max-width:30rem;margin:1.25rem 0;font-weight:700;color:var(--bio-ink)}
+.bio-paper-filter select{width:100%;min-height:48px;padding:.7rem 2.5rem .7rem .85rem;border:1px solid #cbd8e8;border-radius:12px;background-color:#fff;color:var(--bio-ink);font:inherit;box-shadow:0 1px 2px #152b540d}
+.bio-paper-filter select option{background:#fff;color:var(--bio-ink)}
+.bio-paper-filter select:focus-visible{outline:3px solid #0c777544;outline-offset:2px;border-color:var(--bio-teal)}
+.bio-practice-card{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.4rem}
+.bio-practice-card p{max-width:52rem;line-height:1.6}
+.bio-practice-card small{color:#52647d}
+.bio-historical-papers{display:grid;gap:1rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid #d9e2ef}
+.bio-historical-papers h2{margin:.1rem 0 .35rem;color:var(--bio-ink);font-size:1.35rem}
+.bio-historical-papers>div:first-child>p:last-child{margin:.25rem 0 0;color:#52647d;line-height:1.55}
+.bio-historical-list{display:grid;gap:.8rem}
+.bio-historical-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border:1px solid #d9e2ef;border-radius:14px;background:#fff}
+.bio-historical-card>div{display:grid;gap:.3rem;min-width:0;color:var(--bio-ink)}
+.bio-historical-card strong{font-size:1rem}
+.bio-historical-card span{color:#52647d;font-size:.9rem;line-height:1.4}
+.bio-historical-card .oa-primary{flex:none}
+@media(max-width:640px){.bio-practice-card{align-items:stretch;flex-direction:column}.bio-practice-card .oa-primary{width:100%}}
+@media(max-width:540px){.bio-historical-card{align-items:stretch;flex-direction:column}.bio-historical-card .oa-primary{width:100%}}
