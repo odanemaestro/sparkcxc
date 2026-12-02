@@ -27,7 +27,7 @@ describe("Integrated Science rendering QA",()=>{
     const study=fs.readFileSync(path.join(__dirname,"subjects","GenericSubjectStudyView.jsx"),"utf8");
     expect(question).toContain("IntegratedScienceText");
     expect(paper2).toContain("IntegratedScienceText");
-    expect(study).toContain('new Set(["integrated-science", "human-and-social-biology"])');
+    expect(study).toContain('new Set(["integrated-science", "human-and-social-biology", "biology"])');
     expect(study).toContain('<IntegratedScienceText>{String(value ?? "")}</IntegratedScienceText>');
   });
 
@@ -70,3 +70,4 @@ describe("Integrated Science rendering QA",()=>{
     expect(bad).toEqual([]);
   });
 });
+
