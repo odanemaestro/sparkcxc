@@ -1,0 +1,53 @@
+.spark-biology-study-figure {
+  margin: 20px 0;
+  padding: 18px 20px 14px;
+  overflow: hidden;
+  border: 1px solid #d7e3ea;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff 0%, #f6faf8 100%);
+  color: #17324d;
+}
+
+.spark-biology-study-figure-title {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.spark-biology-study-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 170px;
+}
+
+.spark-biology-study-figure .bio-figure-label {
+  fill: #17324d;
+  font: 650 15px/1.2 system-ui, sans-serif;
+}
+
+.spark-biology-study-figure .bio-figure-heading {
+  fill: #17324d;
+  font: 700 16px/1.2 system-ui, sans-serif;
+}
+
+.spark-biology-study-figure .bio-figure-small {
+  fill: #40586d;
+  font: 550 13px/1.25 system-ui, sans-serif;
+}
+
+.spark-biology-study-figure figcaption {
+  margin-top: 8px;
+  color: #536a7c;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  .spark-biology-study-figure { padding: 14px 10px 12px; }
+  .spark-biology-study-figure svg { min-height: 130px; }
+  .spark-biology-study-figure .bio-figure-label { font-size: 13px; }
+  .spark-biology-study-figure .bio-figure-heading { font-size: 14px; }
+  .spark-biology-study-figure .bio-figure-small { font-size: 11px; }
+}

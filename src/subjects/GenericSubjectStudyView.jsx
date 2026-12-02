@@ -14,6 +14,7 @@ import IntegratedScienceLabelDiagram from "./components/IntegratedScienceLabelDi
 import ReviewedScienceDiagram from "./components/ReviewedScienceDiagram";
 import InteractiveLabelDiagram from "./components/InteractiveLabelDiagram";
 import TransportProcessExplorer from "./components/TransportProcessExplorer";
+import BiologyStudyFigures from "../biology/components/BiologyStudyFigures";
 import EnglishALessonExamples from "../englishA/components/EnglishALessonExamples";
 import IntegratedScienceText from "../integratedScience/components/IntegratedScienceText";
 import ChemistryInteractiveLab from "../chemistry/components/ChemistryInteractiveLab";
@@ -369,6 +370,8 @@ export function GenericLessonContent({
           />
         </div>
       ))}
+
+      {subjectId === "biology" && <BiologyStudyFigures topicId={topic?.id} />}
 
       {subjectId === "english-a" && (
         <EnglishALessonExamples key={topic?.id} topicId={topic?.id} />
