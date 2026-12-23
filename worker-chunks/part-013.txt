@@ -1086,6 +1086,32 @@ function gradePobCalculationResultPart(partKey, response) {
 }
 var POB_DETERMINISTIC_CALC_KEYS = Object.freeze(Object.keys(rules2));
 
+// src/principlesOfBusiness/data/pobArchiveCatalog.js
+var POB_ARCHIVE_CATALOG = Object.freeze(POB_SUPPLIED_ARCHIVE.map((source2) => Object.freeze({
+  id: source2.id,
+  source: source2,
+  paper: source2.paper,
+  label: source2.year + " " + (source2.sitting === "JAN" ? "January" : "May/June") + " \xB7 Paper " + source2.paper + (source2.reclassifiedFromPaper1 ? " \xB7 reclassified" : ""),
+  hasPaper1Text: source2.paper === 1 && source2.id !== "POB-P1-2018-MJ"
+})));
+function buildPobArchiveRecord([id, module]) {
+  const listing = POB_ARCHIVE_CATALOG.find((row) => row.id === id);
+  if (!listing) throw new Error("Unknown archived POB source " + id);
+  const { source: source2, label } = listing;
+  const bank = Object.values(module).find((value2) => value2 && typeof value2 === "object" && value2.id === id && (Array.isArray(value2.questions) || Array.isArray(value2.entries) || Array.isArray(value2.proposedEntries)));
+  if (!bank) throw new Error("Authored POB material not found for " + id);
+  if (bank.sourceSha256 !== source2.sourceSha256) throw new Error("Historical source checksum mismatch " + id);
+  return Object.freeze({
+    id,
+    source: source2,
+    bank,
+    paper: source2.paper,
+    historical: true,
+    sourceWordingTranscribed: id === "POB-P2-2026-JAN" || id === "POB-P2-2024-JAN",
+    label
+  });
+}
+
 // src/principlesOfBusiness/data/pobHistorical2002MjP1AuthoredKey.js
 var pobHistorical2002MjP1AuthoredKey_exports = {};
 __export(pobHistorical2002MjP1AuthoredKey_exports, {
@@ -1796,7 +1822,4 @@ var POB_2008_MJ_P1_AUTHORED_KEY = Object.freeze({
     Object.freeze({ "number": 7, "pdfPage": 2, "proposedOption": "B", "explanation": "Unlimited liability is a disadvantage because personal assets may answer business debts.", "status": "spark-internal-provisional", "dispute": null, "alternatives": [], "note": null }),
     Object.freeze({ "number": 8, "pdfPage": 2, "proposedOption": "C", "explanation": "A suggestion box helps staff offer practical workplace improvements.", "status": "spark-internal-provisional", "dispute": null, "alternatives": [], "note": null }),
     Object.freeze({ "number": 9, "pdfPage": 2, "proposedOption": "D", "explanation": "A company's shareholders bear residual ownership risks, typically limited to their investments.", "status": "spark-internal-provisional", "dispute": null, "alternatives": [], "note": null }),
-    Object.freeze({ "number": 10, "pdfPage": 2, "proposedOption": "A", "explanation": "Ordinary partnerships may legally dissolve on a partner's death, though their trading activity may continue with new arrangements.", "status": "academic-dispute", "dispute": "partnership-dissolution-vs-business-continuity", "alternatives": ["A", "B"], "note": "The legal partnership may end on death, but a surviving business can reorganise rather than permanently close." }),
-    Object.freeze({ "number": 11, "pdfPage": 3, "proposedOption": "C", "explanation": "Receiving, inspecting, costing and recording inventory are stock-control functions.", "status": "spark-internal-provisional", "dispute": null, "alternatives": [], "note": null }),
-    Object.freeze({ "number": 12, "pdfPage": 3, "proposedOption": "B", "explanation": "Raising directors' salaries uses revenue for management compensation, though the printed question ambiguously asks what business is not primarily seeking profit.", "status": "academic-dispute", "dispute": "profit-motive-unclear", "alternatives": ["B"], "note": "Increasing directors' remuneration might benefit directors, while price rises, input reductions and factory growth often pursue profit; the scenario does not establish management's underlying aim." }),
-    Object.freeze({ "number": 13, "pdfPage": 3, "proposedOption": "A", "explanation": "Planning reduces ris
+    Object.freeze({ "number": 10, "pdfPage": 2, "proposedOption":

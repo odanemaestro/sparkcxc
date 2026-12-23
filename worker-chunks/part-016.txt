@@ -1,4 +1,14 @@
-strategy with expected effect", "3:Second different developed strategy"]]
+r formal liquidity.", ["2:One developed advantage of meeting-turn savings", "2:One developed disadvantage or risk"]],
+  [5, "d", "Central banks influence commercial banks through policy interest rates, changing funding costs, and open-market purchases or sales of securities that alter banking-system liquidity.", ["3:First genuine monetary policy tool, process and effect on commercial bank behaviour", "3:Second different policy tool with correct mechanism"]],
+  [6, "a.i", "Two challenges for Caribbean economies include high unemployment and rising public debt.", ["1:First real regionally relevant economic problem", "1:Second distinct problem"]],
+  [6, "a.ii", "Public-private job training and new industry investment can tackle unemployment, while expenditure discipline and sustainable revenue can help manage unsustainable debt.", ["2:Realistic solution matched to first named problem with its expected effect", "2:Different appropriate solution matched to second problem"]],
+  [6, "b.i", "Foreign direct investment is a long-term foreign-owned interest with lasting influence or control in a business operating in another country.", ["1:Identifies cross-border direct investment", "1:Explains lasting ownership, control or management influence"]],
+  [6, "b.ii", "Poor infrastructure, unstable or unpredictable regulations and crime or insecurity can discourage foreign investors because they raise costs and risks.", ["2:First distinct FDI deterrent and explanation", "2:Second different deterrent explained", "2:Third different deterrent explained"]],
+  [6, "c", "FDI can create jobs and bring modern technology or specialised skills, increasing productive capacity and workers' earnings.", ["3:First developed host-economy benefit with growth mechanism", "3:Second distinct developed FDI benefit"]],
+  [7, "a.i", "Governments regulate business with safety and licensing requirements and enforce taxation or fair-competition laws.", ["2:First valid regulatory approach described", "2:Second distinct regulatory approach described"]],
+  [7, "a.ii", "Governments may enforce consumer protection law against unfair trading and require standards testing or accurate product labels to reduce harm.", ["2:First developed consumer protection measure", "2:Second distinct protective measure explained"]],
+  [7, "b", "Better roads shorten transport time for goods, increase tourism and access to markets, and allow workers to reach workplaces more reliably.", ["2:First developed economic or social benefit of improved transport", "2:Second distinct developed benefit", "2:Third different developed benefit"]],
+  [7, "c", "Government can equip and maintain schools and improve teacher training and recruitment, increasing the quality and reach of education.", ["3:First distinct education-improvement strategy with expected effect", "3:Second different developed strategy"]]
 ]);
 var POB_2015_MJ_P2_AUTHORED_SCHEME = buildPobSevenQuestionAuthoredRubric({
   year: 2015,
@@ -1107,27 +1117,7 @@ var POB_2025_JAN_P2_AUTHORED_SCHEME = buildPobFiveQuestionAuthoredRubric({
 var verifyPob2025JanP2AuthoredScheme = (paper = POB_2025_JAN_P2_AUTHORED_SCHEME) => verifyPobFiveQuestionAuthoredRubric(paper);
 
 // src/principlesOfBusiness/data/pobHistoricalArchiveRegistry.js
-var declarations = Object.freeze([
-  ["POB-P1-2002-MJ", pobHistorical2002MjP1AuthoredKey_exports],
-  ["POB-P1-2003-MJ", pobHistorical2003MjP1AuthoredKey_exports],
-  ["POB-P1-2004-MJ", pobHistorical2004MjP1AuthoredKey_exports],
-  ["POB-P1-2005-MJ", pobHistorical2005MjP1AuthoredKey_exports],
-  ["POB-P1-2006-MJ", pobHistorical2006MjP1AuthoredKey_exports],
-  ["POB-P1-2007-MJ", pobHistorical2007MjP1AuthoredKey_exports],
-  ["POB-P1-2008-MJ", pobHistorical2008MjP1AuthoredKey_exports],
-  ["POB-P1-2011-MJ", pobHistorical2011MjP1AuthoredKey_exports],
-  ["POB-P1-2012-MJ", pobHistorical2012MjP1AuthoredKey_exports],
-  ["POB-P1-2014-MJ", pobHistorical2014MjP1AuthoredKey_exports],
-  ["POB-P1-2015-MJ", pobHistorical2015MjP1AuthoredKey_exports],
-  ["POB-P1-2016-MJ", pobHistorical2016MjP1AuthoredKey_exports],
-  ["POB-P1-2017-MJ", pobHistorical2017MjP1AuthoredKey_exports],
-  ["POB-P1-2018-MJ", pobHistorical2018MjP1AuthoredKey_exports],
-  ["POB-P1-2020-JAN", pobHistorical2020JanP1AuthoredKey_exports],
-  ["POB-P1-2020-MJ", pobHistorical2020MjP1AuthoredKey_exports],
-  ["POB-P1-2021-MJ", pobHistorical2021MjP1AuthoredKey_exports],
-  ["POB-P1-2022-JAN", pobHistorical2022JanP1AuthoredKey_exports],
-  ["POB-P1-2023-JAN", pobHistorical2023JanP1AuthoredKey_exports],
-  ["POB-P1-2024-MJ", pobHistorical2024MjP1AuthoredKey_exports],
+var declarations2 = Object.freeze([
   ["POB-P2-2005-MJ", pobHistorical2005MjP2AuthoredScheme_exports],
   ["POB-P2-2006-MJ", pobHistorical2006MjP2AuthoredScheme_exports],
   ["POB-P2-2007-MJ", pobHistorical2007MjP2AuthoredScheme_exports],
@@ -1155,22 +1145,10 @@ var declarations = Object.freeze([
   ["POB-P2-2025-JAN", pobHistorical2025JanP2AuthoredScheme_exports],
   ["POB-P2-2026-JAN", pobHistorical2026JanP2AuthoredScheme_exports]
 ]);
-var POB_HISTORICAL_REVIEW_BANKS = Object.freeze(declarations.map(([id, module]) => {
-  const source2 = POB_SUPPLIED_ARCHIVE.find((row) => row.id === id);
-  if (!source2) throw new Error("Unknown archived POB source " + id);
-  const bank = Object.values(module).find((value2) => value2 && typeof value2 === "object" && value2.id === id && (Array.isArray(value2.questions) || Array.isArray(value2.entries) || Array.isArray(value2.proposedEntries)));
-  if (!bank) throw new Error("Authored POB material not found for " + id);
-  if (bank.sourceSha256 !== source2.sourceSha256) throw new Error("Historical source checksum mismatch " + id);
-  return Object.freeze({
-    id,
-    source: source2,
-    bank,
-    paper: source2.paper,
-    historical: true,
-    sourceWordingTranscribed: id === "POB-P2-2026-JAN" || id === "POB-P2-2024-JAN",
-    label: source2.year + " " + (source2.sitting === "JAN" ? "January" : "May/June") + " \xB7 Paper " + source2.paper + (source2.reclassifiedFromPaper1 ? " \xB7 reclassified" : "")
-  });
-}));
+var POB_HISTORICAL_REVIEW_BANKS = Object.freeze([
+  ...POB_HISTORICAL_PAPER1_BANKS,
+  ...declarations2.map(buildPobArchiveRecord)
+]);
 function getPobHistoricalReviewBank(id) {
   return POB_HISTORICAL_REVIEW_BANKS.find((p) => p.id === id) || null;
 }
@@ -1835,10 +1813,4 @@ var pobPaper2OwnerBatch3Drafts_default = {
                   "label": "(i)",
                   "question": "Suggest TWO measures that the government could use to encourage the development of linkage industries in your country.",
                   "marks": 4,
-                  "answer": "Any TWO, 2 marks each:\n\u2022 Tax incentives (tax holidays, duty-free import of machinery) for firms that produce inputs locally or use local inputs.\n\u2022 Low-interest loans, grants or subsidies to local suppliers such as feed mills and hatcheries.\n\u2022 Import duties or quotas on inputs that can be produced locally, making local inputs more competitive.\n\u2022 'Buy local' campaigns.\n\u2022 Training, research and technical assistance for local producers."
-                },
-                {
-                  "label": "(ii)",
-                  "question": "Illustrate how ONE of the measures suggested in (d)(i) above may be implemented.",
-                  "marks": 2,
-                  "answer": "A clear example of how the measure works (2), for example:\nThe government places a higher import duty on imported chicken feed. Imported feed becomes more expensive than feed from local mills, so poultry farmers buy local feed and the local feed industry grows.\nOr: the development bank offers low-interest loans to farmers who want to set up a loca
+                  "answer": "Any TWO, 2 marks each:\n\u2022 Tax incentives (tax holidays, duty-free import of machinery) for firms that produce inputs locally or use local inputs.\n\u2022 Low-interest loans, grants or subsidies to local suppliers such as feed mills and hatcheries.\n\u2022 Import duties or quotas on inputs that can be produced locally, making local inputs more competitive.\n\u2022 'Buy local' campaigns.\n\u2022 Training, research and technical 

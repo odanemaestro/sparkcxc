@@ -1,4 +1,10 @@
-l hatchery."
+assistance for local producers."
+                },
+                {
+                  "label": "(ii)",
+                  "question": "Illustrate how ONE of the measures suggested in (d)(i) above may be implemented.",
+                  "marks": 2,
+                  "answer": "A clear example of how the measure works (2), for example:\nThe government places a higher import duty on imported chicken feed. Imported feed becomes more expensive than feed from local mills, so poultry farmers buy local feed and the local feed industry grows.\nOr: the development bank offers low-interest loans to farmers who want to set up a local hatchery."
                 }
               ]
             }
@@ -2625,15 +2631,4 @@ var pobPaper2OwnerBatch4Drafts_default = {
                   "question": "Sole Proprietorship",
                   "marks": 2,
                   "answer": "Any TWO, 1 mark each: owned by one person; the owner has unlimited liability; the owner keeps all the profits; the owner has full control and makes all decisions; capital is usually small; easy to set up."
-                }
-              ]
-            },
-            {
-              "label": "(d)",
-              "question": "Describe ONE role of EACH of the following stakeholders in business:",
-              "subparts": [
-                {
-                  "label": "(i)",
-                  "question": "Employers",
-                  "marks": 3,
-                  "answer": "Any ONE well described, 3 marks, for example:\n\u2022 Provide employment and pay fair wages: employers hire workers, pay them fairly and on time and provide benefits.\n\u2022 Provide safe working conditions and the tools and training workers need.\n\u2022 Organis
+       

@@ -1,4 +1,15 @@
-e the resources of the business and make decisions about what to produce and how.\n\u2022 Pay taxes and statutory deductions (such as national insurance) to the government."
+         }
+              ]
+            },
+            {
+              "label": "(d)",
+              "question": "Describe ONE role of EACH of the following stakeholders in business:",
+              "subparts": [
+                {
+                  "label": "(i)",
+                  "question": "Employers",
+                  "marks": 3,
+                  "answer": "Any ONE well described, 3 marks, for example:\n\u2022 Provide employment and pay fair wages: employers hire workers, pay them fairly and on time and provide benefits.\n\u2022 Provide safe working conditions and the tools and training workers need.\n\u2022 Organise the resources of the business and make decisions about what to produce and how.\n\u2022 Pay taxes and statutory deductions (such as national insurance) to the government."
                 },
                 {
                   "label": "(ii)",
@@ -2924,15 +2935,4 @@ function reconcileSemanticPasses(first, second, items, responses) {
       id: item2.id,
       maxMarks: item2.maxMarks,
       marks: agreed ? left2.marks : null,
-      minMarks: agreed ? left2.marks : left2.uncertain || right2.uncertain ? 0 : Math.min(left2.marks, right2.marks),
-      maxPossibleMarks: agreed ? left2.marks : left2.uncertain || right2.uncertain ? item2.maxMarks : Math.max(left2.marks, right2.marks),
-      status: agreed ? "agreed" : "uncertain",
-      feedback: agreed ? left2.feedback : "Automated checks disagree or lack sufficient evidence. This criterion remains uncertain.",
-      evidence: agreed ? left2.evidence : [],
-      passes: [left2, right2]
-    };
-  });
-  return {
-    revision: SEMANTIC_MARKING_REVISION,
-    criteria,
-    uncertain: criteria.some((c) => c.statu
+      m

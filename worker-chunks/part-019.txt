@@ -1,4 +1,15 @@
-s === "uncertain"),
+inMarks: agreed ? left2.marks : left2.uncertain || right2.uncertain ? 0 : Math.min(left2.marks, right2.marks),
+      maxPossibleMarks: agreed ? left2.marks : left2.uncertain || right2.uncertain ? item2.maxMarks : Math.max(left2.marks, right2.marks),
+      status: agreed ? "agreed" : "uncertain",
+      feedback: agreed ? left2.feedback : "Automated checks disagree or lack sufficient evidence. This criterion remains uncertain.",
+      evidence: agreed ? left2.evidence : [],
+      passes: [left2, right2]
+    };
+  });
+  return {
+    revision: SEMANTIC_MARKING_REVISION,
+    criteria,
+    uncertain: criteria.some((c) => c.status === "uncertain"),
     score: criteria.every((c) => c.marks !== null) ? criteria.reduce((sum, c) => sum + c.marks, 0) : null,
     minScore: criteria.reduce((sum, c) => sum + c.minMarks, 0),
     maxScore: criteria.reduce((sum, c) => sum + c.maxPossibleMarks, 0)

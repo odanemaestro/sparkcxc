@@ -4000,16 +4000,16 @@ function numericExpected(point2) {
 }
 function chemistryFinalNumericEvidence(response) {
   const source2 = String(response ?? "");
-  const declarations2 = [...source2.matchAll(/\b(?:final\s+answer|answer|ans)\s*(?:is\s+|[:=]\s*)([^\n;]+)/gi)];
-  if (declarations2.length > 1) return { values: [], ambiguous: true, declared: true };
-  const selected = declarations2.length ? declarations2[0][1] : source2;
+  const declarations3 = [...source2.matchAll(/\b(?:final\s+answer|answer|ans)\s*(?:is\s+|[:=]\s*)([^\n;]+)/gi)];
+  if (declarations3.length > 1) return { values: [], ambiguous: true, declared: true };
+  const selected = declarations3.length ? declarations3[0][1] : source2;
   if (/[-+]?(?:\d+(?:\.\d*)?|\.\d+)\s+(?:or|versus|vs\.?)\s+[-+]?(?:\d+(?:\.\d*)?|\.\d+)/i.test(selected))
-    return { values: [], ambiguous: true, declared: Boolean(declarations2.length) };
+    return { values: [], ambiguous: true, declared: Boolean(declarations3.length) };
   const values = numbers(selected);
   return {
     values,
-    ambiguous: Boolean(declarations2.length) && values.length !== 1,
-    declared: Boolean(declarations2.length)
+    ambiguous: Boolean(declarations3.length) && values.length !== 1,
+    declared: Boolean(declarations3.length)
   };
 }
 function pointLabel(reference) {
