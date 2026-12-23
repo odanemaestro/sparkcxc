@@ -12,10 +12,13 @@ export default function FnhHistoricalSourceFigure({ id }) {
   const entry = figures.get(id);
   if (!entry) return null;
 
-  const src = `./fnh/past-paper-figures/fnh-p${entry.paper}-${entry.year}-${entry.id}.png`;
+  // Some questions refer to separate figures with question text between them.
+  const images = [figures.get(entry.precededBy), entry].filter(Boolean);
   return (
     <figure className="fnh-historical-source-figure">
-      <img src={src} alt={entry.alt} loading="lazy" decoding="async" />
+      {images.map(image => <img key={image.id}
+        src={`./fnh/past-paper-figures/fnh-p${image.paper}-${image.year}-${image.id}.png`}
+        alt={image.alt} loading="lazy" decoding="async" />)}
       <figcaption>Source scan · {entry.year} Paper {String(entry.paper).padStart(2, "0")} · PDF page {entry.page}</figcaption>
     </figure>
   );

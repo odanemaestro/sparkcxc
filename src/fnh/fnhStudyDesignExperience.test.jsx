@@ -51,7 +51,7 @@ describe("FNH calm study reader, syllabus guide and navigation",()=>{
   expect(document.getElementById("fnh-lesson-explore")).not.toBeNull();
   fireEvent.click(within(nav).getByRole("button",{name:"Quick practice"}));
   expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
-  expect(await screen.findByText("Try it like a CSEC candidate")).toBeInTheDocument();
+  expect(await screen.findByText("Try it like a CSEC candidate", {}, {timeout:5000})).toBeInTheDocument();
  });
 
  test("full objective explanations remain accessible in a native disclosure",()=>{

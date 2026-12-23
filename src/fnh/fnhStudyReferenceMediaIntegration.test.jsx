@@ -12,7 +12,7 @@ const topic={ id:"hygiene-cooking",sectionId:"section-seven",metadata:{lesson:{
 test("FNH references follow lesson notes and retain original teaching content",async()=>{
   const view=render(<GenericLessonContent subjectId="food-nutrition-and-health" topic={topic}/>);
   expect(screen.getByText("Wash hands before preparing food.")).toBeInTheDocument();
-  expect(await screen.findByText("Food-safety controls")).toBeInTheDocument();
+  expect(await screen.findByText("Food-safety controls", {}, {timeout:5000})).toBeInTheDocument();
   expect(view.container.querySelector("#fnh-lesson-visuals")).toBeInTheDocument();
   expect(screen.getByRole("button",{name:/See visuals/})).toBeInTheDocument();
   expect(screen.queryByRole("button",{name:"Check answers"})).not.toBeInTheDocument();

@@ -5,10 +5,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.56,
-      0.07,
-      0.4,
-      0.21
+      0.56667,
+      0.0725,
+      0.38,
+      0.18
     ],
     "alt": "Original 2004 Paper 1 place setting with labelled cutlery"
   },
@@ -18,10 +18,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.03,
-      0.02,
-      0.48,
-      0.3
+      0.18667,
+      0.075,
+      0.33,
+      0.21
     ],
     "alt": "Original 2004 Paper 1 kitchen plan"
   },
@@ -31,10 +31,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.03,
-      0.02,
-      0.48,
-      0.3
+      0.18667,
+      0.075,
+      0.33,
+      0.21
     ],
     "alt": "Original 2004 Paper 1 kitchen plan"
   },
@@ -44,10 +44,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.02,
-      0.3,
-      0.5,
-      0.38
+      0.08,
+      0.4925,
+      0.38333,
+      0.205
     ],
     "alt": "Original 2004 Paper 1 refrigerator storage table"
   },
@@ -57,10 +57,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.02,
-      0.3,
-      0.5,
-      0.38
+      0.08,
+      0.4925,
+      0.38333,
+      0.205
     ],
     "alt": "Original 2004 Paper 1 refrigerator storage table"
   },
@@ -70,10 +70,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.48,
-      0.02,
-      0.51,
-      0.34
+      0.62667,
+      0.125,
+      0.37333,
+      0.2575
     ],
     "alt": "Original 2005 Paper 1 lunch table illustration"
   },
@@ -83,10 +83,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.48,
-      0.02,
-      0.51,
-      0.34
+      0.62667,
+      0.125,
+      0.37333,
+      0.2575
     ],
     "alt": "Original 2005 Paper 1 lunch table illustration"
   },
@@ -96,10 +96,10 @@
     "paper": 1,
     "page": 5,
     "rect": [
-      0.6,
-      0.08,
-      0.37,
-      0.25
+      0.59333,
+      0.1325,
+      0.34,
+      0.16
     ],
     "alt": "Original 2005 Paper 1 comparison of two meals"
   },
@@ -109,10 +109,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.05,
-      0.08,
-      0.55,
-      0.34
+      0.15667,
+      0.165,
+      0.38667,
+      0.285
     ],
     "alt": "Original 2005 Paper 1 food safety diagram"
   },
@@ -122,10 +122,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.05,
-      0.08,
-      0.55,
-      0.34
+      0.15667,
+      0.165,
+      0.38667,
+      0.285
     ],
     "alt": "Original 2005 Paper 1 food safety diagram"
   },
@@ -135,10 +135,10 @@
     "paper": 1,
     "page": 2,
     "rect": [
-      0.02,
-      0.12,
-      0.4,
-      0.25
+      0.19333,
+      0.2725,
+      0.22,
+      0.125
     ],
     "alt": "Original 2006 Paper 1 preschool menu"
   },
@@ -148,10 +148,10 @@
     "paper": 1,
     "page": 5,
     "rect": [
-      0.13,
-      0.1,
-      0.38,
-      0.3
+      0.16,
+      0.135,
+      0.31333,
+      0.1975
     ],
     "alt": "Original 2006 Paper 1 kitchen plan"
   },
@@ -161,10 +161,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.48,
-      0.03,
-      0.48,
-      0.32
+      0.24333,
+      0.13,
+      0.60667,
+      0.225
     ],
     "alt": "Original 2006 Paper 1 table of Caribbean dishes and ingredients"
   },
@@ -174,10 +174,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.48,
-      0.03,
-      0.48,
-      0.32
+      0.24333,
+      0.13,
+      0.60667,
+      0.225
     ],
     "alt": "Original 2006 Paper 1 table of Caribbean dishes and ingredients"
   },
@@ -187,10 +187,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.02,
-      0.02,
-      0.4,
-      0.34
+      0.14667,
+      0.1325,
+      0.32,
+      0.1925
     ],
     "alt": "Original 2007 Paper 1 kitchen plan"
   },
@@ -200,10 +200,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.1,
-      0.09,
-      0.43,
-      0.23
+      0.09333,
+      0.1225,
+      0.40333,
+      0.2
     ],
     "alt": "Original 2007 Paper 1 labelled place setting"
   },
@@ -213,10 +213,10 @@
     "paper": 1,
     "page": 1,
     "rect": [
-      0.54,
-      0.32,
+      0.62333,
       0.44,
-      0.43
+      0.37667,
+      0.185
     ],
     "alt": "Original 2008 Paper 1 labelled place setting"
   },
@@ -226,10 +226,10 @@
     "paper": 1,
     "page": 5,
     "rect": [
-      0.68,
-      0.07,
-      0.29,
-      0.23
+      0.7,
+      0.1525,
+      0.23667,
+      0.1675
     ],
     "alt": "Original 2008 Paper 1 collection of kitchen knives"
   },
@@ -239,10 +239,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.5,
-      0.03,
-      0.46,
-      0.34
+      0.50333,
+      0.155,
+      0.42667,
+      0.245
     ],
     "alt": "Original 2008 Paper 1 Caribbean dishes table"
   },
@@ -252,10 +252,10 @@
     "paper": 1,
     "page": 2,
     "rect": [
-      0.18,
-      0.12,
-      0.66,
-      0.23
+      0.17,
+      0.1175,
+      0.62,
+      0.1675
     ],
     "alt": "Original 2009 Paper 1 comparison of two menus"
   },
@@ -265,10 +265,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.52,
-      0.23,
-      0.32,
-      0.42
+      0.53667,
+      0.3075,
+      0.36667,
+      0.1975
     ],
     "alt": "Original 2009 Paper 1 kitchen plan"
   },
@@ -278,10 +278,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.14,
-      0.5,
-      0.7,
-      0.27
+      0.19667,
+      0.5775,
+      0.57,
+      0.21
     ],
     "alt": "Original 2009 Paper 1 table of Caribbean dishes and ingredients"
   },
@@ -292,9 +292,9 @@
     "page": 8,
     "rect": [
       0.16,
-      0.3,
-      0.4,
-      0.18
+      0.3025,
+      0.25333,
+      0.1125
     ],
     "alt": "Original 2009 Paper 1 luncheon menu"
   },
@@ -304,10 +304,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.53,
-      0.05,
-      0.44,
-      0.34
+      0.58,
+      0.1525,
+      0.39,
+      0.23
     ],
     "alt": "Original 2014 Paper 1 lunch table illustration"
   },
@@ -318,9 +318,9 @@
     "page": 5,
     "rect": [
       0.54,
-      0.16,
-      0.36,
-      0.18
+      0.1525,
+      0.36333,
+      0.155
     ],
     "alt": "Original 2014 Paper 1 comparison of two menus"
   },
@@ -330,10 +330,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.03,
-      0.03,
-      0.49,
-      0.37
+      0.08333,
+      0.1025,
+      0.43333,
+      0.27
     ],
     "alt": "Original 2014 Paper 1 food safety diagram"
   },
@@ -343,10 +343,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.48,
-      0.34,
-      0.42,
-      0.26
+      0.53,
+      0.3725,
+      0.39,
+      0.1875
     ],
     "alt": "Original 2015 Paper 1 labelled place setting"
   },
@@ -356,10 +356,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.46,
-      0.49,
-      0.48,
-      0.4
+      0.5,
+      0.605,
+      0.32333,
+      0.21
     ],
     "alt": "Original 2015 Paper 1 kitchen plan"
   },
@@ -369,10 +369,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.03,
-      0.28,
+      0.11333,
+      0.3975,
       0.57,
-      0.36
+      0.1725
     ],
     "alt": "Original 2015 Paper 1 herb illustrations"
   },
@@ -382,10 +382,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.02,
-      0.54,
-      0.48,
-      0.3
+      0.12333,
+      0.6525,
+      0.65667,
+      0.1575
     ],
     "alt": "Original 2015 Paper 1 luncheon menu comparison"
   },
@@ -395,10 +395,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.02,
-      0.02,
-      0.4,
-      0.38
+      0.04333,
+      0.0975,
+      0.37333,
+      0.1825
     ],
     "alt": "Original 2015 Paper 1 luncheon menu"
   },
@@ -408,10 +408,10 @@
     "paper": 1,
     "page": 4,
     "rect": [
-      0.43,
-      0.39,
-      0.5,
-      0.43
+      0.56,
+      0.4625,
+      0.36,
+      0.1825
     ],
     "alt": "Original 2017 Paper 1 labelled place setting"
   },
@@ -421,10 +421,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.02,
-      0.3,
-      0.45,
-      0.4
+      0.16,
+      0.525,
+      0.31333,
+      0.205
     ],
     "alt": "Original 2017 Paper 1 kitchen plan"
   },
@@ -435,9 +435,9 @@
     "page": 2,
     "rect": [
       0.09,
-      0.35,
-      0.43,
-      0.3
+      0.455,
+      0.37,
+      0.1675
     ],
     "alt": "Original 2018 Paper 1 labelled place setting"
   },
@@ -447,10 +447,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.15,
-      0.38,
-      0.42,
-      0.22
+      0.14667,
+      0.4475,
+      0.35,
+      0.0875
     ],
     "alt": "Original 2018 Paper 1 luncheon menu"
   },
@@ -460,10 +460,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.02,
-      0.34,
-      0.36,
-      0.42
+      0.16,
+      0.4475,
+      0.32,
+      0.185
     ],
     "alt": "Original 2018 Paper 1 kitchen plan"
   },
@@ -473,10 +473,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.58,
-      0.0,
-      0.42,
-      0.32
+      0.52,
+      0.1825,
+      0.38,
+      0.125
     ],
     "alt": "Original 2018 Paper 1 refrigerator storage table"
   },
@@ -486,10 +486,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.15,
-      0.38,
-      0.42,
-      0.22
+      0.14667,
+      0.4475,
+      0.35,
+      0.0875
     ],
     "alt": "Original 2018 Paper 1 luncheon presentation menu"
   },
@@ -499,10 +499,10 @@
     "paper": 1,
     "page": 9,
     "rect": [
-      0.55,
+      0.57,
       0.15,
-      0.37,
-      0.24
+      0.35667,
+      0.1525
     ],
     "alt": "Original 2018 Paper 1 meal comparison table"
   },
@@ -512,10 +512,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.48,
-      0.22,
-      0.49,
-      0.34
+      0.59333,
+      0.395,
+      0.36667,
+      0.165
     ],
     "alt": "Original 2019 Paper 1 meal comparison table"
   },
@@ -525,10 +525,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.0,
-      0.34,
-      0.35,
-      0.39
+      0.18333,
+      0.5825,
+      0.32667,
+      0.205
     ],
     "alt": "Original 2019 Paper 1 kitchen plan"
   },
@@ -538,10 +538,10 @@
     "paper": 1,
     "page": 9,
     "rect": [
-      0.42,
-      0.21,
-      0.46,
-      0.29
+      0.36333,
+      0.295,
+      0.40667,
+      0.1
     ],
     "alt": "Original 2019 Paper 1 luncheon presentation menu"
   },
@@ -551,10 +551,10 @@
     "paper": 1,
     "page": 2,
     "rect": [
-      0.11,
-      0.12,
-      0.4,
-      0.27
+      0.10667,
+      0.1475,
+      0.37667,
+      0.1725
     ],
     "alt": "Original 2020 Paper 1 labelled place setting"
   },
@@ -564,10 +564,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.3,
-      0.15,
-      0.45,
-      0.39
+      0.56333,
+      0.14,
+      0.32333,
+      0.2
     ],
     "alt": "Original 2020 Paper 1 kitchen plan"
   },
@@ -577,10 +577,10 @@
     "paper": 1,
     "page": 5,
     "rect": [
-      0.15,
-      0.46,
-      0.58,
-      0.2
+      0.14667,
+      0.54,
+      0.56,
+      0.13
     ],
     "alt": "Original 2020 Paper 1 table of Caribbean dishes and ingredients"
   },
@@ -591,9 +591,9 @@
     "page": 6,
     "rect": [
       0.1,
-      0.42,
-      0.42,
-      0.22
+      0.525,
+      0.4,
+      0.1275
     ],
     "alt": "Original 2020 Paper 1 refrigerator storage table"
   },
@@ -603,10 +603,10 @@
     "paper": 1,
     "page": 9,
     "rect": [
-      0.62,
-      0.15,
-      0.37,
-      0.34
+      0.56667,
+      0.135,
+      0.36,
+      0.175
     ],
     "alt": "Original 2020 Paper 1 luncheon presentation menu"
   },
@@ -616,10 +616,10 @@
     "paper": 1,
     "page": 3,
     "rect": [
-      0.14,
-      0.34,
-      0.44,
-      0.23
+      0.15667,
+      0.435,
+      0.35,
+      0.135
     ],
     "alt": "Original 2026 Paper 1 guava jam label"
   },
@@ -629,10 +629,10 @@
     "paper": 1,
     "page": 4,
     "rect": [
-      0.61,
-      0.0,
-      0.39,
-      0.35
+      0.58,
+      0.1075,
+      0.34667,
+      0.205
     ],
     "alt": "Original 2026 Paper 1 kitchen plan"
   },
@@ -642,10 +642,10 @@
     "paper": 1,
     "page": 6,
     "rect": [
-      0.52,
-      0.34,
-      0.44,
-      0.19
+      0.57,
+      0.4525,
+      0.35667,
+      0.0775
     ],
     "alt": "Original 2026 Paper 1 nutrient information table"
   },
@@ -655,10 +655,10 @@
     "paper": 1,
     "page": 7,
     "rect": [
-      0.55,
-      0.26,
-      0.37,
-      0.24
+      0.55667,
+      0.335,
+      0.36333,
+      0.155
     ],
     "alt": "Original 2026 Paper 1 meal comparison table"
   },
@@ -668,10 +668,10 @@
     "paper": 1,
     "page": 8,
     "rect": [
-      0.6,
-      0.0,
-      0.4,
-      0.33
+      0.58667,
+      0.1275,
+      0.37,
+      0.12
     ],
     "alt": "Original 2026 Paper 1 luncheon presentation menu"
   },
@@ -681,10 +681,10 @@
     "paper": 1,
     "page": 10,
     "rect": [
-      0.0,
-      0.0,
-      0.37,
-      0.43
+      0.15333,
+      0.0925,
+      0.34333,
+      0.3
     ],
     "alt": "Original 2026 Paper 1 nutrition label"
   },
@@ -694,10 +694,10 @@
     "paper": 2,
     "page": 5,
     "rect": [
-      0.35,
-      0.34,
-      0.38,
-      0.28
+      0.33333,
+      0.285,
+      0.42667,
+      0.215
     ],
     "alt": "Original 2008 Paper 2 flour-mix package illustration"
   },
@@ -707,10 +707,10 @@
     "paper": 2,
     "page": 4,
     "rect": [
-      0.22,
-      0.67,
-      0.54,
-      0.25
+      0.34333,
+      0.7025,
+      0.46,
+      0.21
     ],
     "alt": "Original 2010 Paper 2 set of kitchen tools"
   },
@@ -720,23 +720,24 @@
     "paper": 2,
     "page": 8,
     "rect": [
-      0.36,
-      0.33,
-      0.38,
-      0.32
+      0.32,
+      0.2725,
+      0.46,
+      0.295
     ],
     "alt": "Original 2011 Paper 2 kitchen layout"
   },
   {
     "id": "product-comparison-2012",
+    "precededBy": "barcode-2012",
     "year": 2012,
     "paper": 2,
     "page": 5,
     "rect": [
-      0.37,
-      0.4,
-      0.42,
-      0.36
+      0.32333,
+      0.4375,
+      0.48333,
+      0.1875
     ],
     "alt": "Original 2012 Paper 2 product package comparison"
   },
@@ -747,9 +748,9 @@
     "page": 3,
     "rect": [
       0.26,
-      0.08,
-      0.4,
-      0.31
+      0.18,
+      0.55667,
+      0.1575
     ],
     "alt": "Original 2013 Paper 2 green-bean cell diagrams"
   },
@@ -759,10 +760,10 @@
     "paper": 2,
     "page": 5,
     "rect": [
-      0.18,
-      0.17,
-      0.48,
-      0.34
+      0.3,
+      0.19,
+      0.4,
+      0.2825
     ],
     "alt": "Original 2014 Paper 2 first-aid kit contents illustration"
   },
@@ -772,10 +773,10 @@
     "paper": 2,
     "page": 7,
     "rect": [
-      0.14,
-      0.18,
-      0.66,
-      0.34
+      0.24333,
+      0.155,
+      0.51667,
+      0.1825
     ],
     "alt": "Original 2014 Paper 2 place-setting illustration"
   },
@@ -785,10 +786,10 @@
     "paper": 2,
     "page": 5,
     "rect": [
-      0.28,
-      0.1,
-      0.43,
-      0.48
+      0.32667,
+      0.235,
+      0.34667,
+      0.305
     ],
     "alt": "Original 2015 Paper 2 labelled egg cross-section"
   },
@@ -798,10 +799,10 @@
     "paper": 2,
     "page": 15,
     "rect": [
-      0.34,
-      0.13,
-      0.48,
-      0.31
+      0.10333,
+      0.11,
+      0.75667,
+      0.21
     ],
     "alt": "Original 2021 Paper 2 comparison of two kitchen layouts"
   },
@@ -811,9 +812,9 @@
     "paper": 2,
     "page": 18,
     "rect": [
-      0.2,
-      0.08,
-      0.64,
+      0.17,
+      0.1125,
+      0.72,
       0.43
     ],
     "alt": "Original 2021 Paper 2 comparison of two nutrition labels"
@@ -824,10 +825,10 @@
     "paper": 2,
     "page": 6,
     "rect": [
-      0.28,
-      0.08,
-      0.5,
-      0.36
+      0.26333,
+      0.14,
+      0.59,
+      0.2675
     ],
     "alt": "Original 2024 Paper 2 nutrients and health-related conditions table"
   },
@@ -837,10 +838,10 @@
     "paper": 2,
     "page": 3,
     "rect": [
-      0.24,
-      0.03,
-      0.62,
-      0.34
+      0.26667,
+      0.13,
+      0.57,
+      0.245
     ],
     "alt": "Original 2026 Paper 2 diseases and nutrients table"
   },
@@ -850,11 +851,24 @@
     "paper": 2,
     "page": 16,
     "rect": [
-      0.14,
-      0.08,
-      0.72,
-      0.34
+      0.14667,
+      0.1425,
+      0.81333,
+      0.2125
     ],
     "alt": "Original 2026 Paper 2 three household accident illustrations"
+  },
+  {
+    "id": "barcode-2012",
+    "year": 2012,
+    "paper": 2,
+    "page": 5,
+    "rect": [
+      0.41667,
+      0.1175,
+      0.18,
+      0.1225
+    ],
+    "alt": "Figure 1. Bar code 5 011415 000726"
   }
 ]

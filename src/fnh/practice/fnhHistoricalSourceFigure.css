@@ -10,6 +10,7 @@
 }
 
 .fnh-historical-source-figure img {
+  margin-inline: auto;
   display: block;
   width: auto;
   max-width: 100%;
@@ -17,6 +18,8 @@
   object-fit: contain;
   object-position: left top;
 }
+
+.fnh-historical-source-figure img + img { margin-top: 1rem; }
 
 .fnh-historical-source-figure figcaption {
   margin-top: .5rem;

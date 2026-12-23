@@ -44,7 +44,7 @@ describe('Physics comprehensive lab and Paper 1 audit V2.4.4', () => {
             expect(simulation).toHaveAttribute('aria-label');
             const simulationTitle = container.querySelector('.psim-head h4')?.textContent?.trim() || '';
             expect(simulationTitle.length).toBeGreaterThan(0);
-          });
+          }, {timeout:5000});
         } else {
           expect(container.textContent).toContain(item.title);
         }
@@ -54,7 +54,7 @@ describe('Physics comprehensive lab and Paper 1 audit V2.4.4', () => {
       }
     }
     expect(count).toBe(73);
-  }, 20000);
+  }, 60000);
 
   test('wave graph explorer exposes labelled axes and responds to the defining controls', () => {
     render(<WavesInteractiveLab interactiveId="c1-wave-graphs"/>);

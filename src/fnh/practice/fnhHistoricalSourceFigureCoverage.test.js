@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import React from "react";
+import {render, within} from "@testing-library/react";
 import manifest from "../data/fnhHistoricalSourceFigureManifest.json";
 import FnhHistoricalSourceFigure from "./FnhHistoricalSourceFigure";
 import FnhPaper1HistoricalDiagram from "./FnhPaper1HistoricalDiagram";
@@ -8,6 +10,14 @@ import FnhHistoricalDiagram from "./FnhHistoricalDiagram";
 const publicFigures = path.resolve(__dirname, "../../../public/fnh/past-paper-figures");
 
 describe("historical FNH source figure crops", () => {
+  test("2012 Paper 2 includes the barcode before both boxes without repeating the written questions", () => {
+    const {container} = render(<FnhHistoricalDiagram type="product-comparison-2012"/>);
+    const images = within(container).getAllByRole("img");
+    expect(images).toHaveLength(2);
+    expect(images[0]).toHaveAttribute("src", expect.stringContaining("barcode-2012.png"));
+    expect(images[1]).toHaveAttribute("src", expect.stringContaining("product-comparison-2012.png"));
+  });
+
   test("every manifest crop has a source page, bounded crop rectangle and PNG asset", () => {
     const seen = new Set();
     for (const entry of manifest) {
