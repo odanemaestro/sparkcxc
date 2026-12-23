@@ -39,7 +39,7 @@ describe("FNH calm study reader, syllabus guide and navigation",()=>{
   });
  });
 
- test("FNH has a clear in-lesson path without changing the URL hash or quiz state",()=>{
+ test("FNH has a clear in-lesson path without changing the URL hash or quiz state",async()=>{
   const topic=FNH_TOPICS.find(row=>row.id==="meal-planning-multimix");
   render(<GenericLessonContent subjectId="food-nutrition-and-health" topic={topic}/>);
   const nav=screen.getByRole("navigation",{name:"Jump to a part of this lesson"});
@@ -51,7 +51,7 @@ describe("FNH calm study reader, syllabus guide and navigation",()=>{
   expect(document.getElementById("fnh-lesson-explore")).not.toBeNull();
   fireEvent.click(within(nav).getByRole("button",{name:"Quick practice"}));
   expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
-  expect(screen.getByText("Try it like a CSEC candidate")).toBeInTheDocument();
+  expect(await screen.findByText("Try it like a CSEC candidate")).toBeInTheDocument();
  });
 
  test("full objective explanations remain accessible in a native disclosure",()=>{

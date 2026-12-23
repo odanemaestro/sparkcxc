@@ -4,6 +4,7 @@ import Icon from "../ui/Icon";
 export default function StudentNextStepCard({
   greeting,
   photo = null,
+  tour = null,
   streak = 0,
   step,
   busy = false,
@@ -24,6 +25,7 @@ export default function StudentNextStepCard({
             <span>{streakDays > 0 ? streakDays + "-day study streak" : "Study today to start a streak"}</span>
           </p>
         </div>
+        {tour}
       </div>
 
       {step && (

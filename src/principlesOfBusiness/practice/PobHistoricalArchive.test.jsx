@@ -2,6 +2,14 @@ import React from "react";
 import {render,screen,fireEvent,waitFor,within} from "@testing-library/react";
 import {POB_HISTORICAL_REVIEW_BANKS,getPobHistoricalReviewBank} from "../data/pobHistoricalArchiveRegistry";
 import PobHistoricalArchive from "./PobHistoricalArchive";
+import {POB_ARCHIVE_CATALOG} from "../data/pobArchiveCatalog";
+import {getPobHistoricalP1Source} from "../data/pobHistoricalPaper1Batch1Exam";
+
+async function openSitting(name){
+ fireEvent.click(screen.getByRole("button",{name}));
+ // The first sitting loads the paper module and transforms its question bank on a cold run.
+ await waitFor(()=>expect(document.querySelector(".pob-archive-exam")).toBeInTheDocument(),{timeout:5000});
+}
 
 beforeEach(()=>{window.localStorage.clear();window.scrollTo=jest.fn()});
 afterEach(()=>{window.localStorage.clear()});
@@ -9,6 +17,12 @@ afterEach(()=>{window.localStorage.clear()});
 test("all 46 historical sources load: 20 Paper 1 and 26 Paper 2, one unique source per bank",()=>{
  const all=POB_HISTORICAL_REVIEW_BANKS;
  expect(all).toHaveLength(46);
+ expect(POB_ARCHIVE_CATALOG).toHaveLength(all.length);
+ for(const listing of POB_ARCHIVE_CATALOG){
+  const record=getPobHistoricalReviewBank(listing.id);
+  expect(record.label).toBe(listing.label);
+  expect(listing.hasPaper1Text).toBe(Boolean(getPobHistoricalP1Source(listing.id)));
+ }
  expect(all.filter(r=>r.paper===1)).toHaveLength(20);
  expect(all.filter(r=>r.paper===2)).toHaveLength(26);
  expect(new Set(all.map(r=>r.id)).size).toBe(46);
@@ -19,13 +33,13 @@ test("all 46 historical sources load: 20 Paper 1 and 26 Paper 2, one unique sour
  }
  expect(getPobHistoricalReviewBank("POB-P2-2019-MJ-ALT").source.reclassifiedFromPaper1).toBe(true);
 });
-test("January 2023 P1 is a real timed 60-item original source exam, not an answer sheet",()=>{
+test("January 2023 P1 is a real timed 60-item original source exam, not an answer sheet",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  expect(screen.getByText(/46 source papers shown/)).toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Paper type"),{target:{value:"1"}});
  expect(screen.getByText(/20 source papers shown/)).toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2023"}});
- fireEvent.click(screen.getByRole("button",{name:/2023 January.*Full 60-question source paper/}));
+ await openSitting(/2023 January.*Full 60-question source paper/);
  expect(screen.getByText(/2023 January · Paper 1 examination/)).toBeInTheDocument();
  expect(screen.getByText(/All 60 question texts and four options from the supplied transcription/)).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Start 60-question Paper 1"}));
@@ -37,24 +51,24 @@ test("January 2023 P1 is a real timed 60-item original source exam, not an answe
  fireEvent.click(screen.getByRole("button",{name:"Submit and review"}));
  expect(screen.getByText(/Provisional answer comparison/)).toBeInTheDocument();
 });
-test("incomplete 2018 historical Paper 1 never presents anonymous A-D slots as a finished simulation",()=>{
+test("incomplete 2018 historical Paper 1 never presents anonymous A-D slots as a finished simulation",async()=>{
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2018"}});
- fireEvent.click(screen.getByRole("button",{name:/2018 May\/June.*Paper 1.*Answer-key reference/}));
+ await openSitting(/2018 May\/June.*Paper 1.*Answer-key reference/);
  expect(screen.getByText(/Paper 1 · Source-text incomplete/)).toBeInTheDocument();
  expect(screen.getByText(/An answer key alone is not a simulated examination/)).toBeInTheDocument();
  expect(screen.getByText(/Use optional answer sheet with your own original paper/)).toBeInTheDocument();
 });
-test("2018 scan gap is visible and never marked wrong",()=>{
+test("2018 scan gap is visible and never marked wrong",async()=>{
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2018"}});
- fireEvent.click(screen.getByRole("button",{name:/2018 May\/June.*Paper 1.*Answer-key reference/}));
+ await openSitting(/2018 May\/June.*Paper 1.*Answer-key reference/);
  expect(screen.getByText(/omits original questions 53–57/)).toBeInTheDocument();
 });
-test("historical Paper 2 allows written answers and shows actual authored rubrics without a fake score",()=>{
+test("historical Paper 2 allows written answers and shows actual authored rubrics without a fake score",async()=>{
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2005"}});
- fireEvent.click(screen.getByRole("button",{name:/2005 May\/June.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2005 May\/June.*Paper 2.*Written answers and mark schemes/);
  expect(screen.getByText(/Paper 2 · Written-answer practice/)).toBeTruthy();
  const entry=screen.getAllByRole("textbox")[0];
  fireEvent.change(entry,{target:{value:"A registered company follows national company law."}});
@@ -62,16 +76,16 @@ test("historical Paper 2 allows written answers and shows actual authored rubric
  expect(screen.getAllByText(/SPARK model answer/).length).toBeGreaterThan(0);
  expect(screen.getByText(/Question wording and worked solutions come from the uploaded Paper 2 transcription/)).toBeTruthy();
 });
-test("January 2026 archive route goes to the already implemented live pilot exam",()=>{
+test("January 2026 archive route goes to the already implemented live pilot exam",async()=>{
  const open=jest.fn();
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={open}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2026"}});
- fireEvent.click(screen.getByRole("button",{name:/2026 January.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2026 January.*Paper 2.*Written answers and mark schemes/);
  fireEvent.click(screen.getByRole("button",{name:"Open timed January 2026 Paper 2"}));
  expect(open).toHaveBeenCalledTimes(1);
 });
 
-test("older source transcription supports optional questions without enabling uncalibrated AI scoring",()=>{
+test("older source transcription supports optional questions without enabling uncalibrated AI scoring",async()=>{
  const old1=process.env.REACT_APP_SERVER_MARKING;
  const old2=process.env.REACT_APP_POB_HISTORICAL_ARCHIVE_MARKING;
  process.env.REACT_APP_SERVER_MARKING="true";
@@ -81,7 +95,7 @@ test("older source transcription supports optional questions without enabling un
   render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}
    userId="historical-writer" supabase={{rpc}}/>);
   fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2005"}});
-  fireEvent.click(screen.getByRole("button",{name:/2005 May\/June.*Paper 2.*Written answers and mark schemes/}));
+  await openSitting(/2005 May\/June.*Paper 2.*Written answers and mark schemes/);
   fireEvent.change(screen.getByLabelText("Question 4 or 5"),{target:{value:"5"}});
   fireEvent.change(screen.getAllByRole("textbox")[0],{target:{value:"A lawful organisation must be registered."}});
   fireEvent.click(screen.getByRole("button",{name:"Submit responses and view marking scheme"}));
@@ -96,10 +110,10 @@ test("older source transcription supports optional questions without enabling un
  }
 });
 
-test("Batch 1 historical Paper 1 opens as a full 60-question simulated exam with stem and actual A–D choices",()=>{
+test("Batch 1 historical Paper 1 opens as a full 60-question simulated exam with stem and actual A–D choices",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2002"}});
- fireEvent.click(screen.getByRole("button",{name:/2002 May\/June.*Paper 1.*60-question text practice/}));
+ await openSitting(/2002 May\/June.*Paper 1.*60-question text practice/);
  expect(screen.getByText(/2002 May\/June · Paper 1 examination/)).toBeInTheDocument();
  expect(screen.getByText(/60 transcribed questions/)).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Start 60-question Paper 1"}));
@@ -111,43 +125,46 @@ test("Batch 1 historical Paper 1 opens as a full 60-question simulated exam with
  fireEvent.click(screen.getByRole("button",{name:"Submit and review"}));
  expect(screen.getByText(/Provisional answer comparison/)).toBeInTheDocument();
 });
-test("source-dependent diagrams are shown but explicitly excluded from provisional marking",()=>{
+test("source-dependent diagrams are shown but explicitly excluded from provisional marking",async()=>{
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2002"}});
- fireEvent.click(screen.getByRole("button",{name:/2002 May\/June.*Paper 1.*60-question text practice/}));
+ await openSitting(/2002 May\/June.*Paper 1.*60-question text practice/);
  fireEvent.click(screen.getByRole("button",{name:"Start 60-question Paper 1"}));
  fireEvent.click(screen.getByRole("button",{name:"39"}));
  expect(screen.getByText(/Original-source review pending/)).toBeInTheDocument();
  expect(screen.getByText(/excluded from the provisional score until checked/)).toBeInTheDocument();
 });
 
-test("Paper 1 timed attempt survives remount without granting a fresh timer",()=>{
+test("Paper 1 timed attempt survives remount without granting a fresh timer",async()=>{
  const props={onBack:jest.fn(),onOpenJanuary2026:jest.fn()};
  const first=render(<PobHistoricalArchive {...props}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2002"}});
- fireEvent.click(screen.getByRole("button",{name:/2002 May\/June.*Paper 1.*60-question text practice/}));
+ await openSitting(/2002 May\/June.*Paper 1.*60-question text practice/);
  fireEvent.click(screen.getByRole("button",{name:"Start 60-question Paper 1"}));
- const stored=JSON.parse(window.localStorage.getItem("spark:pob:source-questions:POB-P1-2002-MJ:attempt"));
+ const stored=JSON.parse(window.localStorage.getItem("spark:pob:archive:view:guest:POB-P1-2002-MJ"));
  expect(stored.deadline).toBeGreaterThan(Date.now());
  fireEvent.click(screen.getByRole("button",{name:"2"}));
  fireEvent.click(screen.getByRole("button",{name:"Back to paper details"}));
+ fireEvent.click(screen.getByRole("button",{name:/Resume Paper 1/}));
+ expect(screen.getByText("Question 2 of 60")).toBeInTheDocument();
+ expect(JSON.parse(window.localStorage.getItem("spark:pob:archive:view:guest:POB-P1-2002-MJ")).deadline).toBe(stored.deadline);
  first.unmount();
  render(<PobHistoricalArchive {...props}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2002"}});
- fireEvent.click(screen.getByRole("button",{name:/2002 May\/June.*Paper 1.*60-question text practice/}));
+ await openSitting(/2002 May\/June.*Paper 1.*60-question text practice/);
  expect(screen.getByText("Question 2 of 60")).toBeInTheDocument();
  expect(screen.queryByRole("button",{name:"Start 60-question Paper 1"})).not.toBeInTheDocument();
- expect(JSON.parse(window.localStorage.getItem("spark:pob:source-questions:POB-P1-2002-MJ:attempt")).deadline).toBe(stored.deadline);
+ expect(JSON.parse(window.localStorage.getItem("spark:pob:archive:view:guest:POB-P1-2002-MJ")).deadline).toBe(stored.deadline);
  fireEvent.click(screen.getByRole("button",{name:"Submit and review"}));
- expect(JSON.parse(window.localStorage.getItem("spark:pob:source-questions:POB-P1-2002-MJ:attempt")).review).toBe(true);
+ expect(JSON.parse(window.localStorage.getItem("spark:pob:archive:view:guest:POB-P1-2002-MJ")).review).toBe(true);
  fireEvent.click(screen.getByRole("button",{name:"Try again"}));
- expect(window.localStorage.getItem("spark:pob:source-questions:POB-P1-2002-MJ:attempt")).toBeNull();
+ expect(window.localStorage.getItem("spark:pob:archive:view:guest:POB-P1-2002-MJ")).toBeNull();
 });
 
-test("approved owner supplied SVGs appear on historical Paper 1 questions",()=>{
+test("approved owner supplied SVGs appear on historical Paper 1 questions",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2015"}});
- fireEvent.click(screen.getByRole("button",{name:/2015 May\/June.*Paper 1.*60-question text practice/}));
+ await openSitting(/2015 May\/June.*Paper 1.*60-question text practice/);
  fireEvent.click(screen.getByRole("button",{name:"Start 60-question Paper 1"}));
  fireEvent.click(screen.getByRole("button",{name:"10"}));
  const diagram=container.querySelector(".pob-source-diagram img");
@@ -156,10 +173,10 @@ test("approved owner supplied SVGs appear on historical Paper 1 questions",()=>{
  expect(diagram).toHaveAttribute("alt","Diagram for question 10");
 });
 
-test("owner supplied 2015 historical Paper 2 shows real written prompts and worked answers after submission",()=>{
+test("owner supplied 2015 historical Paper 2 shows real written prompts and worked answers after submission",async()=>{
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2015"}});
- fireEvent.click(screen.getByRole("button",{name:/2015 May\/June.*Paper 2.*Written answers/}));
+ await openSitting(/2015 May\/June.*Paper 2.*Written answers/);
  expect(screen.getAllByText(/Define EACH of the following business concepts:/).length).toBeGreaterThan(0);
  expect(screen.getByText(/Owner-supplied numbered questions and detailed worked answers/)).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Submit responses and view marking scheme"}));
@@ -181,7 +198,7 @@ test("January 2022 owner-source pilot submits only its versioned 100-mark bank",
   render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}
    userId="pob-pilot-tester" supabase={{rpc}}/>);
   fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2022"}});
-  fireEvent.click(screen.getByRole("button",{name:/2022 January.*Paper 2.*Written answers and mark schemes/}));
+  await openSitting(/2022 January.*Paper 2.*Written answers and mark schemes/);
   expect(screen.getByText(/SPARK marking scheme ready/)).toBeInTheDocument();
   fireEvent.change(screen.getAllByRole("textbox")[0],{target:{value:"To earn a profit and to help the community."}});
   fireEvent.click(screen.getByRole("button",{name:"Submit responses and view marking scheme"}));
@@ -197,10 +214,10 @@ test("January 2022 owner-source pilot submits only its versioned 100-mark bank",
  }
 });
 
-test("historical Paper 2 restores supplied SVG figures without authorizing figure grading",()=>{
+test("historical Paper 2 restores supplied SVG figures without authorizing figure grading",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2019"}});
- fireEvent.click(screen.getByRole("button",{name:/2019 January.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2019 January.*Paper 2.*Written answers and mark schemes/);
  const img=container.querySelector('img[alt="Supplied figure for Question 3 (c)"]');
  expect(img).toBeInTheDocument();
  expect(img.getAttribute("src")).toMatch(/^data:image\/svg\+xml/);
@@ -217,7 +234,7 @@ test("January 2022 source rubric pilot remains eligible while May 2022 printed d
  expect(auditPobOwnerPaper2Calibration(may).visualIssues.some(issue=>issue.includes("original_visual_needs_qa"))).toBe(true);
 });
 
-test("owner Paper 2 pilot stays hidden when source marking release switch is off",()=>{
+test("owner Paper 2 pilot stays hidden when source marking release switch is off",async()=>{
  const old1=process.env.REACT_APP_SERVER_MARKING,old2=process.env.REACT_APP_POB_HISTORICAL_ARCHIVE_MARKING,old3=process.env.REACT_APP_POB_OWNER_SOURCE_MARKING;
  process.env.REACT_APP_SERVER_MARKING="true";
  process.env.REACT_APP_POB_HISTORICAL_ARCHIVE_MARKING="true";
@@ -225,7 +242,7 @@ test("owner Paper 2 pilot stays hidden when source marking release switch is off
  try{
   render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
   fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2022"}});
-  fireEvent.click(screen.getByRole("button",{name:/2022 January.*Paper 2.*Written answers and mark schemes/}));
+  await openSitting(/2022 January.*Paper 2.*Written answers and mark schemes/);
   fireEvent.click(screen.getByRole("button",{name:"Submit responses and view marking scheme"}));
   expect(screen.queryByRole("button",{name:"Request detailed AI practice marking"})).not.toBeInTheDocument();
   expect(screen.getAllByText(/SPARK model answer/).length).toBeGreaterThan(0);
@@ -236,7 +253,7 @@ test("owner Paper 2 pilot stays hidden when source marking release switch is off
  }
 });
 
-test("the SPARK historical Paper 2 marking scheme works with AI switches disabled",()=>{
+test("the SPARK historical Paper 2 marking scheme works with AI switches disabled",async()=>{
  const oldA=process.env.REACT_APP_SERVER_MARKING;
  const oldB=process.env.REACT_APP_POB_OWNER_SOURCE_MARKING;
  delete process.env.REACT_APP_SERVER_MARKING;
@@ -244,7 +261,7 @@ test("the SPARK historical Paper 2 marking scheme works with AI switches disable
  try{
   render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
   fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2022"}});
-  fireEvent.click(screen.getByRole("button",{name:/2022 January.*Paper 2.*Written answers and mark schemes/}));
+  await openSitting(/2022 January.*Paper 2.*Written answers and mark schemes/);
   expect(screen.getByText(/SPARK marking scheme ready/)).toBeInTheDocument();
   fireEvent.change(screen.getAllByRole("textbox")[0],{target:{value:"Jane might want to earn more money and become independent."}});
   fireEvent.click(screen.getByRole("button",{name:"Submit responses and view marking scheme"}));
@@ -261,10 +278,10 @@ test("the SPARK historical Paper 2 marking scheme works with AI switches disable
  }
 });
 
-test("students complete and receive criterion marks for a source-specific distribution diagram",()=>{
+test("students complete and receive criterion marks for a source-specific distribution diagram",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2019"}});
- fireEvent.click(screen.getByRole("button",{name:/2019 January.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2019 January.*Paper 2.*Written answers and mark schemes/);
  expect(screen.getByLabelText("Your constructed distribution chain")).toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Box 1"),{target:{value:"Manufacturer"}});
  fireEvent.change(screen.getByLabelText("Box 2"),{target:{value:"Wholesaler"}});
@@ -276,10 +293,10 @@ test("students complete and receive criterion marks for a source-specific distri
  expect(screen.getAllByText(/1 mark\(s\) confirmed/).length).toBeGreaterThanOrEqual(4);
  expect(screen.getByRole("status",{name:"SPARK Paper 2 marking scheme results"})).toHaveTextContent(/Confirmed score: 4 \/ 100/);
 });
-test("organisation chart supports reporting links and saved structured answers",()=>{
+test("organisation chart supports reporting links and saved structured answers",async()=>{
  const {unmount}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2014"}});
- fireEvent.click(screen.getByRole("button",{name:/2014 May\/June.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2014 May\/June.*Paper 2.*Written answers and mark schemes/);
  expect(screen.getByLabelText("Your constructed organisational chart")).toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Top position"),{target:{value:"Manager"}});
  fireEvent.change(screen.getByLabelText("Left reporting position"),{target:{value:"Supervisor of mail delivery"}});
@@ -291,15 +308,15 @@ test("organisation chart supports reporting links and saved structured answers",
  unmount();
  render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2014"}});
- fireEvent.click(screen.getByRole("button",{name:/2014 May\/June.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2014 May\/June.*Paper 2.*Written answers and mark schemes/);
  expect(screen.getByLabelText("Top position")).toHaveValue("Manager");
 });
 
 
-test("Paper 2 distribution chain supports touch-style label placement and correction without AI",()=>{
+test("Paper 2 distribution chain supports touch-style label placement and correction without AI",async()=>{
  const {container}=render(<PobHistoricalArchive onBack={jest.fn()} onOpenJanuary2026={jest.fn()}/>);
  fireEvent.change(screen.getByLabelText("Find a historical sitting"),{target:{value:"2019"}});
- fireEvent.click(screen.getByRole("button",{name:/2019 January.*Paper 2.*Written answers and mark schemes/}));
+ await openSitting(/2019 January.*Paper 2.*Written answers and mark schemes/);
  const editor=container.querySelector(".pob-visual-editor");
  const bank=editor.querySelector(".pob-visual-bank");
  fireEvent.click(within(bank).getByRole("button",{name:"Producer"}));

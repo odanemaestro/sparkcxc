@@ -1,0 +1,860 @@
+[
+  {
+    "id": "place-setting-2004",
+    "year": 2004,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.56,
+      0.07,
+      0.4,
+      0.21
+    ],
+    "alt": "Original 2004 Paper 1 place setting with labelled cutlery"
+  },
+  {
+    "id": "kitchen-u-shaped-2004",
+    "year": 2004,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.03,
+      0.02,
+      0.48,
+      0.3
+    ],
+    "alt": "Original 2004 Paper 1 kitchen plan"
+  },
+  {
+    "id": "kitchen-layout-2004",
+    "year": 2004,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.03,
+      0.02,
+      0.48,
+      0.3
+    ],
+    "alt": "Original 2004 Paper 1 kitchen plan"
+  },
+  {
+    "id": "refrigerator-table-2004",
+    "year": 2004,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.02,
+      0.3,
+      0.5,
+      0.38
+    ],
+    "alt": "Original 2004 Paper 1 refrigerator storage table"
+  },
+  {
+    "id": "refrigerator-storage-table-2004",
+    "year": 2004,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.02,
+      0.3,
+      0.5,
+      0.38
+    ],
+    "alt": "Original 2004 Paper 1 refrigerator storage table"
+  },
+  {
+    "id": "lunch-table-2005",
+    "year": 2005,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.48,
+      0.02,
+      0.51,
+      0.34
+    ],
+    "alt": "Original 2005 Paper 1 lunch table illustration"
+  },
+  {
+    "id": "table-setting-four-2005",
+    "year": 2005,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.48,
+      0.02,
+      0.51,
+      0.34
+    ],
+    "alt": "Original 2005 Paper 1 lunch table illustration"
+  },
+  {
+    "id": "menu-comparison-2005",
+    "year": 2005,
+    "paper": 1,
+    "page": 5,
+    "rect": [
+      0.6,
+      0.08,
+      0.37,
+      0.25
+    ],
+    "alt": "Original 2005 Paper 1 comparison of two meals"
+  },
+  {
+    "id": "food-safety-chart-2005",
+    "year": 2005,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.05,
+      0.08,
+      0.55,
+      0.34
+    ],
+    "alt": "Original 2005 Paper 1 food safety diagram"
+  },
+  {
+    "id": "food-safety-four-2005",
+    "year": 2005,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.05,
+      0.08,
+      0.55,
+      0.34
+    ],
+    "alt": "Original 2005 Paper 1 food safety diagram"
+  },
+  {
+    "id": "preschool-menu-2006",
+    "year": 2006,
+    "paper": 1,
+    "page": 2,
+    "rect": [
+      0.02,
+      0.12,
+      0.4,
+      0.25
+    ],
+    "alt": "Original 2006 Paper 1 preschool menu"
+  },
+  {
+    "id": "kitchen-layout-2006",
+    "year": 2006,
+    "paper": 1,
+    "page": 5,
+    "rect": [
+      0.13,
+      0.1,
+      0.38,
+      0.3
+    ],
+    "alt": "Original 2006 Paper 1 kitchen plan"
+  },
+  {
+    "id": "caribbean-dishes-table-2006",
+    "year": 2006,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.48,
+      0.03,
+      0.48,
+      0.32
+    ],
+    "alt": "Original 2006 Paper 1 table of Caribbean dishes and ingredients"
+  },
+  {
+    "id": "local-dishes-table-2006",
+    "year": 2006,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.48,
+      0.03,
+      0.48,
+      0.32
+    ],
+    "alt": "Original 2006 Paper 1 table of Caribbean dishes and ingredients"
+  },
+  {
+    "id": "kitchen-layout-2007",
+    "year": 2007,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.02,
+      0.02,
+      0.4,
+      0.34
+    ],
+    "alt": "Original 2007 Paper 1 kitchen plan"
+  },
+  {
+    "id": "place-setting-2007",
+    "year": 2007,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.1,
+      0.09,
+      0.43,
+      0.23
+    ],
+    "alt": "Original 2007 Paper 1 labelled place setting"
+  },
+  {
+    "id": "place-setting-2008",
+    "year": 2008,
+    "paper": 1,
+    "page": 1,
+    "rect": [
+      0.54,
+      0.32,
+      0.44,
+      0.43
+    ],
+    "alt": "Original 2008 Paper 1 labelled place setting"
+  },
+  {
+    "id": "knife-collection-2008",
+    "year": 2008,
+    "paper": 1,
+    "page": 5,
+    "rect": [
+      0.68,
+      0.07,
+      0.29,
+      0.23
+    ],
+    "alt": "Original 2008 Paper 1 collection of kitchen knives"
+  },
+  {
+    "id": "local-dishes-table-2008",
+    "year": 2008,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.5,
+      0.03,
+      0.46,
+      0.34
+    ],
+    "alt": "Original 2008 Paper 1 Caribbean dishes table"
+  },
+  {
+    "id": "two-menus-2009",
+    "year": 2009,
+    "paper": 1,
+    "page": 2,
+    "rect": [
+      0.18,
+      0.12,
+      0.66,
+      0.23
+    ],
+    "alt": "Original 2009 Paper 1 comparison of two menus"
+  },
+  {
+    "id": "kitchen-layout-2009",
+    "year": 2009,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.52,
+      0.23,
+      0.32,
+      0.42
+    ],
+    "alt": "Original 2009 Paper 1 kitchen plan"
+  },
+  {
+    "id": "local-dishes-table-2009",
+    "year": 2009,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.14,
+      0.5,
+      0.7,
+      0.27
+    ],
+    "alt": "Original 2009 Paper 1 table of Caribbean dishes and ingredients"
+  },
+  {
+    "id": "luncheon-menu-2009",
+    "year": 2009,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.16,
+      0.3,
+      0.4,
+      0.18
+    ],
+    "alt": "Original 2009 Paper 1 luncheon menu"
+  },
+  {
+    "id": "lunch-table-2014",
+    "year": 2014,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.53,
+      0.05,
+      0.44,
+      0.34
+    ],
+    "alt": "Original 2014 Paper 1 lunch table illustration"
+  },
+  {
+    "id": "two-menus-2014",
+    "year": 2014,
+    "paper": 1,
+    "page": 5,
+    "rect": [
+      0.54,
+      0.16,
+      0.36,
+      0.18
+    ],
+    "alt": "Original 2014 Paper 1 comparison of two menus"
+  },
+  {
+    "id": "food-safety-2014",
+    "year": 2014,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.03,
+      0.03,
+      0.49,
+      0.37
+    ],
+    "alt": "Original 2014 Paper 1 food safety diagram"
+  },
+  {
+    "id": "place-setting-2015",
+    "year": 2015,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.48,
+      0.34,
+      0.42,
+      0.26
+    ],
+    "alt": "Original 2015 Paper 1 labelled place setting"
+  },
+  {
+    "id": "kitchen-layout-2015",
+    "year": 2015,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.46,
+      0.49,
+      0.48,
+      0.4
+    ],
+    "alt": "Original 2015 Paper 1 kitchen plan"
+  },
+  {
+    "id": "herbs-2015",
+    "year": 2015,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.03,
+      0.28,
+      0.57,
+      0.36
+    ],
+    "alt": "Original 2015 Paper 1 herb illustrations"
+  },
+  {
+    "id": "luncheon-menus-2015",
+    "year": 2015,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.02,
+      0.54,
+      0.48,
+      0.3
+    ],
+    "alt": "Original 2015 Paper 1 luncheon menu comparison"
+  },
+  {
+    "id": "luncheon-menu-2015",
+    "year": 2015,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.02,
+      0.02,
+      0.4,
+      0.38
+    ],
+    "alt": "Original 2015 Paper 1 luncheon menu"
+  },
+  {
+    "id": "place-setting-2017",
+    "year": 2017,
+    "paper": 1,
+    "page": 4,
+    "rect": [
+      0.43,
+      0.39,
+      0.5,
+      0.43
+    ],
+    "alt": "Original 2017 Paper 1 labelled place setting"
+  },
+  {
+    "id": "kitchen-u-layout-2017",
+    "year": 2017,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.02,
+      0.3,
+      0.45,
+      0.4
+    ],
+    "alt": "Original 2017 Paper 1 kitchen plan"
+  },
+  {
+    "id": "place-setting-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 2,
+    "rect": [
+      0.09,
+      0.35,
+      0.43,
+      0.3
+    ],
+    "alt": "Original 2018 Paper 1 labelled place setting"
+  },
+  {
+    "id": "luncheon-menu-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.15,
+      0.38,
+      0.42,
+      0.22
+    ],
+    "alt": "Original 2018 Paper 1 luncheon menu"
+  },
+  {
+    "id": "kitchen-u-shaped-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.02,
+      0.34,
+      0.36,
+      0.42
+    ],
+    "alt": "Original 2018 Paper 1 kitchen plan"
+  },
+  {
+    "id": "refrigerator-positions-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.58,
+      0.0,
+      0.42,
+      0.32
+    ],
+    "alt": "Original 2018 Paper 1 refrigerator storage table"
+  },
+  {
+    "id": "luncheon-presentation-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.15,
+      0.38,
+      0.42,
+      0.22
+    ],
+    "alt": "Original 2018 Paper 1 luncheon presentation menu"
+  },
+  {
+    "id": "meal-comparison-2018",
+    "year": 2018,
+    "paper": 1,
+    "page": 9,
+    "rect": [
+      0.55,
+      0.15,
+      0.37,
+      0.24
+    ],
+    "alt": "Original 2018 Paper 1 meal comparison table"
+  },
+  {
+    "id": "meal-comparison-2019",
+    "year": 2019,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.48,
+      0.22,
+      0.49,
+      0.34
+    ],
+    "alt": "Original 2019 Paper 1 meal comparison table"
+  },
+  {
+    "id": "kitchen-u-shaped-2019",
+    "year": 2019,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.0,
+      0.34,
+      0.35,
+      0.39
+    ],
+    "alt": "Original 2019 Paper 1 kitchen plan"
+  },
+  {
+    "id": "luncheon-presentation-2019",
+    "year": 2019,
+    "paper": 1,
+    "page": 9,
+    "rect": [
+      0.42,
+      0.21,
+      0.46,
+      0.29
+    ],
+    "alt": "Original 2019 Paper 1 luncheon presentation menu"
+  },
+  {
+    "id": "place-setting-2020",
+    "year": 2020,
+    "paper": 1,
+    "page": 2,
+    "rect": [
+      0.11,
+      0.12,
+      0.4,
+      0.27
+    ],
+    "alt": "Original 2020 Paper 1 labelled place setting"
+  },
+  {
+    "id": "kitchen-u-shaped-2020",
+    "year": 2020,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.3,
+      0.15,
+      0.45,
+      0.39
+    ],
+    "alt": "Original 2020 Paper 1 kitchen plan"
+  },
+  {
+    "id": "caribbean-dishes-2020",
+    "year": 2020,
+    "paper": 1,
+    "page": 5,
+    "rect": [
+      0.15,
+      0.46,
+      0.58,
+      0.2
+    ],
+    "alt": "Original 2020 Paper 1 table of Caribbean dishes and ingredients"
+  },
+  {
+    "id": "refrigerator-storage-2020",
+    "year": 2020,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.1,
+      0.42,
+      0.42,
+      0.22
+    ],
+    "alt": "Original 2020 Paper 1 refrigerator storage table"
+  },
+  {
+    "id": "luncheon-presentation-2020",
+    "year": 2020,
+    "paper": 1,
+    "page": 9,
+    "rect": [
+      0.62,
+      0.15,
+      0.37,
+      0.34
+    ],
+    "alt": "Original 2020 Paper 1 luncheon presentation menu"
+  },
+  {
+    "id": "guava-jam-label-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 3,
+    "rect": [
+      0.14,
+      0.34,
+      0.44,
+      0.23
+    ],
+    "alt": "Original 2026 Paper 1 guava jam label"
+  },
+  {
+    "id": "kitchen-u-shaped-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 4,
+    "rect": [
+      0.61,
+      0.0,
+      0.39,
+      0.35
+    ],
+    "alt": "Original 2026 Paper 1 kitchen plan"
+  },
+  {
+    "id": "nutrient-types-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 6,
+    "rect": [
+      0.52,
+      0.34,
+      0.44,
+      0.19
+    ],
+    "alt": "Original 2026 Paper 1 nutrient information table"
+  },
+  {
+    "id": "meal-comparison-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 7,
+    "rect": [
+      0.55,
+      0.26,
+      0.37,
+      0.24
+    ],
+    "alt": "Original 2026 Paper 1 meal comparison table"
+  },
+  {
+    "id": "luncheon-presentation-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 8,
+    "rect": [
+      0.6,
+      0.0,
+      0.4,
+      0.33
+    ],
+    "alt": "Original 2026 Paper 1 luncheon presentation menu"
+  },
+  {
+    "id": "nutrition-label-2026",
+    "year": 2026,
+    "paper": 1,
+    "page": 10,
+    "rect": [
+      0.0,
+      0.0,
+      0.37,
+      0.43
+    ],
+    "alt": "Original 2026 Paper 1 nutrition label"
+  },
+  {
+    "id": "flour-mix-2008",
+    "year": 2008,
+    "paper": 2,
+    "page": 5,
+    "rect": [
+      0.35,
+      0.34,
+      0.38,
+      0.28
+    ],
+    "alt": "Original 2008 Paper 2 flour-mix package illustration"
+  },
+  {
+    "id": "kitchen-tools-2010",
+    "year": 2010,
+    "paper": 2,
+    "page": 4,
+    "rect": [
+      0.22,
+      0.67,
+      0.54,
+      0.25
+    ],
+    "alt": "Original 2010 Paper 2 set of kitchen tools"
+  },
+  {
+    "id": "kitchen-layout-2011",
+    "year": 2011,
+    "paper": 2,
+    "page": 8,
+    "rect": [
+      0.36,
+      0.33,
+      0.38,
+      0.32
+    ],
+    "alt": "Original 2011 Paper 2 kitchen layout"
+  },
+  {
+    "id": "product-comparison-2012",
+    "year": 2012,
+    "paper": 2,
+    "page": 5,
+    "rect": [
+      0.37,
+      0.4,
+      0.42,
+      0.36
+    ],
+    "alt": "Original 2012 Paper 2 product package comparison"
+  },
+  {
+    "id": "green-bean-cells-2013",
+    "year": 2013,
+    "paper": 2,
+    "page": 3,
+    "rect": [
+      0.26,
+      0.08,
+      0.4,
+      0.31
+    ],
+    "alt": "Original 2013 Paper 2 green-bean cell diagrams"
+  },
+  {
+    "id": "first-aid-kit-2014",
+    "year": 2014,
+    "paper": 2,
+    "page": 5,
+    "rect": [
+      0.18,
+      0.17,
+      0.48,
+      0.34
+    ],
+    "alt": "Original 2014 Paper 2 first-aid kit contents illustration"
+  },
+  {
+    "id": "place-setting-2014",
+    "year": 2014,
+    "paper": 2,
+    "page": 7,
+    "rect": [
+      0.14,
+      0.18,
+      0.66,
+      0.34
+    ],
+    "alt": "Original 2014 Paper 2 place-setting illustration"
+  },
+  {
+    "id": "egg-parts-2015",
+    "year": 2015,
+    "paper": 2,
+    "page": 5,
+    "rect": [
+      0.28,
+      0.1,
+      0.43,
+      0.48
+    ],
+    "alt": "Original 2015 Paper 2 labelled egg cross-section"
+  },
+  {
+    "id": "kitchen-layouts-2021",
+    "year": 2021,
+    "paper": 2,
+    "page": 15,
+    "rect": [
+      0.34,
+      0.13,
+      0.48,
+      0.31
+    ],
+    "alt": "Original 2021 Paper 2 comparison of two kitchen layouts"
+  },
+  {
+    "id": "nutrition-labels-2021",
+    "year": 2021,
+    "paper": 2,
+    "page": 18,
+    "rect": [
+      0.2,
+      0.08,
+      0.64,
+      0.43
+    ],
+    "alt": "Original 2021 Paper 2 comparison of two nutrition labels"
+  },
+  {
+    "id": "nutrients-table-2024",
+    "year": 2024,
+    "paper": 2,
+    "page": 6,
+    "rect": [
+      0.28,
+      0.08,
+      0.5,
+      0.36
+    ],
+    "alt": "Original 2024 Paper 2 nutrients and health-related conditions table"
+  },
+  {
+    "id": "disease-table-2026",
+    "year": 2026,
+    "paper": 2,
+    "page": 3,
+    "rect": [
+      0.24,
+      0.03,
+      0.62,
+      0.34
+    ],
+    "alt": "Original 2026 Paper 2 diseases and nutrients table"
+  },
+  {
+    "id": "household-accidents-2026",
+    "year": 2026,
+    "paper": 2,
+    "page": 16,
+    "rect": [
+      0.14,
+      0.08,
+      0.72,
+      0.34
+    ],
+    "alt": "Original 2026 Paper 2 three household accident illustrations"
+  }
+]

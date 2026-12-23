@@ -44,8 +44,8 @@ describe("Social Studies uses the same study interface as the other subjects",()
   expect(page.querySelector(".ss-unit-card")).not.toBeInTheDocument();
   expect(page.querySelector(".ss-lesson-steps")).not.toBeInTheDocument();
  });
- test("local syllabus adapter preserves all section and lesson IDs and order",()=>{
-  const actual=socialStudiesLocalStructure();
+ test("local syllabus adapter preserves all section and lesson IDs and order",async()=>{
+  const actual=await socialStudiesLocalStructure();
   expect(actual.topicCount).toBe(SOCIAL_STUDIES_LESSONS.length);
   expect(actual.sectionCount).toBe(SOCIAL_STUDIES_COURSE.sections.length);
   expect(actual.topics.map(topic=>topic.id)).toEqual(SOCIAL_STUDIES_LESSONS.map(lesson=>lesson.id));

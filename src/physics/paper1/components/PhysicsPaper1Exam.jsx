@@ -2,13 +2,14 @@ import BackArrowIcon from "../../../components/ui/BackArrowIcon";
 import ForwardArrowIcon from "../../../components/ui/ForwardArrowIcon";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePracticeRouteState } from "../../../routing/usePracticeRouteState";
+import { resetSparkPageScroll } from "../../../routing/sparkPageScrollReset";
 import MathText from "../../../practice/MathText";
 import {
   PHYSICS_PAPER1_DURATION_MINUTES,
   PHYSICS_PAPER1_MARKS,
-  PHYSICS_PAPER1_PAPERS,
-  getPhysicsPaper1Paper,
+  PHYSICS_PAPER1_OPTIONS,
   gradePhysicsPaper1,
+  loadPhysicsPaper1Paper,
   physicsPaper1PaperLetter,
   physicsPaper1PaperName,
   physicsPaper1PaperNumber,
@@ -16,7 +17,7 @@ import {
   readPhysicsPaper1Results,
   savePhysicsPaper1Active,
   savePhysicsPaper1Result,
-} from "../physicsPaper1Bank";
+} from "../physicsPaper1Runtime";
 import { PHYSICS_PAPER1_AUDIT_SUMMARY } from "../physicsPaper1AuditReference";
 import "./physicsPaper1.css";
 
@@ -26,10 +27,6 @@ function formatTime(totalSeconds) {
   const minutes = Math.floor((seconds % 3600) / 60);
   const secs = seconds % 60;
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-}
-
-function goTop() {
-  window.scrollTo?.({ top: 0, behavior: "smooth" });
 }
 
 function Figure({ stimulus }) {
@@ -75,14 +72,15 @@ function Paper1Instructions({ paper, onBack, onBegin }) {
 
 function PaperLibrary({ userId, active, onResume, onStart, onBack }) {
   const results = readPhysicsPaper1Results(userId);
+  const activeOption = PHYSICS_PAPER1_OPTIONS.find(option => option.bank_id === active?.paperId);
   return <main className="phy-p1-root"><div className="phy-p1-shell">
-    <header className="phy-p1-library-hero"><div><button type="button" className="phy-p1-primary phy-p1-back" onClick={onBack}><span aria-hidden="true"><BackArrowIcon/></span> Physics practice</button><div className="phy-p1-eyebrow">CSEC Physics Paper 01</div><h1>Paper 1 Simulator</h1><p>Choose one of {PHYSICS_PAPER1_PAPERS.length} complete 60-item practice papers. Each paper runs for 1 hour 15 minutes and covers all five syllabus sections.</p></div><div className="phy-p1-hero-spec"><strong>{PHYSICS_PAPER1_PAPERS.length}</strong><span>complete papers</span><strong>75</strong><span>minutes</span><strong>60</strong><span>marks</span></div></header>
-    <section className="phy-p1-audit-note" aria-label="Paper 1 quality benchmark"><div><span className="phy-p1-eyebrow">QUALITY BENCHMARK</span><strong>{PHYSICS_PAPER1_PAPERS.length} original SPARK papers</strong></div><p>Paper structure and question style are checked against {PHYSICS_PAPER1_AUDIT_SUMMARY.sourceProofedSittings} source-proofed CSEC Physics Paper 01 sittings. Disputed source items and sittings with incomplete evidence stay outside student practice.</p></section>
-    {active?.paperId && getPhysicsPaper1Paper(active.paperId) && <section className="phy-p1-resume-card"><div><span className="phy-p1-eyebrow">IN PROGRESS</span><h2>{physicsPaper1PaperName(getPhysicsPaper1Paper(active.paperId))}</h2><p>{active.phase === "review" ? "Your paper is submitted and the result is saved. Continue your answer review." : active.phase === "instructions" ? "Your paper is selected. Review the instructions before the timer starts." : "Your answers, flags and remaining time are saved on this device."}</p></div><button type="button" className="phy-p1-primary" onClick={onResume}>{active.phase === "review" ? "Continue review" : active.phase === "instructions" ? "View instructions" : "Resume paper"}</button></section>}
-    <section className="phy-p1-paper-grid">{PHYSICS_PAPER1_PAPERS.map(paper => {
+    <header className="phy-p1-library-hero"><div><button type="button" className="phy-p1-primary phy-p1-back" onClick={onBack}><span aria-hidden="true"><BackArrowIcon/></span> Physics practice</button><div className="phy-p1-eyebrow">CSEC Physics Paper 01</div><h1>Paper 1 Simulator</h1><p>Choose one of {PHYSICS_PAPER1_OPTIONS.length} complete 60-item practice papers. Each paper runs for 1 hour 15 minutes and covers all five syllabus sections.</p></div><div className="phy-p1-hero-spec"><strong>{PHYSICS_PAPER1_OPTIONS.length}</strong><span>complete papers</span><strong>75</strong><span>minutes</span><strong>60</strong><span>marks</span></div></header>
+    <section className="phy-p1-audit-note" aria-label="Paper 1 quality benchmark"><div><span className="phy-p1-eyebrow">QUALITY BENCHMARK</span><strong>{PHYSICS_PAPER1_OPTIONS.length} original SPARK papers</strong></div><p>Paper structure and question style are checked against {PHYSICS_PAPER1_AUDIT_SUMMARY.sourceProofedSittings} source-proofed CSEC Physics Paper 01 sittings. Disputed source items and sittings with incomplete evidence stay outside student practice.</p></section>
+    {activeOption && <section className="phy-p1-resume-card"><div><span className="phy-p1-eyebrow">IN PROGRESS</span><h2>{physicsPaper1PaperName(activeOption.number)}</h2><p>{active.phase === "review" ? "Your paper is submitted and the result is saved. Continue your answer review." : active.phase === "instructions" ? "Your paper is selected. Review the instructions before the timer starts." : "Your answers, flags and remaining time are saved on this device."}</p></div><button type="button" className="phy-p1-primary" onClick={onResume}>{active.phase === "review" ? "Continue review" : active.phase === "instructions" ? "View instructions" : "Resume paper"}</button></section>}
+    <section className="phy-p1-paper-grid">{PHYSICS_PAPER1_OPTIONS.map(paper => {
       const isActive = active?.paperId === paper.bank_id;
-      const anotherActive = Boolean(active?.paperId && !isActive);
-      return <article key={paper.bank_id} className={`phy-p1-paper-card ${isActive ? "is-active" : ""}`}><div className="phy-p1-paper-number">{physicsPaper1PaperLetter(paper)}</div><div><span className="phy-p1-eyebrow">PRACTICE PAPER</span><h2>{physicsPaper1PaperName(paper)}</h2><p>Mechanics · Thermal Physics · Waves and Optics · Electricity and Magnetism · Atomic Physics</p><div className="phy-p1-paper-meta"><span>60 items</span><span>75 minutes</span><span>50 KC · 10 UK</span><span>Immediate final review</span></div></div><button type="button" className="phy-p1-primary" disabled={anotherActive} onClick={() => isActive ? onResume() : onStart(paper.bank_id)}>{isActive ? (active.phase === "review" ? "Continue review" : active.phase === "instructions" ? "View instructions" : "Resume paper") : anotherActive ? "Finish current paper first" : "View instructions"}</button></article>;
+      const anotherActive = active?.phase === "exam" && !isActive;
+      return <article key={paper.bank_id} className={`phy-p1-paper-card ${isActive ? "is-active" : ""}`}><div className="phy-p1-paper-number">{physicsPaper1PaperLetter(paper.number)}</div><div><span className="phy-p1-eyebrow">PRACTICE PAPER</span><h2>{physicsPaper1PaperName(paper.number)}</h2><p>Mechanics · Thermal Physics · Waves and Optics · Electricity and Magnetism · Atomic Physics</p><div className="phy-p1-paper-meta"><span>60 items</span><span>75 minutes</span><span>50 KC · 10 UK</span><span>Immediate final review</span></div></div><button type="button" className="phy-p1-primary" disabled={anotherActive} onClick={() => isActive ? onResume() : onStart(paper.bank_id)}>{isActive ? (active.phase === "review" ? "Continue review" : active.phase === "instructions" ? "View instructions" : "Resume paper") : anotherActive ? "Finish current paper first" : "View instructions"}</button></article>;
     })}</section>
     <section className="phy-p1-marking-note"><strong>How marking works</strong><p>Each correct answer earns one mark. SPARK grades all 60 items immediately after submission, saves the result, and gives a complete answer review with worked explanations and targeted misconception feedback.</p></section>
     {results.length > 0 && <section className="phy-p1-recent"><div><span className="phy-p1-eyebrow">RECENT RESULTS</span><h2>Completed Paper 1 practice</h2></div><div className="phy-p1-result-list">{results.slice(0, 6).map(result => <div key={result.id}><span>{physicsPaper1PaperName(result.paperNumber)}</span><strong>{result.score}/60</strong><small>{result.percent}% · {new Date(result.completedAt).toLocaleDateString()}</small></div>)}</div></section>}
@@ -101,9 +99,17 @@ function ReviewBlock({ row }) {
   </div>;
 }
 
-export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
+export default function PhysicsPaper1Exam(props) {
+  // Reset the entire session, including the timer and any pending loads, on an account change.
+  return <PhysicsPaper1Session key={props.userId || "guest"} {...props} />;
+}
+
+function PhysicsPaper1Session({ userId, onBack, onActivity }) {
   const initialActive = useMemo(() => readPhysicsPaper1Active(userId), [userId]);
   const [active, setActive] = useState(initialActive);
+  const [loadedPaper, setPaper] = useState(null);
+  const [paperLoadError, setPaperLoadError] = useState(false);
+  const [paperLoadAttempt, setPaperLoadAttempt] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(initialActive?.currentIndex || 0);
   const [answers, setAnswers] = useState(initialActive?.answers || {});
   const [flags, setFlags] = useState(initialActive?.flags || {});
@@ -112,9 +118,32 @@ export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
   const [showNavigator, setShowNavigator] = useState(false);
   const submissionGuardRef = useRef(Boolean(initialActive?.resultId));
-  const paper = getPhysicsPaper1Paper(active?.paperId);
+  const paper = loadedPaper?.bank_id === active?.paperId ? loadedPaper : null;
   const phase = active?.phase || null;
   const result = useMemo(() => paper ? gradePhysicsPaper1(paper, answers) : null, [paper, answers]);
+
+  useEffect(() => {
+    resetSparkPageScroll();
+  }, [libraryOpen, active?.paperId, phase, currentIndex]);
+
+  useEffect(() => {
+    setShowSubmitConfirm(false);
+    setShowNavigator(false);
+  }, [libraryOpen, active?.paperId, phase]);
+
+  useEffect(() => {
+    let mounted = true;
+    setPaper(null);
+    setPaperLoadError(false);
+    if (!active?.paperId) return () => { mounted = false; };
+    loadPhysicsPaper1Paper(active.paperId).then(value => {
+      if (mounted) {
+        if (value) setPaper(value);
+        else setPaperLoadError(true);
+      }
+    }).catch(() => { if (mounted) setPaperLoadError(true); });
+    return () => { mounted = false; };
+  }, [active?.paperId, paperLoadAttempt]);
 
   const persistSubmission = useCallback(({ submittedAt, timedOut = false } = {}) => {
     if (!paper || submissionGuardRef.current) return null;
@@ -168,7 +197,7 @@ export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
   }, [paper, phase, active?.resultId, active?.submittedAt, active?.timedOut, persistSubmission]);
 
   function startPaper(paperId) {
-    if (active?.paperId && active.paperId !== paperId) return;
+    if (active?.phase === "exam" && active.paperId !== paperId) return;
     if (active?.paperId === paperId) { setLibraryOpen(false); return; }
     const next = { paperId, phase: "instructions", currentIndex: 0, answers: {}, flags: {} };
     submissionGuardRef.current = false;
@@ -187,7 +216,6 @@ export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
     setActive(previous => previous ? { ...previous, phase: "exam", startedAt: new Date(now).toISOString(), endsAt: now + PHYSICS_PAPER1_DURATION_MINUTES * 60 * 1000, currentIndex: 0, answers: previous.answers || {}, flags: previous.flags || {} } : previous);
     setCurrentIndex(0);
     setRemaining(PHYSICS_PAPER1_DURATION_MINUTES * 60);
-    goTop();
   }
 
   function startAnotherPaper() {
@@ -199,10 +227,11 @@ export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
     setCurrentIndex(0);
     setRemaining(PHYSICS_PAPER1_DURATION_MINUTES * 60);
     setLibraryOpen(true);
-    goTop();
   }
 
-  if (!paper || libraryOpen) return <PaperLibrary userId={userId} active={active} onResume={() => setLibraryOpen(false)} onStart={startPaper} onBack={onBack} />;
+  if (libraryOpen || !active?.paperId) return <PaperLibrary userId={userId} active={active} onResume={() => setLibraryOpen(false)} onStart={startPaper} onBack={onBack} />;
+  if (paperLoadError) return <main className="phy-p1-root"><div className="phy-p1-shell"><p role="alert">This Physics paper could not be loaded.</p><button type="button" className="phy-p1-primary" onClick={() => { setPaperLoadError(false); setPaperLoadAttempt(value => value + 1); }}>Try again</button><button type="button" className="phy-p1-secondary" onClick={() => setLibraryOpen(true)}>Return to paper library</button></div></main>;
+  if (!paper) return <main className="phy-p1-root"><div className="phy-p1-shell"><p role="status" aria-live="polite">Loading Physics Paper 1…</p></div></main>;
   if (phase === "instructions") return <Paper1Instructions paper={paper} onBack={() => setLibraryOpen(true)} onBegin={beginPaper} />;
 
   const item = paper.items[currentIndex];
@@ -225,13 +254,11 @@ export default function PhysicsPaper1Exam({ userId, onBack, onActivity }) {
   function goTo(index) {
     setCurrentIndex(Math.max(0, Math.min(paper.items.length - 1, index)));
     setShowNavigator(false);
-    goTop();
   }
 
   function submitPaper() {
     setShowSubmitConfirm(false);
     persistSubmission({ timedOut: false });
-    goTop();
   }
 
   return <main className="phy-p1-root"><div className="phy-p1-shell phy-p1-exam-shell">

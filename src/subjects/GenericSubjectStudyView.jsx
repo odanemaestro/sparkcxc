@@ -1,40 +1,16 @@
-import OfficeVisualGuide from "../officeAdministration/components/OfficeVisualGuide.jsx";
-import HistoryLessonCompanion from "../caribbeanHistory/components/HistoryLessonCompanion.jsx";
-import GeographyLessonFigures from "../geography/components/GeographyLessonFigures.jsx";
-import OfficeWorkspace from "../officeAdministration/components/OfficeWorkspace.jsx";
 import ForwardArrowIcon from "../components/ui/ForwardArrowIcon";
 import BackArrowIcon from "../components/ui/BackArrowIcon";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import SparkLoader from "../components/ui/SparkLoader";
 import Card from "../components/ui/Card";
 import { recordSubjectActivity } from "./subjectProgress";
 import { loadGenericSubjectStructure } from "./genericSubjectCatalog";
-import IntegratedScienceModel from "./components/IntegratedScienceModel";
-import IntegratedScienceLabelDiagram from "./components/IntegratedScienceLabelDiagram";
 import ReviewedScienceDiagram from "./components/ReviewedScienceDiagram";
-import InteractiveLabelDiagram from "./components/InteractiveLabelDiagram";
 import TransportProcessExplorer from "./components/TransportProcessExplorer";
-import BiologyStudyFigures from "../biology/components/BiologyStudyFigures";
-import EnglishALessonExamples from "../englishA/components/EnglishALessonExamples";
 import IntegratedScienceText from "../integratedScience/components/IntegratedScienceText";
-import ChemistryInteractiveLab from "../chemistry/components/ChemistryInteractiveLab";
-import ChemistryReferenceDiagrams from "../chemistry/components/ChemistryReferenceDiagrams";
 import { chemistryReferencesFor } from "../chemistry/data/chemistryReferenceDiagrams";
-import FoodEnergyNutritionExplorer from "./components/FoodEnergyNutritionExplorer";
-import FoodPreservationExplorer from "./components/FoodPreservationExplorer";
-import FoodContaminationExplorer from "./components/FoodContaminationExplorer";
-import FoodMicroorganismExplorer from "./components/FoodMicroorganismExplorer";
-import FnhObjectivePractice from "../fnh/components/FnhObjectivePractice";
-import FnhStudyPractice from "../fnh/components/FnhStudyPractice";
-import FnhDecisionLab from "../fnh/components/FnhDecisionLab";
-import PobLearningTools from "../principlesOfBusiness/components/PobLearningTools.jsx";
-import AccountingWorkspace from "../principlesOfAccounts/components/AccountingWorkspace.jsx";
-import AccountingVisualGuide from "../principlesOfAccounts/components/AccountingVisualGuide.jsx";
-import PobReferenceMedia from "../principlesOfBusiness/components/PobReferenceMedia.jsx";
 import {pobMediaForTopic} from "../principlesOfBusiness/data/pobReferenceMedia";
-import FnhReferenceMedia from "../fnh/components/FnhReferenceMedia";
 import { fnhMediaForTopic } from "../fnh/data/fnhReferenceMedia";
-import SocialStudiesReferenceMedia from "../socialStudies/components/SocialStudiesReferenceMedia";
 import { socialStudiesMediaForTopic } from "../socialStudies/data/socialStudiesReferenceMedia";
 import {
   readSparkHashRoute,
@@ -44,6 +20,37 @@ import {
 import "./genericSubjectStudy.css";
 import "../fnh/components/fnhStudyExperience.css";
 import "./scienceStudyPolishBatch1.css";
+
+const OfficeVisualGuide = React.lazy(() => import("../officeAdministration/components/OfficeVisualGuide.jsx"));
+const HistoryLessonCompanion = React.lazy(() => import("../caribbeanHistory/components/HistoryLessonCompanion.jsx"));
+const GeographyLessonFigures = React.lazy(() => import("../geography/components/GeographyLessonFigures.jsx"));
+const OfficeWorkspace = React.lazy(() => import("../officeAdministration/components/OfficeWorkspace.jsx"));
+const IntegratedScienceModel = React.lazy(() => import("./components/IntegratedScienceModel"));
+const IntegratedScienceLabelDiagram = React.lazy(() => import("./components/IntegratedScienceLabelDiagram"));
+const InteractiveLabelDiagram = React.lazy(() => import("./components/InteractiveLabelDiagram"));
+const BiologyStudyFigures = React.lazy(() => import("../biology/components/BiologyStudyFigures"));
+const EnglishALessonExamples = React.lazy(() => import("../englishA/components/EnglishALessonExamples"));
+const ChemistryInteractiveLab = React.lazy(() => import("../chemistry/components/ChemistryInteractiveLab"));
+const ChemistryReferenceDiagrams = React.lazy(() => import("../chemistry/components/ChemistryReferenceDiagrams"));
+const FoodEnergyNutritionExplorer = React.lazy(() => import("./components/FoodEnergyNutritionExplorer"));
+const FoodPreservationExplorer = React.lazy(() => import("./components/FoodPreservationExplorer"));
+const FoodContaminationExplorer = React.lazy(() => import("./components/FoodContaminationExplorer"));
+const FoodMicroorganismExplorer = React.lazy(() => import("./components/FoodMicroorganismExplorer"));
+const FnhObjectivePractice = React.lazy(() => import("../fnh/components/FnhObjectivePractice"));
+const FnhStudyPractice = React.lazy(() => import("../fnh/components/FnhStudyPractice"));
+const FnhDecisionLab = React.lazy(() => import("../fnh/components/FnhDecisionLab"));
+const PobLearningTools = React.lazy(() => import("../principlesOfBusiness/components/PobLearningTools.jsx"));
+const AccountingWorkspace = React.lazy(() => import("../principlesOfAccounts/components/AccountingWorkspace.jsx"));
+const AccountingVisualGuide = React.lazy(() => import("../principlesOfAccounts/components/AccountingVisualGuide.jsx"));
+const PobReferenceMedia = React.lazy(() => import("../principlesOfBusiness/components/PobReferenceMedia.jsx"));
+const FnhReferenceMedia = React.lazy(() => import("../fnh/components/FnhReferenceMedia"));
+const SocialStudiesReferenceMedia = React.lazy(() => import("../socialStudies/components/SocialStudiesReferenceMedia"));
+
+function LessonResource({ children, label = "Loading lesson resource", anchor }) {
+  // A jump link must still work while its optional module is downloading.
+  const loader = <SparkLoader variant="section" label={label} />;
+  return <Suspense fallback={anchor ? <div id={anchor}>{loader}</div> : loader}>{children}</Suspense>;
+}
 
 function lessonData(topic = {}) {
   const lesson = topic?.metadata?.lesson;
@@ -290,37 +297,40 @@ export function GenericLessonContent({
         );
       })}
 
-      {socialVisuals && <SocialStudiesReferenceMedia topicId={topic.id}/>}
+      {socialVisuals && <LessonResource anchor="spark-social-visuals"><SocialStudiesReferenceMedia topicId={topic.id}/></LessonResource>}
       {subjectId === "human-and-social-biology" && lesson.sources?.length > 0 && <section className="spark-generic-lesson-section">
         <h3>Further reading</h3><ul>{lesson.sources.filter(source => /^https:\/\//.test(source.url)).map(source => <li key={source.url}>
           <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
         </li>)}</ul>
       </section>}
-      {hasFnhMedia && <FnhReferenceMedia topicId={topic.id}/>}
+      {hasFnhMedia && <LessonResource anchor="fnh-lesson-visuals"><FnhReferenceMedia topicId={topic.id}/></LessonResource>}
       {isEditorial&&hasExplore&&<div id="spark-lesson-explore" className="spark-editorial-scroll-anchor" aria-hidden="true"/>}
-      {hasChemistryVisuals && <ChemistryReferenceDiagrams topicId={topic.id}/>}
-      {pobHasVisuals&&<PobReferenceMedia topic={topic}/>}
-      {isPob&&<div id="pob-lesson-tools"><PobLearningTools topic={topic} onActivityComplete={onActivityComplete}/></div>}
-      {subjectId==="caribbean-history"&&<HistoryLessonCompanion topic={topic}/>}
-      {subjectId==="geography"&&<>
+      {hasChemistryVisuals && <LessonResource><ChemistryReferenceDiagrams topicId={topic.id}/></LessonResource>}
+      {pobHasVisuals&&<LessonResource anchor="pob-lesson-visuals"><PobReferenceMedia topic={topic}/></LessonResource>}
+      {isPob&&<div id="pob-lesson-tools"><LessonResource><PobLearningTools topic={topic} onActivityComplete={onActivityComplete}/></LessonResource></div>}
+      {subjectId==="caribbean-history"&&<LessonResource><HistoryLessonCompanion topic={topic}/></LessonResource>}
+      {subjectId==="geography"&&<LessonResource><>
         <GeographyLessonFigures key={topic.id} topic={topic}/>
         {lesson.check?.question && <details><summary>Check your understanding</summary>
           <p>{lesson.check.question}</p>
           <details><summary>Show explanation</summary><p>{lesson.check.answer}</p></details>
         </details>}
-      </>}
-      {subjectId==="office-administration"&&<>
+      </></LessonResource>}
+      {subjectId==="office-administration"&&<LessonResource><>
         <OfficeVisualGuide section={topic?.metadata?.syllabus?.section} topic={topic}/>
         <details><summary>Check your understanding</summary><p>{lesson.check?.question}</p><details><summary>Show explanation</summary><p>{lesson.check?.answer}</p></details></details>
         <details className="oa-lesson-tools"><summary>Practise office skills</summary><OfficeWorkspace userId={userId} topic={topic} onActivityComplete={onActivityComplete}/></details>
-      </>}
-      {subjectId==="principles-of-accounts"&&<>
+      </></LessonResource>}
+      {subjectId==="principles-of-accounts"&&<LessonResource><>
         <AccountingVisualGuide section={topic?.metadata?.syllabus?.section}/>
         <details><summary>Check your understanding</summary><p>{lesson.check?.question}</p><details><summary>Show explanation</summary><p>{lesson.check?.answer}</p></details></details>
         <details className="poa-lesson-tools"><summary>Open the accounting workspace</summary><AccountingWorkspace key={userId||'guest'} userId={userId} topic={topic} onActivityComplete={onActivityComplete}/></details>
-      </>}
+      </></LessonResource>}
       {models.map(model => (
-        scienceMediaSubjects.has(subjectId)
+        <LessonResource key={model.id || model.type} anchor={isFnh && model === models[0] ? "fnh-lesson-explore" : undefined}>
+        {model?.type === "membrane-transport"
+          ? <TransportProcessExplorer key={model.id || "membrane-transport"} />
+          : scienceMediaSubjects.has(subjectId)
           ? <div className="spark-integrated-science-model" key={model.id || model.type}><IntegratedScienceModel model={model} /></div>
           : subjectId === "chemistry"
           ? <ChemistryInteractiveLab
@@ -341,16 +351,16 @@ export function GenericLessonContent({
                model.type === "fnh-contamination" ? <FoodContaminationExplorer /> :
                model.type === "fnh-microorganisms" ? <FoodMicroorganismExplorer /> : null}
             </div>
-          : model?.type === "membrane-transport"
-          ? <TransportProcessExplorer key={model.id || "membrane-transport"} />
           : null
+        }
+        </LessonResource>
       ))}
 
       {diagrams.map(diagram => {
         const DiagramActivity = scienceMediaSubjects.has(subjectId) && diagram.template !== "specialised-cells"
           ? IntegratedScienceLabelDiagram
           : InteractiveLabelDiagram;
-        return <DiagramActivity
+        return <LessonResource key={diagram.id || diagram.title}><DiagramActivity
           key={diagram.id || diagram.title}
           activity={diagram}
           completed={completedActivityKeys.has(`diagram:${diagram.id}`)}
@@ -359,22 +369,22 @@ export function GenericLessonContent({
             topicId:topic.id,
             sectionId:topic.sectionId,
           })}
-        />;
+        /></LessonResource>;
       })}
 
       {references.map(reference => (
-        <div className="spark-integrated-science-reference-diagram" key={reference.key}>
+        <LessonResource key={reference.key}><div className="spark-integrated-science-reference-diagram">
           <ReviewedScienceDiagram
             diagramId={reference.diagramId}
             hideCaption={reference.hideCaption}
           />
-        </div>
+        </div></LessonResource>
       ))}
 
-      {subjectId === "biology" && <BiologyStudyFigures topicId={topic?.id} />}
+      {subjectId === "biology" && <LessonResource><BiologyStudyFigures topicId={topic?.id} /></LessonResource>}
 
       {subjectId === "english-a" && (
-        <EnglishALessonExamples key={topic?.id} topicId={topic?.id} />
+        <LessonResource><EnglishALessonExamples key={topic?.id} topicId={topic?.id} /></LessonResource>
       )}
 
       {points.length > 0 && (
@@ -400,9 +410,9 @@ export function GenericLessonContent({
         </Card>
       )}
 
-      {subjectId==="food-nutrition-and-health"&&<FnhStudyPractice key={`fnh-interactive-${topic?.id}`} topicId={topic?.id}/>}
+      {subjectId==="food-nutrition-and-health"&&<LessonResource anchor="fnh-lesson-practice"><FnhStudyPractice key={`fnh-interactive-${topic?.id}`} topicId={topic?.id}/></LessonResource>}
 
-      {subjectId==="food-nutrition-and-health"&&<FnhObjectivePractice key={`fnh-open-response-${topic?.id}`} topic={topic}/>}
+      {subjectId==="food-nutrition-and-health"&&<LessonResource anchor="fnh-lesson-reflect"><FnhObjectivePractice key={`fnh-open-response-${topic?.id}`} topic={topic}/></LessonResource>}
 
       {summary && (
         <section id={isFnh?"fnh-lesson-summary":isEditorial?"spark-lesson-summary":undefined} className="spark-generic-lesson-summary">

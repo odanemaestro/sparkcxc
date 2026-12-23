@@ -33,10 +33,13 @@ describe("2014 scanned historical Paper1 source integrity and unreliable handwri
     expect(paper.every(x=>x.officialKeyVerified===false)).toBe(true);
     expect(fnhHistoricalPaper1ReleaseCheck(paper).ready).toBe(false);
   });
-  test("historical source diagrams retain their question numbers",()=>{
+  test("historical source figures match what the scan actually prints",()=>{
     expect(paper[22].diagramId).toBe("lunch-table-2014");
     expect(paper[38].diagramId).toBe("two-menus-2014");
     expect(paper[47].diagramId).toBe("food-safety-2014");
-    expect(paper[56].diagramId).toBe("preschool-lunch-2014");
+    // The lunch items for Questions 57–58 are printed as text on the source
+    // page; there is no separate menu image to reproduce.
+    expect(paper[56].diagramId).toBeFalsy();
+    expect(paper[57].diagramId).toBeFalsy();
   });
 });

@@ -1,5 +1,12 @@
 import React, { useMemo, useState } from "react";
+import ReviewedScienceDiagram from "./ReviewedScienceDiagram";
 import "./transportProcessExplorer.css";
+
+const REVIEWED_PROCESS_DIAGRAMS = Object.freeze({
+  diffusion: "0476",
+  osmosis: "0477",
+  activeTransport: "0478",
+});
 
 const MODES = {
   diffusion:{
@@ -163,6 +170,11 @@ export default function TransportProcessExplorer() {
       <div className="spark-transport-grid">
         <div className="spark-transport-stage">
           <Scene running={running} />
+          <ReviewedScienceDiagram
+            key={mode}
+            diagramId={REVIEWED_PROCESS_DIAGRAMS[mode]}
+            hideCaption
+          />
         </div>
 
         <aside className="spark-transport-notes">

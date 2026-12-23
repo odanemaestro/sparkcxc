@@ -2,32 +2,34 @@ import React,{useEffect,useMemo,useState} from "react";
 import {recordSubjectActivity} from "../../subjects/subjectProgress";
 import {buildPobHistoricalP1Exam} from "../data/pobHistoricalPaper1Batch1Exam";
 
+import {readAnswers,saveAnswers,readView,viewKey} from "./pobArchiveStorage";
+
 const CHOICES=["A","B","C","D"];
-const key=paperId=>"spark:pob:source-questions:"+paperId;
-const read=paperId=>{try{return JSON.parse(localStorage.getItem(key(paperId))||"{}")}catch{return {}}};
-const attemptKey=paperId=>key(paperId)+":attempt";
-const readAttempt=paperId=>{try{const saved=JSON.parse(localStorage.getItem(attemptKey(paperId))||"null");return saved&&Number.isFinite(saved.deadline)&&saved.deadline>0?saved:null}catch{return null}};
+const readAttempt=(id,userId)=>{
+ const saved=readView(id,userId);
+ return Number.isFinite(saved.deadline)&&saved.deadline>0?saved:null;
+};
 
 export default function PobHistoricalPaper1Preview({record,userId,supabase}){
  const paper=useMemo(()=>buildPobHistoricalP1Exam(record),[record]);
  const questions=paper.questions;
  const ready=questions.length===60&&questions.every(q=>q.options.length===4);
- const [initialAttempt]=useState(()=>readAttempt(record.id));
- const [started,setStarted]=useState(()=>Boolean(initialAttempt));
+ const [initialAttempt]=useState(()=>readAttempt(record.id,userId));
+ const [started,setStarted]=useState(()=>Boolean(initialAttempt&&!initialAttempt.details));
  const [index,setIndex]=useState(()=>Number.isInteger(initialAttempt?.index)&&initialAttempt.index>=0&&initialAttempt.index<questions.length?initialAttempt.index:0);
  const recorded=React.useRef(new Set());
- const [responses,setResponses]=useState(()=>read(record.id));
+ const [responses,setResponses]=useState(()=>readAnswers(record.id,userId));
  const [review,setReview]=useState(()=>Boolean(initialAttempt?.review||initialAttempt?.deadline<=Date.now()));
  const [deadline,setDeadline]=useState(()=>initialAttempt?.deadline||0);
  const [remaining,setRemaining]=useState(()=>initialAttempt?Math.max(0,Math.ceil((initialAttempt.deadline-Date.now())/1000)):paper.timeLimitMinutes*60);
  useEffect(()=>{
-  if(!started||review||!deadline)return;
+  if(review||!deadline)return;
   const interval=setInterval(()=>{const next=Math.max(0,Math.ceil((deadline-Date.now())/1000));setRemaining(next);if(next===0)setReview(true)},1000);
   return()=>clearInterval(interval);
- },[started,review,deadline]);
- useEffect(()=>{try{localStorage.setItem(key(record.id),JSON.stringify(responses))}catch{}},[responses,record.id]);
- useEffect(()=>{try{if(deadline)localStorage.setItem(attemptKey(record.id),JSON.stringify({deadline,review,index}));else localStorage.removeItem(attemptKey(record.id))}catch{}},[deadline,review,index,record.id]);
- useEffect(()=>{window.scrollTo?.({top:0,behavior:"instant"})},[index,review]);
+ },[review,deadline]);
+ useEffect(()=>saveAnswers(record.id,userId,responses),[responses,record.id,userId]);
+ useEffect(()=>{try{if(deadline)localStorage.setItem(viewKey(record.id,userId),JSON.stringify({deadline,review,index,details:!started}));else localStorage.removeItem(viewKey(record.id,userId))}catch{}},[deadline,review,index,started,record.id,userId]);
+ useEffect(()=>{window.scrollTo?.({top:0,behavior:"instant"})},[index,review,started]);
  const current=questions[index];
  const correct=current;
  const disputed=!current.scoringEligible;
@@ -45,7 +47,9 @@ export default function PobHistoricalPaper1Preview({record,userId,supabase}){
      <p>All 60 question texts and four options from the supplied transcription are presented in printed order. The exam uses SPARK’s timed navigator, saved answers and end-of-paper review. Original diagram artwork and some source phrasing still require checking.</p>
      <p>Answers are provisional SPARK interpretations, not an official CXC key. Items with source-dependent figures, disputed keys or conflicting answer entries are excluded from the provisional score until verified.</p>
      <div className="pob-archive-summary"><span>60 transcribed questions</span><span>{paper.timeLimitMinutes} minutes</span><span>{paper.excluded} scoring exclusions pending source review</span><span>Question text and options included</span></div>
-     <button type="button" disabled={!ready} className="pob-primary" onClick={()=>{setStarted(true);setDeadline(Date.now()+paper.timeLimitMinutes*60*1000);setRemaining(paper.timeLimitMinutes*60);setReview(false)}}>Start 60-question Paper 1</button>
+     {deadline>0?<button type="button" className="pob-primary" onClick={()=>setStarted(true)}>
+       {review?"Continue review":"Resume Paper 1 · "+clock(remaining)}
+     </button>:<button type="button" disabled={!ready} className="pob-primary" onClick={()=>{setStarted(true);setDeadline(Date.now()+paper.timeLimitMinutes*60*1000);setRemaining(paper.timeLimitMinutes*60);setReview(false)}}>Start 60-question Paper 1</button>}
    </>:<>
      <div className="pob-exam-status pob-source-status"><strong>{review?"Review your answers":"Source-backed question practice"}</strong><span>{answered} of 60 answered · {review?"Submitted":clock(remaining)}</span></div>
      {review&&<div className="pob-exam-result" role="status">

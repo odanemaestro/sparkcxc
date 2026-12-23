@@ -4,11 +4,12 @@ import {getPobP2VisualTask} from "../data/pobHistoricalPaper2Visual";
 // Keyboard-accessible diagram constructor. Its explicit nodes, links and
 // labels make the student's visual work measurable using the SPARK rubric.
 export default function PobHistoricalDiagramEditor({paperId,partKey,value,onChange,disabled=false}){
+ const markerId="pobArrow-"+React.useId().replace(/:/g,"");
+ const [selected,setSelected]=useState("");
+ const [dragged,setDragged]=useState("");
  const task=getPobP2VisualTask(paperId,partKey);
  if(!task)return null;
  const fields=value?.kind===task.kind&&value?.fields?value.fields:{};
- const [selected,setSelected]=useState("");
- const [dragged,setDragged]=useState("");
  const setField=(key,text)=>onChange({kind:task.kind,fields:{...fields,[key]:text}});
  const at=k=>fields[k]||"";
  const slots=Object.entries(task.fields).filter(([k])=>!["count","leftParent","rightParent","middleParent","bottomParent"].includes(k));
@@ -28,7 +29,7 @@ export default function PobHistoricalDiagramEditor({paperId,partKey,value,onChan
  const labels=branch?[
    node(175,10,170,48,span?"Marketing Manager":at("top"),"top"),
    node(30,145,210,48,at("left"),"left"),
-   node(285,145,210,48,at("right"))
+   node(285,145,210,48,at("right"),"right")
   ]:chain?[
    node(175,8,170,44,at("top"),"top"),
    node(175,93,170,44,at("middle"),"middle"),
@@ -36,7 +37,7 @@ export default function PobHistoricalDiagramEditor({paperId,partKey,value,onChan
   ]:null;
  const connector=(x1,y1,x2,y2,key)=>(
   <line key={key} x1={x1} y1={y1} x2={x2} y2={y2}
-   stroke="#31588f" strokeWidth="2" markerEnd="url(#pobArrow)"/>
+   stroke="#31588f" strokeWidth="2" markerEnd={"url(#"+markerId+")"}/>
  );
  let paths=[];
  if(branch){
@@ -110,7 +111,7 @@ export default function PobHistoricalDiagramEditor({paperId,partKey,value,onChan
   <div className="pob-visual-preview">
    <svg role="img" aria-label={"Your constructed "+(task.kind==="command-path"?"reporting path":distribution?"distribution chain":"organisational chart")}
     viewBox={distribution?"0 0 520 115":"0 0 520 235"} xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="pobArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <defs><marker id={markerId} markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
       <path d="M0 0 L6 3 L0 6" fill="none" stroke="#31588f" strokeWidth="1.3"/></marker></defs>
     {distribution?boxes.map((value,index)=>(
       <g key={index}>

@@ -80,6 +80,8 @@ import BackArrowIcon from "./components/ui/BackArrowIcon";
 import ForwardArrowIcon from "./components/ui/ForwardArrowIcon";
 import StudyCirclesPanel from "./components/studyCircles/StudyCirclesPanel";
 import NotificationCenter from "./components/notifications/NotificationCenter";
+import DashboardTour from "./components/onboarding/DashboardTour";
+import { NEW_ACCOUNT_TOUR, queueGoogleTour } from "./components/onboarding/tourPreference";
 import FlashcardsPanel from "./components/learning/FlashcardsPanel";
 import SubjectDashboardOverview from "./components/learning/SubjectDashboardOverview";
 import SubjectProgressDetail from "./components/learning/SubjectProgressDetail";
@@ -1653,7 +1655,7 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
     <>
       <NavBtn onClick={() => navigate("dashboard")} active={view === "dashboard"}>Dashboard</NavBtn>
       {!isTutor && !isParent && <NavBtn onClick={() => navigate("study")} active={view === "study" || view === "lesson" || view === "physics" || view === "information-technology" || view === "social-studies" || view === "generic-study"}>Study</NavBtn>}
-      {!isTutor && !isParent && <NavBtn onClick={() => navigate("practice")} active={view === "practice" || view === "practice-math" || view === "practice-physics" || view === "practice-information-technology" || view === "practice-integrated-science" || view === "practice-social-studies" || view === "practice-english-a"}>Practice</NavBtn>}
+      {!isTutor && !isParent && <NavBtn tourTarget="practice" onClick={() => navigate("practice")} active={view === "practice" || view.startsWith("practice-")}>Practice</NavBtn>}
       <NavBtn onClick={() => navigate("tutors")} active={view === "tutors"}>Tutors</NavBtn>
       {!isStudent && !isParent && !hasTutorApp && view !== "become-tutor" && (
         <NavBtn onClick={() => navigate("become-tutor")}>Become a tutor</NavBtn>
@@ -1755,10 +1757,10 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
   );
 }
 
-const NavBtn = ({ children, onClick, active = false }) => {
+const NavBtn = ({ children, onClick, active = false, tourTarget }) => {
   const [hover, setHover] = useState(false);
   return (
-    <button className="spark-nav-link" onClick={onClick} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}
+    <button className="spark-nav-link" data-tour={tourTarget} onClick={onClick} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}
       style={{background:active?"rgba(255,255,255,.1)":hover?"rgba(255,255,255,.07)":"none",
         border:"none",color:active?"#fff":hover?"#fff":"rgba(255,255,255,.75)",
         padding:"8px 13px",borderRadius:7,fontSize:13.5,fontWeight:active?600:500,
@@ -2167,7 +2169,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
           const { data: tutorSignupData, error: tutorSignupError } = await supabase.auth.signUp({
             email: signupCandidateEmail,
             password,
-            options: { data: { name: tutorName, role: "tutor" } },
+            options: { data: { name: tutorName, role: "tutor", ...NEW_ACCOUNT_TOUR } },
           });
 
           const tutorSignupErrorText = `${tutorSignupError?.message || ""} ${tutorSignupError?.code || ""}`;
@@ -2234,7 +2236,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
 
             const { data, error } = await supabase.auth.signUp({
           email: cleanEmail, password,
-          options: { data: { name: name.trim(), role } }
+          options: { data: { name: name.trim(), role, ...NEW_ACCOUNT_TOUR } }
         });
         const signupErrorText = `${error?.message || ""} ${error?.code || ""}`;
             if (error) {
@@ -3600,15 +3602,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
       showToast?.((resolved?.shortName || resolved?.name || "This subject") + " practice is not available yet.", "error");
       return;
     }
-    const practiceViews = {
-      mathematics:"practice-math",
-      physics:"practice-physics",
-      "information-technology":"practice-information-technology",
-      "integrated-science":"practice-integrated-science",
-      "social-studies":"practice-social-studies",
-      "english-a":"practice-english-a",
-    };
-    setView(practiceViews[resolved.id] || "practice");
+    setView(ROUTE_PATH_VIEWS["/practice/" + resolved.id] || "practice");
   }, [resolveDashboardSubject, setView, showToast]);
   // Student profiles can later become approved tutors without profile.role
   // changing. Wait for that tutor lookup before canonicalizing a nested
@@ -4518,18 +4512,6 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
     };
   })() : null;
 
-  const openSubjectPracticeHome = subject => {
-    const practiceViews = {
-      mathematics:"practice-math",
-      physics:"practice-physics",
-      "information-technology":"practice-information-technology",
-      "integrated-science":"practice-integrated-science",
-      "social-studies":"practice-social-studies",
-      "english-a":"practice-english-a",
-    };
-    setView(practiceViews[String(subject?.id || "").toLowerCase()] || "practice");
-  };
-
   const startStudentNextStep = () => {
     if (!studentNextStep || studentNextStepStartRef.current) return;
     if (studentNextStep.kind === "choose") {
@@ -4655,7 +4637,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
           </div>
         </div>
         {navItems.map(item => (
-          <div className="dash-nav-item" key={item.k} onClick={() => setDashboardSection(item.k)}
+          <div className="dash-nav-item" data-tour={item.k} key={item.k} onClick={() => setDashboardSection(item.k)}
             title={item.label}
             aria-label={item.label}
             aria-current={sec===item.k ? "page" : undefined}
@@ -4680,22 +4662,23 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
         {!isTutor && (
           <>
             <div className="dash-nav-divider" style={{height:1,background:T.borderSoft,margin:"10px 6px"}}/>
-            <div className="dash-nav-item dash-secondary-item" onClick={() => setView("study")}
-              style={{padding:"10px 14px",fontSize:14,cursor:"pointer",color:T.textMuted,
+            <button type="button" data-tour="study" className="dash-nav-item dash-secondary-item" onClick={() => setView("study")}
+              aria-label="Study"
+              style={{padding:"10px 14px",fontSize:14,cursor:"pointer",color:T.textMuted,border:0,background:"transparent",
                 borderRadius:T.rSm,transition:`all .18s ${T.ease}`}}
               onMouseEnter={e=>e.currentTarget.style.background=T.muted}
               onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
               <span className="dash-nav-icon" aria-hidden="true"><Icon name="study" /></span>
               <span className="dash-nav-label">Study</span>
-            </div>
-            <div className="dash-nav-item dash-secondary-item" onClick={() => setView("tutors")}
-              style={{padding:"10px 14px",fontSize:14,cursor:"pointer",color:T.textMuted,
+            </button>
+            <button type="button" className="dash-nav-item dash-secondary-item" onClick={() => setView("tutors")}
+              style={{padding:"10px 14px",fontSize:14,cursor:"pointer",color:T.textMuted,border:0,background:"transparent",
                 borderRadius:T.rSm,transition:`all .18s ${T.ease}`}}
               onMouseEnter={e=>e.currentTarget.style.background=T.muted}
               onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
               <span className="dash-nav-icon" aria-hidden="true"><Icon name="tutor" /></span>
               <span className="dash-nav-label">Find a tutor</span>
-            </div>
+            </button>
           </>
         )}
         {!isStudent && !hasTutorApp && (
@@ -4741,6 +4724,8 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
                 <p style={{color:T.textMuted,fontSize:14,marginBottom:24}}>
                   {tutorRow && !tutorRow.verified ? "Your application is under review." : "Here's what's coming up."}
                 </p>
+                {tutorRowLoaded && tutorRow && <DashboardTour key={user.id} user={user} auth={supabase.auth} role="tutor"
+                  allowAuto={!notificationTarget} onFinish={() => setDashboardSection("sessions")} />}
               </div>
             </div>
             <SparkRewardsPanel
@@ -4789,6 +4774,10 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
             <div className="ssh-top">
               <StudentNextStepCard
                 greeting={studentGreeting}
+                tour={isStudent && <DashboardTour key={user.id} user={user} auth={supabase.auth} role="student"
+                  enrolled={studentEnrolledSubjects.length > 0} flashcards={studentHasFlashcards}
+                  allowAuto={!notificationTarget && profile.id === user.id}
+                  onFinish={() => studentEnrolledSubjects.length ? setView("study") : setDashboardSection("subjects")} />}
                 photo={(
                   <ProfilePhotoEditor
                     user={user}
@@ -4813,7 +4802,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
                 variant="home"
                 summaries={subjectDashboardSummaries}
                 onOpenSubject={subject => openSubject(subject)}
-                onOpenPractice={openSubjectPracticeHome}
+                onOpenPractice={openSubjectPractice}
                 onOpenProgress={subject => { setProgressSubject(subject?.id || "all"); setDashboardSection("progress"); }}
                 onOpenReport={() => { setStudentReportSubject("all"); setStudentReportOpen(true); }}
                 subjectInsights={dashboardSubjectInsights}
@@ -6599,11 +6588,17 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
   return (
     <div className="parent-page">
       <div className="page-shell">
-        <div className="parent-hero">
+        <div className="parent-hero" data-tour="family">
           <div>
             <div className="eyebrow">PARENT & GUARDIAN</div>
             <h1>Stay close to their progress.</h1>
             <p>Review mastery, practice, lesson progress and tutor sessions from the parent dashboard.</p>
+            <DashboardTour key={user.id} user={user} auth={supabase.auth} role="parent" allowAuto={!notificationTarget}
+              onFinish={() => {
+                const field = document.getElementById("family-code");
+                field?.scrollIntoView?.({ behavior:"instant", block:"center" });
+                field?.focus({ preventScroll:true });
+              }}/>
           </div>
           <div className="parent-hero-profile" style={{display:"flex",justifyContent:"center"}}>
             <ProfilePhotoEditor
@@ -6636,7 +6631,7 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
           {pending.map(link => <div className="pending-pill" key={link.id}>Pending approval · {new Date(link.created_at).toLocaleDateString()}</div>)}
         </section>}
 
-        <section className="parent-section" data-notification-anchor="parent-family">
+        <section className="parent-section" data-tour="children" data-notification-anchor="parent-family">
           <div className="section-heading parent-family-heading"><div><div className="section-kicker">YOUR FAMILY</div><h2>Children</h2></div><button className="cp-btn cp-btn-primary parent-connect-button" onClick={()=>document.getElementById("add-child")?.scrollIntoView({behavior:"smooth"})}>+ Connect a child</button></div>
           {children.length === 0 ? <div className="empty-parent"><div className="empty-icon">👨‍👩‍👧</div><h3>No child connected yet</h3><p>Ask your child to open their account and give you their private family code.</p></div> :
             <div className="child-grid">{children.map(child => <button key={child.id} className={`child-card ${selectedChild?.id===child.id?"selected":""}`} onClick={()=>setSelectedChild(child)}><div className="child-avatar">{getInitials(child.name)}</div><div><strong>{child.name}</strong><span>Learning progress</span></div><span className="child-arrow" aria-hidden="true">›</span></button>)}</div>}
@@ -6775,9 +6770,9 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
           </div>
         </section>}
 
-        <section className="parent-section connect-section" id="add-child">
+        <section className="parent-section connect-section" id="add-child" data-tour="connect">
           <div><div className="section-kicker">PRIVATE CONNECTION</div><h2>Connect a child</h2><p>Enter the family code your child shares with you. SPARK will send the connection request to their account.</p></div>
-          <div className="code-form"><input className="cp-input" value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="CP-XXXXXXXX" maxLength={11}/><button className="cp-btn cp-btn-primary" onClick={requestLink} disabled={sending}>{sending?"Sending…":"Send request"}</button></div>
+          <div className="code-form"><input id="family-code" aria-label="Family code" className="cp-input" value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="CP-XXXXXXXX" maxLength={11}/><button className="cp-btn cp-btn-primary" onClick={requestLink} disabled={sending}>{sending?"Sending…":"Send request"}</button></div>
         </section>
 
         {parentReportOpen && selectedChild && childData && (
@@ -7379,6 +7374,7 @@ useEffect(() => () => {
         if (status === "signup_created") {
           clearSparkGoogleOAuthIntent();
           if (cancelled) return;
+          queueGoogleTour(session.user);
           setGooglePendingSetup(null);
           await loadProfile(session.user.id);
           if (cancelled) return;
@@ -7471,6 +7467,7 @@ useEffect(() => () => {
     });
     if (error) throw error;
     if (data?.completed !== true) throw new Error("SPARK could not complete this account.");
+    queueGoogleTour(session.user);
 
     setGooglePendingSetup(null);
     setGoogleOAuthError(null);
@@ -8832,7 +8829,7 @@ const validateApplication = () => validateStep1() || validateStep2() || validate
 
             const { data, error } = await supabase.auth.signUp({
           email: cleanTutorApplicationEmail, password: form.password,
-          options: { data: { name: form.name.trim(), role: "tutor" } }
+          options: { data: { name: form.name.trim(), role: "tutor", ...NEW_ACCOUNT_TOUR } }
         });
         if (error) throw error;
         const newTutorUser = data.user;

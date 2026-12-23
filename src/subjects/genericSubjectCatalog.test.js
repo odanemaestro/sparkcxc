@@ -1,5 +1,6 @@
 import {
   buildGenericSubjectStructure,
+  loadGenericSubjectStructure,
   normalizeGenericSection,
   normalizeGenericTopic,
 } from "./genericSubjectCatalog";
@@ -58,5 +59,30 @@ describe("SPARK Generic Subject Catalog V2", () => {
     });
 
     expect(result.unassignedTopics.map(topic => topic.id)).toEqual(["x1"]);
+  });
+
+  test("loads only the selected course structure through its local fallback", async () => {
+    const courses = [
+      ["human-and-social-biology", "local-hsb"],
+      ["biology", "local-biology"],
+      ["geography", "local-geography"],
+      ["office-administration", "local-oa"],
+      ["caribbean-history", "local-history"],
+      ["principles-of-accounts", "local-poa"],
+      ["social-studies", "local-social-studies"],
+      ["chemistry", "local-chemistry"],
+      ["food-nutrition-and-health", "local-fnh"],
+      ["principles-of-business", "local-pob"],
+    ];
+
+    const results = await Promise.all(courses.map(([subjectId]) =>
+      loadGenericSubjectStructure({ subjectId })
+    ));
+
+    results.forEach((result, index) => {
+      expect(result.source).toBe(courses[index][1]);
+      expect(result.data.sectionCount).toBeGreaterThan(0);
+      expect(result.data.topicCount).toBeGreaterThan(0);
+    });
   });
 });

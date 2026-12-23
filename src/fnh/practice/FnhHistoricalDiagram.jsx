@@ -1,4 +1,5 @@
 import React from "react";
+import FnhHistoricalSourceFigure, { hasFnhHistoricalSourceFigure } from "./FnhHistoricalSourceFigure";
 // EAN-13 source digits on 2012 Paper 02, page 5: 5 011415 000726.
 const eanL=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
 const eanG=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
@@ -19,6 +20,7 @@ function ean13Bars(code){
  * Keep the original missing-quantity and missing-directions clues intact.
  */
 export default function FnhHistoricalDiagram({type}){
+  if (hasFnhHistoricalSourceFigure(type)) return <FnhHistoricalSourceFigure id={type} />;
   if(type==="kitchen-layout-2006")return <figure className="fnh-historical-figure">
     <svg viewBox="0 0 720 430" width="100%" role="img" aria-label="2006 Question 34 source U-shaped kitchen layout with cooker on left, sink at rear and refrigerator on right">
       <title>2006 Paper 1, Question 34: Kitchen floor plan</title>

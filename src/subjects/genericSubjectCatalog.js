@@ -1,13 +1,3 @@
-import {oaLocalStructure} from "../officeAdministration/data/oaCourse";
-import {historyLocalStructure} from "../caribbeanHistory/data/historyCourse";
-import {geographyLocalStructure} from "../geography/data/geographyCourse";
-import {hsbLocalStructure} from "../humanSocialBiology/data/hsbCourse";
-import {biologyLocalStructure} from "../biology/data/biologyCourse";
-import { chemistryLocalStructure } from "../chemistry/data/chemistryCourse";
-import {fnhLocalStructure} from "../fnh/data/fnhCourse";
-import {pobLocalStructure} from "../principlesOfBusiness/data/pobCourse";
-import {poaLocalStructure} from "../principlesOfAccounts/data/poaCourse";
-import {SOCIAL_STUDIES_COURSE} from "../socialStudies/data/socialStudiesCourse";
 // ============================================================================
 // SPARK Generic Subject Learner Shell V2
 //
@@ -112,7 +102,8 @@ export function buildGenericSubjectStructure({
 
 // Reuse the published Social Studies syllabus and the shared study outline.
 // IDs, section order and lesson metadata match existing progress records.
-export function socialStudiesLocalStructure(){
+export async function socialStudiesLocalStructure(){
+  const { SOCIAL_STUDIES_COURSE } = await import("../socialStudies/data/socialStudiesCourse");
   return buildGenericSubjectStructure({
     sections:SOCIAL_STUDIES_COURSE.sections.map((section,index)=>({
       id:section.id,title:section.title,description:section.description,sortOrder:index
@@ -145,22 +136,43 @@ function structureFromRpc(data) {
 
 export async function loadGenericSubjectStructure({ supabase, subjectId } = {}) {
   const id = cleanId(subjectId);
-  if (id === "human-and-social-biology") return {data:hsbLocalStructure(),error:null,source:"local-hsb"};
-  if (id === "biology") return {data:biologyLocalStructure(),error:null,source:"local-biology"};
-  if (id === "geography") return {data:geographyLocalStructure(),error:null,source:"local-geography"};
-  if (id === "office-administration") return {data:oaLocalStructure(),error:null,source:"local-oa"};
-  if (id === "caribbean-history") return {data:historyLocalStructure(),error:null,source:"local-history"};
-  if (id === "principles-of-accounts") return {data:poaLocalStructure(),error:null,source:"local-poa"};
+  if (id === "human-and-social-biology") {
+    const { hsbLocalStructure } = await import("../humanSocialBiology/data/hsbCourse");
+    return {data:hsbLocalStructure(),error:null,source:"local-hsb"};
+  }
+  if (id === "biology") {
+    const { biologyLocalStructure } = await import("../biology/data/biologyCourse");
+    return {data:biologyLocalStructure(),error:null,source:"local-biology"};
+  }
+  if (id === "geography") {
+    const { geographyLocalStructure } = await import("../geography/data/geographyCourse");
+    return {data:geographyLocalStructure(),error:null,source:"local-geography"};
+  }
+  if (id === "office-administration") {
+    const { oaLocalStructure } = await import("../officeAdministration/data/oaCourse");
+    return {data:oaLocalStructure(),error:null,source:"local-oa"};
+  }
+  if (id === "caribbean-history") {
+    const { historyLocalStructure } = await import("../caribbeanHistory/data/historyCourse");
+    return {data:historyLocalStructure(),error:null,source:"local-history"};
+  }
+  if (id === "principles-of-accounts") {
+    const { poaLocalStructure } = await import("../principlesOfAccounts/data/poaCourse");
+    return {data:poaLocalStructure(),error:null,source:"local-poa"};
+  }
   if (id === "social-studies") {
-    return {data:socialStudiesLocalStructure(),error:null,source:"local-social-studies"};
+    return {data:await socialStudiesLocalStructure(),error:null,source:"local-social-studies"};
   }
   if (id === "chemistry") {
+    const { chemistryLocalStructure } = await import("../chemistry/data/chemistryCourse");
     return { data:chemistryLocalStructure(), error:null, source:"local-chemistry" };
   }
   if (id === "food-nutrition-and-health") {
+    const { fnhLocalStructure } = await import("../fnh/data/fnhCourse");
     return {data:fnhLocalStructure(),error:null,source:"local-fnh"};
   }
   if (id === "principles-of-business") {
+    const { pobLocalStructure } = await import("../principlesOfBusiness/data/pobCourse");
     return {data:pobLocalStructure(),error:null,source:"local-pob"};
   }
   if (!supabase || !id) {

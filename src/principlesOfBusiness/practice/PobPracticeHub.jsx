@@ -23,11 +23,12 @@ import {reviewPobPaper2} from "../data/pobRubricReview";
 import {startServerExamAttempt,submitServerExamAttempt} from "../../grading/serverExamAttempt";
 import ServerMarkingReview from "../../grading/ServerMarkingReview";
 import {assessPobPartEvidence} from "../data/pobAssessmentEvidence";
-import PobSbaWorkspace from "./PobSbaWorkspace";
+import PobPracticeResource from "./PobPracticeResource";
 import PobHistoricalArchive from "./PobHistoricalArchive";
 import "./pobPractice.css";
 
 const SUBJECT="principles-of-business";
+const loadWorkspace=()=>import("./PobSbaWorkspace");
 const LETTERS="ABCD";
 const clock=seconds=>[Math.floor(seconds/3600),Math.floor((seconds%3600)/60),seconds%60]
   .map(n=>String(Math.max(0,n)).padStart(2,"0")).join(":");
@@ -176,7 +177,7 @@ export function PobPaper1Exam({userId,supabase,onBack,paperOverride=null}){
  </div></main>;
 }
 
-export function PobPaper2Exam({onBack,userId,supabase,paperOverride=null}){
+export function PobPaper2Exam({onBack,userId,supabase,paperOverride=null,backLabel="Practice home"}){
  const paper=useMemo(()=>paperOverride||POB_PAPER2_ORIGINAL_01,[paperOverride]);
  const historical=Boolean(paperOverride);
  // Browser flag exposes an internal request path, never permission to grade.
@@ -256,7 +257,7 @@ export function PobPaper2Exam({onBack,userId,supabase,paperOverride=null}){
  },[historical,review,userId,supabase,attempt.attemptId,answered,paper.id,paper.title]);
  const finish=()=>{update({phase:"review",submittedAt:Date.now()});setConfirm(false)};
  return <main className="pob-exam"><div className="pob-exam-shell">
-  <div className="pob-exam-nav"><button type="button" onClick={onBack}><BackArrowIcon/> Practice home</button><span>CSEC PRINCIPLES OF BUSINESS · PAPER 02</span></div>
+  <div className="pob-exam-nav"><button type="button" onClick={onBack}><BackArrowIcon/> {backLabel}</button><span>CSEC PRINCIPLES OF BUSINESS · PAPER 02</span></div>
   {attempt.phase==="instructions"?<section className="pob-exam-card pob-exam-intro">
    <span className="pob-exam-kicker">{historical?"HISTORICAL CXC SOURCE · UNSCORED PREVIEW":"SPARK ORIGINAL STRUCTURED PRACTICE"}</span><h1>{historical?paper.title:"Paper 2: Business decisions"}</h1>
    <p>Five compulsory 20-mark questions, 100 marks, 2 hours. Read each business scenario carefully and use complete sentences, calculations and relevant Caribbean examples.</p>
@@ -329,23 +330,28 @@ export default function PobPracticeHub({userId,supabase,onBack}){
  const [mode,setMode]=usePracticeRouteState(SUBJECT,"view","home",{
    decode:raw=>["home","paper1","paper2","specimen","specimenFull","historical2026janp2","archive","sba"].includes(raw)?raw:"home",
  });
- if(mode==="paper1")return <PobPaper1Exam userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
- if(mode==="specimen"||mode==="specimenFull")return <PobPaper1Exam paperOverride={POB_CXC_2019_SPECIMEN_P1_FULL} userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
- if(mode==="paper2")return <PobPaper2Exam userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
- if(mode==="historical2026janp2"&&POB_2026_HISTORICAL_PREVIEW_VALID)return <PobPaper2Exam paperOverride={POB_2026_HISTORICAL_PREVIEW} userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
+ const [source]=usePracticeRouteState(SUBJECT,"source","");
+ const fromArchive=source==="POB-P2-2026-JAN";
+ const account=userId||"guest";
+ useEffect(toTop,[mode]);
+ if(mode==="paper1")return <PobPaper1Exam key={account+":paper1"} userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
+ if(mode==="specimen"||mode==="specimenFull")return <PobPaper1Exam key={account+":specimen"} paperOverride={POB_CXC_2019_SPECIMEN_P1_FULL} userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
+ if(mode==="paper2")return <PobPaper2Exam key={account+":paper2"} userId={userId} supabase={supabase} onBack={()=>setMode("home")}/>;
+ if(mode==="historical2026janp2"&&POB_2026_HISTORICAL_PREVIEW_VALID)return <PobPaper2Exam key={account+":historical2026janp2"} paperOverride={POB_2026_HISTORICAL_PREVIEW} userId={userId} supabase={supabase}
+   backLabel={fromArchive?"Back to paper details":"Practice home"} onBack={()=>setMode(fromArchive?"archive":"home")}/>;
  if(mode==="archive")return <PobHistoricalArchive userId={userId} supabase={supabase} onBack={()=>setMode("home")} onOpenJanuary2026={()=>setMode("historical2026janp2")}/>;
- if(mode==="sba")return <PobSbaWorkspace userId={userId} onBack={()=>setMode("home")}/>;
+ if(mode==="sba")return <PobPracticeResource key={account} load={loadWorkspace} label="the research workspace" userId={userId} onBack={()=>setMode("home")}/>;
  return <main className="pob-exam"><div className="pob-exam-shell">
    {onBack&&<div className="pob-exam-nav"><button type="button" onClick={onBack}><BackArrowIcon/> Choose another subject</button></div>}
    <header className="pob-exam-card pob-exam-intro"><span className="pob-exam-kicker">SPARK CSEC PRINCIPLES OF BUSINESS</span>
-     <h1>Practise business thinking</h1><p>Take a full timed practice paper, work through business scenarios or plan your SBA research. Original questions are clearly labelled. The January 2026 historical Paper 2 supports experimental AI-assisted marking, and the wider historical archive includes eleven 60-question Paper 1 sittings, written-answer guidance and references for incomplete sources.</p></header>
+     <h1>Practise business thinking</h1><p>Choose a timed paper, review past questions or plan your SBA research. The January 2026 historical Paper 2 supports experimental AI-assisted marking where available.</p></header>
    <div className="pob-practice-options">
     <article className="pob-exam-card"><small>60 questions · 75 minutes</small><h2>Paper 1</h2><p>Original multiple-choice practice across all ten syllabus sections with instant explanations after submission.</p><button type="button" className="pob-primary" onClick={()=>setMode("paper1")}>Open Paper 1</button></article>
     <article className="pob-exam-card"><small>60 questions · 75 minutes · one complete examination</small><h2>2019 CXC specimen Paper 1</h2><p>Complete the original 60-question specimen in one timed sitting, using the same question navigator and review as SPARK's other subjects. Marking follows the published specimen key; disputed answers are identified and excluded from the uncontested learning score.</p><button type="button" className="pob-primary" onClick={()=>setMode("specimenFull")}>Start 2019 specimen Paper 1</button></article>
     <article className="pob-exam-card"><small>5 compulsory questions · 120 minutes</small><h2>Paper 2</h2><p>Original business scenarios, written-response space and detailed marking criteria. Where secure online marking is enabled, extended responses receive rubric-based automated practice assessment.</p><button type="button" className="pob-primary" onClick={()=>setMode("paper2")}>Open Paper 2</button></article>
-    {POB_2026_HISTORICAL_PREVIEW_VALID&&<article className="pob-exam-card"><small>January 2026 · 5 original questions · 32 parts · 120 minutes</small><h2>Historical Paper 2 · January 2026</h2><p>Practise the original 2026 questions and case studies in a timed examination. Write original source questions and receive AI-assisted practice marking through the secure SPARK grading pilot. Results are practice estimates, not official CXC marks.</p><button type="button" className="pob-primary" onClick={()=>setMode("historical2026janp2")}>Preview historical Paper 2</button></article>}
-    <article className="pob-exam-card"><small>46 historical sources · 20 Paper 1 · 26 Paper 2</small><h2>Historical Paper Archive</h2><p>Browse every supplied sitting. Practise 19 historical Paper 1 sittings with actual stems and answer options, review historical Paper 2 written marking schemes, and open the January 2026 examination. The incomplete 2018 Paper 1 remains reference-only. Source gaps and unverified question wording are labelled clearly.</p><button type="button" className="pob-primary" onClick={()=>setMode("archive")}>Browse all 46 historical papers</button></article>
-    <article className="pob-exam-card"><small>Research project · 40 marks</small><h2>Business research SBA</h2><p>Plan your research, draft report sections and review the official 40-mark criteria without inventing grades.</p><button type="button" className="pob-primary" onClick={()=>setMode("sba")}>Open research workspace</button></article>
+    {POB_2026_HISTORICAL_PREVIEW_VALID&&<article className="pob-exam-card"><small>January 2026 · 5 original questions · 32 parts · 120 minutes</small><h2>Historical Paper 2 · January 2026</h2><p>Work through the case studies in two hours. Review your answers against SPARK’s practice guidance after you submit.</p><button type="button" className="pob-primary" onClick={()=>setMode("historical2026janp2")}>Preview historical Paper 2</button></article>}
+    <article className="pob-exam-card"><small>46 historical sources · 20 Paper 1 · 26 Paper 2</small><h2>Historical Paper Archive</h2><p>Choose a sitting by year. Try a timed Paper 1 or write your Paper 2 responses and check the marking guidance.</p><button type="button" className="pob-primary" onClick={()=>setMode("archive")}>Browse all 46 historical papers</button></article>
+    <article className="pob-exam-card"><small>Research project · 40 marks</small><h2>Business research SBA</h2><p>Plan your research, draft report sections and check your work against the 40-mark criteria.</p><button type="button" className="pob-primary" onClick={()=>setMode("sba")}>Open research workspace</button></article>
    </div>
  </div></main>;
 }

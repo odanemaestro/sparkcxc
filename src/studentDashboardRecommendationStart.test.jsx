@@ -2,7 +2,10 @@ import React from "react";
 import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import {DashboardView} from "./App";
 import {supabase} from "./lib/supabaseClient";
+import {getSparkSubjectRegistry} from "./subjects/subjectRegistry";
+import {NEW_ACCOUNT_TOUR} from "./components/onboarding/tourPreference";
 
+jest.mock("./physics/mechanics/physicsFeatureGate.mjs", () => ({physicsSectionAEnabled: () => true}));
 jest.mock("./lib/supabaseClient", () => ({
   supabase:{from:jest.fn(), rpc:jest.fn(), channel:jest.fn(), removeChannel:jest.fn()},
 }));
@@ -26,10 +29,10 @@ function queryResult(data) {
   return query;
 }
 
-function renderDashboard(setView = jest.fn(), subjects = [mathematics]) {
+function renderDashboard(setView = jest.fn(), subjects = [mathematics], user = {id:"student-1"}) {
   const rendered = render(<DashboardView
-    user={{id:"student-1"}}
-    profile={{id:"student-1", role:"student", name:"Odane Robinson"}}
+    user={user}
+    profile={{id:user.id, role:"student", name:"Odane Robinson"}}
     setView={setView}
     showToast={jest.fn()}
     subjects={subjects}
@@ -59,6 +62,33 @@ describe("dashboard next-step recommendation tracking", () => {
       const channel = {on:() => channel, subscribe:() => channel};
       return channel;
     });
+  });
+
+  test("a new student finishes the dashboard tour at the subject enrollment screen", async () => {
+    supabase.from.mockImplementation(() => queryResult([]));
+    renderDashboard(jest.fn(), [mathematics], {id:"new-student", user_metadata:NEW_ACCOUNT_TOUR});
+    const tour = await screen.findByRole("dialog", {name:"Welcome to SPARK"});
+    expect(tour).toHaveTextContent("Step 1 of 5");
+    for (let i=0; i<4; i++) fireEvent.click(within(tour).getByRole("button", {name:"Next"}));
+    fireEvent.click(within(tour).getByRole("button", {name:"My subjects"}));
+    expect(await screen.findByRole("button", {name:"Enroll"})).toBeEnabled();
+    expect(window.location.hash).toBe("#/dashboard/subjects");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  test("Practise on every enrolled subject opens that subject's own practice page", async () => {
+    // The runtime catalog controls which registered subjects are live.
+    // Exercise every course independent of this test runner's feature flags.
+    const subjects = getSparkSubjectRegistry({physicsEnabled:true}).map(subject => ({...subject, enabled:true, status:"live"}));
+    const enrollments = subjects.map(({id}) => ({student_id:"student-1", subject_id:id, status:"active"}));
+    supabase.from.mockImplementation(table => queryResult(table === "spark_student_subject_enrollments" ? enrollments : []));
+    const {container,setView} = renderDashboard(jest.fn(), subjects);
+    await waitFor(() => expect(container.querySelectorAll(".ssh-subject-actions")).toHaveLength(subjects.length));
+    for (const {id} of subjects) {
+      const row = container.querySelector("#ssh-subject-" + id);
+      fireEvent.click(within(row).getByRole("button", {name:"Practise"}));
+      expect(setView).toHaveBeenLastCalledWith(id === "mathematics" ? "practice-math" : "practice-" + id);
+    }
   });
 
   test("a course announcement route survives dashboard initialization and exposes enrollment for that course", async () => {

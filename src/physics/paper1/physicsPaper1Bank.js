@@ -14,63 +14,24 @@ import paper13 from "./data/spark-phy-p01-practice-13.json";
 import paper14 from "./data/spark-phy-p01-practice-14.json";
 import paper15 from "./data/spark-phy-p01-practice-15.json";
 
-export const PHYSICS_PAPER1_BANK_VERSION = 4;
-export const PHYSICS_PAPER1_DURATION_MINUTES = 75;
-export const PHYSICS_PAPER1_MARKS = 60;
+import { PHYSICS_PAPER1_DURATION_MINUTES, PHYSICS_PAPER1_MARKS } from "./physicsPaper1Runtime";
+
+// The full bank remains available to content validators. The simulator imports only the runtime.
+export {
+  PHYSICS_PAPER1_BANK_VERSION, PHYSICS_PAPER1_MARKS, PHYSICS_PAPER1_DURATION_MINUTES,
+  PHYSICS_PAPER1_ACTIVE_KEY_PREFIX, PHYSICS_PAPER1_RESULTS_KEY_PREFIX,
+  physicsPaper1PaperNumber, physicsPaper1PaperLetter, physicsPaper1PaperName, gradePhysicsPaper1,
+  readPhysicsPaper1Active, savePhysicsPaper1Active, readPhysicsPaper1Results, savePhysicsPaper1Result,
+} from "./physicsPaper1Runtime";
+
 export const PHYSICS_PAPER1_PAPERS = Object.freeze([paper1, paper2, paper3, paper4, paper5, paper6, paper7, paper8, paper9, paper10, paper11, paper12, paper13, paper14, paper15]);
 
 export function getPhysicsPaper1Paper(paperId) {
   return PHYSICS_PAPER1_PAPERS.find(paper => paper.bank_id === paperId) || null;
 }
 
-export function physicsPaper1PaperNumber(paper) {
-  const match = String(paper?.bank_id || "").match(/practice-(\d+)$/i);
-  return match ? Number(match[1]) : null;
-}
-
-export function physicsPaper1PaperLetter(paperOrNumber) {
-  const number = typeof paperOrNumber === "number" ? paperOrNumber : physicsPaper1PaperNumber(paperOrNumber);
-  return Number.isInteger(number) && number >= 1 && number <= 26 ? String.fromCharCode(64 + number) : "";
-}
-
-export function physicsPaper1PaperName(paperOrNumber) {
-  const letter = physicsPaper1PaperLetter(paperOrNumber);
-  return letter ? `Practice Paper ${letter}` : "Practice Paper";
-}
-
 export function physicsPaper1AnswerKey(paper) {
   return Object.fromEntries((paper?.items || []).map(item => [item.item_id, item.answer]));
-}
-
-export function gradePhysicsPaper1(paper, answers = {}) {
-  const items = (paper?.items || []).map(item => {
-    const selected = String(answers[item.item_id] || "").trim().toUpperCase();
-    const correct = selected === item.answer;
-    return { item, selected, correct, answered: Boolean(selected) };
-  });
-  const score = items.filter(row => row.correct).length;
-  const answeredCount = items.filter(row => row.answered).length;
-  const of = items.length;
-  const sections = ["A", "B", "C", "D", "E"].map(section => {
-    const rows = items.filter(row => row.item.section === section);
-    const earned = rows.filter(row => row.correct).length;
-    return {
-      section,
-      sectionName: rows[0]?.item?.section_name || section,
-      earned,
-      of: rows.length,
-      percent: rows.length ? Math.round(earned / rows.length * 100) : 0,
-    };
-  });
-  return {
-    score,
-    of,
-    percent: of ? Math.round(score / of * 100) : 0,
-    answeredCount,
-    unansweredCount: Math.max(0, of - answeredCount),
-    items,
-    sections,
-  };
 }
 
 export function validatePhysicsPaper1Paper(paper) {
@@ -124,49 +85,4 @@ export function validatePhysicsPaper1Bank(papers = PHYSICS_PAPER1_PAPERS) {
   }
   for (const [stem, refs] of stems) if (stem && refs.length > 1) errors.push(`Repeated stem across papers: ${refs.join(", ")}.`);
   return errors;
-}
-
-export const PHYSICS_PAPER1_ACTIVE_KEY_PREFIX = "spark-physics-paper1-active-v1";
-export const PHYSICS_PAPER1_RESULTS_KEY_PREFIX = "spark-physics-paper1-results-v1";
-
-function userStorageKey(prefix, userId) {
-  return `${prefix}:${String(userId || "guest")}`;
-}
-
-function readJson(key, fallback) {
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    return parsed ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-export function readPhysicsPaper1Active(userId) {
-  if (typeof window === "undefined" || !window.localStorage) return null;
-  return readJson(userStorageKey(PHYSICS_PAPER1_ACTIVE_KEY_PREFIX, userId), null);
-}
-
-export function savePhysicsPaper1Active(userId, value) {
-  if (typeof window === "undefined" || !window.localStorage) return;
-  const key = userStorageKey(PHYSICS_PAPER1_ACTIVE_KEY_PREFIX, userId);
-  if (value == null) window.localStorage.removeItem(key);
-  else window.localStorage.setItem(key, JSON.stringify(value));
-}
-
-export function readPhysicsPaper1Results(userId) {
-  if (typeof window === "undefined" || !window.localStorage) return [];
-  const rows = readJson(userStorageKey(PHYSICS_PAPER1_RESULTS_KEY_PREFIX, userId), []);
-  return Array.isArray(rows) ? rows : [];
-}
-
-export function savePhysicsPaper1Result(userId, result) {
-  if (typeof window === "undefined" || !window.localStorage || !result) return [];
-  const key = userStorageKey(PHYSICS_PAPER1_RESULTS_KEY_PREFIX, userId);
-  const previous = readPhysicsPaper1Results(userId).filter(row => row?.id !== result.id);
-  const next = [result, ...previous].slice(0, 20);
-  window.localStorage.setItem(key, JSON.stringify(next));
-  return next;
 }

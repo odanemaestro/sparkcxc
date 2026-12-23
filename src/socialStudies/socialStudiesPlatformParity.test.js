@@ -248,9 +248,11 @@ describe("Social Studies platform parity", () => {
     expect(practice).toContain("usePracticeRouteState");
     expect(practice).toContain('usePracticeRouteState("social-studies","mode","home",practiceModeCodec)');
     expect(practice).toContain('usePracticeRouteState("social-studies","section","A1",sectionCodec)');
-    expect(flashcards).toContain("readSparkHashRoute");
-    expect(flashcards).toContain("subscribeSparkRoute");
-    expect(flashcards).toContain('route.path!=="/dashboard/flashcards/social-studies"');
+    const deck = read("../subjects/useFlashcardDeck.js");
+    expect(flashcards).toContain('useFlashcardDeck("social-studies",ALL_CARDS)');
+    expect(deck).toContain("readSparkHashRoute");
+    expect(deck).toContain("subscribeSparkRoute");
+    expect(deck).toContain('route.path === path');
   });
 
   test("Social Studies notifications route students and parents to subject progress", () => {

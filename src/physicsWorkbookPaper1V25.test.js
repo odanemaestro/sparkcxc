@@ -9,12 +9,13 @@ const newPapers = [12, 13, 14, 15].map(number => readJson(`src/physics/paper1/da
 
 describe('Physics V2.5 Workbook, Formula List and Paper 1 expansion', () => {
   test('Paper 1 bank registers fifteen papers and labels them by letter', () => {
-    const source = read('src/physics/paper1/physicsPaper1Bank.js');
-    for (let number = 1; number <= 15; number += 1) {
-      expect(source).toContain(`spark-phy-p01-practice-${number}.json`);
-    }
-    expect(source).toContain('PHYSICS_PAPER1_BANK_VERSION = 4');
-    expect(source).toContain('String.fromCharCode(64 + number)');
+    const bank = require('./physics/paper1/physicsPaper1Bank');
+    expect(bank.PHYSICS_PAPER1_BANK_VERSION).toBe(4);
+    expect(bank.PHYSICS_PAPER1_PAPERS).toHaveLength(15);
+    bank.PHYSICS_PAPER1_PAPERS.forEach((paper, index) => {
+      expect(paper.bank_id).toBe(`spark-phy-p01-practice-${index + 1}`);
+      expect(bank.physicsPaper1PaperLetter(paper)).toBe('ABCDEFGHIJKLMNO'[index]);
+    });
   });
 
   test.each(newPapers.map((paper, index) => [index + 12, paper]))('Paper %i meets the 60-item CSEC-style SPARK blueprint', (number, paper) => {

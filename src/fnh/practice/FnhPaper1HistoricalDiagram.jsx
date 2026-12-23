@@ -1,9 +1,11 @@
 import React from "react";
+import FnhHistoricalSourceFigure, { hasFnhHistoricalSourceFigure } from "./FnhHistoricalSourceFigure";
 import "./fnhPaper1HistoricalDiagram.css";
 // SVG redraws based on user-provided CSEC Food and Nutrition May/June 2004 Paper 1.
 // These figures are retained with the draft bank until all 60 source questions
 // and correct answer keys pass independent verification.
 export default function FnhPaper1HistoricalDiagram({type}){
+ if (hasFnhHistoricalSourceFigure(type)) return <FnhHistoricalSourceFigure id={type} />;
  if(type==="place-setting-2004")return <figure className="fnh-paper1-source-figure">
   <svg viewBox="0 0 660 350" role="img" aria-label="2004 question 25: Plate at centre, napkin and knife A on left, fork B and spoon C on right, spoon D and knife E above the plate.">
    <title>2004 Paper 1 Question 25, labelled place setting</title>

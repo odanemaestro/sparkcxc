@@ -7,6 +7,7 @@ import ProgressBar from "../components/ui/ProgressBar";
 import { SubjectChangeButton } from "./SubjectSelectionView";
 import { loadGenericSubjectStructure } from "./genericSubjectCatalog";
 import { recordSubjectActivity } from "./subjectProgress";
+import { useFlashcardDeck, useFlashcardReviews } from "./useFlashcardDeck";
 import "./genericSubjectFlashcards.css";
 
 function cleanText(value, max = 700) {
@@ -146,10 +147,8 @@ export default function GenericSubjectFlashcardsPanel({
   const [loading, setLoading] = useState(Boolean(subjectId));
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
-  const [activeSectionId, setActiveSectionId] = useState("all");
-  const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [reviewedKeys, setReviewedKeys] = useState(new Set());
+  const [reviewedKeys, setReviewedKeys] = useFlashcardReviews(supabase, userId, subjectId);
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [settling, setSettling] = useState(false);
@@ -167,17 +166,7 @@ export default function GenericSubjectFlashcardsPanel({
     setLoading(true);
     setError("");
 
-    Promise.all([
-      loadGenericSubjectStructure({ supabase, subjectId }),
-      userId
-        ? supabase.from("spark_subject_progress")
-            .select("activity_key,completed")
-            .eq("user_id", userId)
-            .eq("subject_id", subjectId)
-            .eq("activity_type", "flashcard_review")
-            .eq("completed", true)
-        : Promise.resolve({ data: [], error: null }),
-    ]).then(([structureResult, progressResult]) => {
+    loadGenericSubjectStructure({ supabase, subjectId }).then(structureResult => {
       if (cancelled) return;
 
       if (structureResult.error) {
@@ -185,14 +174,6 @@ export default function GenericSubjectFlashcardsPanel({
         setStructure(null);
       } else {
         setStructure(structureResult.data);
-      }
-
-      if (!progressResult?.error) {
-        setReviewedKeys(new Set(
-          (progressResult.data || [])
-            .map(row => String(row.activity_key || ""))
-            .filter(Boolean)
-        ));
       }
 
       setLoading(false);
@@ -207,33 +188,16 @@ export default function GenericSubjectFlashcardsPanel({
   }, [reloadKey, subjectId, supabase, userId]);
 
   const allCards = useMemo(() => buildGenericSubjectFlashcards(structure), [structure]);
-  const cards = useMemo(
-    () => activeSectionId === "all"
-      ? allCards
-      : allCards.filter(card => card.sectionId === activeSectionId),
-    [activeSectionId, allCards]
-  );
-
-  const current = cards.length ? cards[Math.min(index, cards.length - 1)] : null;
+  const {
+    cards, current, index, move: moveCard, sectionId: activeSectionId, setSectionId: setActiveSectionId,
+  } = useFlashcardDeck(subjectId, allCards);
   const totalReviewed = allCards.filter(card => reviewedKeys.has(`flashcard:${card.id}`)).length;
   const currentReviewed = cards.filter(card => reviewedKeys.has(`flashcard:${card.id}`)).length;
 
   useEffect(() => {
-    setIndex(0);
     setRevealed(false);
     setDragX(0);
-  }, [activeSectionId]);
-
-  const moveCard = useCallback(direction => {
-    if (!cards.length) return false;
-    const nextIndex = direction === "next"
-      ? Math.min(cards.length - 1, index + 1)
-      : Math.max(0, index - 1);
-    if (nextIndex === index) return false;
-    setIndex(nextIndex);
-    setRevealed(false);
-    return true;
-  }, [cards.length, index]);
+  }, [activeSectionId, current?.id, userId]);
 
   const markReviewed = useCallback(async card => {
     if (!card || !subjectId) return;
@@ -259,7 +223,7 @@ export default function GenericSubjectFlashcardsPanel({
           at: new Date().toISOString(),
         },
       },
-    });
+    }).catch(error => ({ error }));
 
     if (result?.error) {
       console.warn("Could not save generic subject flashcard review", result.error);
@@ -270,7 +234,7 @@ export default function GenericSubjectFlashcardsPanel({
       });
       showToast?.("Flashcard opened, but the review could not be saved.", "error");
     }
-  }, [reviewedKeys, showToast, subjectId, supabase]);
+  }, [reviewedKeys, setReviewedKeys, showToast, subjectId, supabase]);
 
   const reveal = useCallback(() => {
     if (!current || revealed) return;
@@ -384,13 +348,14 @@ export default function GenericSubjectFlashcardsPanel({
           </div>
 
           <div className="spark-generic-flashcards-sections" aria-label="Choose flashcard section">
-            <button type="button" className={activeSectionId === "all" ? "active" : ""} onClick={() => setActiveSectionId("all")}>
+            <button type="button" aria-pressed={activeSectionId === "all"} className={activeSectionId === "all" ? "active" : ""} onClick={() => setActiveSectionId("all")}>
               All review
             </button>
             {(structure?.sections || []).filter(section => allCards.some(card => card.sectionId === section.id)).map(section => (
               <button
                 type="button"
                 key={section.id}
+                aria-pressed={activeSectionId === section.id}
                 className={activeSectionId === section.id ? "active" : ""}
                 onClick={() => setActiveSectionId(section.id)}
               >
@@ -411,7 +376,6 @@ export default function GenericSubjectFlashcardsPanel({
             <div className="spark-generic-flashcard-stage">
               <div className="spark-generic-flashcard-count">{index + 1} of {cards.length}</div>
               <button
-                key={current.id}
                 type="button"
                 className={`spark-generic-flashcard ${revealed ? "revealed" : ""} ${dragging ? "is-dragging" : ""} ${settling ? "is-settling" : ""}`}
                 style={{ "--spark-generic-flashcard-drag-x": `${dragX}px` }}

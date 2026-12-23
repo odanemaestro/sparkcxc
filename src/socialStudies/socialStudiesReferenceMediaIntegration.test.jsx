@@ -13,10 +13,11 @@ const lesson={
     summary:"Use geographic evidence before making conclusions.",
   }}
 };
-test("Social Studies notes remain first, then approved reference maps appear",()=>{
+test("Social Studies notes remain first, then approved reference maps appear",async()=>{
   const {container}=render(<GenericLessonContent subjectId="social-studies" topic={lesson} editorial/>);
   expect(screen.getByText("The Greater and Lesser Antilles are Caribbean island groups.")).toBeInTheDocument();
   expect(screen.getByRole("button",{name:"See visuals"})).toBeInTheDocument();
+  await screen.findByRole("region",{name:"Social Studies visual references"});
   expect(container.querySelectorAll(".ss-reference-card")).toHaveLength(2);
   const note=container.querySelector(".spark-generic-lesson-section");
   const visual=container.querySelector("#spark-social-visuals");

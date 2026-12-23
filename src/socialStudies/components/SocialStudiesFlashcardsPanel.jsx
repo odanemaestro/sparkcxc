@@ -1,63 +1,31 @@
 import ForwardArrowIcon from "../../components/ui/ForwardArrowIcon";
 import BackArrowIcon from "../../components/ui/BackArrowIcon";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Card from "../../components/ui/Card";
 import ProgressBar from "../../components/ui/ProgressBar";
 import { SubjectChangeButton } from "../../subjects/SubjectSelectionView";
 import { recordSubjectActivity } from "../../subjects/subjectProgress";
-import { readSparkHashRoute, subscribeSparkRoute } from "../../routing/sparkRoutingV270";
+import { useFlashcardDeck, useFlashcardReviews } from "../../subjects/useFlashcardDeck";
 import { SOCIAL_STUDIES_COURSE, socialStudiesFlashcards } from "../data/socialStudiesCourse";
 import "../socialStudies.css";
 import "../../subjects/genericSubjectFlashcards.css";
 
 const ALL_CARDS=socialStudiesFlashcards();
-const SOCIAL_STUDIES_FLASHCARD_SECTIONS=new Set(["A1","A2","B1","B2"]);
-
-function socialStudiesFlashcardSectionFromRoute(){
-  const route=readSparkHashRoute();
-  if(route.path!=="/dashboard/flashcards/social-studies") return "all";
-  const requested=String(route.params.get("section") || "").toUpperCase();
-  return SOCIAL_STUDIES_FLASHCARD_SECTIONS.has(requested) ? requested : "all";
-}
 
 export default function SocialStudiesFlashcardsPanel({ supabase, userId, onChangeSubject, showToast }){
-  const [sectionId,setSectionId]=useState(()=>socialStudiesFlashcardSectionFromRoute());
-  const [index,setIndex]=useState(0);
+  const {cards,current,index,move,sectionId,setSectionId}=useFlashcardDeck("social-studies",ALL_CARDS);
   const [revealed,setRevealed]=useState(false);
-  const [reviewed,setReviewed]=useState(new Set());
+  const [reviewed,setReviewed]=useFlashcardReviews(supabase,userId,"social-studies");
   const [dragX,setDragX]=useState(0);
   const [dragging,setDragging]=useState(false);
   const [settling,setSettling]=useState(false);
   const dragRef=useRef({pointerId:null,startX:0,lastX:0,lastTime:0,velocity:0,dragged:false});
   const suppressRevealRef=useRef(false);
 
-  useEffect(()=>subscribeSparkRoute(route=>{
-    if(route.path!=="/dashboard/flashcards/social-studies") return;
-    const requested=String(route.params.get("section") || "").toUpperCase();
-    setSectionId(SOCIAL_STUDIES_FLASHCARD_SECTIONS.has(requested) ? requested : "all");
-  }),[]);
-
-  useEffect(()=>{
-    let cancelled=false;
-    if(!userId) return undefined;
-    supabase.from("spark_subject_progress")
-      .select("activity_key,completed")
-      .eq("user_id",userId)
-      .eq("subject_id","social-studies")
-      .eq("activity_type","flashcard_review")
-      .eq("completed",true)
-      .then(({data,error})=>{
-        if(cancelled) return;
-        if(!error) setReviewed(new Set((data || []).map(row=>String(row.activity_key || ""))));
-      });
-    return ()=>{cancelled=true;};
-  },[supabase,userId]);
-
-  const cards=useMemo(()=>sectionId==="all" ? ALL_CARDS : ALL_CARDS.filter(card=>card.sectionId===sectionId),[sectionId]);
-  const current=cards[Math.min(index,cards.length-1)] || null;
   const reviewedInSelection=cards.filter(card=>reviewed.has(`flashcard:${card.id}`)).length;
+  const totalReviewed=ALL_CARDS.filter(card=>reviewed.has(`flashcard:${card.id}`)).length;
 
-  useEffect(()=>{setIndex(0);setRevealed(false);setDragX(0);},[sectionId]);
+  useEffect(()=>{setRevealed(false);setDragX(0);},[sectionId,current?.id,userId]);
 
   const markReviewed=useCallback(async card=>{
     if(!card) return;
@@ -77,29 +45,18 @@ export default function SocialStudiesFlashcardsPanel({ supabase, userId, onChang
         completed:true,
         metadata:{source:"social_studies_flashcards_v1",at:new Date().toISOString()},
       },
-    });
+    }).catch(error=>({error}));
     if(result?.error){
       setReviewed(currentSet=>{const next=new Set(currentSet);next.delete(activityKey);return next;});
       showToast?.("Card opened, but review progress could not be saved.","error");
     }
-  },[reviewed,showToast,supabase]);
+  },[reviewed,setReviewed,showToast,supabase]);
 
   const reveal=()=>{
     if(!current) return;
     setRevealed(true);
     markReviewed(current);
   };
-
-  const move=useCallback(direction=>{
-    if(!cards.length) return false;
-    const nextIndex=direction==="next"
-      ? Math.min(cards.length-1,index+1)
-      : Math.max(0,index-1);
-    if(nextIndex===index) return false;
-    setIndex(nextIndex);
-    setRevealed(false);
-    return true;
-  },[cards.length,index]);
 
   const beginDrag=useCallback(event=>{
     if(!current) return;
@@ -182,13 +139,13 @@ export default function SocialStudiesFlashcardsPanel({ supabase, userId, onChang
 
     <div className="spark-generic-flashcards-summary">
       <Card><strong>{ALL_CARDS.length}</strong><span>Total cards</span></Card>
-      <Card><strong>{reviewed.size}</strong><span>Reviewed</span></Card>
+      <Card><strong>{totalReviewed}</strong><span>Reviewed</span></Card>
       <Card><strong>{SOCIAL_STUDIES_COURSE.sections.length}</strong><span>Units</span></Card>
     </div>
 
     <nav className="spark-generic-flashcards-sections" aria-label="Filter Social Studies flashcards">
-      <button type="button" className={sectionId==="all" ? "active" : ""} onClick={()=>setSectionId("all")}>All review</button>
-      {SOCIAL_STUDIES_COURSE.sections.map(section=><button type="button" key={section.id} className={sectionId===section.id ? "active" : ""} onClick={()=>setSectionId(section.id)}>{section.id} {section.title}</button>)}
+      <button type="button" aria-pressed={sectionId==="all"} className={sectionId==="all" ? "active" : ""} onClick={()=>setSectionId("all")}>All review</button>
+      {SOCIAL_STUDIES_COURSE.sections.map(section=><button type="button" key={section.id} aria-pressed={sectionId===section.id} className={sectionId===section.id ? "active" : ""} onClick={()=>setSectionId(section.id)}>{section.id} {section.title}</button>)}
     </nav>
 
     <div className="spark-generic-flashcard-progress-row">
@@ -199,7 +156,6 @@ export default function SocialStudiesFlashcardsPanel({ supabase, userId, onChang
     {current && <div className="spark-generic-flashcard-stage">
       <div className="spark-generic-flashcard-count">{index+1} of {cards.length}</div>
       <button
-        key={current.id}
         type="button"
         className={`spark-generic-flashcard ${revealed ? "revealed" : ""} ${dragging ? "is-dragging" : ""} ${settling ? "is-settling" : ""}`}
         style={{"--spark-generic-flashcard-drag-x":`${dragX}px`}}

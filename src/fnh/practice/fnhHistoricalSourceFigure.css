@@ -1,0 +1,37 @@
+.fnh-historical-source-figure {
+  width: fit-content;
+  max-width: min(100%, 52rem);
+  margin: 1rem 0 1.5rem;
+  padding: .75rem;
+  overflow: hidden;
+  border: 1px solid #d9e1ed;
+  border-radius: .8rem;
+  background: #fff;
+}
+
+.fnh-historical-source-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 34rem;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.fnh-historical-source-figure figcaption {
+  margin-top: .5rem;
+  color: #53637a;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .fnh-historical-source-figure {
+    width: 100%;
+    padding: .5rem;
+  }
+
+  .fnh-historical-source-figure img {
+    max-height: 24rem;
+  }
+}

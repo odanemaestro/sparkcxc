@@ -1,9 +1,9 @@
 /** @jest-environment jsdom */
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { GenericLessonContent } from "./GenericSubjectStudyView";
 
-test("approved chemistry references appear after the lesson notes without becoming graded questions",()=>{
+test("approved chemistry references appear after the lesson notes without becoming graded questions",async()=>{
   const topic={
     id:"a7-acids-bases-salts",
     sectionId:"section-a-principles",
@@ -15,8 +15,8 @@ test("approved chemistry references appear after the lesson notes without becomi
   };
   const view=render(<GenericLessonContent subjectId="chemistry" topic={topic}/>);
   expect(screen.getByText("Use an indicator to observe a pH change.")).toBeInTheDocument();
-  expect(screen.getByText("Acid–base titration apparatus")).toBeInTheDocument();
-  expect(view.container.querySelectorAll(".spark-chem-reference-figure")).toHaveLength(2);
+  expect(await screen.findByText("Acid–base titration apparatus")).toBeInTheDocument();
+  await waitFor(()=>expect(view.container.querySelectorAll(".spark-chem-reference-figure")).toHaveLength(2));
   expect(screen.queryByRole("button",{name:"Check answers"})).not.toBeInTheDocument();
 });
 

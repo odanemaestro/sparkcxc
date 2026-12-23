@@ -1,5 +1,6 @@
 import React from "react";
 import FnhPaper1HistoricalDiagram from "./FnhPaper1HistoricalDiagram";
+import FnhHistoricalSourceFigure from "./FnhHistoricalSourceFigure";
 import {FNH_SUPPLIED_ARCHIVE,fnhHistoricalSimulatorReady} from "../data/fnhPastPaperInventory";
 import {fnhHistoricalPaper1Reader,FNH_P1_RENDERABLE_DIAGRAM_IDS,
  FNH_HISTORICAL_PAPER1_TRANSCRIPTION_PROGRESS} from "../data/fnhHistoricalPaper1ReleaseGate";
@@ -55,6 +56,7 @@ describe("historical FNH Paper 01 SVG source and reader coverage",()=>{
      if(!el||el.type!==FnhPaper1HistoricalDiagram)break;
      diagramId=el.props.type;
     }
+    if(el?.type===FnhHistoricalSourceFigure)el=el.type(el.props);
     expect(el).not.toBeNull();
     expect(el?.type).toBe("figure");
     expect(el?.props?.children).toBeDefined();
