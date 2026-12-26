@@ -81,7 +81,7 @@ import ForwardArrowIcon from "./components/ui/ForwardArrowIcon";
 import StudyCirclesPanel from "./components/studyCircles/StudyCirclesPanel";
 import NotificationCenter from "./components/notifications/NotificationCenter";
 import DashboardTour from "./components/onboarding/DashboardTour";
-import { NEW_ACCOUNT_TOUR, queueGoogleTour } from "./components/onboarding/tourPreference";
+import { NEW_ACCOUNT_TOUR, queueSignInTour } from "./components/onboarding/tourPreference";
 import FlashcardsPanel from "./components/learning/FlashcardsPanel";
 import SubjectDashboardOverview from "./components/learning/SubjectDashboardOverview";
 import SubjectProgressDetail from "./components/learning/SubjectProgressDetail";
@@ -2278,6 +2278,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
         // Login succeeded with a verified email - any stale email left over
         // from a past signup/verification-pending flow no longer applies.
         localStorage.removeItem("spark_verification_email");
+        queueSignInTour(data.user);
         setView("dashboard");
       }
     } catch (e) {
@@ -4771,13 +4772,13 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
 
         {sec === "overview" && !isTutor && (
           <div className="spark-student-home">
+            {isStudent && <DashboardTour key={user.id} user={user} auth={supabase.auth} role="student"
+              enrolled={studentEnrolledSubjects.length > 0} flashcards={studentHasFlashcards}
+              allowAuto={!notificationTarget && profile.id === user.id}
+              onFinish={() => studentEnrolledSubjects.length ? setView("study") : setDashboardSection("subjects")} />}
             <div className="ssh-top">
               <StudentNextStepCard
                 greeting={studentGreeting}
-                tour={isStudent && <DashboardTour key={user.id} user={user} auth={supabase.auth} role="student"
-                  enrolled={studentEnrolledSubjects.length > 0} flashcards={studentHasFlashcards}
-                  allowAuto={!notificationTarget && profile.id === user.id}
-                  onFinish={() => studentEnrolledSubjects.length ? setView("study") : setDashboardSection("subjects")} />}
                 photo={(
                   <ProfilePhotoEditor
                     user={user}
@@ -7374,7 +7375,7 @@ useEffect(() => () => {
         if (status === "signup_created") {
           clearSparkGoogleOAuthIntent();
           if (cancelled) return;
-          queueGoogleTour(session.user);
+          queueSignInTour(session.user);
           setGooglePendingSetup(null);
           await loadProfile(session.user.id);
           if (cancelled) return;
@@ -7386,6 +7387,7 @@ useEffect(() => () => {
         if (status === "login_existing") {
           clearSparkGoogleOAuthIntent();
           if (cancelled) return;
+          queueSignInTour(session.user);
           setGooglePendingSetup(null);
           await loadProfile(session.user.id);
           if (cancelled) return;
@@ -7467,7 +7469,7 @@ useEffect(() => () => {
     });
     if (error) throw error;
     if (data?.completed !== true) throw new Error("SPARK could not complete this account.");
-    queueGoogleTour(session.user);
+    queueSignInTour(session.user);
 
     setGooglePendingSetup(null);
     setGoogleOAuthError(null);

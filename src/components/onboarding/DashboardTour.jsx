@@ -163,7 +163,6 @@ function TourDialog({ steps, action, onClose, onFinish }) {
 }
 
 export default function DashboardTour({ user, auth, role, enrolled, flashcards, allowAuto = true, onFinish }) {
-  const trigger = useRef(null);
   const [steps, setSteps] = useState(null);
   const action = role === "parent" ? "Connect a child" : role === "tutor" ? "My sessions" : enrolled ? "Open Study" : "My subjects";
   useEffect(() => {
@@ -183,19 +182,10 @@ export default function DashboardTour({ user, auth, role, enrolled, flashcards, 
     // to a new section or focusing the parent's family code field.
     flushSync(() => setSteps(null));
     if (finish) onFinish();
-    else trigger.current?.focus({ preventScroll:true });
+    else document.querySelector(".dash-nav-item[aria-current=page]")?.focus({ preventScroll:true });
   }
 
-  return <>
-    <button type="button" className="spark-tour-trigger" ref={trigger} aria-haspopup="dialog" onClick={() => {
-      setSteps(stepsFor(role, enrolled, flashcards));
-      rememberTour(user, auth);
-    }}>
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>
-      </svg>
-      Take a tour
-    </button>
-    {steps && <TourDialog steps={steps} action={action} onClose={() => close()} onFinish={() => close(true)}/>}
-  </>;
+  return steps
+    ? <TourDialog steps={steps} action={action} onClose={() => close()} onFinish={() => close(true)}/>
+    : null;
 }

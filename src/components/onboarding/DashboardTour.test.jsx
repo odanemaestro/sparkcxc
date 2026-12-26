@@ -1,7 +1,7 @@
 import React, { StrictMode } from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import DashboardTour from "./DashboardTour";
-import { NEW_ACCOUNT_TOUR, queueGoogleTour, shouldOfferTour, syncTourPreference } from "./tourPreference";
+import { NEW_ACCOUNT_TOUR, queueSignInTour, shouldOfferTour, syncTourPreference } from "./tourPreference";
 
 const account = (id, user_metadata = NEW_ACCOUNT_TOUR) => ({ id, user_metadata });
 function authFor(user) {
@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-test("a new student sees one tour including available tools, can go back, skip and replay by keyboard", async () => {
+test("a student can navigate by keyboard and skip the automatic tour with no replay button", async () => {
   const user = account("student");
   const auth = authFor(user);
   const view = <StrictMode><DashboardTour role="student" user={user} auth={auth} flashcards enrolled /></StrictMode>;
@@ -40,15 +40,14 @@ test("a new student sees one tour including available tools, can go back, skip a
   expect(dialog()).toHaveAccessibleName("Review with flashcards");
   click("Skip tour");
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(screen.getByRole("button", { name:"Take a tour" })).toHaveFocus();
+  expect(screen.queryByRole("button", { name:"Take a tour" })).toBeNull();
   expect(document.documentElement.style.overflow).toBe("");
   await waitFor(() => expect(auth.updateUser).toHaveBeenCalledWith({ data:{ spark_tour_v1:"seen" } }));
   unmount();
+  queueSignInTour(user);
   render(view);
   expect(screen.queryByRole("dialog")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name:"Take a tour" }));
-  fireEvent.keyDown(dialog(), { key:"Escape" });
-  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
   expect(auth.updateUser).toHaveBeenCalledTimes(1);
 });
 
@@ -59,21 +58,40 @@ test.each([
   ["tutor", false, 4, "My sessions"],
 ])("%s gets a working %s enrollment path with %i steps", (role, enrolled, count, action) => {
   const onFinish = jest.fn(() => expect(screen.queryByRole("dialog")).toBeNull());
-  render(<DashboardTour role={role} user={account(action)} enrolled={enrolled} onFinish={onFinish}/>);
+  const user = account(action);
+  const view = <DashboardTour role={role} user={user} enrolled={enrolled} onFinish={onFinish}/>;
+  const { unmount } = render(view);
   for (let i = 1; i < count; i++) click("Next");
   expect(dialog()).toHaveTextContent("Step " + count + " of " + count);
   click(action);
   expect(onFinish).toHaveBeenCalledTimes(1);
+  unmount();
+  queueSignInTour(user);
+  render(view);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
 });
 
-test("existing and previously toured accounts stay undisturbed and can start the tour manually", () => {
-  const { rerender } = render(<DashboardTour role="student" user={account("legacy", {})}/>);
+test("an existing user gets one tour after sign-in, never on a restored session or after Escape", () => {
+  const user = account("legacy", {});
+  const { unmount } = render(<DashboardTour role="student" user={user}/>);
   expect(screen.queryByRole("dialog")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name:"Take a tour" }));
-  click("Skip tour");
+  expect(screen.queryByRole("button")).toBeNull();
+  unmount();
+  queueSignInTour(user);
+  const { rerender } = render(<DashboardTour role="student" user={user}/>);
+  expect(dialog()).toHaveAccessibleName("Welcome to SPARK");
+  fireEvent.keyDown(dialog(), { key:"Escape" });
+  queueSignInTour(user);
+  rerender(<DashboardTour role="student" user={{...user}}/>);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+test("a seen account on a new device stays quiet and a different account can still take its tour", () => {
   const seen = account("returning", { spark_tour_v1:"seen" });
-  queueGoogleTour(seen);
-  rerender(<DashboardTour role="student" user={seen}/>);
+  queueSignInTour(seen);
+  const { rerender } = render(<DashboardTour role="student" user={seen}/>);
   expect(screen.queryByRole("dialog")).toBeNull();
   rerender(<DashboardTour role="student" user={account("on-shared-device")}/>);
   expect(dialog()).toBeVisible();
@@ -97,7 +115,7 @@ test("a new Google account can finish setup with storage blocked, without changi
   jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw Error("blocked"); });
   jest.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw Error("blocked"); });
   const user = account("google", {});
-  queueGoogleTour(user);
+  queueSignInTour(user);
   const auth = authFor(account("different"));
   const { rerender } = render(<DashboardTour user={user} auth={auth} role="student" allowAuto={false}/>);
   expect(screen.queryByRole("dialog")).toBeNull();
@@ -105,7 +123,7 @@ test("a new Google account can finish setup with storage blocked, without changi
   click("Skip tour");
   await waitFor(() => expect(auth.getSession).toHaveBeenCalledTimes(1));
   expect(auth.updateUser).not.toHaveBeenCalled();
-  queueGoogleTour(user);
+  queueSignInTour(user);
   expect(shouldOfferTour(user)).toBe(false);
   const restored = authFor(user);
   await syncTourPreference(user, restored);

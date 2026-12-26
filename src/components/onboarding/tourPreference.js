@@ -1,9 +1,10 @@
-// Only new accounts opt in. An absent marker belongs to a returning user.
+// Carry the first visit through email verification, even in another browser.
 export const NEW_ACCOUNT_TOUR = { spark_tour_v1: "pending" };
 const memory = new Map();
 const key = id => "spark:tour:v1:" + id;
 
 function readLocal(id) {
+  if (memory.get(id) === "seen") return "seen";
   try { return localStorage.getItem(key(id)) || memory.get(id); }
   catch { return memory.get(id); }
 }
@@ -13,10 +14,10 @@ function writeLocal(id, state) {
   try { localStorage.setItem(key(id), state); } catch { /* Session-only fallback. */ }
 }
 
-// Google signups are confirmed by the account setup RPC, after OAuth returns.
-// A login event alone can also mean a restored tab or a refreshed session.
-export function queueGoogleTour(user) {
-  if (user?.id && user.user_metadata?.spark_tour_v1 !== "seen" && readLocal(user.id) !== "seen") {
+// Called after explicit, verified sign-in or Google account setup. A restored
+// session, tab refocus or token refresh should never start a tour on its own.
+export function queueSignInTour(user) {
+  if (user?.id && !user.is_anonymous && user.user_metadata?.spark_tour_v1 !== "seen" && readLocal(user.id) !== "seen") {
     writeLocal(user.id, "pending");
   }
 }

@@ -779,9 +779,6 @@ html[data-theme="dark"] .spark-weekly-leaders-modal{
   .spark-weekly-leaders-modal .spark-rewards-leader-row{grid-template-columns:40px minmax(0,1fr) 44px 56px}
 }
 @media(max-width:420px){
-  .ssh-hero-top{flex-wrap:wrap;row-gap:2px}
-  .ssh-hero-hello{flex-basis:calc(100% - 70px)}
-  .ssh-hero-top .spark-tour-trigger{margin-left:66px}
   .ssh-subject-actions{grid-template-columns:1fr}
   .ssh-subject-actions .ssh-text-btn{grid-column:auto}
 }
