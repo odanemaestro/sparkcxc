@@ -1,8 +1,8 @@
 {
-  "bundleSha256": "94c73234816d5c76cdb10fefb9a4d8d79eaeaced202347a917b7a0dc9b1e0875",
-  "sourceCommit": "fa0b182a8c40b580de34652cfb894794dcf3e2ef",
+  "bundleSha256": "c452e3659976844e90a6b96671494ee5be430753b1c168126eb2eb503ac4f97f",
+  "sourceCommit": "d1ed10eba2731044a40c956a4ca430d1cdc68f3f",
   "parts": 24,
-  "characters": 4163301,
-  "bytes": 4164024,
+  "characters": 4197247,
+  "bytes": 4197970,
   "subject": "spark-v2-private-worker"
 }
