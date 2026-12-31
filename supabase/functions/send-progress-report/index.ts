@@ -164,7 +164,8 @@ Deno.serve(async (req: Request) => {
 
     admin = createClient(supabaseUrl, serviceKey(), { auth: { persistSession: false, autoRefreshToken: false } });
     const [{ data: parentProfile }, { data: link }, { data: studentProfile }] = await Promise.all([
-      admin.from("profiles").select("id,name,role").eq("id", parent.id).maybeSingle(),
+      // Use the caller's token for this authorization decision so enrolled parents must pass MFA.
+      scoped.from("profiles").select("id,name,role").eq("id", parent.id).maybeSingle(),
       admin.from("parent_student_links").select("id,status").eq("parent_id", parent.id).eq("student_id", studentId).eq("status", "approved").maybeSingle(),
       admin.from("profiles").select("id,name,role").eq("id", studentId).maybeSingle(),
     ]);

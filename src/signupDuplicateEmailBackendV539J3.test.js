@@ -18,7 +18,7 @@ describe("SPARK V5.3.9J3 reliable duplicate signup email check", () => {
 
   test("shows the requested friendly existing-account message", () => {
     expect(app).toContain("An account already exists with this email. Log in instead or use Forgot password.");
-    expect(app).toContain("if (emailRegistered === true)");
+    expect(app).toContain("if (signupEmailAlreadyRegistered === true)");
   });
 
   test("migration checks auth.users without exposing user records", () => {

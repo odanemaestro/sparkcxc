@@ -11,10 +11,11 @@ jest.mock("./lib/supabaseClient", () => ({
   setRememberMePreference: jest.fn(),
   supabase: {rpc:jest.fn(), auth:{
     signUp:jest.fn(), signInWithPassword:jest.fn(), updateUser:jest.fn(), signOut:jest.fn(),
+    reauthenticate:jest.fn(), resetPasswordForEmail:jest.fn(), verifyOtp:jest.fn(),
   }},
 }));
 
-const password = "Example Student 93";
+const password = "Example Student 93!";
 const breach = "This password has appeared in a data breach.";
 const type = (input, value) => fireEvent.change(input, {target:{value}});
 const submit = () => fireEvent.keyDown(screen.getByLabelText("Password"), {key:"Enter"});
@@ -50,7 +51,7 @@ test.each(["student","parent","tutor"])("blocks leaked %s signup and allows a re
 test("invalid input is rejected before the external check", async () => {
   signup("student","short");
   submit();
-  expect(await screen.findByRole("alert")).toHaveTextContent("at least 8 characters");
+  expect(await screen.findByRole("alert")).toHaveTextContent("at least 12 characters");
   expect(requireUncompromisedPassword).not.toHaveBeenCalled();
   expect(supabase.auth.signUp).not.toHaveBeenCalled();
 });
@@ -83,4 +84,33 @@ test("existing accounts can sign in without a breach service request", async () 
   submit();
   expect(await screen.findByRole("alert")).toHaveTextContent("Test sign-in response");
   expect(requireUncompromisedPassword).not.toHaveBeenCalled();
+});
+
+test("an older session needs the email nonce before changing a password", async () => {
+  supabase.auth.updateUser.mockResolvedValueOnce({error:{code:"reauthentication_needed"}}).mockResolvedValueOnce({error:null});
+  supabase.auth.reauthenticate.mockResolvedValue({error:null});
+  render(<AuthView recoveryMode setView={jest.fn()} />);
+  type(screen.getByLabelText("New password"), password);
+  fireEvent.click(screen.getByText("Update password"));
+  type(await screen.findByLabelText("Email security code"), "12345678");
+  expect(supabase.auth.signOut).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText("Update password"));
+  await waitFor(()=>expect(supabase.auth.updateUser).toHaveBeenCalledWith({password,nonce:"12345678"}));
+  expect(supabase.auth.reauthenticate).toHaveBeenCalledTimes(1);
+});
+
+test("accepts the project's eight-digit recovery code and limits repeated emails", async () => {
+  supabase.auth.resetPasswordForEmail.mockResolvedValue({error:null});
+  supabase.auth.verifyOtp.mockResolvedValue({error:null});
+  render(<AuthView initialMode="forgot" setView={jest.fn()} />);
+  type(screen.getByPlaceholderText("you@example.com"), "qa@example.invalid");
+  fireEvent.click(screen.getByText("Send reset email"));
+  const input=await screen.findByLabelText("Verification code");
+  fireEvent.click(screen.getByRole("button",{name:/resend/i}));
+  expect(await screen.findByRole("alert")).toHaveTextContent("wait");
+  expect(supabase.auth.resetPasswordForEmail).toHaveBeenCalledTimes(1);
+  type(input,"12345678");
+  fireEvent.click(screen.getByText("Verify code"));
+  await screen.findByLabelText("New password");
+  expect(supabase.auth.verifyOtp).toHaveBeenCalledWith(expect.objectContaining({token:"12345678",type:"recovery"}));
 });

@@ -1,0 +1,149 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { authMessage } from "./lib/authSecurity";
+import "./accountSecurity.css";
+
+function CodeForm({ auth, factors, onVerified, label, onBusy }) {
+  const [selected, setSelected] = useState(factors[0].id);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const factorId = factors.some(f => f.id === selected) ? selected : factors[0].id;
+  async function verify(event) {
+    event.preventDefault();
+    if (busy || !/^\d{6}$/.test(code)) return;
+    setBusy(true);
+    onBusy?.(true);
+    setError("");
+    try {
+      const result = await auth.mfa.challengeAndVerify({ factorId, code });
+      if (result.error) throw result.error;
+      await onVerified?.(factorId);
+    } catch (e) {
+      setError(e?.status === 429 ? authMessage(e) : "Couldn’t verify the code. Check the device and try a fresh code.");
+      setCode("");
+    } finally { setBusy(false); onBusy?.(false); }
+  }
+  return <form onSubmit={verify}>
+    {factors.length > 1 && <label>Authenticator
+      <select disabled={busy} value={factorId} onChange={e => { setSelected(e.target.value); setCode(""); }}>
+        {factors.map((factor,i) => <option key={factor.id} value={factor.id}>{factor.friendly_name || "Device " + (i+1)}</option>)}
+      </select>
+    </label>}
+    <label>6-digit authenticator code
+      <input inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" maxLength={6}
+        disabled={busy} value={code} onChange={e => setCode(e.target.value.replace(/\D/g,""))} />
+    </label>
+    {error && <p role="alert">{error}</p>}
+    <button type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : label}</button>
+  </form>;
+}
+
+export function VerifySignIn({ auth, challenge, cancel }) {
+  return <main className="security-screen">
+    <section className="security-card" aria-labelledby="verify-title">
+      <strong>SPARK</strong>
+      <h1 id="verify-title">Verify your sign-in</h1>
+      {challenge.unavailable ? <>
+        <p role="alert">We couldn’t check your sign-in. Check your connection and try again.</p>
+        <button onClick={() => window.location.reload()}>Try again</button>
+      </> : <>
+        <p>Open your authenticator app and enter the current code for SPARK.</p>
+        <CodeForm auth={auth} factors={challenge.factors} label="Continue" />
+      </>}
+      <button className="secondary" onClick={cancel}>Sign out</button>
+    </section>
+  </main>;
+}
+
+export function AccountSecurity({ auth, close }) {
+  const dialog = useRef(null);
+  const pending = useRef(null);
+  const [devices, setDevices] = useState(null);
+  const [setup, setSetup] = useState(null);
+  const [remove, setRemove] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
+  async function refresh() {
+    const result = await auth.mfa.listFactors();
+    if (result.error) throw result.error;
+    setDevices(result.data.totp);
+  }
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    refresh().catch(() => setError("Couldn’t load your devices. Close this window and try again."));
+    return () => { element.close(); };
+  }, [auth]);
+  async function enrol() {
+    setBusy(true);
+    setStatus("");
+    setError("");
+    try {
+      const name = "SPARK device " + [1,2,3].find(n => !devices.some(d => d.friendly_name === "SPARK device " + n));
+      const {data, error} = await auth.mfa.enroll({factorType:"totp", issuer:"SPARK", friendlyName:name});
+      if (error) throw error;
+      pending.current = data.id;
+      setSetup(data);
+    } catch (e) { setError(authMessage(e, "Couldn’t add a device. Try again.")); }
+    finally { setBusy(false); }
+  }
+  async function dismiss() {
+    if (busy) return;
+    if (pending.current) {
+      // Never unenrol an already verified device when closing the dialog.
+      setBusy(true);
+      try {
+        const { data } = await auth.mfa.listFactors();
+        if (data?.all.some(f => f.id === pending.current && f.status === "unverified"))
+          await auth.mfa.unenroll({factorId:pending.current});
+      } finally { close(); }
+    } else close();
+  }
+  async function finish() {
+    pending.current = null;
+    setBusy(true);
+    setError("");
+    try {
+      if (remove) {
+        const result = await auth.mfa.unenroll({factorId:remove.id});
+        if (result.error) throw result.error;
+        const session = await auth.refreshSession();
+        if (session.error) throw session.error;
+      }
+      setStatus(remove ? "Device removed." : "Two-step verification is on.");
+      setSetup(null);
+      setRemove(null);
+      await refresh();
+    } catch { setError("Reopen account security to check your devices before making another change."); }
+    finally { setBusy(false); }
+  }
+  return createPortal(<dialog ref={dialog} className="security-card" aria-labelledby="security-title"
+    onCancel={e => {e.preventDefault(); dismiss();}}>
+    <strong>Account security</strong>
+    <h2 id="security-title">Two-step verification</h2>
+    {error && <p role="alert">{error}</p>}
+    {status && <p role="status">{status}</p>}
+    {setup ? <>
+      <p>Scan this QR code with an authenticator app. Keep your setup key private.</p>
+      <img src={setup.totp.qr_code} alt="SPARK authenticator setup QR code" />
+      <details><summary>Enter a setup key instead</summary><code>{setup.totp.secret}</code></details>
+      <CodeForm auth={auth} factors={[setup]} label="Verify and enable" onVerified={finish} onBusy={setBusy}/>
+    </> : remove ? <>
+      <p>Remove {remove.friendly_name || "this device"}? {devices.length === 1 && "This turns off two-step verification."} Confirm with a code from an active device.</p>
+      <CodeForm auth={auth} factors={devices} label="Verify and remove" onVerified={finish} onBusy={setBusy}/>
+    </> : devices ? <>
+      <p>{devices.length ? "On. Use one of these devices when you sign in." : "Use a code from your authenticator app each time you sign in."}</p>
+      {devices.map(device => <div key={device.id} className="security-device">
+        {device.friendly_name || "Authenticator"}
+        <button className="secondary" disabled={busy} onClick={() => {setRemove(device); setStatus("");}}>Remove</button>
+      </div>)}
+      {devices.length < 2 && <>
+        <p>Keep a backup device. If you lose access to all your codes, you could be locked out.</p>
+        <button disabled={busy} onClick={enrol}>{devices.length ? "Add a backup device" : "Set up authenticator"}</button>
+      </>}
+    </> : !error && <p role="status">Loading devices…</p>}
+    <button className="secondary" disabled={busy} onClick={dismiss}>{setup || remove ? "Cancel" : "Close"}</button>
+  </dialog>, document.body);
+}

@@ -1,0 +1,39 @@
+.security-screen {
+  display:grid; place-items:center; min-height:100dvh; padding:16px;
+  background:var(--spark-bg,#f4f7fb);
+}
+.security-card {
+  box-sizing:border-box; width:min(100%,420px); max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px); overflow:auto; margin:auto; padding:clamp(20px,5vw,32px);
+  background:var(--spark-paper,#fff); color:var(--spark-ink,#112a56);
+  border:1px solid var(--spark-border,#d8e2ed); border-radius:22px;
+  box-shadow:0 14px 56px #071b3a22; font: 15px/1.5 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+.security-card::backdrop { background:#071a39aa; }
+.security-card :is(h1,h2) { margin:6px 0 14px; font-size:1.45rem; line-height:1.2; }
+.security-card strong { color:var(--spark-teal,#06766a); }
+.security-card :is(label,summary) { display:block; font-weight:600; margin-top:12px; }
+.security-card summary { display:list-item; cursor:pointer; }
+.security-card :is(button,input,select) {
+  display:block; box-sizing:border-box; width:100%; min-height:46px; padding:10px 12px;
+  color:inherit; font:inherit; font-weight:600; border:1px solid var(--spark-border,#bccbde);
+  border-radius:10px; background:var(--spark-paper,#fff); margin:10px 0 0;
+}
+.security-card input { letter-spacing:.25em; text-align:center; font-size:20px; }
+.security-card button { cursor:pointer; }
+.security-card button:not(.secondary) { background:#103467; color:white; border-color:transparent; }
+.security-card button:disabled { opacity:.55; cursor:default; }
+.security-card button:enabled:hover { box-shadow:inset 0 0 0 2px #36ab9f; }
+.security-card :focus-visible,.spark-security-link:focus-visible { outline:3px solid #38a69d; outline-offset:2px; }
+.security-card img { display:block; box-sizing:border-box; width:min(210px,100%); margin:auto; padding:8px; background:white; }
+.security-card [role=alert] { background:#ffebed; color:#9d1938; padding:10px; border-radius:8px; }
+.security-device { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.security-device button { width:auto; }
+button.spark-security-link {
+  display:inline-flex; gap:6px; align-items:center; min-height:40px; cursor:pointer;
+  font-family:inherit; background:none; color:white; border:0; border-radius:8px;
+}
+button.spark-security-link:hover { background:#ffffff1a; }
+.spark-security-link span { max-width:8em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spark-mobile-account-row { flex-wrap:wrap; }

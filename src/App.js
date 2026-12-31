@@ -59,6 +59,9 @@ import {
 import { COUNTRY_CODES, isoToFlagEmoji } from "./data/countryCodes";
 import { supabase, getRememberMePreference, setRememberMePreference } from "./lib/supabaseClient";
 import { requireUncompromisedPassword } from "./lib/passwordScreening";
+import { authMessage, checkCooldown, observeSession, recordAttempt, validatePassword } from "./lib/authSecurity";
+import { captchaOptions } from "./lib/authCaptcha";
+import { AccountSecurity, VerifySignIn } from "./AccountSecurity";
 import { sortTutors } from "./lib/tutorSort";
 import { saveTutorApplicationDraft, loadTutorApplicationDraft, clearTutorApplicationDraft } from "./lib/tutorApplicationDraft";
 import { saveTutorVerificationHandoff, loadTutorVerificationHandoff, clearTutorVerificationHandoff, tutorVerificationHandoffMatchesUser } from "./lib/tutorVerificationHandoff";
@@ -1619,6 +1622,7 @@ function SubjectEnrollmentRequiredView({ subjectName = "", onManageSubjects, onB
 // ─── NAV ────────────────────────────────────────────────────────────────────
 function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorApp, view, themeMode, resolvedTheme, setThemeMode, glassMode, setGlassMode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [securityOpen, setSecurityOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const isTutor = profile?.role === "tutor" || tutorApp?.status === "approved";
@@ -1700,7 +1704,10 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
             {user ? (
               <>
                 {signedInLinks}
-                <span className="spark-nav-name">{profile?.name?.split(" ")[0]}</span>
+                <button className="spark-nav-name spark-security-link" aria-label="Account security" title="Account security" onClick={() => setSecurityOpen(true)}>
+                  <svg width="18" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6z"/><path d="m8 12 3 3 5-6"/></svg>
+                  <span>{profile?.name?.split(" ")[0]}</span>
+                </button>
                 <Btn v="outline" onClick={onLogout}
                   style={{color:"#fff",border:"1.5px solid rgba(255,255,255,.25)",padding:"8px 16px",fontSize:13}}>
                   Log out
@@ -1755,6 +1762,7 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
           {user ? (
             <div className="spark-mobile-account-row">
               <span>{profile?.name || user.email}</span>
+              <button onClick={() => { setMenuOpen(false); setSecurityOpen(true); }}>Account security</button>
               <button onClick={() => { setMenuOpen(false); onLogout(); }}>Log out</button>
             </div>
           ) : (
@@ -1762,6 +1770,7 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
           )}
         </div>
       )}
+      {user && securityOpen && <AccountSecurity key={user.id} auth={supabase.auth} close={() => setSecurityOpen(false)} />}
     </nav>
   );
 }
@@ -2094,7 +2103,7 @@ function PasswordInput({
 function NewPasswordHint() {
   return (
     <div id="spark-password-hint" style={{fontSize:12.5,color:T.textMuted,lineHeight:1.5,marginBottom:14}}>
-      Use at least 8 characters, including a letter and a number. We check new passwords against known data breaches.
+      Use at least 12 characters with uppercase and lowercase letters, a number and a symbol. We check new passwords against known data breaches.
     </div>
   );
 }
@@ -2108,6 +2117,7 @@ export function AuthView({ setView, initialMode = "signup", recoveryMode = false
   const [rememberMe, setRememberMe] = useState(getRememberMePreference());
   const [newPassword, setNewPassword] = useState("");
   const [resetCode, setResetCode] = useState("");
+  const [nonce, setNonce] = useState(null);
   const [verificationSent, setVerificationSent] = useState(false);
   const [showResendVerification, setShowResendVerification] = useState(false);
   const [resetStage, setResetStage] = useState("email");
@@ -2137,21 +2147,15 @@ const savedEmail = localStorage.getItem("spark_verification_email");
       if (resetEmail) setEmail(resetEmail);
       setMode("forgot");
       setResetStage("password");
-      setMessage("Your reset link is verified. Create a new password below.");
+      setMessage("Use your reset link or a verified session to save your new password.");
     }
   }, [recoveryMode]);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
+    setNonce(null); setNewPassword("");
     setErr(null); setMessage(null);
     setVerificationSent(false); setShowResendVerification(false); setResetStage("email"); setResetCode("");
-  };
-
-  const validatePassword = (value) => {
-    if (value.length < 8) return "Password must be at least 8 characters.";
-    if (!/(?=.*[A-Za-z])(?=.*\d)/.test(value)) return "Password must contain at least one letter and one number.";
-    if (value.length > 72) return "Password must be 72 characters or fewer.";
-    return null;
   };
 
   const submit = async () => {
@@ -2189,7 +2193,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
           const { data: tutorSignupData, error: tutorSignupError } = await supabase.auth.signUp({
             email: signupCandidateEmail,
             password,
-            options: { data: { name: tutorName, role: "tutor", ...NEW_ACCOUNT_TOUR } },
+            options: { ...await captchaOptions(), data: { name: tutorName, role: "tutor", ...NEW_ACCOUNT_TOUR } },
           });
 
           const tutorSignupErrorText = `${tutorSignupError?.message || ""} ${tutorSignupError?.code || ""}`;
@@ -2235,6 +2239,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
             userId: tutorSignupUser.id,
             stage: "pre_application",
           });
+          recordAttempt("email");
           localStorage.setItem("spark_verification_email", signupCandidateEmail);
 
           setView("become-tutor");
@@ -2242,22 +2247,11 @@ const savedEmail = localStorage.getItem("spark_verification_email");
         }
         const passwordError = validatePassword(password);
         if (passwordError) throw new Error(passwordError);
-        const cleanEmail = email.trim().toLowerCase();
-        if (!cleanEmail) throw new Error("Enter your email address.");
-        const { data: emailRegistered, error: emailRegisteredError } = await supabase.rpc("spark_email_registered", {
-              p_email: cleanEmail,
-            });
-            if (emailRegisteredError) {
-              throw new Error("We couldn't check this email right now. Please try again.");
-            }
-            if (emailRegistered === true) {
-              throw new Error("An account already exists with this email. Log in instead or use Forgot password.");
-            }
-
+        const cleanEmail = signupCandidateEmail;
         await requireUncompromisedPassword(password);
         const { data, error } = await supabase.auth.signUp({
           email: cleanEmail, password,
-          options: { data: { name: name.trim(), role, ...NEW_ACCOUNT_TOUR } }
+          options: { ...await captchaOptions(), data: { name: name.trim(), role, ...NEW_ACCOUNT_TOUR } }
         });
         const signupErrorText = `${error?.message || ""} ${error?.code || ""}`;
             if (error) {
@@ -2281,12 +2275,17 @@ const savedEmail = localStorage.getItem("spark_verification_email");
 
             localStorage.setItem("spark_verification_email", cleanEmail);
         setVerificationSent(true);
+        if (!data.session) recordAttempt("email");
         setMessage(data.session ? "Account created. Your email is already verified." : "Check your email for the verification link before logging in.");
         if (data.session && data.user?.email_confirmed_at) setView("dashboard");
       } else if (mode === "login") {
         // Apply the user's choice before Supabase creates/persists the session.
         setRememberMePreference(rememberMe);
-        const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+        checkCooldown("login");
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim().toLowerCase(), password, options: await captchaOptions()
+        });
+        recordAttempt("login", error);
         if (error) throw error;
         if (!data.user?.email_confirmed_at) {
           localStorage.setItem("spark_verification_email", email.trim().toLowerCase());
@@ -2313,7 +2312,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
         setShowResendVerification(true);
         setMessage("Your email hasn't been verified yet. Resend the verification email below.");
       } else {
-        setErr(e.message || "Something went wrong. Please try again.");
+        setErr(authMessage(e, "Something went wrong. Please try again."));
       }
     }
     finally { setLoading(false); }
@@ -2324,11 +2323,13 @@ const savedEmail = localStorage.getItem("spark_verification_email");
     try {
       const cleanEmail = email.trim().toLowerCase();
       if (!cleanEmail) throw new Error("Enter your email address first.");
-      const { error } = await supabase.auth.resend({ type: "signup", email: cleanEmail });
+      checkCooldown("email");
+      const { error } = await supabase.auth.resend({ type: "signup", email: cleanEmail, options: await captchaOptions() });
+      recordAttempt("email", error);
       if (error) throw error;
       localStorage.setItem("spark_verification_email", cleanEmail);
       setMessage("Verification email sent again. Check your inbox.");
-    } catch (e) { setErr(e.message || "Could not resend the verification email."); }
+    } catch (e) { setErr(authMessage(e, "Could not resend the verification email.")); }
     finally { setLoading(false); }
   };
 
@@ -2337,16 +2338,17 @@ const savedEmail = localStorage.getItem("spark_verification_email");
     try {
       const cleanEmail = email.trim().toLowerCase();
       if (!cleanEmail) throw new Error("Enter your email address.");
-      // Supabase's recovery email must expose {{ .Token }} so the user can enter
-      // the six-digit recovery code on this screen.
+      checkCooldown("email");
       const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+        ...await captchaOptions(),
         redirectTo: `${window.location.origin}${process.env.PUBLIC_URL || ""}`
       });
+      recordAttempt("email", error);
       if (error) throw error;
       localStorage.setItem("spark_reset_email", cleanEmail);
       setResetStage("code");
-      setMessage("Check your email for your 6-digit SPARK password reset code.");
-    } catch (e) { setErr(e.message || "Could not send the reset code."); }
+      setMessage("Check your inbox for the SPARK password reset email.");
+    } catch (e) { setErr(authMessage(e, "Could not send the reset code.")); }
     finally { setLoading(false); }
   };
 
@@ -2356,28 +2358,48 @@ const savedEmail = localStorage.getItem("spark_verification_email");
       const cleanEmail = (email || localStorage.getItem("spark_reset_email") || "").trim().toLowerCase();
       const code = resetCode.trim();
       if (!cleanEmail) throw new Error("Enter your email address.");
-      if (!/^\d{6}$/.test(code)) throw new Error("Enter the 6-digit verification code from your email.");
-      const { error } = await supabase.auth.verifyOtp({ email: cleanEmail, token: code, type: "recovery" });
+      if (!/^\d{8}$/.test(code)) throw new Error("Enter the 8-digit verification code from your email.");
+      const { error } = await supabase.auth.verifyOtp({ email: cleanEmail, token: code, type: "recovery", options: await captchaOptions() });
       if (error) throw error;
       setResetStage("password");
       setMessage("Code verified. Choose a new password.");
-    } catch (e) { setErr(e.message || "That verification code is invalid or expired."); }
+    } catch (e) { setErr(authMessage(e, "That verification code is invalid or expired.")); }
+    finally { setLoading(false); }
+  };
+
+  const sendNonce = async () => {
+    setLoading(true); setErr(null); setMessage(null); setNonce("");
+    try {
+      checkCooldown("email");
+      const { error } = await supabase.auth.reauthenticate();
+      recordAttempt("email", error);
+      if (error) throw error;
+      setMessage("Check your email for a new security code.");
+    } catch (e) { setErr(authMessage(e, "Couldn’t send the code. Please try again.")); }
     finally { setLoading(false); }
   };
 
   const updatePassword = async () => {
+    if (loading) return;
     setErr(null); setMessage(null); setLoading(true);
     try {
       const passwordError = validatePassword(newPassword);
       if (passwordError) throw new Error(passwordError);
+      if (nonce !== null && !/^\d{8}$/.test(nonce)) throw new Error("Enter the 8-digit security code.");
       await requireUncompromisedPassword(newPassword);
-      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      const { error } = await supabase.auth.updateUser({ password: newPassword, ...(nonce ? { nonce } : {}) });
+      if (error?.code === "reauthentication_needed") {
+        await sendNonce();
+        return;
+      }
       if (error) throw error;
       await supabase.auth.signOut();
+      localStorage.removeItem("spark_reset_email");
+      setNonce(null);
       setPassword(""); setNewPassword(""); setResetCode(""); setResetStage("email");
       setMode("login");
       setMessage("Password updated. You can now log in with your new password.");
-    } catch (e) { setErr(e.message || "Could not update your password."); }
+    } catch (e) { setErr(authMessage(e, "Could not update your password.")); }
     finally { setLoading(false); }
   };
 
@@ -2440,8 +2462,8 @@ const savedEmail = localStorage.getItem("spark_verification_email");
           <>
             <h2 style={{fontFamily:FD,fontSize:24,fontWeight:700,color:T.ink,margin:"0 0 5px"}}>Reset your password</h2>
             <p style={{fontSize:13.5,color:T.textMuted,lineHeight:1.6,marginBottom:22}}>
-              {resetStage === "email" ? "Enter your email and we'll send you a 6-digit verification code." :
-               resetStage === "code" ? "Enter the 6-digit code from the email we sent you." : "Create a new password for your SPARK account."}
+              {resetStage === "email" ? "Enter your email address to reset your password." :
+               resetStage === "code" ? "Open the reset link in your email or enter the 8-digit code if your email includes one." : "Create a new password for your SPARK account."}
             </p>
             {resetStage === "email" && <div style={{marginBottom:14}}>
               <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Email address</div>
@@ -2451,7 +2473,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
             {resetStage === "code" && <>
               <div style={{marginBottom:14}}>
                 <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Verification code</div>
-                <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={resetCode} onChange={e=>setResetCode(e.target.value.replace(/\D/g,""))} placeholder="123456"
+                <input inputMode="numeric" autoComplete="one-time-code" aria-label="Verification code" maxLength={8} value={resetCode} onChange={e=>setResetCode(e.target.value.replace(/\D/g,""))} placeholder="12345678"
                   style={{width:"100%",padding:"12px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:20,letterSpacing:5,color:T.ink,background:T.paper,outline:"none",textAlign:"center"}} />
               </div>
               <div style={{fontSize:12.5,color:T.textMuted,marginBottom:14}}>Code sent to {email}</div>
@@ -2459,17 +2481,25 @@ const savedEmail = localStorage.getItem("spark_verification_email");
             {resetStage === "password" && <>
               <div style={{marginBottom:14}}>
                 <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>New password</div>
-                <PasswordInput value={newPassword} onChange={setNewPassword} placeholder="At least 8 characters"
+                <PasswordInput value={newPassword} onChange={setNewPassword} placeholder="At least 12 characters"
                   ariaLabel="New password" autoComplete="new-password" disabled={loading}
                   ariaDescribedBy="spark-password-hint"
                   style={{width:"100%",padding:"10px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:14,color:T.ink,background:T.paper,outline:"none"}} />
               </div>
               <NewPasswordHint />
+              {nonce !== null && <div style={{marginBottom:14}}>
+                <label>Email security code
+                  <input inputMode="numeric" autoComplete="one-time-code" value={nonce} maxLength={8}
+                    onChange={e => setNonce(e.target.value.replace(/\D/g,""))}
+                    style={{width:"100%",padding:12,border:"1px solid "+T.border,borderRadius:8,color:T.ink,background:T.paper,fontSize:18}} />
+                </label>
+                <button disabled={loading} onClick={sendNonce} style={{background:"transparent",color:T.teal,border:0,padding:10,cursor:"pointer"}}>Resend security code</button>
+              </div>}
             </>}
             {message && <div style={{background:T.tealLight,color:T.tealDark,borderRadius:8,padding:"10px 12px",fontSize:13,marginBottom:12}}>{message}</div>}
             {err && <div className="spark-form-error spark-form-error--block" role="alert">{err}</div>}
             <Btn onClick={resetStage === "email" ? sendResetCode : resetStage === "code" ? verifyResetCode : updatePassword} disabled={loading} full>
-              {loading ? "Please wait…" : resetStage === "email" ? "Send verification code" : resetStage === "code" ? "Verify code" : "Update password"}
+              {loading ? "Please wait…" : resetStage === "email" ? "Send reset email" : resetStage === "code" ? "Verify code" : "Update password"}
             </Btn>
             {resetStage === "code" && <button onClick={sendResetCode} disabled={loading} style={{width:"100%",marginTop:10,padding:9,border:"none",background:"transparent",color:T.teal,cursor:"pointer",fontFamily:FB,fontSize:13}}>Resend code</button>}
             <button disabled={loading} onClick={() => { switchMode("login"); }} style={{width:"100%",marginTop:8,padding:9,border:"none",background:"transparent",color:T.textMuted,cursor:"pointer",fontFamily:FB,fontSize:13}}>Back to log in</button>
@@ -2510,7 +2540,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
             </div>
             <div style={{marginBottom:8}}>
               <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Password</div>
-              <PasswordInput value={password} onChange={setPassword} placeholder={mode==="signup"?"At least 8 characters":""}
+              <PasswordInput value={password} onChange={setPassword} placeholder={mode==="signup"?"At least 12 characters":""}
                 ariaLabel="Password" autoComplete={mode==="signup" ? "new-password" : "current-password"}
                 disabled={loading} ariaDescribedBy={mode==="signup" ? "spark-password-hint" : undefined}
                 onKeyDown={e=>{if(e.key==="Enter") submit();}}
@@ -6961,6 +6991,7 @@ export default function App() {
   // track of that distinction is what lets an already signed-in user refresh
   // #/contact, #/tutors, #/dashboard, etc. without being forced elsewhere.
   const authInitialized = useRef(false);
+  const [challenge, setChallenge] = useState(null);
   const hasTutorApp = !!tutorApp && tutorApp.status !== "rejected";
   // Student accounts are never eligible to apply as a tutor, so the
   // "Become a tutor" link (nav, footer, dashboard)
@@ -7260,27 +7291,7 @@ useEffect(() => () => {
   }, [session?.user?.id, session?.user?.email_confirmed_at]);
 
   useEffect(() => {
-    supabase.auth.getSession().then(async ({data}) => {
-      const s = data.session;
-      if (s && !s.user.email_confirmed_at) {
-        localStorage.setItem("spark_verification_email", s.user.email || "");
-        await supabase.auth.signOut();
-        setSession(null);
-        setLoading(false);
-        setView("auth");
-        return;
-      }
-      setSession(s);
-      if (s) {
-        // getSession() and onAuthStateChange() may both resolve the same
-        // restored session. Only the first path should reload account data.
-        const shouldLoadProfile = knownUserId.current !== s.user.id;
-        knownUserId.current = s.user.id;
-        if (shouldLoadProfile) loadProfile(s.user.id);
-        restorePushAssociation(s.user.id).catch(error => console.error("Push association restore failed:", error));
-      } else setLoading(false);
-    });
-    const {data: L} = supabase.auth.onAuthStateChange((event, s) => {
+    return observeSession(supabase.auth, (event, s) => {
       const isInitialAuthResolution = !authInitialized.current;
       authInitialized.current = true;
 
@@ -7288,10 +7299,13 @@ useEffect(() => () => {
       // authenticated, but it must NOT be treated as a normal login. Keep
       // the user on the password-reset screen so they can choose a new
       // password instead of being sent straight to the dashboard.
-      if (event === "PASSWORD_RECOVERY") {
+      if (s && (event === "PASSWORD_RECOVERY" || viewRef.current === "auth-recovery")) {
         const recoveryEmail = s?.user?.email || localStorage.getItem("spark_reset_email") || "";
         if (recoveryEmail) localStorage.setItem("spark_reset_email", recoveryEmail);
-        setSession(s);
+        // Keep recovery out of account/profile effects until the password is reset.
+        knownUserId.current = null;
+        setProfile(null); setTutorApp(null); setTutorAppLoaded(false);
+        setSession(null);
         setLoading(false);
         setView("auth-recovery");
         return;
@@ -7313,8 +7327,12 @@ useEffect(() => () => {
         // over from a past signup/verification-pending flow so it stops
         // reappearing on the login form.
         localStorage.removeItem("spark_verification_email");
+        if (isInitialAuthResolution) restorePushAssociation(s.user.id).catch(error => console.error("Push association restore failed:", error));
         const sameSignedInUser = knownUserId.current === s.user.id;
-        if (!sameSignedInUser) loadProfile(s.user.id);
+        if (!sameSignedInUser) {
+          setProfile(null); setTutorApp(null); setTutorAppLoaded(false);
+          loadProfile(s.user.id);
+        }
         // Supabase can re-fire a session event (token refresh, tab
         // refocus, multi-tab sync) for a user who was already signed in -
         // sometimes even labelled SIGNED_IN, so the event name isn't
@@ -7345,8 +7363,13 @@ useEffect(() => () => {
         // loaded from the URL. A real later sign-out still returns to Home.
         if (!isInitialAuthResolution) setView("home", { replace: true });
       }
+    }, pending => {
+      if (pending) {
+        knownUserId.current = null;
+        setSession(null); setProfile(null); setTutorApp(null); setTutorAppLoaded(false);
+      }
+      setChallenge(pending);
     });
-    return () => L.subscription.unsubscribe();
   }, []);
 
 
@@ -7441,6 +7464,7 @@ useEffect(() => () => {
   const loadProfile = async (uid) => {
     const { data: googlePendingStatus, error: googlePendingStatusError } =
       await supabase.rpc("spark_google_pending_account_status");
+    if (knownUserId.current !== uid) return;
 
     if (googlePendingStatusError) {
       console.error("Google pending-account status check failed:", googlePendingStatusError);
@@ -7457,6 +7481,7 @@ useEffect(() => () => {
     }
 
     const {data} = await supabase.from("profiles").select("*").eq("id", uid).single();
+    if (knownUserId.current !== uid) return;
     setProfile(data);
     if (data?.is_admin && data?.account_type === "admin") {
       setTutorApp(null);
@@ -7479,6 +7504,7 @@ useEffect(() => () => {
   const loadTutorApp = async (uid) => {
     setTutorAppLoaded(false);
     const {data: tutorRows, error} = await supabase.from("tutors").select("id,status").eq("user_id", uid).limit(1);
+    if (knownUserId.current !== uid) return;
     if (error) {
       console.error("Failed to load tutor application status:", error);
       setTutorApp(null);
@@ -7624,9 +7650,7 @@ const handleLogout = async () => {
     showToast("Logged out successfully.", "success");
   };
 
-  // Do not reveal authenticated UI until both the profile and tutor-role
-  // lookup have resolved. getSession() and onAuthStateChange() can overlap
-  // during refresh, so `loading` alone is not a sufficient render guard.
+  // Keep the account hidden until profile and role checks have resolved.
   const tutorVerificationResumePending = !!session && view !== "become-tutor" && tutorVerificationHandoffMatchesUser(loadTutorVerificationHandoff(), session.user);
   const authenticatedRolePending = !!session && (!profile || (!isDedicatedAdmin && !tutorAppLoaded) || googleOAuthResolving || tutorVerificationResumePending || (!isDedicatedAdmin && !appCatalogLoaded));
   const runtimeSparkSubjects = runtimeSubjectCatalog(
@@ -7666,6 +7690,13 @@ const handleLogout = async () => {
     appGenericStudySubjectId && (appStudentEnrolledSubjectIds.has(appGenericStudySubjectId)
       || (POB_DEV_PREVIEW && appGenericStudySubjectId==="principles-of-business"))
   );
+  if (challenge) {
+    return <VerifySignIn key={challenge.userId} auth={supabase.auth} challenge={challenge} cancel={async () => {
+      clearSparkGoogleOAuthIntent();
+      await supabase.auth.signOut({scope:"local"});
+      setView("login", {replace:true});
+    }} />;
+  }
   if (googleOAuthError && session) {
     return (
       <GoogleOAuthGateErrorView
@@ -8784,9 +8815,7 @@ function BecomeTutorView({ setView, user, profile, showToast, hasTutorApp, tutor
     if (!isValidPhone(phone)) return "Enter a valid phone number for the selected country.";
     if (bio.length < 80 || bio.length > 2000) return "Your tutor bio must be 80–2,000 characters.";
     if (!user && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "Enter a valid email address.";
-    if (!user && form.password.length < 8) return "Your password must be at least 8 characters.";
-    if (!user && !/(?=.*[A-Za-z])(?=.*\d)/.test(form.password)) return "Your password must contain at least one letter and one number.";
-    if (!user && form.password.length > 72) return "Your password must be 72 characters or fewer.";
+    if (!user) return validatePassword(form.password);
     return null;
   };
 
@@ -8815,12 +8844,14 @@ function BecomeTutorView({ setView, user, profile, showToast, hasTutorApp, tutor
     }
     setResendingTutorVerification(true);
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email: cleanEmail });
+      checkCooldown("email");
+      const { error } = await supabase.auth.resend({ type: "signup", email: cleanEmail, options: await captchaOptions() });
+      recordAttempt("email", error);
       if (error) throw error;
       localStorage.setItem("spark_verification_email", cleanEmail);
       showToast("Verification email sent again. Check your inbox.");
     } catch (error) {
-      showToast(error?.message || "Could not resend the verification email.", "error");
+      showToast(authMessage(error, "Could not resend the verification email."), "error");
     } finally {
       setResendingTutorVerification(false);
     }
@@ -8858,7 +8889,7 @@ const validateApplication = () => validateStep1() || validateStep2() || validate
         await requireUncompromisedPassword(form.password);
         const { data, error } = await supabase.auth.signUp({
           email: cleanTutorApplicationEmail, password: form.password,
-          options: { data: { name: form.name.trim(), role: "tutor", ...NEW_ACCOUNT_TOUR } }
+          options: { ...await captchaOptions(), data: { name: form.name.trim(), role: "tutor", ...NEW_ACCOUNT_TOUR } }
         });
         if (error) throw error;
         const newTutorUser = data.user;
@@ -9083,6 +9114,7 @@ const validateApplication = () => validateStep1() || validateStep2() || validate
               <InputField label="Full name" value={form.name} onChange={v => update("name", v)} placeholder="Andre Campbell" required />
               <InputField label="Email address" type="email" value={form.email} onChange={v => update("email", v)} placeholder="you@example.com" required />
               <InputField label="Create a password" type="password" value={form.password} onChange={v => update("password", v)} placeholder="At least 8 characters" required />
+              <NewPasswordHint />
             </>)}
             {user && (
               <InputField label="Full name" value={form.name} onChange={v => update("name", v)} placeholder="Andre Campbell" required />
