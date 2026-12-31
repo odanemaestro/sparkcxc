@@ -1,8 +1,8 @@
 {
  "paper_id": "spark-p2027-a",
  "title": "SPARK CSEC Mathematics - Paper 02 Practice Paper A",
- "syllabus": "CXC 05/G/SYLL 16, amended 2026, for examinations from 2027",
- "duration_minutes": 160,
+ "syllabus": "CXC 05/G/SYLL 16, effective from May/June 2027",
+ "duration_minutes": 150,
  "marks": 90,
  "profile": {
   "CK": 27,
@@ -587,7 +587,7 @@
      "prompt": "The incomplete Venn diagram below shows the number of students in a class of 32 who play cricket and who swim.\n\nU = {all students in the class}\nC = {students who play cricket}\nS = {students who swim}\n\nAdditional information about the class is that\n\n17 students swim\n21 students play cricket\n5 students neither play cricket nor swim\nx students BOTH play cricket and swim.\n\nComplete the Venn diagram to represent the information, showing the number of students in EACH subset.",
      "marks": 2,
      "answer": "21 - x, x, 17 - x and 5",
-     "solution": "21 students play cricket and x of them also swim, so the region of C outside S holds 21 - x. In the same way 17 - x students swim but not play cricket, so that goes in the region of S outside C. The x in the overlap and the 5 outside both circles are already shown.",
+     "solution": "21 students play cricket and x of them also swim, so the region of C outside S holds 21 - x. In the same way 17 - x students swim but do not play cricket, so that goes in the region of S outside C. The x in the overlap and the 5 outside both circles are already shown.",
      "answerType": "text",
      "diagram": {
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 250\" width=\"100%\" style=\"max-width:400px;height:auto;color:inherit\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" font-family=\"Georgia,serif\" font-size=\"13\"><rect x=\"6\" y=\"6\" width=\"368\" height=\"238\" rx=\"2\"/><circle cx=\"146\" cy=\"122\" r=\"82\"/><circle cx=\"224\" cy=\"122\" r=\"82\"/><text x=\"20.0\" y=\"26.0\" text-anchor=\"start\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">U</text><text x=\"94.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"276.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">S</text><text x=\"185.0\" y=\"122.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">x</text><text x=\"348.0\" y=\"228.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">5</text></svg>",
@@ -894,35 +894,23 @@
      ]
     },
     {
-     "id": "b1",
-     "label": "(b) (i)",
-     "prompt": "A school canteen in Kingston sells patties and bottles of juice. On Monday it sold 45 patties and 30 bottles of juice, and on Tuesday it sold 52 patties and 25 bottles of juice.\n\nWrite a 2 x 2 matrix, S, to represent this information, using the rows for Monday and Tuesday and the columns for patties and juices.",
+     "id": "a4",
+     "label": "(a) (iv)",
+     "prompt": "In how many weeks did the farm collect more than 180 trays?",
      "marks": 1,
-     "answer": "[[45, 30], [52, 25]]",
-     "solution": "The two rows are Monday and Tuesday and the two columns are patties and juices, so S = [[45, 30], [52, 25]].",
-     "answerType": "text",
-     "accepted": [
-      "[[45,30],[52,25]]",
-      "[[45, 30],[52, 25]]"
-     ],
+     "answer": "4",
+     "solution": "Weeks 2, 3, 5 and 6 had 280, 200, 260 and 190 trays. All four totals were above 180.",
+     "suffix": " weeks",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "CK",
        "marks": 1,
-       "description": "the matrix S",
+       "description": "number of weeks with more than 180 trays",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          45,
-          30
-         ],
-         [
-          52,
-          25
-         ]
-        ],
+        "type": "numeric",
+        "value": 4,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -932,33 +920,23 @@
      ]
     },
     {
-     "id": "b2",
-     "label": "(b) (ii)",
-     "prompt": "A patty costs JA$120.00 and a bottle of juice costs JA$45.00.\n\nWrite a 2 x 1 matrix, C, to represent the cost, in Jamaican dollars, of one patty and of one bottle of juice.",
+     "id": "a5",
+     "label": "(a) (v)",
+     "prompt": "What percentage of the six weeks had at least 200 trays?",
      "marks": 1,
-     "answer": "[[120], [45]]",
-     "solution": "C is a column matrix with one entry for each of the two items, in the same order as the columns of S, so C = [[120], [45]].",
-     "answerType": "text",
-     "accepted": [
-      "[[120],[45]]",
-      "[[120],[45]]"
-     ],
+     "answer": "50",
+     "solution": "Three totals meet the condition, including the week with exactly 200 trays. The percentage is (3/6) × 100 = 50%.",
+     "suffix": "%",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "AK",
        "marks": 1,
-       "description": "the matrix C, with the correct rows and columns",
+       "description": "percentage of weeks with at least 200 trays",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          120
-         ],
-         [
-          45
-         ]
-        ],
+        "type": "numeric",
+        "value": 50,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -969,8 +947,8 @@
     },
     {
      "id": "b3",
-     "label": "(b) (iii)",
-     "prompt": "Calculate the matrix product SC.",
+     "label": "(b) (i)",
+     "prompt": "A school canteen in Kingston sells patties and juice. In S, the rows show sales on Monday and Tuesday. The columns show the numbers of patties and bottles of juice sold, in that order. C gives the price of each item in Jamaican dollars.\n\nS = [[45, 30], [52, 25]]\nC = [[120], [45]]\n\nCalculate the matrix product SC.",
      "marks": 2,
      "answer": "[[6750], [7365]]",
      "solution": "SC = [[45, 30], [52, 25]][[120], [45]]. Multiplying the first row of S by the column C gives (45 x 120) + (30 x 45) = 5400 + 1350 = 6750, and the second row gives (52 x 120) + (25 x 45) = 6240 + 1125 = 7365. So SC = [[6750], [7365]].",
@@ -1022,7 +1000,7 @@
     },
     {
      "id": "b4",
-     "label": "(b) (iv)",
+     "label": "(b) (ii)",
      "prompt": "What does the matrix product SC represent?",
      "marks": 1,
      "answer": "SC represents the total amount of money, in Jamaican dollars, collected from these sales on each day: JA$6750 on Monday and JA$7365 on Tuesday",

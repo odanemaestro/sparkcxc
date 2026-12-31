@@ -196,7 +196,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Coral Reef Research Unit, which stage should replace X when the computer must calculate the total bill?",
+          "stem": "In the IPOS cycle for Coral Reef Research Unit, which stage should replace X when the computer must calculate the average water temperature?",
           "options": [
             {
               "label": "A",
@@ -944,7 +944,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "Which transmission medium is MOST suitable when very high bandwidth and resistance to electromagnetic interference is required?",
+          "stem": "Which transmission medium is MOST suitable when very high bandwidth and resistance to electromagnetic interference are required?",
           "options": [
             {
               "label": "A",
@@ -1269,7 +1269,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -2642,7 +2642,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which example BEST represents an embedded computer system?",
+          "stem": "At Community Development Office, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -2698,7 +2698,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Island Courier Service, which stage should replace X when the computer must look up the patient's record?",
+          "stem": "In the IPOS cycle for Island Courier Service, which stage should replace X when the computer must calculate the charge for delivering a parcel?",
           "options": [
             {
               "label": "A",
@@ -2741,7 +2741,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which statement correctly compares RAM and ROM?",
+          "stem": "Which statement correctly describes how RAM helps a student run an application?",
           "options": [
             {
               "label": "A",
@@ -2896,7 +2896,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which row correctly classifies BOTH items of software?",
+          "stem": "At Portside Manufacturing, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -2965,7 +2965,7 @@
           "section": 1,
           "objective": "8",
           "difficulty": "standard",
-          "stem": "Which user interface is MOST suitable for a experienced technician entering precise text commands?",
+          "stem": "Which user interface is MOST suitable for an experienced technician entering precise text commands?",
           "options": [
             {
               "label": "A",
@@ -2993,7 +2993,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Caribbean Energy Services, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -3075,7 +3075,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Kingston Technical College, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -3321,7 +3321,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a controlled access given to approved suppliers outside the organisation?",
+          "stem": "Which term BEST describes a private network that gives approved suppliers access to selected company resources?",
           "options": [
             {
               "label": "A",
@@ -3441,7 +3441,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "Which transmission medium is MOST suitable when low-cost wired connection over a short office distance is required?",
+          "stem": "Which transmission medium is MOST suitable when a low-cost wired connection over a short office distance is required?",
           "options": [
             {
               "label": "A",
@@ -3469,7 +3469,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Harbour Logistics Services, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -3528,7 +3528,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, which statement is consistent with the web-access process shown?",
+          "stem": "At Regional Training Centre, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -3566,7 +3566,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "A user receives a document from a website to a local computer. This action is BEST described as",
+          "stem": "A user saves a document from a website onto a local computer. This action is BEST described as",
           "options": [
             {
               "label": "A",
@@ -3637,7 +3637,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Portside Manufacturing, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -3730,7 +3730,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "Which control in the table is used to protect meaning of data?",
+          "stem": "Which control in the table is used to keep data unreadable to anyone without the correct key?",
           "options": [
             {
               "label": "A",
@@ -3751,7 +3751,7 @@
           ],
           "answer": "A",
           "answerText": "Encryption",
-          "explanation": "Encryption is used to protect meaning of data.",
+          "explanation": "Encryption is used to keep data unreadable to anyone without the correct key.",
           "visual": {
             "type": "table",
             "caption": "Security controls",
@@ -3766,7 +3766,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -3812,7 +3812,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Harbour Logistics Services, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -3912,7 +3912,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Seaview Medical Clinic, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -4090,7 +4090,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Island Courier Service, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -4273,7 +4273,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Sunrise Secondary School, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -4327,7 +4327,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Seaview Medical Clinic, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -4455,7 +4455,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Community Development Office, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -4550,7 +4550,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Island Courier Service, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -4600,7 +4600,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Kingston Technical College, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -4636,7 +4636,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which row contains suitable data types for the values shown?",
+          "stem": "At Harbour Logistics Services, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -4802,7 +4802,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which row correctly classifies the programming languages shown?",
+          "stem": "At Seaview Medical Clinic, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -4866,7 +4866,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Portside Manufacturing, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -4973,7 +4973,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which version demonstrates better internal program documentation?",
+          "stem": "At Island Courier Service, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -5139,7 +5139,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which example BEST represents an embedded computer system?",
+          "stem": "At Public Records Office, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -5195,7 +5195,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for GreenFields Cooperative, which stage should replace X when the computer must calculate an average mark?",
+          "stem": "In the IPOS cycle for GreenFields Cooperative, which stage should replace X when the computer must calculate the total mass of crops harvested?",
           "options": [
             {
               "label": "A",
@@ -5238,7 +5238,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which statement correctly compares RAM and ROM?",
+          "stem": "What happens to the instructions stored in ROM when a checkout terminal loses power?",
           "options": [
             {
               "label": "A",
@@ -5393,7 +5393,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which row correctly classifies BOTH items of software?",
+          "stem": "At Regional Bookstore Chain, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -5490,7 +5490,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At BlueWave Hotel Group, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -5572,7 +5572,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Island Retail Network, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -5622,7 +5622,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which source should be treated with the GREATEST caution for current research?",
+          "stem": "At Caribbean Arts Festival, which source should be treated with the GREATEST caution for current research?",
           "options": [
             {
               "label": "A",
@@ -5724,7 +5724,7 @@
           "section": 1,
           "objective": "15",
           "difficulty": "standard",
-          "stem": "Which file-access method is MOST suitable for a archived transactions processed record after record?",
+          "stem": "Which file-access method is MOST suitable for archived transactions processed record after record?",
           "options": [
             {
               "label": "A",
@@ -5971,7 +5971,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Caribbean Arts Festival, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -6030,7 +6030,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, which statement is consistent with the web-access process shown?",
+          "stem": "At Hilltop Farmers Association, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -6139,7 +6139,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Regional Bookstore Chain, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -6268,7 +6268,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -6314,7 +6314,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Caribbean Arts Festival, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -6414,7 +6414,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At National Youth Programme, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -6588,7 +6588,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At GreenFields Cooperative, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -6771,7 +6771,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Island Tourism Board, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -6825,7 +6825,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At National Youth Programme, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -6953,7 +6953,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Public Records Office, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -7048,7 +7048,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At GreenFields Cooperative, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -7098,7 +7098,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Island Retail Network, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -7134,7 +7134,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which row contains suitable data types for the values shown?",
+          "stem": "At Caribbean Arts Festival, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -7300,7 +7300,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which row correctly classifies the programming languages shown?",
+          "stem": "At National Youth Programme, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -7364,7 +7364,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Regional Bookstore Chain, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -7471,7 +7471,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which version demonstrates better internal program documentation?",
+          "stem": "At GreenFields Cooperative, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -7637,7 +7637,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, which example BEST represents an embedded computer system?",
+          "stem": "At Community Sports Council, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -7693,7 +7693,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Metro Bus Company, which stage should replace X when the computer must check the product price?",
+          "stem": "In the IPOS cycle for Metro Bus Company, which stage should replace X when the computer must calculate the fare for a passenger?",
           "options": [
             {
               "label": "A",
@@ -7736,7 +7736,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, which statement correctly compares RAM and ROM?",
+          "stem": "Which statement describes RAM in a library workstation?",
           "options": [
             {
               "label": "A",
@@ -7891,7 +7891,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, which row correctly classifies BOTH items of software?",
+          "stem": "At Island Health Network, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -7960,7 +7960,7 @@
           "section": 1,
           "objective": "8",
           "difficulty": "standard",
-          "stem": "Which user interface is MOST suitable for a office user working with icons, windows and a pointer?",
+          "stem": "Which user interface is MOST suitable for an office user working with icons, windows and a pointer?",
           "options": [
             {
               "label": "A",
@@ -7988,7 +7988,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Coastal Credit Union, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -8070,7 +8070,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Riverside Library, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -8120,7 +8120,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, which source would generally provide the STRONGEST basis for current research?",
+          "stem": "At Coral Reef Research Unit, which source would generally provide the STRONGEST basis for current research?",
           "options": [
             {
               "label": "A",
@@ -8222,7 +8222,7 @@
           "section": 1,
           "objective": "15",
           "difficulty": "standard",
-          "stem": "Which file-access method is MOST suitable for a ATM system retrieving a specific account record?",
+          "stem": "Which file-access method is MOST suitable for an ATM system retrieving a specific account record?",
           "options": [
             {
               "label": "A",
@@ -8316,7 +8316,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a internal staff portal for company employees?",
+          "stem": "Which term BEST describes an internal staff portal for company employees?",
           "options": [
             {
               "label": "A",
@@ -8372,7 +8372,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, in the network diagram, X must connect different networks. Which device should replace X?",
+          "stem": "In the network diagram for Metro Bus Company, X must connect different networks. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -8464,7 +8464,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Coral Reef Research Unit, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -8523,7 +8523,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Heritage Museum, which statement is consistent with the web-access process shown?",
+          "stem": "At Heritage Museum, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -8632,7 +8632,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Island Health Network, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -8761,7 +8761,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -8807,7 +8807,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Coral Reef Research Unit, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -8907,7 +8907,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Weather Centre, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Caribbean Weather Centre, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -9085,7 +9085,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Metro Bus Company, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -9136,7 +9136,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, which formula should be placed in C2 to display Pass when B2 is at least 50 and Fail otherwise?",
+          "stem": "At Riverside Library, which formula should be placed in C2 to display Pass when B2 is at least 50 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -9268,7 +9268,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Ocean View Resort, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Ocean View Resort, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -9322,7 +9322,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Weather Centre, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Caribbean Weather Centre, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -9450,7 +9450,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Community Sports Council, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -9499,7 +9499,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, a report must show each parish and the total amount paid. Which summary function is required?",
+          "stem": "At Coastal Credit Union, a report must show each parish and the total amount paid. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -9545,7 +9545,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Metro Bus Company, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -9595,7 +9595,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Riverside Library, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -9631,7 +9631,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, which row contains suitable data types for the values shown?",
+          "stem": "At Coral Reef Research Unit, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -9797,7 +9797,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Weather Centre, which row correctly classifies the programming languages shown?",
+          "stem": "At Caribbean Weather Centre, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -9861,7 +9861,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Island Health Network, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -9968,7 +9968,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which version demonstrates better internal program documentation?",
+          "stem": "At Metro Bus Company, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -10134,7 +10134,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which example BEST represents an embedded computer system?",
+          "stem": "At Seaview Medical Clinic, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -10190,7 +10190,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Community Development Office, which stage should replace X when the computer must compare a password hash?",
+          "stem": "In the IPOS cycle for Community Development Office, which stage should replace X when the computer must calculate the remaining project budget?",
           "options": [
             {
               "label": "A",
@@ -10233,7 +10233,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which statement correctly compares RAM and ROM?",
+          "stem": "Which statement describes the type of memory used to keep instructions in ROM?",
           "options": [
             {
               "label": "A",
@@ -10388,7 +10388,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, which row correctly classifies BOTH items of software?",
+          "stem": "At Sunrise Secondary School, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -10485,7 +10485,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Portside Manufacturing, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -10567,7 +10567,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Caribbean Energy Services, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -10617,7 +10617,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which source should be treated with the GREATEST caution for current research?",
+          "stem": "At Island Courier Service, which source should be treated with the GREATEST caution for current research?",
           "options": [
             {
               "label": "A",
@@ -10818,7 +10818,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a selected customers access limited internal resources?",
+          "stem": "Which term BEST describes a private network that allows selected customers to view some internal records?",
           "options": [
             {
               "label": "A",
@@ -10874,7 +10874,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, in the network diagram, X must forward data among devices on the same local network. Which device should replace X?",
+          "stem": "In the network diagram for Community Development Office, X must forward data among devices on the same local network. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -10938,7 +10938,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "Which transmission medium is MOST suitable when high-capacity backbone between buildings is required?",
+          "stem": "Which transmission medium is MOST suitable when a high-capacity backbone between buildings is required?",
           "options": [
             {
               "label": "A",
@@ -10966,7 +10966,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Island Courier Service, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -11025,7 +11025,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which statement is consistent with the web-access process shown?",
+          "stem": "At Kingston Technical College, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -11091,7 +11091,7 @@
           "section": 3,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, in the security chain shown, which term means a weakness in a system?",
+          "stem": "In the security chain shown for Regional Training Centre, which term means a weakness in a system?",
           "options": [
             {
               "label": "A",
@@ -11134,7 +11134,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Sunrise Secondary School, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -11227,7 +11227,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which control in the table is used to verify user identity?",
+          "stem": "At Community Development Office, which control in the table is used to verify user identity?",
           "options": [
             {
               "label": "A",
@@ -11263,7 +11263,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -11309,7 +11309,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Island Courier Service, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -11409,7 +11409,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Regional Training Centre, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -11587,7 +11587,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Community Development Office, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -11638,7 +11638,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which formula should be placed in C2 to display Pass when B2 is at least 60 and Fail otherwise?",
+          "stem": "At Caribbean Energy Services, which formula should be placed in C2 to display Pass when B2 is at least 60 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -11770,7 +11770,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Harbour Logistics Services, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -11824,7 +11824,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Regional Training Centre, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -11952,7 +11952,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Seaview Medical Clinic, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -12001,7 +12001,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, a report must show each parish and the number of members. Which summary function is required?",
+          "stem": "At Portside Manufacturing, a report must show each parish and the number of members. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -12047,7 +12047,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Community Development Office, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -12097,7 +12097,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Caribbean Energy Services, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -12133,7 +12133,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which row contains suitable data types for the values shown?",
+          "stem": "At Island Courier Service, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -12202,7 +12202,7 @@
           "section": 7,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, what will the algorithm display when Mark = 53?",
+          "stem": "At Kingston Technical College, what will the algorithm display when Mark = 53?",
           "options": [
             {
               "label": "A",
@@ -12241,7 +12241,7 @@
           "section": 7,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, tOTAL starts at 0 and increases by 2 on each pass. What is TOTAL after the third pass?",
+          "stem": "At Harbour Logistics Services, TOTAL starts at 0 and increases by 2 on each pass. What is TOTAL after the third pass?",
           "options": [
             {
               "label": "A",
@@ -12299,7 +12299,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, which row correctly classifies the programming languages shown?",
+          "stem": "At Regional Training Centre, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -12363,7 +12363,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Sunrise Secondary School, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -12470,7 +12470,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which version demonstrates better internal program documentation?",
+          "stem": "At Community Development Office, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -12636,7 +12636,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which example BEST represents an embedded computer system?",
+          "stem": "At National Youth Programme, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -12692,7 +12692,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Public Records Office, which stage should replace X when the computer must calculate monthly interest?",
+          "stem": "In the IPOS cycle for Public Records Office, which stage should replace X when the computer must count the registrations received this month?",
           "options": [
             {
               "label": "A",
@@ -12735,7 +12735,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which statement correctly compares RAM and ROM?",
+          "stem": "A hotel receptionist switches off a computer. What normally happens to the data in RAM?",
           "options": [
             {
               "label": "A",
@@ -12890,7 +12890,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, which row correctly classifies BOTH items of software?",
+          "stem": "At Island Tourism Board, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -12987,7 +12987,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Regional Bookstore Chain, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -13069,7 +13069,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At BlueWave Hotel Group, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -13119,7 +13119,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which source would generally provide the STRONGEST basis for current research?",
+          "stem": "At GreenFields Cooperative, which source would generally provide the STRONGEST basis for current research?",
           "options": [
             {
               "label": "A",
@@ -13221,7 +13221,7 @@
           "section": 1,
           "objective": "15",
           "difficulty": "standard",
-          "stem": "Which file-access method is MOST suitable for a airline system retrieving one passenger booking immediately?",
+          "stem": "Which file-access method is MOST suitable for an airline system retrieving one passenger booking immediately?",
           "options": [
             {
               "label": "A",
@@ -13315,7 +13315,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a public online service available worldwide?",
+          "stem": "Which term BEST describes the global network that connects public networks around the world?",
           "options": [
             {
               "label": "A",
@@ -13371,7 +13371,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, in the network diagram, X must connect a computer or device to the network. Which device should replace X?",
+          "stem": "In the network diagram for Public Records Office, X must connect a computer or device to the network. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -13435,7 +13435,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "Which transmission medium is MOST suitable when common wired Ethernet connection in an office is required?",
+          "stem": "Which transmission medium is MOST suitable when a common wired Ethernet connection in an office is required?",
           "options": [
             {
               "label": "A",
@@ -13463,7 +13463,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which row in the table gives a CORRECT component-function match?",
+          "stem": "At GreenFields Cooperative, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -13522,7 +13522,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which statement is consistent with the web-access process shown?",
+          "stem": "At Island Retail Network, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -13588,7 +13588,7 @@
           "section": 3,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, in the security chain shown, which term means something that could cause harm?",
+          "stem": "In the security chain shown for Hilltop Farmers Association, which term means something that could cause harm?",
           "options": [
             {
               "label": "A",
@@ -13631,7 +13631,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Island Tourism Board, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -13724,7 +13724,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which control in the table is used to protect meaning of data?",
+          "stem": "At Public Records Office, which control in the table is used to keep data unreadable to anyone without the correct key?",
           "options": [
             {
               "label": "A",
@@ -13745,7 +13745,7 @@
           ],
           "answer": "D",
           "answerText": "Encryption",
-          "explanation": "Encryption is used to protect meaning of data.",
+          "explanation": "Encryption is used to keep data unreadable to anyone without the correct key.",
           "visual": {
             "type": "table",
             "caption": "Security controls",
@@ -13760,7 +13760,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -13806,7 +13806,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At GreenFields Cooperative, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -13906,7 +13906,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Hilltop Farmers Association, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -14084,7 +14084,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Public Records Office, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -14135,7 +14135,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which formula should be placed in C2 to display Pass when B2 is at least 70 and Fail otherwise?",
+          "stem": "At BlueWave Hotel Group, which formula should be placed in C2 to display Pass when B2 is at least 70 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -14267,7 +14267,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Caribbean Arts Festival, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -14321,7 +14321,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Hilltop Farmers Association, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -14449,7 +14449,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At National Youth Programme, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -14498,7 +14498,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, a report must show each parish and the average payment. Which summary function is required?",
+          "stem": "At Regional Bookstore Chain, a report must show each parish and the average payment. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -14544,7 +14544,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Public Records Office, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -14594,7 +14594,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At BlueWave Hotel Group, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -14630,7 +14630,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which row contains suitable data types for the values shown?",
+          "stem": "At GreenFields Cooperative, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -14699,7 +14699,7 @@
           "section": 7,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, what will the algorithm display when Mark = 58?",
+          "stem": "At Island Retail Network, what will the algorithm display when Mark = 58?",
           "options": [
             {
               "label": "A",
@@ -14738,7 +14738,7 @@
           "section": 7,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, tOTAL starts at 0 and increases by 3 on each pass. What is TOTAL after the third pass?",
+          "stem": "At Caribbean Arts Festival, TOTAL starts at 0 and increases by 3 on each pass. What is TOTAL after the third pass?",
           "options": [
             {
               "label": "A",
@@ -14796,7 +14796,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, which row correctly classifies the programming languages shown?",
+          "stem": "At Hilltop Farmers Association, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -14860,7 +14860,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Island Tourism Board, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -14967,7 +14967,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which version demonstrates better internal program documentation?",
+          "stem": "At Public Records Office, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -15133,7 +15133,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Weather Centre, which example BEST represents an embedded computer system?",
+          "stem": "At Caribbean Weather Centre, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -15161,7 +15161,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, what is the MAIN function of CPU?",
+          "stem": "At Island Health Network, what is the MAIN function of CPU?",
           "options": [
             {
               "label": "A",
@@ -15189,7 +15189,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Community Sports Council, which stage should replace X when the computer must match a member ID?",
+          "stem": "In the IPOS cycle for Community Sports Council, which stage should replace X when the computer must compare a runner’s time with the qualifying time?",
           "options": [
             {
               "label": "A",
@@ -15232,7 +15232,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, which statement correctly compares RAM and ROM?",
+          "stem": "Which statement describes a possible use of ROM when a bank computer starts?",
           "options": [
             {
               "label": "A",
@@ -15387,7 +15387,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Ocean View Resort, which row correctly classifies BOTH items of software?",
+          "stem": "At Ocean View Resort, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -15484,7 +15484,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Island Health Network, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -15566,7 +15566,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Coastal Credit Union, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -15616,7 +15616,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which source should be treated with the GREATEST caution for current research?",
+          "stem": "At Metro Bus Company, which source should be treated with the GREATEST caution for current research?",
           "options": [
             {
               "label": "A",
@@ -15718,7 +15718,7 @@
           "section": 1,
           "objective": "15",
           "difficulty": "standard",
-          "stem": "Which file-access method is MOST suitable for a backup tape read from beginning until the required record?",
+          "stem": "Which file-access method is MOST suitable for a backup tape read from the beginning until the required record is reached?",
           "options": [
             {
               "label": "A",
@@ -15817,7 +15817,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a school-only staff resource network?",
+          "stem": "Which term BEST describes a school network restricted to its staff?",
           "options": [
             {
               "label": "A",
@@ -15873,7 +15873,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, in the network diagram, X must forward data among devices on the same local network. Which device should replace X?",
+          "stem": "In the network diagram for Community Sports Council, X must forward data among devices on the same local network. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -15965,7 +15965,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Metro Bus Company, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -16024,7 +16024,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, which statement is consistent with the web-access process shown?",
+          "stem": "At Riverside Library, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -16090,7 +16090,7 @@
           "section": 3,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Heritage Museum, in the security chain shown, which term means an attempt to exploit a weakness?",
+          "stem": "In the security chain shown for Heritage Museum, which term means an attempt to exploit a weakness?",
           "options": [
             {
               "label": "A",
@@ -16133,7 +16133,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Ocean View Resort, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Ocean View Resort, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -16226,7 +16226,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, which control in the table is used to support recovery?",
+          "stem": "At Community Sports Council, which control in the table is used to support recovery?",
           "options": [
             {
               "label": "A",
@@ -16262,7 +16262,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -16308,7 +16308,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Metro Bus Company, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -16408,7 +16408,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Heritage Museum, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Heritage Museum, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -16586,7 +16586,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Community Sports Council, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -16637,7 +16637,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, which formula should be placed in C2 to display Pass when B2 is at least 50 and Fail otherwise?",
+          "stem": "At Coastal Credit Union, which formula should be placed in C2 to display Pass when B2 is at least 50 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -16769,7 +16769,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Coral Reef Research Unit, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -16823,7 +16823,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Heritage Museum, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Heritage Museum, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -16951,7 +16951,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Weather Centre, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Caribbean Weather Centre, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -17000,7 +17000,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Health Network, a report must show each parish and the total amount paid. Which summary function is required?",
+          "stem": "At Island Health Network, a report must show each parish and the total amount paid. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -17046,7 +17046,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Community Sports Council, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -17096,7 +17096,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coastal Credit Union, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Coastal Credit Union, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -17132,7 +17132,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Metro Bus Company, which row contains suitable data types for the values shown?",
+          "stem": "At Metro Bus Company, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -17201,7 +17201,7 @@
           "section": 7,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Riverside Library, what will the algorithm display when Mark = 63?",
+          "stem": "At Riverside Library, what will the algorithm display when Mark = 63?",
           "options": [
             {
               "label": "A",
@@ -17240,7 +17240,7 @@
           "section": 7,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Coral Reef Research Unit, tOTAL starts at 0 and increases by 4 on each pass. What is TOTAL after the third pass?",
+          "stem": "At Coral Reef Research Unit, TOTAL starts at 0 and increases by 4 on each pass. What is TOTAL after the third pass?",
           "options": [
             {
               "label": "A",
@@ -17298,7 +17298,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Heritage Museum, which row correctly classifies the programming languages shown?",
+          "stem": "At Heritage Museum, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -17362,7 +17362,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Ocean View Resort, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Ocean View Resort, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -17469,7 +17469,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Sports Council, which version demonstrates better internal program documentation?",
+          "stem": "At Community Sports Council, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -17635,7 +17635,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, which example BEST represents an embedded computer system?",
+          "stem": "At Regional Training Centre, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -17663,7 +17663,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, what is the MAIN function of RAM?",
+          "stem": "At Sunrise Secondary School, what is the MAIN function of RAM?",
           "options": [
             {
               "label": "A",
@@ -17691,7 +17691,7 @@
           "section": 1,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "In the IPOS cycle for Seaview Medical Clinic, which stage should replace X when the computer must determine a delivery charge?",
+          "stem": "In the IPOS cycle for Seaview Medical Clinic, which stage should replace X when the computer must calculate a patient’s bill?",
           "options": [
             {
               "label": "A",
@@ -17734,7 +17734,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which statement correctly compares RAM and ROM?",
+          "stem": "How does RAM help a workstation process a design?",
           "options": [
             {
               "label": "A",
@@ -17889,7 +17889,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which row correctly classifies BOTH items of software?",
+          "stem": "At Harbour Logistics Services, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -17986,7 +17986,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Sunrise Secondary School, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -18068,7 +18068,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Portside Manufacturing, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -18118,7 +18118,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which source would generally provide the STRONGEST basis for current research?",
+          "stem": "At Community Development Office, which source would generally provide the STRONGEST basis for current research?",
           "options": [
             {
               "label": "A",
@@ -18314,7 +18314,7 @@
           "section": 2,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "Which term BEST describes a contractors receive controlled external access?",
+          "stem": "Which term BEST describes a private network that gives outside contractors controlled access to project files?",
           "options": [
             {
               "label": "A",
@@ -18370,7 +18370,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, in the network diagram, X must connect different networks. Which device should replace X?",
+          "stem": "In the network diagram for Seaview Medical Clinic, X must connect different networks. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -18462,7 +18462,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Community Development Office, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -18521,7 +18521,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, which statement is consistent with the web-access process shown?",
+          "stem": "At Caribbean Energy Services, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -18587,7 +18587,7 @@
           "section": 3,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, in the security chain shown, which term means the resulting harm or loss?",
+          "stem": "In the security chain shown for Kingston Technical College, which term means the resulting harm or loss?",
           "options": [
             {
               "label": "A",
@@ -18630,7 +18630,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Harbour Logistics Services, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -18723,7 +18723,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which control in the table is used to control network traffic?",
+          "stem": "At Seaview Medical Clinic, which control in the table is used to control network traffic?",
           "options": [
             {
               "label": "A",
@@ -18759,7 +18759,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -18805,7 +18805,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Community Development Office, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -18905,7 +18905,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Kingston Technical College, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -19083,7 +19083,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At Seaview Medical Clinic, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -19134,7 +19134,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which formula should be placed in C2 to display Pass when B2 is at least 60 and Fail otherwise?",
+          "stem": "At Portside Manufacturing, which formula should be placed in C2 to display Pass when B2 is at least 60 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -19266,7 +19266,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At Island Courier Service, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -19320,7 +19320,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Kingston Technical College, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -19448,7 +19448,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Training Centre, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Regional Training Centre, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -19497,7 +19497,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Sunrise Secondary School, a report must show each parish and the number of members. Which summary function is required?",
+          "stem": "At Sunrise Secondary School, a report must show each parish and the number of members. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -19543,7 +19543,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At Seaview Medical Clinic, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -19593,7 +19593,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Portside Manufacturing, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Portside Manufacturing, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -19629,7 +19629,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Community Development Office, which row contains suitable data types for the values shown?",
+          "stem": "At Community Development Office, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -19698,7 +19698,7 @@
           "section": 7,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Energy Services, what will the algorithm display when Mark = 68?",
+          "stem": "At Caribbean Energy Services, what will the algorithm display when Mark = 68?",
           "options": [
             {
               "label": "A",
@@ -19737,7 +19737,7 @@
           "section": 7,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Courier Service, tOTAL starts at 0 and increases by 5 on each pass. What is TOTAL after the third pass?",
+          "stem": "At Island Courier Service, TOTAL starts at 0 and increases by 5 on each pass. What is TOTAL after the third pass?",
           "options": [
             {
               "label": "A",
@@ -19795,7 +19795,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Kingston Technical College, which row correctly classifies the programming languages shown?",
+          "stem": "At Kingston Technical College, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -19859,7 +19859,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Harbour Logistics Services, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Harbour Logistics Services, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -19966,7 +19966,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Seaview Medical Clinic, which version demonstrates better internal program documentation?",
+          "stem": "At Seaview Medical Clinic, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",
@@ -20132,7 +20132,7 @@
           "section": 1,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, which example BEST represents an embedded computer system?",
+          "stem": "At Hilltop Farmers Association, which example BEST represents an embedded computer system?",
           "options": [
             {
               "label": "A",
@@ -20160,7 +20160,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, what is the MAIN function of secondary storage?",
+          "stem": "At Island Tourism Board, what is the MAIN function of secondary storage?",
           "options": [
             {
               "label": "A",
@@ -20231,7 +20231,7 @@
           "section": 1,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which statement correctly compares RAM and ROM?",
+          "stem": "A bookstore disconnects a computer from its power supply. Which statement about ROM is correct?",
           "options": [
             {
               "label": "A",
@@ -20386,7 +20386,7 @@
           "section": 1,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which row correctly classifies BOTH items of software?",
+          "stem": "At Caribbean Arts Festival, which row correctly classifies BOTH items of software?",
           "options": [
             {
               "label": "A",
@@ -20483,7 +20483,7 @@
           "section": 1,
           "objective": "9",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
+          "stem": "At Island Tourism Board, which pair of specifications is MOST important when judging whether this workstation can handle demanding graphics work?",
           "options": [
             {
               "label": "A",
@@ -20565,7 +20565,7 @@
           "section": 1,
           "objective": "11",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which item in the table is INFORMATION rather than raw data?",
+          "stem": "At Regional Bookstore Chain, which item in the table is INFORMATION rather than raw data?",
           "options": [
             {
               "label": "A",
@@ -20615,7 +20615,7 @@
           "section": 1,
           "objective": "12",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which source should be treated with the GREATEST caution for current research?",
+          "stem": "At Public Records Office, which source should be treated with the GREATEST caution for current research?",
           "options": [
             {
               "label": "A",
@@ -20717,7 +20717,7 @@
           "section": 1,
           "objective": "15",
           "difficulty": "standard",
-          "stem": "Which file-access method is MOST suitable for a historical records processed one after another?",
+          "stem": "Which file-access method is MOST suitable for historical records processed one after another?",
           "options": [
             {
               "label": "A",
@@ -20872,7 +20872,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, in the network diagram, X must connect a computer or device to the network. Which device should replace X?",
+          "stem": "In the network diagram for National Youth Programme, X must connect a computer or device to the network. Which device should replace X?",
           "options": [
             {
               "label": "A",
@@ -20964,7 +20964,7 @@
           "section": 2,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which row in the table gives a CORRECT component-function match?",
+          "stem": "At Public Records Office, which row in the table gives a CORRECT component-function match?",
           "options": [
             {
               "label": "A",
@@ -21023,7 +21023,7 @@
           "section": 2,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, which statement is consistent with the web-access process shown?",
+          "stem": "At BlueWave Hotel Group, which statement is consistent with the web-access process shown?",
           "options": [
             {
               "label": "A",
@@ -21089,7 +21089,7 @@
           "section": 3,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, in the security chain shown, which term means a weakness in a system?",
+          "stem": "In the security chain shown for Island Retail Network, which term means a weakness in a system?",
           "options": [
             {
               "label": "A",
@@ -21132,7 +21132,7 @@
           "section": 3,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which form of computer misuse is MOST likely represented by the message?",
+          "stem": "At Caribbean Arts Festival, which form of computer misuse is MOST likely represented by the message?",
           "options": [
             {
               "label": "A",
@@ -21225,7 +21225,7 @@
           "section": 3,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which control in the table is used to verify user identity?",
+          "stem": "At National Youth Programme, which control in the table is used to verify user identity?",
           "options": [
             {
               "label": "A",
@@ -21261,7 +21261,7 @@
               ],
               [
                 "Encryption",
-                "protect meaning of data"
+                "keep data unreadable to anyone without the correct key"
               ],
               [
                 "Backup",
@@ -21307,7 +21307,7 @@
           "section": 3,
           "objective": "5",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which IT professional is MOST likely to perform the task shown?",
+          "stem": "At Public Records Office, which IT professional is MOST likely to perform the task shown?",
           "options": [
             {
               "label": "A",
@@ -21407,7 +21407,7 @@
           "section": 4,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which feature is MOST suitable for automatically producing the list shown from document headings?",
+          "stem": "At Island Retail Network, which feature is MOST suitable for automatically producing the list shown from document headings?",
           "options": [
             {
               "label": "A",
@@ -21585,7 +21585,7 @@
           "section": 5,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, what value will appear in D2 after the formula =B2*C2 is entered?",
+          "stem": "At National Youth Programme, what value will appear in D2 after the formula =B2*C2 is entered?",
           "options": [
             {
               "label": "A",
@@ -21636,7 +21636,7 @@
           "section": 5,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which formula should be placed in C2 to display Pass when B2 is at least 70 and Fail otherwise?",
+          "stem": "At Regional Bookstore Chain, which formula should be placed in C2 to display Pass when B2 is at least 70 and Fail otherwise?",
           "options": [
             {
               "label": "A",
@@ -21768,7 +21768,7 @@
           "section": 6,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, which field should be the primary key of the CUSTOMER table shown?",
+          "stem": "At GreenFields Cooperative, which field should be the primary key of the CUSTOMER table shown?",
           "options": [
             {
               "label": "A",
@@ -21822,7 +21822,7 @@
           "section": 6,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, what relationship is shown between CUSTOMER and ORDER?",
+          "stem": "At Island Retail Network, what relationship is shown between CUSTOMER and ORDER?",
           "options": [
             {
               "label": "A",
@@ -21950,7 +21950,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Hilltop Farmers Association, which database object is MOST suitable for entering the record through a user-friendly screen?",
+          "stem": "At Hilltop Farmers Association, which database object is MOST suitable for entering the record through a user-friendly screen?",
           "options": [
             {
               "label": "A",
@@ -21999,7 +21999,7 @@
           "section": 6,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Tourism Board, a report must show each parish and the average payment. Which summary function is required?",
+          "stem": "At Island Tourism Board, a report must show each parish and the average payment. Which summary function is required?",
           "options": [
             {
               "label": "A",
@@ -22045,7 +22045,7 @@
           "section": 7,
           "objective": "3",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which item belongs under PROCESS in the IPO chart?",
+          "stem": "At National Youth Programme, which item belongs under PROCESS in the IPO chart?",
           "options": [
             {
               "label": "A",
@@ -22095,7 +22095,7 @@
           "section": 7,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Regional Bookstore Chain, which problem-solving approach is illustrated by the diagram?",
+          "stem": "At Regional Bookstore Chain, which problem-solving approach is illustrated by the diagram?",
           "options": [
             {
               "label": "A",
@@ -22131,7 +22131,7 @@
           "section": 7,
           "objective": "4",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Public Records Office, which row contains suitable data types for the values shown?",
+          "stem": "At Public Records Office, which row contains suitable data types for the values shown?",
           "options": [
             {
               "label": "A",
@@ -22200,7 +22200,7 @@
           "section": 7,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at BlueWave Hotel Group, what will the algorithm display when Mark = 53?",
+          "stem": "At BlueWave Hotel Group, what will the algorithm display when Mark = 53?",
           "options": [
             {
               "label": "A",
@@ -22239,7 +22239,7 @@
           "section": 7,
           "objective": "7",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at GreenFields Cooperative, tOTAL starts at 0 and increases by 2 on each pass. What is TOTAL after the third pass?",
+          "stem": "At GreenFields Cooperative, TOTAL starts at 0 and increases by 2 on each pass. What is TOTAL after the third pass?",
           "options": [
             {
               "label": "A",
@@ -22297,7 +22297,7 @@
           "section": 8,
           "objective": "1",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Island Retail Network, which row correctly classifies the programming languages shown?",
+          "stem": "At Island Retail Network, which row correctly classifies the programming languages shown?",
           "options": [
             {
               "label": "A",
@@ -22361,7 +22361,7 @@
           "section": 8,
           "objective": "2",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at Caribbean Arts Festival, which sequence shows the main program implementation stages in the correct order?",
+          "stem": "At Caribbean Arts Festival, which sequence shows the main program implementation stages in the correct order?",
           "options": [
             {
               "label": "A",
@@ -22468,7 +22468,7 @@
           "section": 8,
           "objective": "6",
           "difficulty": "standard",
-          "stem": "For an Information Technology task at National Youth Programme, which version demonstrates better internal program documentation?",
+          "stem": "At National Youth Programme, which version demonstrates better internal program documentation?",
           "options": [
             {
               "label": "A",

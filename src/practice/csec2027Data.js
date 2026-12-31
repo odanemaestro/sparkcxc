@@ -2,6 +2,10 @@ import paperA from "./data/csec2027/csec-p2027-practice-A.json";
 import paperB from "./data/csec2027/csec-p2027-practice-B.json";
 import paperC from "./data/csec2027/csec-p2027-practice-C.json";
 import paperD from "./data/csec2027/csec-p2027-practice-D.json";
+import { legacyMatrixParts } from "./data/csec2027/legacyMatrixParts";
+
+export const CSEC_2027_BANK_VERSION = "math-2027-v2";
+export const CSEC_2027_ORIGINAL_BANK_VERSION = "math-2027-v1";
 
 export const CSEC_2027_MODULE_DURATION_SECONDS = 50 * 60;
 export const CSEC_2027_FULL_DURATION_SECONDS = 150 * 60;
@@ -218,6 +222,13 @@ function makePracticePaper(source, modeKey) {
     : source.questions;
   const profile = meta.module ? { CK: 9, AK: 12, R: 9 } : { CK: 27, AK: 36, R: 27 };
   const moduleInfo = meta.module ? CSEC_2027_MODULES[meta.module] : null;
+  const responseTypes = {};
+  for (const question of questions) {
+    for (const part of question.parts) {
+      const type = part.responseType || "typed";
+      responseTypes[type] = (responseTypes[type] || 0) + 1;
+    }
+  }
   return {
     ...source,
     paper_id: `${source.sourcePaperId}-${modeKey}`,
@@ -227,8 +238,13 @@ function makePracticePaper(source, modeKey) {
     module: meta.module,
     moduleInfo,
     title: meta.module ? `${meta.label} Practice Paper ${source.letter}` : `Full 2027 Paper 2 - Practice Paper ${source.letter}`,
+    duration_minutes: meta.durationMinutes,
     durationSeconds: meta.durationMinutes * 60,
     durationMinutes: meta.durationMinutes,
+    response_types: responseTypes,
+    instructions: meta.module
+      ? [`Answer all three questions in Module ${meta.module}.`, ...source.instructions.slice(3)]
+      : source.instructions,
     totalMarks: meta.marks,
     marks: meta.marks,
     questionCount: meta.questions,
@@ -262,8 +278,32 @@ export function getCsec2027Module1Paper(letter) {
   return getCsec2027Paper("module1", letter);
 }
 
-export function csec2027ActiveKey(letter, modeKey = "module1") {
-  return `spark-csec-2027-${String(modeKey || "module1")}-${String(letter || "A").toLowerCase()}-active-v2`;
+export function csec2027ActiveKey(letter, modeKey = "module1", userId = null) {
+  const key = `spark-csec-2027-${String(modeKey || "module1")}-${String(letter || "A").toLowerCase()}-active-v2`;
+  return userId ? `${key}:user:${userId}` : key;
+}
+
+export function csec2027ResultsKey(userId) {
+  return userId ? `${CSEC_2027_RESULTS_KEY}:user:${userId}` : CSEC_2027_RESULTS_KEY;
+}
+
+export function csec2027PaperForVersion(paper, bankVersion) {
+  if (bankVersion !== CSEC_2027_ORIGINAL_BANK_VERSION || !legacyMatrixParts[paper.letter]) return paper;
+  const questions = paper.questions.map(question => {
+    if (question.question_number !== 4) return question;
+    const product = question.parts.find(part => part.id === "b3");
+    const meaning = question.parts.find(part => part.id === "b4");
+    return {
+      ...question,
+      parts: [
+        ...question.parts.slice(0, 3),
+        ...legacyMatrixParts[paper.letter],
+        { ...product, label: "(b) (iii)", prompt: product.prompt.split("\n\n").at(-1) },
+        { ...meaning, label: "(b) (iv)", solution: meaning.solution.replace("in (b) (i)", "in (b) (iii)") },
+      ],
+    };
+  });
+  return { ...paper, questions };
 }
 
 export function legacyCsec2027Module1ActiveKey(letter) {

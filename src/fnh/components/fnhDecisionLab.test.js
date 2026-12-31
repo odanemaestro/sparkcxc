@@ -2,12 +2,19 @@ import {FNH_TOPICS} from "../data/fnhCourse";
 import {FNH_MEAL_FOODS,FNH_BUDGET_ITEMS,fnhMealGroupSummary,fnhBudgetSummary,fnhNutritionLabelTotal} from "./FnhDecisionLab";
 
 describe("FNH interactive food planning and label calculations",()=>{
-  test("a four-mix requires four different food groups, not just four items",()=>{
+  test("a four-mix requires all four foundation groups, even with extra fruit or fat",()=>{
     const three=fnhMealGroupSummary(["yam","breadfruit","peas","callaloo"]);
     expect(three.chosen).toHaveLength(4);
     expect(three.groups).toHaveLength(3);
     expect(three.fourMix).toBe(false);
-    const four=fnhMealGroupSummary(["yam","peas","callaloo","mango"]);
+    const base=["yam","peas","callaloo","fish"];
+    for(const id of base){
+      const missingOne=fnhMealGroupSummary([...base.filter(food=>food!==id),"mango","avocado"]);
+      expect(missingOne.groups).toHaveLength(5);
+      expect(missingOne.missing).toHaveLength(1);
+      expect(missingOne.fourMix).toBe(false);
+    }
+    const four=fnhMealGroupSummary(base);
     expect(four.groups).toHaveLength(4);
     expect(four.fourMix).toBe(true);
     expect(four.feedback).toMatch(/portions/);

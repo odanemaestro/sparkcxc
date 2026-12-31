@@ -295,8 +295,8 @@ export const POA_LESSONS = [
     ],
     "Rent $600 was correctly credited to bank but omitted from rent. Credits exceed debits by $600, so suspense initially has a $600 debit. Correct by debit rent $600 and credit suspense $600; profit falls $600. Separately, equipment $2,000 wrongly debited to purchases: debit equipment $2,000, credit purchases $2,000. Profit rises $2,000; no suspense entry is needed.",
     "Do not use suspense for an error that already has equal debit and credit effects.",
-    "Sales of $750 were recorded on both sides as $570. What correction is required?",
-    "Increase receivables by a $180 debit and sales by a $180 credit. The trial balance had agreed; profit rises $180."
+    "A credit sale of $750 was entered as $570 in both the customer’s account and the sales account. What correction is required?",
+    "Both entries are short by $750 − $570 = $180. Debit the customer’s account $180 and credit sales $180. The trial balance still agrees and profit rises by $180."
   ],
   [
     7,

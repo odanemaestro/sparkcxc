@@ -90,6 +90,9 @@ jobs:
           node tools/test-v2-registered-paper-replay.mjs
           node --input-type=module -e "import('./supabase/functions/_shared/server-marker-v2.mjs').then(x => { if(typeof x.evaluateExistingSubjectPaper2V2 !== 'function') process.exit(1) })"
 
+      - name: Rehearse both Food and Nutrition papers and the three Office Administration papers
+        run: node tools/prepare-course-grading-release.mjs
+
       - name: Recheck Physics criterion evidence and source-table fixtures
         run: |
           node tools/v2-verify-all.mjs --subject physics --out artifacts/v2-physics-table-retest

@@ -23,7 +23,7 @@ const {BUNDLE_SHA256}=await import("../supabase/functions/_shared/server-marker-
 
 const SUBJECT=flag("--subject")||"information-technology",PAPER=flag("--paper")||"P2-A";
 // Timed Paper 2 durations the database owns.
-const DURATION={"english-a":9900,"integrated-science":9000,"principles-of-accounts":10800}[SUBJECT]??7200;
+const DURATION={"english-a":9900,"integrated-science":9000,"principles-of-accounts":10800,"food-nutrition-and-health":9000}[SUBJECT]??7200;
 const paperRecord=papers.find(p=>p.subjectId===SUBJECT&&p.paperId===PAPER&&p.outcome==="verified");
 assert(paperRecord,"verified paper evidence for "+PAPER+" is required");
 const mine=evidence.filter(r=>r.subjectId===SUBJECT&&r.paperId===PAPER);
@@ -49,8 +49,8 @@ const asService=()=>db.exec("reset role; set test.jwt_role='service_role'; set t
 const asStudent=id=>db.exec(`reset role; set test.jwt_role='authenticated'; set test.user_id='${id}'; set role authenticated`);
 const one=async(sql,params)=>(await db.query(sql,params)).rows[0];
 const register=records=>one("select spark_grading_private.register_criterion_verifications_v2($1::jsonb) as r",[JSON.stringify(records)]);
-const release=(paper=PAPER,subject=SUBJECT)=>one(
- "select spark_grading_private.release_verified_rubric_v2($1,$2,(select rubric_version from spark_grading_private.rubrics_v2 where subject_id=$1 and paper_id=$2)) as r",[subject,paper]);
+const release=()=>one(
+ "select spark_grading_private.release_verified_rubric_v2($1,$2,$3) as r",[SUBJECT,PAPER,paperRecord.rubricVersion]);
 
 try{
  await asService();
@@ -118,7 +118,7 @@ try{
  assert.equal((await one("select count(*)::int n from spark_grading_private.rubrics_v2 where active")).n,1);
 
  // 4. Student submission -> queue -> worker -> atomic publication.
- const rubric=await one("select * from spark_grading_private.rubrics_v2 where subject_id=$1 and paper_id=$2",[SUBJECT,PAPER]);
+ const rubric=await one("select * from spark_grading_private.rubrics_v2 where subject_id=$1 and paper_id=$2 and rubric_version=$3 and active",[SUBJECT,PAPER,paperRecord.rubricVersion]);
  // A Physics source-method fixture may include BOTH its own answer and
  // the upstream plotted graph. Merge these into the complete response map,
  // rather than nesting several part IDs under the downstream part ID.

@@ -1,8 +1,8 @@
 {
  "paper_id": "spark-p2027-b",
  "title": "SPARK CSEC Mathematics - Paper 02 Practice Paper B",
- "syllabus": "CXC 05/G/SYLL 16, amended 2026, for examinations from 2027",
- "duration_minutes": 160,
+ "syllabus": "CXC 05/G/SYLL 16, effective from May/June 2027",
+ "duration_minutes": 150,
  "marks": 90,
  "profile": {
   "CK": 27,
@@ -568,7 +568,7 @@
      "prompt": "The incomplete Venn diagram below shows the number of members of a youth club of 40 who play a musical instrument and who dance.\n\nU = {all members of the youth club}\nM = {members who play a musical instrument}\nD = {members who dance}\n\nAdditional information about the club is that\n\n22 members dance\n24 members play a musical instrument\n3 members neither play a musical instrument nor dance\nx members BOTH play a musical instrument and dance.\n\nComplete the Venn diagram to represent the information, showing the number of members in EACH subset.",
      "marks": 2,
      "answer": "24 - x, x, 22 - x and 3",
-     "solution": "24 members play a musical instrument and x of them also dance, so the region of M outside D holds 24 - x. In the same way 22 - x members dance but not play a musical instrument, so that goes in the region of D outside M. The x in the overlap and the 3 outside both circles are already shown.",
+     "solution": "24 members play a musical instrument and x of them also dance, so the region of M outside D holds 24 - x. In the same way 22 - x members dance but do not play a musical instrument, so that goes in the region of D outside M. The x in the overlap and the 3 outside both circles are already shown.",
      "answerType": "text",
      "diagram": {
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 250\" width=\"100%\" style=\"max-width:400px;height:auto;color:inherit\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" font-family=\"Georgia,serif\" font-size=\"13\"><rect x=\"6\" y=\"6\" width=\"368\" height=\"238\" rx=\"2\"/><circle cx=\"146\" cy=\"122\" r=\"82\"/><circle cx=\"224\" cy=\"122\" r=\"82\"/><text x=\"20.0\" y=\"26.0\" text-anchor=\"start\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">U</text><text x=\"94.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">M</text><text x=\"276.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"185.0\" y=\"122.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">x</text><text x=\"348.0\" y=\"228.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">3</text></svg>",
@@ -875,35 +875,23 @@
      ]
     },
     {
-     "id": "b1",
-     "label": "(b) (i)",
-     "prompt": "A sports store sells cricket bats and cricket balls. In June it sold 30 bats and 45 balls, and in July it sold 26 bats and 52 balls.\n\nWrite a 2 x 2 matrix, N, to represent this information, using the rows for June and July and the columns for bats and balls.",
+     "id": "a4",
+     "label": "(a) (iv)",
+     "prompt": "On how many days were fewer than 45 tickets sold?",
      "marks": 1,
-     "answer": "[[30, 45], [26, 52]]",
-     "solution": "The two rows are June and July and the two columns are bats and balls, so N = [[30, 45], [26, 52]].",
-     "answerType": "text",
-     "accepted": [
-      "[[30,45],[26,52]]",
-      "[[30, 45],[26, 52]]"
-     ],
+     "answer": "3",
+     "solution": "The daily totals below 45 are 30, 20 and 40. That gives three days.",
+     "suffix": " days",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "CK",
        "marks": 1,
-       "description": "the matrix N",
+       "description": "number of days with fewer than 45 tickets sold",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          30,
-          45
-         ],
-         [
-          26,
-          52
-         ]
-        ],
+        "type": "numeric",
+        "value": 3,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -913,33 +901,23 @@
      ]
     },
     {
-     "id": "b2",
-     "label": "(b) (ii)",
-     "prompt": "A cricket bat costs $250.00 and a cricket ball costs $80.00.\n\nWrite a 2 x 1 matrix, C, to represent the cost, in dollars, of one bat and of one ball.",
+     "id": "a5",
+     "label": "(a) (v)",
+     "prompt": "The school sold 120 tickets on day 7. Calculate the mean number of tickets sold per day over all seven days.",
      "marks": 1,
-     "answer": "[[250], [80]]",
-     "solution": "C is a column matrix with one entry for each of the two items, in the same order as the columns of N, so C = [[250], [80]].",
-     "answerType": "text",
-     "accepted": [
-      "[[250],[80]]",
-      "[[250],[80]]"
-     ],
+     "answer": "60",
+     "solution": "The new total is 300 + 120 = 420 tickets. Divide by seven days to find the mean, 420/7 = 60 tickets per day.",
+     "suffix": " tickets",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "AK",
        "marks": 1,
-       "description": "the matrix C, with the correct rows and columns",
+       "description": "mean number of tickets sold per day over seven days",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          250
-         ],
-         [
-          80
-         ]
-        ],
+        "type": "numeric",
+        "value": 60,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -950,8 +928,8 @@
     },
     {
      "id": "b3",
-     "label": "(b) (iii)",
-     "prompt": "Calculate the matrix product NC.",
+     "label": "(b) (i)",
+     "prompt": "A sports store sells cricket bats and balls. In N, the rows show sales in June and July. The columns show the numbers of bats and balls sold, in that order. C gives the price of each item in dollars.\n\nN = [[30, 45], [26, 52]]\nC = [[250], [80]]\n\nCalculate the matrix product NC.",
      "marks": 2,
      "answer": "[[11100], [10660]]",
      "solution": "NC = [[30, 45], [26, 52]][[250], [80]]. Multiplying the first row of N by the column C gives (30 x 250) + (45 x 80) = 7500 + 3600 = 11100, and the second row gives (26 x 250) + (52 x 80) = 6500 + 4160 = 10660. So NC = [[11100], [10660]].",
@@ -1003,11 +981,11 @@
     },
     {
      "id": "b4",
-     "label": "(b) (iv)",
+     "label": "(b) (ii)",
      "prompt": "State, giving a reason for your answer, whether the matrix product CN can be found.",
      "marks": 1,
      "answer": "No. CN cannot be found, because C has 1 column and N has 2 rows, so the two matrices are not conformable in that order",
-     "solution": "C is a 2 x 1 matrix and N is a 2 x 2 matrix. A product can only be found when the number of columns of the first matrix equals the number of rows of the second. C has 1 column and N has 2 rows, so CN cannot be found. (NC can be found, and is the product calculated in (b) (iii).)",
+     "solution": "C is a 2 x 1 matrix and N is a 2 x 2 matrix. A product can only be found when the number of columns of the first matrix equals the number of rows of the second. C has 1 column and N has 2 rows, so CN cannot be found. (NC can be found, and is the product calculated in (b) (i).)",
      "responseType": "written",
      "rubric": [
       {
@@ -1721,7 +1699,7 @@
     {
      "id": "b2",
      "label": "(b) (ii)",
-     "prompt": "The simultaneous equations\n\n2x + 5y = 4\n1x + 3y = 3\n\nmay be written as a matrix equation. Write this matrix equation.",
+     "prompt": "The simultaneous equations\n\n2x + 5y = 4\nx + 3y = 3\n\nmay be written as a matrix equation. Write this matrix equation.",
      "marks": 1,
      "answer": "[[2, 5], [1, 3]][[x], [y]] = [[4], [3]]",
      "solution": "The coefficients form M, the unknowns form the column [[x], [y]] and the constants form the column [[4], [3]], so the matrix equation is [[2, 5], [1, 3]][[x], [y]] = [[4], [3]].",

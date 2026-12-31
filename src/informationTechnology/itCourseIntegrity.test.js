@@ -1,8 +1,33 @@
 const course = require("./course/itCourseData.json");
+const objectives = require("./course/itObjectiveCoverage.json");
 const paper1 = require("./practice/itPaper1Data.json");
 const paper2 = require("./practice/itPaper2Data.json");
 
 describe("Information Technology course integrity", () => {
+  test("objective cards link to their exact study topic and explain the answer", () => {
+    for (const topic of course.topics) {
+      const [start, end = start] = topic.objectives.split("-").map(Number);
+      const links = objectives.filter(item => item.topicId === topic.id);
+      expect(links.map(item => item.objective)).toEqual(Array.from({length: end - start + 1}, (_, i) => start + i));
+      expect(links.every(item => item.section === topic.section)).toBe(true);
+      for (const item of links) {
+        expect(item.points.join(" ")).not.toMatch(/^(Understand|Recognise|Explain|Distinguish|Assess|Compare) /);
+      }
+    }
+  });
+
+  test("practice timing, marks and all Paper 1 answer texts agree with the bank", () => {
+    expect(paper1.format).toMatchObject({durationMinutes:75, marks:60, questions:60});
+    expect(paper2.format).toMatchObject({durationMinutes:120, marks:90, questions:4});
+    for (const {questions} of paper1.papers) {
+      for (const item of questions) {
+        expect(item.options.find(option => option.label === item.answer)?.text).toBe(item.answerText);
+        expect(new Set(item.options.map(option => option.text)).size).toBe(4);
+        expect(item.stem).not.toMatch(/\btOTAL\b|\ba (?:selected customers|contractors receive|experienced|internal|office)\b/);
+      }
+    }
+  });
+
   test("current course has 8 sections, 26 topics and 63 objectives", () => {
     expect(course.sections).toHaveLength(8);
     expect(course.topics).toHaveLength(26);

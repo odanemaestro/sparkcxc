@@ -8,14 +8,14 @@ export const ENGLISH_A_LESSON_EXAMPLES = Object.freeze({
   "1.1-word-choice-grammar-meaning":{
     examples:[
       e("Word choice changes tone","The committee rejected the plan. → The committee dismissed the plan.","Dismissed sounds more forceful and may suggest the plan was not taken seriously."),
-      e("Grammar changes meaning","Only Marsha submitted the form. / Marsha only submitted the form.","The position of only changes what is being limited: the person in the first sentence, the action in the second.")
+      e("Grammar changes meaning","Only Marsha submitted the form. / Marsha submitted only the form.","In the first sentence, nobody else submitted the form. In the second, Marsha submitted the form and nothing else. The position of ‘only’ tells you what is limited.")
     ],
     check:q("Which sentence is the clearest and most precise?",["The road was bad.","The road was rough and filled with potholes.","The road was kind of not good.","The road had some things wrong with it."],1,"Precise nouns and adjectives make the meaning clearer.")
   },
   "1.2-punctuation-paragraphing":{
     examples:[
       e("Comma for clarity","After the meeting, the prefects stayed behind.","The comma separates the introductory phrase from the main clause."),
-      e("Paragraphing for focus","A report moves from the problem, to evidence, to recommendations in separate paragraphs.","Each paragraph has one clear job, making the report easier to follow.")
+      e("Paragraphing for focus","A report describes long lunch queues in the first paragraph, gives waiting times in the second and recommends another serving station in the third.","Each paragraph has one clear job. Readers can follow the problem, the evidence and the proposed solution.")
     ],
     check:q("Which punctuation best completes: The club needs three things ___ volunteers, tools and transport.",[",",";",":","?"],2,"A colon can introduce a list after a complete statement.")
   },
@@ -51,7 +51,7 @@ export const ENGLISH_A_LESSON_EXAMPLES = Object.freeze({
   "1.7-diction-grammar-editing":{
     examples:[
       e("Remove vagueness","A lot of students had issues. → Thirty-two students reported difficulty logging in.","The revision replaces vague wording with specific information."),
-      e("Concord","The list of activities is attached.","The subject is list, so the singular verb is is.")
+      e("Concord","The list of activities is attached.","The subject is ‘the list of activities’. Its main noun, ‘list’, is singular, so use ‘is’. The plural ‘activities’ can distract you.")
     ],
     check:q("Which sentence is grammatically correct?",["Each of the players have a locker.","Neither the teacher nor the students was ready.","The set of keys is on the desk.","There is several reasons to wait."],2,"Set is singular, so is is correct.")
   },
@@ -65,7 +65,8 @@ export const ENGLISH_A_LESSON_EXAMPLES = Object.freeze({
   "1.9-visual-information-informative-writing":{
     examples:[
       e("Reading a table","If attendance rises from 40 to 65, say it increased by 25, not increased to 25.","Accurate comparison depends on distinguishing change from final value."),
-      e("Summarising a graph","Instead of listing every value, identify the strongest trend and one supporting figure.","A good summary selects, compares and explains.")
+      e("Summarising a graph","Instead of listing every value, identify the strongest trend and one supporting figure.","A good summary selects, compares and explains."),
+      e("Informative summary","Notice — ‘On Friday, the library will close at noon for repairs. Please return books at the school office until we reopen on Monday.’","A concise summary could read, ‘During the library closure for repairs from Friday noon until Monday, students can return books at the school office.’ Keep the reason, dates and action. Leave out the greeting or any personal reaction.")
     ],
     check:q("A chart rises from 20% to 35%. What is the safest statement?",["It rose by 15 percentage points.","It rose by 15%.","It doubled.","It rose by 35 percentage points."],0,"The difference between 20% and 35% is 15 percentage points.")
   },
@@ -79,7 +80,8 @@ export const ENGLISH_A_LESSON_EXAMPLES = Object.freeze({
   "2.2-explicit-implied-literature":{
     examples:[
       e("Explicit","The narrator says, 'I was afraid to enter.'","The fear is directly stated."),
-      e("Implied","The narrator stops at the door, wipes sweaty palms and listens before entering.","The details imply nervousness without naming it.")
+      e("Implied","The narrator stops at the door, wipes sweaty palms and listens before entering.","The details imply nervousness without naming it."),
+      e("Literary summary","Story — ‘I folded the letter and slid it under my maths book. When Daddy asked about the scholarship, I shook my head. Then I took a breath and handed him the envelope.’","A summary of the change could read, ‘The narrator initially hides the letter but then finds the courage to share it with their father.’ The movement from hiding to sharing matters. The passage never gives the scholarship result, so leave it open.")
     ],
     check:q("A character hides a report card before a parent enters. What is most reasonably implied?",["The character is proud of the grades.","The character expects a difficult reaction.","The character cannot read.","The parent already saw the report."],1,"Hiding the report suggests concern about the parent's response.")
   },
@@ -186,7 +188,8 @@ export const ENGLISH_A_LESSON_EXAMPLES = Object.freeze({
   "3.7-reasoning-conclusions-main-ideas":{
     examples:[
       e("Overgeneralisation","Three students disliked the new timetable, so every student hates it.","The sample is too small to support the broad conclusion."),
-      e("Cause vs sequence","Scores rose after tablets were introduced, but that alone does not prove tablets caused the increase.","Other changes may have contributed.")
+      e("Cause vs sequence","Scores rose after tablets were introduced, but that alone does not prove tablets caused the increase.","Other changes may have contributed."),
+      e("Persuasive summary","Letter — ‘How can we practise when the last bus leaves at four? Many players have to leave halfway through training. Please run one later bus on practice days.’","A concise summary could read, ‘The writer calls for a later bus on training days so that players can finish practice.’ Keep the proposal and the reason in your own words. Save your opinion for a question that asks you to evaluate the argument.")
     ],
     check:q("Which argument contains faulty reasoning?",["The survey included 600 students from all grades.","Two students complained, so the entire programme is a failure.","The report compares results across two terms.","The writer gives evidence for both costs and benefits."],1,"Two complaints cannot justify a conclusion about the entire programme.")
   },

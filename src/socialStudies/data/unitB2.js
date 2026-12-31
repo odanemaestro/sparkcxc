@@ -46,9 +46,14 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("territory","An area under the jurisdiction of a state or political authority."),
       term("thematic map","A map designed to show a particular topic or pattern.")
     ],
+    keyPointQuestions:[
+      "Does the Caribbean consist only of islands?",
+      "Why might physical and political maps group Caribbean territories differently?",
+      "What map features should you read first?"
+    ],
     keyPoints:[
       "The Caribbean includes island and mainland societies.",
-      "Physical-geography groupings and political-institutional groupings are not always identical.",
+      "Physical maps group places by features such as location. Political groupings can reflect government or membership of regional organisations.",
       "Map interpretation begins with title, key, direction and scale."
     ],
     visual:VISUAL_SOURCES.caribbeanBlankMap,
@@ -123,6 +128,11 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("cost of living","The cost of goods and services needed to maintain a particular standard of living."),
       term("Human Development Index","A composite indicator combining dimensions of health, education and income."),
       term("indicator","A measurable variable used to show a condition or trend.")
+    ],
+    keyPointQuestions:[
+      "What two dimensions of development should we consider?",
+      "How can a national average hide differences in living conditions?",
+      "Why use more than one indicator to measure development?"
     ],
     keyPoints:[
       "Development includes economic and social dimensions.",
@@ -202,6 +212,11 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("digital divide","Unequal access to digital devices, connectivity or skills."),
       term("productivity","Output produced from a given amount of input.")
     ],
+    keyPointQuestions:[
+      "How do industries contribute to a national economy?",
+      "What helps people benefit from information and communication technology?",
+      "How can a country rely less on a single industry?"
+    ],
     keyPoints:[
       "Industries contribute through jobs, output, exports, taxes and linkages with other sectors.",
       "ICT can reduce distance and expand access, but infrastructure and skills matter.",
@@ -278,8 +293,13 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("resilience","Capacity to prepare for, absorb and recover from shocks."),
       term("mitigation","Action taken to reduce the severity or likelihood of harm.")
     ],
+    keyPointQuestions:[
+      "How might one development problem lead to another?",
+      "How can small size affect cooperation among Caribbean states?",
+      "How do you justify a proposed solution to a development problem?"
+    ],
     keyPoints:[
-      "Caribbean development challenges are often interconnected.",
+      "For example, a hurricane can damage roads, prevent farmers from reaching markets and reduce their income.",
       "Small size can create both limits and opportunities for specialised cooperation.",
       "A justified solution explains why it fits the cause of the problem."
     ],
@@ -330,7 +350,7 @@ export const UNIT_B2_LESSONS = Object.freeze([
       {
         title:"From federation to modern institutions",
         paragraphs:[
-          "Caribbean integration has developed through several attempts and organisations. The West Indies Federation was an early political federation that ended in the 1960s. CARIFTA later focused on free trade, and CARICOM expanded cooperation across economic, functional and foreign-policy areas.",
+          "The West Indies Federation (1958–1962) sought political union. The Caribbean Free Trade Association (CARIFTA) focused on trade. Its first agreement was signed in 1965 and a new agreement took effect in 1968. In 1973 the Treaty of Chaguaramas established CARICOM, widening cooperation to include foreign policy and shared services.",
           "The OECS created deeper cooperation among several Eastern Caribbean states. Integration is therefore a process, not one single event."
         ]
       },
@@ -354,9 +374,14 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("functional cooperation","Countries working together to provide shared services or solve common problems."),
       term("bargaining power","Ability to influence negotiations because of economic, political or collective strength.")
     ],
+    keyPointQuestions:[
+      "How can integration give small states more influence?",
+      "Which major steps led from the West Indies Federation to the CSME?",
+      "Do national interests disappear when countries cooperate?"
+    ],
     keyPoints:[
       "Integration can help small states pool markets, skills and bargaining power.",
-      "Caribbean integration developed through several historical stages.",
+      "The West Indies Federation sought political union. CARIFTA promoted free trade. CARICOM widened cooperation and the CSME aims to deepen economic integration.",
       "Regional cooperation does not eliminate national interests."
     ],
     interactive:{
@@ -427,9 +452,14 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("original jurisdiction","The CCJ role in interpreting and applying the Revised Treaty of Chaguaramas."),
       term("appellate jurisdiction","The CCJ role as a final court of appeal for states that have adopted that jurisdiction.")
     ],
+    keyPointQuestions:[
+      "How does CARICOM differ from the CSME?",
+      "How does the OECS support integration among its members?",
+      "What are the two roles of the Caribbean Court of Justice?"
+    ],
     keyPoints:[
-      "CARICOM is broader than the CSME.",
-      "The OECS represents deep cooperation among a smaller group of states.",
+      "CARICOM coordinates work in areas such as foreign policy and education. The CSME is its project for deeper economic integration among participating states.",
+      "The OECS helps Eastern Caribbean states coordinate foreign policy and share institutions and services.",
       "The CCJ has original jurisdiction for treaty matters and appellate jurisdiction only for participating states."
     ],
     interactive:{
@@ -504,9 +534,14 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("regional identity","A sense of shared belonging across Caribbean societies."),
       term("uneven benefits","A situation in which gains from an arrangement are distributed differently among members.")
     ],
+    keyPointQuestions:[
+      "How can integration benefit businesses and public services?",
+      "What is an example of functional cooperation in the Caribbean?",
+      "What obstacles can slow regional integration?"
+    ],
     keyPoints:[
       "Integration can widen markets and support shared institutions.",
-      "Functional cooperation is an important form of regional success.",
+      "Countries share services to meet a common need. For example, CXC provides regional examinations.",
       "Transport, implementation, unequal capacity and national priorities can limit progress."
     ],
     interactive:{
@@ -581,6 +616,11 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("regional trade","Exchange of goods and services among countries in the region."),
       term("civic participation","Taking part in community or public life."),
       term("regional cooperation","Countries and people working together on shared goals or problems.")
+    ],
+    keyPointQuestions:[
+      "What roles do governments, businesses and citizens play in integration?",
+      "How do schools and the media influence regional integration?",
+      "Can someone identify with both a country and the Caribbean?"
     ],
     keyPoints:[
       "Governments negotiate and implement integration, but citizens and businesses make use of it.",
@@ -659,8 +699,13 @@ export const UNIT_B2_LESSONS = Object.freeze([
       term("multi-destination tourism","Travel in which visitors include more than one destination in the same trip."),
       term("sustainable tourism","Tourism managed to protect environmental, cultural and community resources while supporting long-term benefits.")
     ],
+    keyPointQuestions:[
+      "Which local industries can benefit from tourism?",
+      "How can Caribbean destinations benefit from working together?",
+      "What must a destination protect to keep tourism sustainable?"
+    ],
     keyPoints:[
-      "Tourism can support many connected Caribbean industries.",
+      "Hotels and visitors buy local food, transport, crafts and entertainment. Their spending can support farmers, drivers, craftspeople and performers.",
       "Regional cooperation can expand tourism products and markets.",
       "Tourism is stronger in the long term when local communities and environmental resources are protected."
     ],

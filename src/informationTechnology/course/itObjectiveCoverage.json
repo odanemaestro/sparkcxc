@@ -5,8 +5,8 @@
     "topicId": 1,
     "title": "Explain Information Technology",
     "points": [
-      "Understand IT as the use of computing and communication technologies to collect, process, store, retrieve and communicate information.",
-      "Recognise that IT combines computer systems, communications and information processing."
+      "Information technology uses computers and communication systems to collect, process, store, retrieve and share information.",
+      "A school records marks, calculates averages, saves each report and sends it to a parent. Each step is an example of IT."
     ]
   },
   {
@@ -15,8 +15,8 @@
     "topicId": 1,
     "title": "Distinguish major computer-system types",
     "points": [
-      "Compare supercomputers, mainframes, desktops, mobile devices and embedded systems.",
-      "Use processing speed, storage and portability when deciding which system is suitable."
+      "A supercomputer tackles huge calculations such as weather modelling. A mainframe handles many transactions at once, such as bank payments.",
+      "A desktop suits work at a desk. A mobile device travels with the user. An embedded system controls a specific task inside another device, such as a washing machine."
     ]
   },
   {
@@ -25,8 +25,8 @@
     "topicId": 2,
     "title": "Explain major hardware components",
     "points": [
-      "Explain the roles of input devices, CPU, RAM, ROM, secondary storage and output devices.",
-      "Recognise common secondary-storage devices and storage units."
+      "Input devices capture data. The CPU follows instructions and processes the data. Output devices present the result.",
+      "RAM holds work in progress and loses its contents without power. ROM retains instructions. Secondary storage, such as a solid-state drive, keeps files between sessions. Eight bits make one byte."
     ]
   },
   {
@@ -35,8 +35,8 @@
     "topicId": 2,
     "title": "Explain how hardware components interrelate",
     "points": [
-      "Follow data through the Input → Processing → Output cycle.",
-      "Explain how storage supports the cycle by keeping data, instructions and results."
+      "At a checkout, a scanner reads a barcode. The CPU uses the code to find the price and calculate the bill. The screen displays the total.",
+      "RAM holds the running total. Storage keeps the price list and saves the completed transaction for later use."
     ]
   },
   {
@@ -45,8 +45,8 @@
     "topicId": 3,
     "title": "Evaluate cloud and local storage",
     "points": [
-      "Compare capacity, cost, accessibility and security.",
-      "Choose an appropriate storage approach for a scenario and justify the decision."
+      "Cloud storage keeps files on remote servers. It makes sharing easy, but access to online changes needs a connection. Extra capacity may cost a monthly fee.",
+      "Local storage works offline. A drive has a capacity limit and may be lost or damaged. For schoolwork, keep an offline copy and a separate backup, and check who can open shared files."
     ]
   },
   {
@@ -55,8 +55,8 @@
     "topicId": 4,
     "title": "Select input and output devices",
     "points": [
-      "Match devices such as OMR, OCR, MICR, scanners, sensors, biometrics and touchscreens to suitable applications.",
-      "Choose appropriate visual and audible output devices including printers, plotters, 3D printers and audio devices."
+      "Match the device to the data. OMR reads shaded choices, OCR turns scanned text into editable characters and MICR reads magnetic characters on cheques.",
+      "A monitor displays results instantly. A plotter suits a large plan, a 3D printer produces a physical model and headphones let one user hear audio privately."
     ]
   },
   {
@@ -65,8 +65,8 @@
     "topicId": 4,
     "title": "Explain the role of software",
     "points": [
-      "Distinguish system software from application software.",
-      "Recognise general-purpose, special-purpose, integrated, off-the-shelf, custom-written and customised software."
+      "System software manages the computer. The operating system controls memory and devices. Application software helps users do tasks such as writing reports or managing payroll.",
+      "A general-purpose spreadsheet can handle many jobs. A payroll program has a specific job. Off-the-shelf software is ready-made, customised software adapts an existing product and custom-written software is built for one client."
     ]
   },
   {
@@ -75,8 +75,8 @@
     "topicId": 4,
     "title": "Discuss user-interface types",
     "points": [
-      "Compare command-line, menu-driven, graphical and touch interfaces.",
-      "Consider usability and suitability for different users and tasks."
+      "A command line can be fast for trained users who know the commands. Menus show available choices but may take several steps to navigate.",
+      "A graphical interface uses icons and windows, which can be easy to recognise but take screen space. Touch is convenient at a kiosk but awkward for selecting tiny targets."
     ]
   },
   {
@@ -85,8 +85,8 @@
     "topicId": 5,
     "title": "Evaluate computer suitability",
     "points": [
-      "Judge CPU, RAM, secondary storage, software and I/O devices against a stated purpose.",
-      "Apply the criteria to gaming, browsing, graphics, video editing and desktop publishing."
+      "Start with the task. A browser needs fewer resources than editing a large video. For video, check processor speed, graphics support, RAM and space for footage.",
+      "Check that the software runs on the system and that the required devices connect. A designer might need a high-resolution monitor and a colour printer."
     ]
   },
   {
@@ -95,8 +95,8 @@
     "topicId": 5,
     "title": "Troubleshoot basic hardware problems",
     "points": [
-      "Check cables, monitor controls, printer consumables and batteries before assuming a major fault.",
-      "Use a simple, logical troubleshooting sequence."
+      "Start with power, batteries and cables. For a blank display, check the selected input and brightness. For a printer, check paper, ink or toner and the print queue.",
+      "Change one thing at a time and try again after each check so you can tell what solved the problem."
     ]
   },
   {
@@ -105,8 +105,8 @@
     "topicId": 6,
     "title": "Distinguish data and information",
     "points": [
-      "Treat data as raw facts and information as processed, useful data.",
-      "Recognise sources and document forms including human-readable, machine-readable, hard copy, soft copy and turnaround documents."
+      "Data are individual facts such as marks of 60 and 80. Information is data given meaning, such as a class average of 70.",
+      "A printed bill is hard copy and an electronic copy is soft copy. The customer reads the amount and a scanner can read the barcode. A payment slip sent out and returned for processing is a turnaround document."
     ]
   },
   {
@@ -115,8 +115,8 @@
     "topicId": 6,
     "title": "Evaluate online information",
     "points": [
-      "Check authenticity, currency, relevance and bias.",
-      "Use more than one factor before deciding whether an online source is dependable."
+      "Check who created the information, whether the evidence supports it, when it was updated and whether it answers your question.",
+      "Consider who benefits from the claim. Compare a seller’s recommendation with evidence from an independent source."
     ]
   },
   {
@@ -125,8 +125,8 @@
     "topicId": 6,
     "title": "Differentiate validation and verification",
     "points": [
-      "Validation checks whether data follows rules.",
-      "Verification checks whether data was entered or copied accurately."
+      "Validation checks whether data follows rules. A mark of 81 passes a range check of 0 to 100, even if the original mark was 18.",
+      "Verification checks the entry against the source. Comparing 81 with the original 18 reveals the typing error."
     ]
   },
   {
@@ -135,8 +135,8 @@
     "topicId": 6,
     "title": "Choose validation and verification checks",
     "points": [
-      "Use range, reasonableness, data type, consistency, presence, format and length checks appropriately.",
-      "Use double entry and proofreading as verification methods."
+      "A presence check catches blanks. Type, length and format checks enforce rules such as six digits. Range limits values. Consistency checks compare related fields. A reasonableness check flags unlikely values.",
+      "For verification, proofread against the original or enter the same data twice independently and compare the entries."
     ]
   },
   {
@@ -145,8 +145,8 @@
     "topicId": 6,
     "title": "Select file organisation and access",
     "points": [
-      "Distinguish sequential, serial, direct and random access.",
-      "Choose an approach for applications such as archiving, payroll and real-time systems."
+      "Serial files keep records in the order they arrive, useful for a log. Sequential processing reads records in order, useful when working through a payroll sorted by employee ID.",
+      "Direct or random access goes to the record needed without reading all earlier records. A reservation system can use a booking reference to find one passenger quickly."
     ]
   },
   {
@@ -155,9 +155,9 @@
     "topicId": 7,
     "title": "Distinguish types of networks",
     "points": [
-      "Compare LAN, MAN, WAN and mobile networks.",
-      "Recognise Bluetooth, Wi-Fi and hotspots, and distinguish Internet, intranet and extranet privacy levels.",
-      "Understand the broad development of mobile networks from earlier generations to current systems without requiring internal technical detail."
+      "A LAN serves a small site such as a school. A MAN links sites across a town or city. A WAN connects networks over larger distances, such as several islands.",
+      "Bluetooth links nearby devices. Wi-Fi connects devices to a local network. A hotspot offers wireless access. Mobile networks use radio cells. Later generations such as 4G and 5G support faster data services than early 2G systems.",
+      "The Internet connects networks worldwide. An intranet serves an organisation’s own users. An extranet gives approved outsiders access to selected resources."
     ]
   },
   {
@@ -166,19 +166,19 @@
     "topicId": 8,
     "title": "Explain basic network components",
     "points": [
-      "Explain wired media such as twisted pair, coaxial and fibre.",
-      "Explain wireless media such as infrared, microwave and satellite.",
-      "Explain the roles of switches, routers, modems and network interface cards."
+      "A network adapter connects a device. A switch passes data between devices on a local network. A router forwards data between networks. A modem converts signals for a communication link.",
+      "Twisted-pair and coaxial cables carry electrical signals. Fibre-optic cables carry light and resist electrical interference.",
+      "Wireless links can use infrared or microwaves. A satellite can relay radio signals across long distances."
     ]
   },
   {
     "section": 2,
     "objective": 3,
-    "topicId": 7,
+    "topicId": 9,
     "title": "Assess mobile communication",
     "points": [
-      "Judge the usefulness of mobile networks for education, commerce and journalism.",
-      "Consider mobility, reach, speed of communication and practical limitations."
+      "A student can join a lesson away from school, a shop can take an order on the move and a reporter can send an update from an event.",
+      "Coverage gaps, data charges and battery life can interrupt work. A live lesson usually needs a better connection than a text message."
     ]
   },
   {
@@ -187,8 +187,8 @@
     "topicId": 9,
     "title": "Explain Web technology concepts",
     "points": [
-      "Connect WWW, HTML, HTTP, hyperlinks, web servers, web pages, browsers, URLs, FTP, upload/download and email.",
-      "Explain how these concepts work together when a user accesses or transfers online information."
+      "The Web is a collection of linked resources on the Internet. A browser uses a URL to request a page from a web server over HTTP or HTTPS. HTML structures the page and hyperlinks lead to other resources.",
+      "Uploading sends a file to another system. Downloading brings it to your device. FTP is a file transfer protocol. Email carries messages and attachments."
     ]
   },
   {
@@ -197,8 +197,8 @@
     "topicId": 10,
     "title": "Outline computer security and misuse",
     "points": [
-      "Understand vulnerability, threat, attack and countermeasure.",
-      "Relate cybersecurity to identifying and reducing risk."
+      "A vulnerability is a weakness. A threat is a possible cause of harm. An attack is an attempt to cause harm or gain unauthorised access.",
+      "A countermeasure lowers the likelihood or impact of harm. For example, a screen lock helps keep private files out of view when a device is unattended."
     ]
   },
   {
@@ -207,8 +207,8 @@
     "topicId": 10,
     "title": "Assess the impact of computer misuse",
     "points": [
-      "Recognise cyberbullying, copyright infringement, data theft, denial-of-service, malware, identity theft, phishing, piracy, privacy violations, electronic eavesdropping and industrial espionage.",
-      "Consider effects on individuals, organisations and governments."
+      "Phishing can lead to identity theft and financial loss. Cyberbullying can harm a person’s well-being. Piracy infringes copyright.",
+      "Malware can disrupt work. A denial of service can make a public service unavailable. Data theft or industrial espionage can expose confidential records and damage trust."
     ]
   },
   {
@@ -217,8 +217,8 @@
     "topicId": 11,
     "title": "Describe security countermeasures",
     "points": [
-      "Use backup/recovery, firewalls, intrusion detection, biometrics, authentication, encryption and anti-malware appropriately.",
-      "Practise safer email, URL checking, Wi-Fi use, mobile-device security and social-media behaviour."
+      "Authentication checks identity. Encryption keeps data unreadable without the right key. Firewalls filter traffic, anti-malware tools detect harmful software and separate backups help restore lost work.",
+      "For a suspicious message, contact the organisation using a number or website you already trust. Avoid links and attachments in the message."
     ]
   },
   {
@@ -227,8 +227,8 @@
     "topicId": 12,
     "title": "Assess automation and job security",
     "points": [
-      "Consider both job loss and productivity gains.",
-      "Recognise that automation can change skill requirements and create a need for retraining."
+      "Automation lets a machine repeat tasks quickly and consistently. This can increase output while reducing demand for some routine jobs.",
+      "Employees may need training for changed roles, such as maintaining equipment or checking the quality of automated work."
     ]
   },
   {
@@ -237,7 +237,7 @@
     "topicId": 12,
     "title": "Describe computer-related careers",
     "points": [
-      "Distinguish roles such as network engineer, programmer, support specialist, systems analyst, administrators, software developer, web developer and social-media specialist."
+      "A systems analyst studies what users need. A programmer writes and tests code. A network engineer connects systems. A database administrator manages records and access. A support specialist helps users solve technical problems."
     ]
   },
   {
@@ -246,8 +246,8 @@
     "topicId": 12,
     "title": "Assess ICT in major fields",
     "points": [
-      "Evaluate ICT in education, medicine, business, law enforcement and recreation.",
-      "Use examples such as distance learning, telemedicine, e-commerce, EPOS, telecommuting, surveillance, biometrics, music and gaming."
+      "Online classes and remote consultations can reach people far from schools or clinics, but limited Internet access can exclude some users. Online shops can serve more customers but must protect payment information.",
+      "Law enforcement can search records quickly but must respect privacy. Online games connect players across distances but can increase screen time."
     ]
   },
   {
@@ -256,8 +256,8 @@
     "topicId": 13,
     "title": "Create documents from different sources",
     "points": [
-      "Combine typed text, imported text, images and other objects in one document.",
-      "Keep imported content sized and positioned appropriately."
+      "Start with the text you type. Import the school logo and a table of results from another file. Check that the material belongs in the document and acknowledge its source.",
+      "Resize the logo without stretching it. Use text wrapping and preview the page to catch overlapping text or a table cut off at the margin."
     ]
   },
   {
@@ -266,8 +266,8 @@
     "topicId": 13,
     "title": "Use document formatting",
     "points": [
-      "Use font controls, colour, emphasis, tabs, bullets, numbering, spacing, alignment, highlighting and case appropriately.",
-      "Use page size, margins, breaks, numbering, headers, footers, footnotes and endnotes."
+      "Use consistent heading styles, font sizes and spacing. Bullets suit an unordered list and numbering shows the order of steps.",
+      "Set margins and page size before printing. Use a page break to start a new section and a footer to repeat page numbers."
     ]
   },
   {
@@ -276,7 +276,7 @@
     "topicId": 13,
     "title": "Edit and organise documents",
     "points": [
-      "Use block operations, search and replace, tables, borders, shading, row/column operations, split cells/tables, text direction, cell margins and columns."
+      "Select a block of text to move or copy it. Find and Replace updates repeated wording. A table aligns related values, while columns let a newsletter flow down one column and into the next."
     ]
   },
   {
@@ -285,7 +285,7 @@
     "topicId": 14,
     "title": "Use review features",
     "points": [
-      "Use spelling and grammar tools, thesaurus, word count, language settings, comments and track changes to prepare a document for final use."
+      "Set the proofing language and review each spelling or grammar suggestion in context. Comments record questions. Track Changes records edits so a reviewer can accept or reject them."
     ]
   },
   {
@@ -294,7 +294,7 @@
     "topicId": 14,
     "title": "Protect documents",
     "points": [
-      "Use automatic save, backup copies and edit restrictions such as password protection."
+      "Restrict editing so only authorised people can change the document. Use access permissions to control who can open it. Autosave keeps recent work, while a separate backup helps recover an earlier copy."
     ]
   },
   {
@@ -303,8 +303,8 @@
     "topicId": 14,
     "title": "Generate a table of contents",
     "points": [
-      "Use heading structure to build an automatic table of contents.",
-      "Place it appropriately and maintain meaningful heading levels."
+      "Apply Heading 1 to main sections and Heading 2 to their subsections. Place the cursor where the contents list should appear and insert an automatic table of contents.",
+      "After editing, update the entire table so both the titles and page numbers match the document."
     ]
   },
   {
@@ -313,8 +313,8 @@
     "topicId": 14,
     "title": "Use mail merge",
     "points": [
-      "Create or use a primary document and data source.",
-      "Insert suitable field names and produce correctly merged output."
+      "Mail merge combines a main document with a data source such as a class list. Each row represents one recipient and each column holds a field such as FirstName.",
+      "Insert the FirstName field in the greeting, preview several records and complete the merge to create a personalised copy for each recipient."
     ]
   },
   {
@@ -323,8 +323,8 @@
     "topicId": 14,
     "title": "Create fillable forms",
     "points": [
-      "Use controls such as text boxes, check boxes, date pickers, drop-down lists and command buttons.",
-      "Design the form so it is clear and easy to use."
+      "Label each field. Use a text box for a name, a date picker for a birthday, a check box for a yes-or-no choice and a drop-down list for a single class.",
+      "Try filling in a sample record. Check the order of the fields and make sure the result can be saved and read."
     ]
   },
   {
@@ -333,7 +333,7 @@
     "topicId": 15,
     "title": "Plan a website",
     "points": [
-      "Define purpose, intended audience, number of pages, page content and layout before building."
+      "Identify the audience and purpose, then sketch a site map and page layouts. A club site could use a home page, an events page and a contact page, all linked from the same menu."
     ]
   },
   {
@@ -342,8 +342,8 @@
     "topicId": 15,
     "title": "Create simple web pages",
     "points": [
-      "Choose a suitable design and combine text and graphics.",
-      "Wrap text around images and create a home page with navigation."
+      "Start with a home page that explains the site’s purpose. Use clear headings, short paragraphs, readable colours and images that help the reader.",
+      "Keep navigation in the same place on each page. Resize images and check that text wraps legibly on a small screen."
     ]
   },
   {
@@ -352,7 +352,7 @@
     "topicId": 15,
     "title": "Insert hyperlinks",
     "points": [
-      "Create links to another page, a location on the same page, an email address and a user-created file."
+      "Select descriptive text such as “Download the timetable”, insert a link and choose a page, file, email address or place on the page. Open the link in preview and confirm the destination."
     ]
   },
   {
@@ -361,8 +361,8 @@
     "topicId": 15,
     "title": "Evaluate a website",
     "points": [
-      "Check accuracy, user friendliness and effective display.",
-      "Verify links, use a test audience and keep content up to date."
+      "Check that the content is accurate and current, the pages display clearly and visitors can find what they need.",
+      "Ask a first-time visitor to locate an event date. Watch where they get stuck, test each link and correct any problems before publishing."
     ]
   },
   {
@@ -371,7 +371,7 @@
     "topicId": 16,
     "title": "Explain spreadsheet purpose",
     "points": [
-      "Use a spreadsheet to capture, display, calculate and manipulate tabular data."
+      "A spreadsheet organises data in rows and columns. It is useful when values change and calculations need to update, such as a class register that recalculates the average as marks are added."
     ]
   },
   {
@@ -380,7 +380,7 @@
     "topicId": 16,
     "title": "Use spreadsheet terminology",
     "points": [
-      "Recognise workbook, worksheet, row, column, cell, cell address, range, label, value, formula and function."
+      "A workbook contains worksheets. A cell is where a row and column meet. B3 means column B, row 3. B3:B7 is a range. A label names data, a value can be used in calculations, a formula performs a calculation and a function is a built-in operation."
     ]
   },
   {
@@ -389,7 +389,7 @@
     "topicId": 16,
     "title": "Use predefined functions",
     "points": [
-      "Use SUM, AVERAGE, DATE, MAX, MIN, COUNT, COUNTA, COUNTIF, VLOOKUP, PMT and IF in appropriate situations."
+      "SUM adds, AVERAGE finds the mean and MIN and MAX give the extremes. COUNT counts numeric cells, COUNTA counts non-empty cells and =COUNTIF(B2:B9,\">=50\") counts marks of at least 50. IF selects a result, VLOOKUP finds a matching row, DATE builds a date and PMT calculates a regular loan payment."
     ]
   },
   {
@@ -398,8 +398,8 @@
     "topicId": 16,
     "title": "Create arithmetic formulae",
     "points": [
-      "Build formulae using addition, subtraction, multiplication, division and brackets.",
-      "Apply correct operator order."
+      "Start a formula with = and use cell references. With 3 books in B2 and a price of 400 in C2, =B2*C2 gives 1200.",
+      "Brackets change the order of operations. =(4+2)*3 gives 18, but =4+2*3 gives 10 because multiplication comes first."
     ]
   },
   {
@@ -408,8 +408,8 @@
     "topicId": 17,
     "title": "Copy formulae correctly",
     "points": [
-      "Distinguish relative and absolute references.",
-      "Use named ranges where appropriate and understand the effect of moving, copying and deleting cells."
+      "Copy a formula one row down and one column right. B2 becomes C3. The absolute reference $B$2 stays fixed.",
+      "A dollar sign fixes the part that follows it. In the same move, $B2 becomes $B3 and B$2 becomes C$2. A named range can make a fixed reference easier to recognise."
     ]
   },
   {
@@ -418,7 +418,7 @@
     "topicId": 17,
     "title": "Manipulate rows and columns",
     "points": [
-      "Insert, delete and modify rows and columns without losing the intended spreadsheet structure."
+      "Select a row number or column letter to insert or delete a whole row or column. Drag its edge to resize it or use AutoFit. Check totals afterwards because deleting a referenced cell can break a formula."
     ]
   },
   {
@@ -427,8 +427,8 @@
     "topicId": 17,
     "title": "Manipulate spreadsheet data",
     "points": [
-      "Format numbers as currency, accounting, percentages and decimals.",
-      "Sort by primary and secondary fields, filter with multiple criteria and summarise data using one- and two-dimensional pivot tables, frequency distributions and pivot charts."
+      "Formatting changes how a value appears. Sorting changes row order. For example, sort the whole table by parish and then surname. Filtering displays only rows that meet a condition.",
+      "A pivot table can summarise sales by parish alone or by parish and month. A frequency table counts occurrences, and a pivot chart displays the summary."
     ]
   },
   {
@@ -437,8 +437,8 @@
     "topicId": 18,
     "title": "Perform charting operations",
     "points": [
-      "Choose column, bar, line or pie charts appropriately.",
-      "Use meaningful chart titles, axis labels and data labels."
+      "Select the labels and values. Use bars or columns to compare categories, a line for a trend over time and a pie chart for shares of one total.",
+      "Add a descriptive title and units. Check the scale and labels. A sales chart should make it clear whether values represent dollars or items."
     ]
   },
   {
@@ -447,8 +447,8 @@
     "topicId": 18,
     "title": "Use multiple worksheets",
     "points": [
-      "Solve problems across one or more worksheets.",
-      "Link worksheets so related calculations update without unnecessary re-entry."
+      "A formula on one sheet can refer to another. On the Summary sheet, =Sales!B2 shows the value in B2 on the Sales sheet.",
+      "If the value changes on Sales, the linked formula can recalculate automatically. This avoids typing the same figure on two sheets."
     ]
   },
   {
@@ -457,8 +457,8 @@
     "topicId": 19,
     "title": "Explain database concepts",
     "points": [
-      "Understand a database as an organised repository of information and a collection of related tables.",
-      "Explain why databases are useful for structured records."
+      "A database stores organised records so users can add, search and update information. A relational database links tables using fields they share.",
+      "A school can store each student’s name once in a Student table and link several payments to that student using StudentID."
     ]
   },
   {
@@ -467,8 +467,8 @@
     "topicId": 19,
     "title": "Use database terminology",
     "points": [
-      "Use table, record, field, primary key, secondary key, candidate key and foreign key correctly.",
-      "Choose numeric, text, logical, date/time and currency data types appropriately."
+      "A table stores records in rows and fields in columns. A candidate key is a minimal set of fields that uniquely identifies a record. The chosen candidate is the primary key. A secondary key helps searches, while a foreign key refers to a key in another table.",
+      "Use text for a phone number with leading zeros, a numeric field for quantity, currency for a fee, a date field for payment day and a logical field for a yes-or-no answer."
     ]
   },
   {
@@ -477,8 +477,8 @@
     "topicId": 19,
     "title": "Create and relate database tables",
     "points": [
-      "Design tables using at least three data types and meaningful primary keys.",
-      "Modify field definitions and establish one-to-one and one-to-many relationships."
+      "Give Student a unique StudentID, a text name and a date of birth. Give Payment its own PaymentID, a currency amount and a StudentID matching the type of the student key.",
+      "Link Student.StudentID to Payment.StudentID. Repeated IDs in Payment allow several payments per student. Requiring a unique matching ID on both sides limits the link to one-to-one."
     ]
   },
   {
@@ -487,9 +487,9 @@
     "topicId": 20,
     "title": "Manipulate database data",
     "points": [
-      "Use forms and subforms for data entry.",
-      "Build queries with multiple criteria, selected fields, calculated fields, relational operators and logical operators.",
-      "Create reports with sorting, grouping, COUNT, SUM and AVERAGE and send output to screen, printer or file."
+      "A form lets a user enter, edit or delete a record. A subform can show several payments for the selected student.",
+      "A query selects fields and records. Parish = 'Kingston' AND Age >= 18 requires both conditions. OR accepts either. A calculated field can multiply quantity by price.",
+      "A report can sort records by name, group them by parish and show a count, sum or average for each group. It can be viewed, printed or saved."
     ]
   },
   {
@@ -498,7 +498,7 @@
     "topicId": 21,
     "title": "Outline problem-solving steps",
     "points": [
-      "Define the problem, propose/evaluate solutions, choose an efficient solution, develop the algorithm, then test and validate it."
+      "Define the problem and required output. Propose solutions, compare them, choose an efficient method and write the algorithm. Test it with known inputs and check that the results solve the original problem."
     ]
   },
   {
@@ -507,7 +507,7 @@
     "topicId": 21,
     "title": "Use divide and conquer",
     "points": [
-      "Break a large everyday problem into smaller tasks, solve the parts and combine the solutions."
+      "Divide and conquer means splitting a problem into smaller tasks and combining the results. For a class report, calculate each subject total, work out the average and then assign a grade."
     ]
   },
   {
@@ -516,8 +516,8 @@
     "topicId": 21,
     "title": "Define a problem using IPO",
     "points": [
-      "Identify the input, process and output for a problem.",
-      "Use an IPO chart to organise the solution."
+      "An IPO chart lists the data supplied, the steps that transform it and the result required.",
+      "For two marks, the inputs are 60 and 80. The process is (60 + 80) ÷ 2. The output is an average of 70."
     ]
   },
   {
@@ -526,8 +526,8 @@
     "topicId": 22,
     "title": "Distinguish variables and constants",
     "points": [
-      "A variable can change during processing while a constant does not.",
-      "Use integer, real, character, Boolean and string types appropriately."
+      "A variable can change while the algorithm runs. A constant keeps the same value, such as a fixed pass mark.",
+      "Use an integer for a count, a real value for an average, a character for one grade letter, a string for a name and a Boolean for a true-or-false result."
     ]
   },
   {
@@ -536,7 +536,7 @@
     "topicId": 23,
     "title": "Explain algorithms",
     "points": [
-      "An algorithm should be finite, precise, unambiguous, have clear flow of control and terminate."
+      "An algorithm is a precise sequence of steps that solves a problem and ends after a finite number of steps. For example, read two marks, add them, divide by two and display the result."
     ]
   },
   {
@@ -545,9 +545,9 @@
     "topicId": 23,
     "title": "Represent algorithms",
     "points": [
-      "Use standard flowchart symbols and pseudocode.",
-      "Apply IF, IF-ELSE, nested conditions, FOR, WHILE and REPEAT.",
-      "Use relational, logical and arithmetic operators, including MOD and DIV, and understand truth tables."
+      "A flowchart uses arrows for direction, rectangles for processing, diamonds for decisions and parallelograms for input or output. Pseudocode describes the same steps in words.",
+      "IF chooses a branch. FOR suits a known count. WHILE tests before the loop body and REPEAT tests afterwards, so REPEAT runs at least once.",
+      "For positive integers, 17 DIV 5 gives 3 whole groups and 17 MOD 5 gives 2 left over. AND needs both conditions true, OR needs at least one and NOT reverses the result."
     ]
   },
   {
@@ -556,8 +556,8 @@
     "topicId": 23,
     "title": "Test algorithms",
     "points": [
-      "Use desk checks and dry runs.",
-      "Construct trace tables with identifiers as column headings and values recorded for each pass."
+      "Choose inputs and calculate the expected result first. Step through the algorithm by hand and use a trace table with one column per variable.",
+      "If Total starts at 0 and each pass adds 3, the values after three passes are 3, 6 and 9. Compare the final value with the expected result."
     ]
   },
   {
@@ -566,7 +566,7 @@
     "topicId": 24,
     "title": "Distinguish language levels",
     "points": [
-      "Recognise machine/assembly as low-level languages and languages such as Visual Basic, Pascal and C as high-level examples."
+      "Machine code contains instructions the processor executes directly. Assembly uses short names for machine instructions and needs an assembler. High-level languages such as C and Pascal express operations in a form people can read more easily."
     ]
   },
   {
@@ -575,7 +575,7 @@
     "topicId": 24,
     "title": "Describe program implementation",
     "points": [
-      "Create source code, translate/link, execute/run and maintain the program."
+      "Write the source code. Translate it and link required components where needed. Run the program and check the output. Maintain it by fixing faults and adapting it to new requirements."
     ]
   },
   {
@@ -584,8 +584,8 @@
     "topicId": 24,
     "title": "Test and debug programs",
     "points": [
-      "Identify syntax, logic and runtime errors.",
-      "Use test data and debugging techniques to verify correctness."
+      "A syntax error breaks a language rule. A runtime error occurs during execution. A logic error lets the program run but gives an incorrect result.",
+      "Choose normal, boundary and invalid test data. Compare results with predictions, trace the first incorrect value, correct the code and repeat the tests."
     ]
   },
   {
@@ -594,7 +594,7 @@
     "topicId": 25,
     "title": "Declare variables and constants",
     "points": [
-      "Use integer, real/double/float, character, string and Boolean/logical types in program declarations."
+      "A declaration gives an identifier a name and a type. In pseudocode, DECLARE Count AS INTEGER allows Count to change. CONSTANT PassMark = 50 sets a fixed value. Other types include real, character, string and Boolean."
     ]
   },
   {
@@ -603,8 +603,8 @@
     "topicId": 25,
     "title": "Translate algorithms into code",
     "points": [
-      "Use assignment, input/output, arithmetic, logical and relational operations.",
-      "Implement conditional branching and FOR, WHILE and REPEAT loops."
+      "Turn each step into a statement in the chosen language. Read the input, assign and calculate values, then display the output.",
+      "Use a condition for each decision and a loop for each repeated step. Test a pass rule of Mark >= 50 with 49, 50 and 51 to check the boundary."
     ]
   },
   {
@@ -613,8 +613,8 @@
     "topicId": 26,
     "title": "Document programs effectively",
     "points": [
-      "Use meaningful names, comments, indentation and whitespace for internal documentation.",
-      "Provide external documentation such as a user manual."
+      "Internal documentation helps a programmer follow the code. Use descriptive names, consistent indentation, whitespace and comments that explain why a step is needed.",
+      "External documentation helps someone use the program. A user manual might show how to enter marks, run a report and correct an invalid entry."
     ]
   }
 ]

@@ -31,7 +31,7 @@ export const FLASHCARDS = [
   { id:"alg-005", deck:"algebra", front:"When solving an inequality, when does the sign reverse?", back:"When you multiply or divide both sides by a negative number.", tags:["inequalities"] },
   { id:"alg-006", deck:"algebra", front:"How do you simplify algebraic fractions?", back:"Factor numerator and denominator first, then cancel common factors, not individual terms.", tags:["algebraic fractions"] },
 
-  { id:"gra-001", deck:"graphs", front:"What is the gradient formula between two points?", back:"m = (y₂ − y₁)/(x₂ − x₁).", tags:["gradient"] },
+  { id:"gra-001", deck:"graphs", front:"How do you find the gradient between two distinct points?", back:"Divide the change in y by the change in x. For x₂ ≠ x₁, m = (y₂ − y₁)/(x₂ − x₁). If x₂ = x₁, the line is vertical and its gradient is undefined.", tags:["gradient"] },
   { id:"gra-002", deck:"graphs", front:"What is the equation of a straight line in gradient-intercept form?", back:"y = mx + c, where m is gradient and c is the y-intercept.", tags:["straight lines"] },
   { id:"gra-003", deck:"graphs", front:"How do you identify a function from a mapping?", back:"Every input must map to exactly one output. Different inputs may share the same output.", tags:["functions"] },
   { id:"gra-004", deck:"graphs", front:"What is the midpoint of (x₁,y₁) and (x₂,y₂)?", back:"((x₁+x₂)/2, (y₁+y₂)/2).", tags:["coordinate geometry"] },

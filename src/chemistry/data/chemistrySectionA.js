@@ -205,7 +205,7 @@ export const CHEMISTRY_SECTION_A_TOPICS = [
         "Chlorine is above bromine in Group VII and is the stronger oxidising agent.",
         "Chlorine gains electrons from bromide ions.",
         "Bromide ions are oxidised to bromine."
-      ],answer:"Cl2 + 2Br- → 2Cl- + Br2. The solution develops the colour associated with bromine."},
+      ],answer:"Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂. The colourless solution turns yellow-orange as bromine forms. The exact shade depends on its concentration."},
       [{id:"chem-periodic-trends",type:"chemistry-periodic-trends",title:"Periodic trends explorer"}]
     )}
   },

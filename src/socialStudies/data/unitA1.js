@@ -54,6 +54,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("social institution","An organised and lasting pattern in society that helps meet important social needs."),
       term("reliable source","A source whose information can be checked and is supported by credible evidence.")
     ],
+    keyPointQuestions:[
+      "What functions do families perform?",
+      "How do household and family differ?",
+      "What should reliable Social Studies conclusions be based on?"
+    ],
     keyPoints:[
       "Families perform social, economic, emotional, protective and reproductive functions.",
       "A household is a living arrangement; a family is a social relationship.",
@@ -131,9 +136,14 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("visiting relationship","Partners in a continuing relationship who maintain separate households."),
       term("monogamy","Marriage or partnership with one spouse at a time.")
     ],
+    keyPointQuestions:[
+      "Do all Caribbean families live in the same type of household?",
+      "What can a family type tell us about relationships in the home?",
+      "How should we discuss different family arrangements?"
+    ],
     keyPoints:[
       "Caribbean family life includes several legitimate family structures and living arrangements.",
-      "Family type describes structure, not the quality of relationships within the family.",
+      "Family type describes the structure of a family. It cannot tell us how well its members get along.",
       "Social Studies discussion should be accurate, respectful and free from stereotypes."
     ],
     visual:VISUAL_SOURCES.familyTree,
@@ -207,6 +217,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("role conflict","A situation in which the demands of two or more roles compete."),
       term("gender role","A social expectation about behaviour associated with gender."),
       term("research question","A focused question that guides an investigation and can be answered with evidence.")
+    ],
+    keyPointQuestions:[
+      "How does a family role differ from a responsibility?",
+      "What kinds of change can affect family roles?",
+      "What makes a good research question about family roles?"
     ],
     keyPoints:[
       "Roles describe expected behaviour; responsibilities are the duties attached to those roles.",
@@ -284,6 +299,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("closed question","A questionnaire item with a limited set of response choices."),
       term("open question","A question that allows the respondent to answer in their own words."),
       term("leading question","A question worded in a way that pushes respondents toward a particular answer.")
+    ],
+    keyPointQuestions:[
+      "How can someone prepare for parenthood?",
+      "What skills help parents care for children?",
+      "How should a questionnaire about parenting be written?"
     ],
     keyPoints:[
       "Responsible parenthood involves physical, economic, emotional and psychological preparation.",
@@ -363,8 +383,13 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("rehabilitation","Support aimed at helping a person recover and return to healthy social functioning."),
       term("interview schedule","A prepared set of questions used to guide an interview.")
     ],
+    keyPointQuestions:[
+      "Why might one explanation for a family problem be incomplete?",
+      "How should we choose a response to a family problem?",
+      "What must researchers protect when asking about sensitive issues?"
+    ],
     keyPoints:[
-      "Social issues usually have several connected causes and effects.",
+      "Family problems can have connected causes. For example, job loss may lead to financial strain and conflict at home.",
       "Effective strategies must match the causes and involve the right level of support.",
       "Research on sensitive issues must protect privacy, dignity and safety."
     ],
@@ -430,6 +455,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("legal separation","A legally recognised arrangement in which spouses live apart while remaining married."),
       term("divorce","The legal ending of a marriage."),
       term("protective order","A court order intended to protect a person from specified harmful conduct.")
+    ],
+    keyPointQuestions:[
+      "What does family law protect?",
+      "Why check local law before giving an example from another Caribbean country?",
+      "When might a family need a legal remedy?"
     ],
     keyPoints:[
       "Family law protects rights, safety and fair procedures.",
@@ -498,6 +528,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("cultural retention","The preservation of cultural practices across generations."),
       term("cultural fusion","The blending of elements from different cultural traditions."),
       term("prejudice","A judgement or attitude formed about a group without fair consideration of evidence.")
+    ],
+    keyPointQuestions:[
+      "What processes shaped Caribbean culture?",
+      "Can cultural differences occur within one Caribbean country?",
+      "When can cultural diversity strengthen a community?"
     ],
     keyPoints:[
       "Caribbean culture developed through history, migration, resistance, adaptation and interaction.",
@@ -568,6 +603,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("preservation","Actions taken to protect cultural knowledge, objects or practices from being lost."),
       term("adaptation","Changing a cultural practice or expression to suit new conditions.")
     ],
+    keyPointQuestions:[
+      "Who passes culture from one generation to the next?",
+      "How can technology both preserve and change culture?",
+      "How can a tradition survive even if the way it is practised changes?"
+    ],
     keyPoints:[
       "Family, school, religion, community organisations and media all transmit culture.",
       "Technology can preserve culture and also introduce powerful outside influences.",
@@ -635,6 +675,11 @@ export const UNIT_A1_LESSONS = Object.freeze([
       term("creative industries","Economic activities based on culture, creativity, design, media, performance and intellectual property."),
       term("cultural appropriation","Use of cultural elements in ways that may ignore their meaning, context or the people who created them."),
       term("cultural export","A cultural product or expression that reaches audiences outside its place of origin.")
+    ],
+    keyPointQuestions:[
+      "How does Caribbean culture reach people around the world?",
+      "How can international recognition benefit Caribbean communities?",
+      "What should businesses consider when selling products based on local traditions?"
     ],
     keyPoints:[
       "Migration, tourism, sport, entertainment and digital media help Caribbean culture travel globally.",

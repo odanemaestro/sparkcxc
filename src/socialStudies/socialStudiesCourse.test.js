@@ -110,6 +110,18 @@ describe("CSEC Social Studies course V1", () => {
     expect(evidenceCard?.front).toBe("What should reliable Social Studies conclusions be based on?");
   });
 
+  test("each key point has its own complete question and matching answer", () => {
+    for (const lesson of SOCIAL_STUDIES_LESSONS) {
+      expect(lesson.keyPointQuestions).toHaveLength(lesson.keyPoints.length);
+      expect(new Set(lesson.keyPointQuestions).size).toBe(lesson.keyPoints.length);
+      lesson.keyPointQuestions.forEach((front, i) => {
+        expect(front).toMatch(/\?$/);
+        expect(front).not.toMatch(/____|…|\bcaribbean\b|\bcan .+ can\b/);
+        expect(lesson.flashcards).toContainEqual({front, back:lesson.keyPoints[i]});
+      });
+    }
+  });
+
   test("external SVG visuals carry a source, attribution and reuse licence", () => {
     Object.values(SOCIAL_STUDIES_COURSE.visualSources).forEach(visual => {
       expect(visual.imageUrl).toMatch(/\.svg(?:$|\?)/i);

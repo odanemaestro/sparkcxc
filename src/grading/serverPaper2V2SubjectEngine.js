@@ -1242,7 +1242,7 @@ function english(rows,responses,paperId){
     (certified!==null&&certified===provisional));
  });
 }
-function fnh(rows,responses){
+function fnh(rows,responses,paperId){
  return rows.map(row=>{
   const src=sourceMarking(row);
   if(!Array.isArray(src.modelPoints))throw new Error("FNH model points missing");
@@ -1250,7 +1250,9 @@ function fnh(rows,responses){
   const answer=text(read(responses,row.id));
   if(directlyDeniesSourcePoint(answer,src))
    return cap(row,0,"existing-FNH-criterion-evidence",false);
-  const graded=gradeFnhWrittenPart(p,answer);
+  const graded=gradeFnhWrittenPart(p,answer,{paperId,criterionId:row.id});
+  if(graded.holdForReview)
+   return cap(row,graded.confirmedMarks,"existing-FNH-criterion-evidence",false);
   // Distinct food-nutrient pairs are matched by name, deterministically;
   // only a denial or negation makes them uncertain.
   if(fnhDistinctPairs(p,answer))
@@ -1364,7 +1366,7 @@ export function evaluateExistingSubjectPaper2V2({subjectId,paperId,criteria,resp
   case "information-technology":rows=it(criteria,responses,paperId);break;
   case "chemistry":rows=chemistry(criteria,responses,paperId);break;
   case "english-a":rows=english(criteria,responses,paperId);break;
-  case "food-nutrition-and-health":rows=fnh(criteria,responses);break;
+  case "food-nutrition-and-health":rows=fnh(criteria,responses,paperId);break;
   case "integrated-science":rows=integratedScience(criteria,responses);break;
   case "principles-of-business":rows=pob(criteria,responses,paperId);break;
   case "office-administration":

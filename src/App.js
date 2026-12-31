@@ -54,6 +54,7 @@ import MathText from "./practice/MathText";
 import {
   LESSONS, SYLLABUS_SECTIONS, QUESTION_BANK,
   getQuestionsForTopic, getMCQForTopic, getStructuredForTopic, getQuizQuestionsForTopic,
+  prepareTopicQuizOptions,
 } from "./data/lessonBank";
 import { COUNTRY_CODES, isoToFlagEmoji } from "./data/countryCodes";
 import { supabase, getRememberMePreference, setRememberMePreference } from "./lib/supabaseClient";
@@ -838,7 +839,7 @@ function QuizEngine({ topicName, userId, onBack, onComplete, showToast }) {
     // content for this topic yet." Now that's an honest, explicit state
     // (isContentGap) instead of fake questions pretending to be real ones.
     setIsContentGap(gap);
-    setQuestions(combined);
+    setQuestions(prepareTopicQuizOptions(combined));
   }, [topicName]);
 
 
@@ -987,7 +988,14 @@ function QuizEngine({ topicName, userId, onBack, onComplete, showToast }) {
           </div>
           <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
             <Btn v="outline" onClick={onBack}>Back to lesson</Btn>
-            <Btn onClick={() => { setAnswers({}); setRevealed({}); setSubmitted(false); setScore(0); }}>
+            <Btn onClick={() => {
+              setQuestions(prepareTopicQuizOptions(questions));
+              setAnswers({});
+              setRevealed({});
+              setSubmitted(false);
+              setScore(0);
+              setActiveQ(0);
+            }}>
               Try again
             </Btn>
           </div>
@@ -1078,7 +1086,7 @@ function QuizEngine({ topicName, userId, onBack, onComplete, showToast }) {
             {/* MCQ options */}
             {q.type === "mcq" && (
               <div>
-                {q.options.map((opt, oi) => {
+                {q.choices.map(({ label: opt, index: oi }) => {
                   const chosen = answers[qi] === oi;
                   const isCorrect = oi === q.correct;
                   let cls = "quiz-option";

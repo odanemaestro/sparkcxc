@@ -3,13 +3,17 @@ import {fireEvent,render,screen} from "@testing-library/react";
 import FnhDecisionLab from "./FnhDecisionLab";
 
 describe("FNH food planning and label labs are readable and responsive to input",()=>{
- test("four-mix status counts different groups, not number of foods or a hard-coded 4/4",()=>{
+ test("four-mix status names missing groups and ignores optional additions",()=>{
   render(<FnhDecisionLab type="fnh-meal-builder"/>);
-  expect(screen.getByText("3 different food groups · aim for four")).toBeInTheDocument();
+  expect(screen.getByText("3 of 4 foundation groups")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:/Fresh guava/}));
-  expect(screen.getByText("4 different food groups · four-mix achieved")).toBeInTheDocument();
+  expect(screen.getByRole("status")).toHaveTextContent(/Still needed.*Foods from animals/);
   fireEvent.click(screen.getByRole("button",{name:/Avocado/}));
-  expect(screen.getByText("5 different food groups · four-mix achieved")).toBeInTheDocument();
+  expect(screen.getByText("3 of 4 foundation groups")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:/Steamed fish/}));
+  expect(screen.getByText("4 of 4 foundation groups · four-mix achieved")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:/Clear meal choices/}));
+  expect(screen.getByText("0 of 4 foundation groups")).toBeInTheDocument();
   expect(screen.queryByText(/\$\{/)).not.toBeInTheDocument();
  });
  test("invalid blank serving amounts show a prompt instead of false zero nutrients",()=>{

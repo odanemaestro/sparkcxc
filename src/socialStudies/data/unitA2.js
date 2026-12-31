@@ -47,9 +47,14 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("informal group","A group that develops mainly through personal relationships rather than official rules."),
       term("sanction","A reward or penalty used to encourage conformity to group expectations.")
     ],
+    keyPointQuestions:[
+      "What makes a group of people a social group?",
+      "How do we classify groups by relationships and by organisation?",
+      "How do groups shape the behaviour of members?"
+    ],
     keyPoints:[
       "Social groups have interaction, shared identity or common purpose.",
-      "Primary/secondary and formal/informal describe different features of groups.",
+      "Primary and secondary describe how close relationships are. Formal and informal describe how the group is organised.",
       "Groups use rules, norms and sanctions to shape behaviour."
     ],
     interactive:{
@@ -141,6 +146,11 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("compromise","An agreement in which each side gives up part of what it wanted."),
       term("observation checklist","A prepared list of behaviours or events a researcher records while observing.")
     ],
+    keyPointQuestions:[
+      "What strengthens group cohesion?",
+      "What forms can social control and sanctions take?",
+      "What should a researcher record when observing a group?"
+    ],
     keyPoints:[
       "Cohesion grows from fair leadership, commitment, communication and cooperation.",
       "Social control can be formal or informal and can use positive or negative sanctions.",
@@ -209,9 +219,14 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("hierarchy","An arrangement of positions from higher to lower levels of authority."),
       term("interdependence","A condition in which people or institutions depend on one another.")
     ],
+    keyPointQuestions:[
+      "What do social institutions do?",
+      "How does an institution such as education differ from a single school?",
+      "Why can a change in one institution affect another?"
+    ],
     keyPoints:[
       "Institutions organise recurring social needs and influence behaviour.",
-      "An institution is broader than one organisation.",
+      "Education is a social institution that includes shared roles, rules and expectations. A school is one organisation that provides education.",
       "Institutions are connected, so change in one area can affect others."
     ],
     interactive:{
@@ -281,10 +296,15 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("head of government","The political leader who directs the work of government, often a prime minister or president depending on the system."),
       term("head of state","The person who formally represents the state under its constitutional arrangement.")
     ],
+    keyPointQuestions:[
+      "What should you compare when studying systems of government?",
+      "Must the head of state also lead the government?",
+      "Why do Caribbean constitutions show both similarities and differences?"
+    ],
     keyPoints:[
       "Government systems should be compared by constitutional features, not slogans.",
       "Head of state and head of government are different roles in many systems.",
-      "Caribbean constitutional arrangements reflect both historical inheritance and later change."
+      "Shared colonial history helps explain similarities. Each country has also made its own constitutional choices."
     ],
     interactive:{
       type:"compare",
@@ -357,8 +377,13 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("judicial independence","The principle that judges should decide cases without improper interference."),
       term("opposition","Political representatives who are not part of the government and who scrutinise its actions.")
     ],
+    keyPointQuestions:[
+      "What are the main jobs of the three arms of government?",
+      "Why separate powers among the arms of government?",
+      "Why should judges be able to decide cases independently?"
+    ],
     keyPoints:[
-      "The three arms perform different but connected constitutional functions.",
+      "The legislature makes laws, the executive puts them into effect and the judiciary interprets them and settles disputes.",
       "Separation of powers helps limit the concentration of authority.",
       "An independent judiciary supports the rule of law and fair dispute resolution."
     ],
@@ -434,6 +459,11 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("responsibility","A duty attached to one's role as a member of society."),
       term("redress","A remedy or correction sought after a wrong or unfair decision."),
       term("Ombudsman","An independent office that may investigate complaints about public administration.")
+    ],
+    keyPointQuestions:[
+      "What decisions do governments make on behalf of citizens?",
+      "What two sides of citizenship go together?",
+      "How can a citizen challenge unfair treatment by a public institution?"
     ],
     keyPoints:[
       "Governments make choices about revenue, spending, services, security and international relations.",
@@ -512,6 +542,11 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("first-past-the-post","A system in which the candidate with the most votes in a constituency wins the seat."),
       term("proportional representation","A family of electoral systems designed to allocate seats in closer relation to vote shares.")
     ],
+    keyPointQuestions:[
+      "What helps an election run fairly and consistently?",
+      "Who wins a seat under first past the post (FPTP)?",
+      "How does proportional representation (PR) link votes to seats?"
+    ],
     keyPoints:[
       "Elections follow established stages and depend on clear rules and administration.",
       "FPTP awards constituency seats to the candidate with the most votes.",
@@ -588,6 +623,11 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("opinion","A belief, preference or judgement that is not established as fact simply because it is stated."),
       term("propaganda","Persuasive communication designed to shape attitudes or behaviour, often through selective or emotional presentation."),
       term("public opinion poll","A survey designed to measure views within a population or sample.")
+    ],
+    keyPointQuestions:[
+      "How do political parties prepare for an election?",
+      "How can you distinguish a fact, an opinion and propaganda?",
+      "What should you consider before making a political decision?"
     ],
     keyPoints:[
       "Political parties prepare through candidate selection, policy development, organisation and communication.",
@@ -666,9 +706,14 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("poll","A survey used to measure views among a sample at a particular time."),
       term("margin","The difference between competing vote totals or percentages.")
     ],
+    keyPointQuestions:[
+      "Why might two elections in the same place have different results?",
+      "How do you calculate turnout as a percentage of registered voters?",
+      "Why might a poll fail to predict an election result?"
+    ],
     keyPoints:[
-      "Election outcomes reflect several interacting factors, not one simple cause.",
-      "Turnout must be calculated using the correct denominator.",
+      "Candidates, campaign issues, party loyalty and turnout can change between elections and affect the result.",
+      "Divide the number of registered voters who cast ballots by the number registered, then multiply by 100. For example, 800 out of 1,000 gives 80% turnout.",
       "Polls and past results are measurements, not guarantees of future outcomes."
     ],
     interactive:{
@@ -742,6 +787,11 @@ export const UNIT_A2_LESSONS = Object.freeze([
       term("participation","Taking part in public or community decision-making and social action."),
       term("responsiveness","The ability of institutions to recognise and address legitimate public needs."),
       term("citizenship","Membership of a state together with associated rights, duties and opportunities for participation.")
+    ],
+    keyPointQuestions:[
+      "How can you judge governance even if you dislike a decision?",
+      "Which principles of good governance strengthen one another?",
+      "What does responsible citizenship involve?"
     ],
     keyPoints:[
       "Good governance concerns processes and standards, not whether everyone likes every decision.",

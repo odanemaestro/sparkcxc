@@ -1,8 +1,8 @@
 {
  "paper_id": "spark-p2027-d",
  "title": "SPARK CSEC Mathematics - Paper 02 Practice Paper D",
- "syllabus": "CXC 05/G/SYLL 16, amended 2026, for examinations from 2027",
- "duration_minutes": 160,
+ "syllabus": "CXC 05/G/SYLL 16, effective from May/June 2027",
+ "duration_minutes": 150,
  "marks": 90,
  "profile": {
   "CK": 27,
@@ -578,7 +578,7 @@
      "prompt": "The incomplete Venn diagram below shows the number of students in a sixth form of 36 who study Spanish and who study French.\n\nU = {all students in the sixth form}\nS = {students who study Spanish}\nF = {students who study French}\n\nAdditional information about the sixth form is that\n\n18 students study French\n25 students study Spanish\n3 students study neither Spanish nor French\nx students study BOTH Spanish and French.\n\nComplete the Venn diagram to represent the information, showing the number of students in EACH subset.",
      "marks": 2,
      "answer": "25 - x, x, 18 - x and 3",
-     "solution": "25 students study Spanish and x of them also study French, so the region of S outside F holds 25 - x. In the same way 18 - x students study French but not study Spanish, so that goes in the region of F outside S. The x in the overlap and the 3 outside both circles are already shown.",
+     "solution": "25 students study Spanish and x of them also study French, so the region of S outside F holds 25 - x. In the same way 18 - x students study French but do not study Spanish, so that goes in the region of F outside S. The x in the overlap and the 3 outside both circles are already shown.",
      "answerType": "text",
      "diagram": {
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 250\" width=\"100%\" style=\"max-width:400px;height:auto;color:inherit\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" font-family=\"Georgia,serif\" font-size=\"13\"><rect x=\"6\" y=\"6\" width=\"368\" height=\"238\" rx=\"2\"/><circle cx=\"146\" cy=\"122\" r=\"82\"/><circle cx=\"224\" cy=\"122\" r=\"82\"/><text x=\"20.0\" y=\"26.0\" text-anchor=\"start\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">U</text><text x=\"94.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">S</text><text x=\"276.0\" y=\"32.0\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">F</text><text x=\"185.0\" y=\"122.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">x</text><text x=\"348.0\" y=\"228.0\" text-anchor=\"middle\" dominant-baseline=\"central\" stroke=\"none\" fill=\"currentColor\" font-size=\"13\">3</text></svg>",
@@ -886,37 +886,23 @@
      ]
     },
     {
-     "id": "b1",
-     "label": "(b) (i)",
-     "prompt": "In a football competition a team is awarded 3 points for each match won, 1 point for each match drawn and 0 points for each match lost.\n\nLions won 7 matches, drew 2 and lost 1. Falcons won 5 matches, drew 4 and lost 1.\n\nWrite a 2 x 3 matrix, R, to represent this information, using the rows for the two teams and the columns for matches won, drawn and lost.",
+     "id": "a4",
+     "label": "(a) (iv)",
+     "prompt": "State the angle of the sector representing the most popular sport.",
      "marks": 1,
-     "answer": "[[7, 2, 1], [5, 4, 1]]",
-     "solution": "The rows are Lions and Falcons, in that order, and the columns are won, drawn and lost, so R = [[7, 2, 1], [5, 4, 1]].",
-     "answerType": "text",
-     "accepted": [
-      "[[7,2,1],[5,4,1]]",
-      "[[7, 2, 1],[5, 4, 1]]"
-     ],
+     "answer": "160",
+     "solution": "Football has the largest sector. Its angle is 160°.",
+     "suffix": "°",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "CK",
        "marks": 1,
-       "description": "the matrix R",
+       "description": "sector angle for the most popular sport",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          7,
-          2,
-          1
-         ],
-         [
-          5,
-          4,
-          1
-         ]
-        ],
+        "type": "numeric",
+        "value": 160,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -926,36 +912,23 @@
      ]
     },
     {
-     "id": "b2",
-     "label": "(b) (ii)",
-     "prompt": "Write a 3 x 1 matrix, P, to represent the points awarded for a match won, a match drawn and a match lost.",
+     "id": "a5",
+     "label": "(a) (v)",
+     "prompt": "How many members chose swimming?",
      "marks": 1,
-     "answer": "[[3], [1], [0]]",
-     "solution": "P is a column matrix with one entry for each outcome, in the same order as the columns of R, so P = [[3], [1], [0]].",
-     "answerType": "text",
-     "accepted": [
-      "[[3],[1],[0]]",
-      "[[3],[1],[0]]"
-     ],
+     "answer": "20",
+     "solution": "Swimming occupies 40° of the 360° chart. The number of members who chose swimming is (40/360) × 180 = 20.",
+     "suffix": " members",
+     "tolerance": 0.000001,
      "criteria": [
       {
        "kind": "B",
        "profile": "AK",
        "marks": 1,
-       "description": "the matrix P, with the rows in the same order as the columns of R",
+       "description": "number of members who chose swimming",
        "check": {
-        "type": "matrix",
-        "value": [
-         [
-          3
-         ],
-         [
-          1
-         ],
-         [
-          0
-         ]
-        ],
+        "type": "numeric",
+        "value": 20,
         "tolerance": 0.000001
        },
        "field": "answer",
@@ -966,8 +939,8 @@
     },
     {
      "id": "b3",
-     "label": "(b) (iii)",
-     "prompt": "Calculate the matrix product RP.",
+     "label": "(b) (i)",
+     "prompt": "A football team receives 3 points for a win, 1 for a draw and 0 for a loss. In R, the rows show the results for Lions and Falcons. The columns show wins, draws and losses, in that order. P gives the points awarded for each result.\n\nR = [[7, 2, 1], [5, 4, 1]]\nP = [[3], [1], [0]]\n\nCalculate the matrix product RP.",
      "marks": 2,
      "answer": "[[23], [19]]",
      "solution": "R is a 2 x 3 matrix and P is a 3 x 1 matrix. The number of columns of R equals the number of rows of P, so RP is defined and is a 2 x 1 matrix. RP = [[7, 2, 1], [5, 4, 1]][[3], [1], [0]]. The first row gives (7 x 3) + (2 x 1) + (1 x 0) = 21 + 2 + 0 = 23, and the second row gives (5 x 3) + (4 x 1) + (1 x 0) = 15 + 4 + 0 = 19. So RP = [[23], [19]].",
@@ -1018,11 +991,11 @@
     },
     {
      "id": "b4",
-     "label": "(b) (iv)",
+     "label": "(b) (ii)",
      "prompt": "What does the matrix product RP represent?",
      "marks": 1,
      "answer": "RP represents the total number of points obtained by each team: 23 for Lions and 19 for Falcons",
-     "solution": "The first row of RP is (7 x 3) + (2 x 1) + (1 x 0), which is the points for Lions's wins added to the points for its draws and its losses. So RP represents the total number of points obtained by each team: 23 for Lions and 19 for Falcons.",
+     "solution": "The first row of RP is (7 x 3) + (2 x 1) + (1 x 0), which adds the points the Lions earned from wins, draws and losses. So RP represents the total number of points obtained by each team: 23 for Lions and 19 for Falcons.",
      "responseType": "written",
      "rubric": [
       {
@@ -2195,7 +2168,7 @@
      "prompt": "Using your graph, estimate the median mass of the boxes.",
      "marks": 1,
      "answer": "11.5",
-     "solution": "The median is the mass of the middle box, so the curve is entered on the VERTICAL axis at half of 60, that is at 30 boxes. Reading across to the curve and down to the horizontal axis gives a median of about 11.5 kg.",
+     "solution": "There are 60 boxes, so half the total frequency is 30. From 30 on the cumulative frequency axis, read across to the curve and then down to the mass axis. The estimated median is about 11.5 kg.",
      "suffix": " kg",
      "tolerance": 0.8,
      "criteria": [

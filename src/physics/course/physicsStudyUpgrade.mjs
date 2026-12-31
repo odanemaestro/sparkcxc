@@ -74,7 +74,7 @@ export const PHYSICS_STUDY_UPGRADES = Object.freeze({
     ],
     workedExamples: [{
       title: 'Balancing moments',
-      prompt: 'A 12 N force acts 0.30 m from a pivot. What force at 0.20 m on the other side balances the beam?',
+      prompt: 'A horizontal beam balances on a pivot. A 12 N force pushes down 0.30 m to the right of the pivot. What downward force 0.20 m to the left will restore balance?',
       steps: ['Clockwise moment = 12 × 0.30 = 3.6 N m.', 'For equilibrium, anticlockwise moment = 3.6 N m.', 'F × 0.20 = 3.6, so F = 18 N.'],
       answer: '18 N',
     }, {
@@ -259,7 +259,7 @@ export const PHYSICS_STUDY_UPGRADES = Object.freeze({
       title: 'Choosing a surface',
       prompt: 'A solar-water-heater absorber should take in radiant energy efficiently. Which surface finish is preferred and why?',
       steps: ['A good absorber is required.', 'Dull black surfaces are strong absorbers of thermal radiation.', 'Use a dull black absorber surface.'],
-      answer: 'Dull black.',
+      answer: 'A dull black surface absorbs more of the incoming radiation than a shiny silver surface.',
     }],
     dataSkill: {
       title: 'Cooling comparison',
@@ -377,7 +377,7 @@ export const PHYSICS_STUDY_UPGRADES = Object.freeze({
     ],
     workedExamples: [{
       title: 'Magnification',
-      prompt: 'An object 2.0 cm high forms a real image 6.0 cm high. Calculate the magnification.',
+      prompt: 'An object 2.0 cm high forms a real image 6.0 cm high. Calculate the magnitude of the magnification.',
       steps: ['magnification = image height / object height.', 'm = 6.0/2.0.', 'm = 3.0.'],
       answer: '3.0',
     }],
@@ -557,7 +557,7 @@ export const PHYSICS_STUDY_UPGRADES = Object.freeze({
       title: 'Increasing induced e.m.f.',
       prompt: 'State two ways to increase the induced e.m.f. in a coil.',
       steps: ['Increase the rate of change of magnetic flux, for example move the magnet faster.', 'Increase field strength or number of turns.'],
-      answer: 'Any two valid factors affecting rate of flux linkage change.',
+      answer: 'Move the magnet faster through the coil, or use more turns of wire around the same core. Both increase the rate of change of magnetic flux linkage.',
     }],
     dataSkill: {
       title: 'Induction evidence',

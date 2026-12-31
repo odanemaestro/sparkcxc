@@ -47,6 +47,7 @@ export function fnhSelfAssessmentTotal(paper=[],selfReview={},answers=null){
 
 import {matchFnhCriterionEvidence,FNH_P2_RUBRIC_CALIBRATION_VERSION} from "./fnhPaper2RubricCalibration";
 import {gradeFnhHistoricalStructuredPart,getFnhHistoricalStructuredTask} from "./fnhHistoricalStructuredCriteria";
+import {FNH_PAPER2_PRACTICE_SETS} from "../data/fnhPaper2Bank";
 export {FNH_P2_RUBRIC_CALIBRATION_VERSION};
 
 /**
@@ -95,35 +96,94 @@ export function fnhDistinctPairs(part,response){
     criteria:[...found].map((pair,i)=>({id:String(i),rule:pair.replace("|",": "),confirmed:true,marks:1,evidence:pair}))};
 }
 
+// Original set 1 and 2, Q3(a). The private worker receives a criterion ID
+// and stored points, while the lesson review receives the original prompt.
+// Bind both to the same source. Term overlap alone can accept fruit in place
+// of an animal food, or a generic definition from an older marking scheme.
+const fourMixParts=["01","02"].map(number=>{
+  const paperId="practice-"+number;
+  const questionId=`FNH-SPARK-P2-ORIGINAL-${number}-Q3`;
+  const paper=FNH_PAPER2_PRACTICE_SETS.find(p=>p.id===paperId);
+  const q=paper.questions.find(question=>question.id===questionId);
+  return {paperId,criterionId:questionId+"::a",item:q.items.find(p=>p.id==="a")};
+});
+// Recognise complete statements, not a bag of keywords. A missing foundation
+// group, an extra qualification or a negation makes the response uncertain.
+const foundationGroups=[
+  /^(?:a )?staples?$/,
+  /^(?:a )?legumes?$/,
+  /^(?:a )?vegetables?$/,
+  /^(?:(?:a )?foods? from animals|(?:an )?animal foods?)$/,
+];
+function namesFourGroups(statement){
+  const list=statement.match(/^(?:a |the )?four-mix(?: meal)? (?:contains|includes|combines|consists of) (.+)$/);
+  if(!list)return false;
+  const groups=list[1].split(/\s*,\s*(?:and )?| and /);
+  return groups.length===4&&foundationGroups.every(pattern=>groups.some(group=>pattern.test(group)));
+}
+const mixText=text=>text.toLowerCase().replace(/\b(four|multi)[ -]mix\b/g,"$1-mix")
+  .replace(/\s+/g," ").trim();
+// An explicit claim that four portions of one food suffice is incorrect.
+// A list of ingredients on its own could be an unfinished example.
+const oneFood=/^(?:a |the )?four-mix(?: meal)? (?:means|is|consists of|only needs) (?:just |only )?(?:four|4) (?:portions|servings|slices|bowls) of (?:the same (?:food|ingredient)|rice|bread|yam|cassava|breadfruit)(?: only)?$/;
+function fourMixEvidence(part,answer,source){
+  const task=fourMixParts.find(({criterionId,item})=>source
+    ?source.criterionId===criterionId
+    :part?.id===item.id && part?.prompt===item.prompt);
+  if(!task)return null;
+  const {item,paperId}=task;
+  const pending={decided:false,hits:new Set()};
+  if((source && source.paperId!==paperId) || part.marks!==item.marks ||
+    part.modelPoints?.length!==2 || !item.modelPoints.every((p,i)=>part.modelPoints[i]===p))return pending;
+  const statements=answer.split(/[.;\n]+/).map(mixText).filter(Boolean);
+  if(statements.length===1&&oneFood.test(statements[0]))return {decided:true,hits:new Set()};
+  if(!statements.length||statements.length>2)return pending;
+  // Set 1 asks for the groups and their purpose. Set 2 asks for the
+  // multi-mix definition and then the four-mix groups.
+  const groupIndex=paperId==="practice-01"?0:1;
+  const explanation=mixText(item.modelPoints[1-groupIndex].replace(/\.$/,""));
+  const hits=new Set();
+  for(const statement of statements){
+    if(namesFourGroups(statement))hits.add(groupIndex);
+    else if(statement===explanation)hits.add(1-groupIndex);
+    else return pending;
+  }
+  return {decided:true,hits};
+}
+
 // Legacy self-check helpers above are preserved for historic stored attempts
 // and tests, but they do not participate in live exam scoring.
-export function gradeFnhWrittenPart(part,response){
+export function gradeFnhWrittenPart(part,response,source){
   const maxMarks=Math.max(0,Number(part?.marks)||0);
-  const structured=gradeFnhHistoricalStructuredPart(part,response);
-  if(structured)return structured;
   const original=String(response??"");
-  const pairs=fnhDistinctPairs(part,original);
+  const fourMix=fourMixEvidence(part,original,source);
+  const structured=!fourMix&&gradeFnhHistoricalStructuredPart(part,response);
+  if(structured)return structured;
+  const pairs=!fourMix&&fnhDistinctPairs(part,original);
   if(pairs)return pairs;
   const accepted=[];
-  const value=fnhPointValue(part);
+  const value=fourMix?1:fnhPointValue(part);
   let confirmed=0;
   const criteria=(part?.modelPoints||[]).map((modelPoint,index)=>{
-    const match=matchFnhCriterionEvidence(modelPoint,original,{usedEvidence:accepted});
+    const match=fourMix
+      ?{confirmed:fourMix.hits.has(index),evidence:original}
+      :matchFnhCriterionEvidence(modelPoint,original,{usedEvidence:accepted});
     const earned=confirmed<maxMarks && match.confirmed;
     const marks=earned?Math.min(value,maxMarks-confirmed):0;
     if(earned){
-      accepted.push({index:match.sourceIndex,signature:match.evidenceKey,terms:match.terms});
+      if(!fourMix)accepted.push({index:match.sourceIndex,signature:match.evidenceKey,terms:match.terms});
       confirmed+=marks;
     }
     return {id:String(index),rule:String(modelPoint||""),confirmed:earned,
       marks,evidence:earned?match.evidence:"",
-      reviewRequired:!earned,reason:match.reason||null};
+      reviewRequired:!earned&&!fourMix?.decided,reason:match.reason||null};
   });
   const blank=!original.trim();
-  const unresolvedMarks=blank?0:Math.max(0,maxMarks-confirmed);
+  const unresolvedMarks=blank||fourMix?.decided?0:Math.max(0,maxMarks-confirmed);
   return {maxMarks,confirmedMarks:confirmed,unresolvedMarks,
     assessedMarks:blank||unresolvedMarks===0?confirmed:null,
     status:blank?"unanswered":unresolvedMarks?"requires-rubric-assessment":"criterion-verified",
+    ...(fourMix&&{holdForReview:unresolvedMarks>0}),
     rubricVersion:FNH_P2_RUBRIC_CALIBRATION_VERSION,criteria};
 }
 export function gradeFnhWrittenPaper(paper=[],answers={}){

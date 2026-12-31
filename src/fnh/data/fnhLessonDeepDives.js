@@ -3,6 +3,7 @@
 // They do not modify or replace the official objective wording.
 export const FNH_LESSON_DEEP_DIVES=Object.freeze({
   "diet-basics": {
+    "summary": "Look at a whole day of meals, snacks and drinks. A patty tells you little on its own. Seeing very few vegetables across the day gives you a reason to add callaloo at dinner.",
     "title": "Let's read a whole day's eating pattern",
     "paragraphs": [
       "Think of a Jamaican school day. Breakfast might be boiled banana, egg and tea; lunch might be a patty and fruit drink; dinner could be rice and peas, chicken and cabbage. No single meal tells the complete story. To discuss a diet, look across the day and the week: portions, drinks, food-group variety, fibre, food safety and activity. A food can be part of a healthy diet without needing to be eaten every day.",
@@ -15,6 +16,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "food-choices-lifecycle": {
+    "summary": "People in the same family may need different meals. Consider their age, activity and food preferences, then check what they can afford and prepare.",
     "title": "Different people, different food needs",
     "paragraphs": [
       "Compare a very active teenager with a less active older adult. The teenager needs enough energy and nutrients for growth and activity, but the older adult may need smaller meals that still supply protein, calcium, fibre and enough fluid. An infant has different feeding needs from a pregnant adult. Never write that everybody in the same age group needs exactly the same portions.",
@@ -27,6 +29,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "community-food-security": {
+    "summary": "A market can be full while a family goes hungry. Food security also depends on reaching the market, affording food and having safe water and equipment to prepare it.",
     "title": "Food security is more than having farms",
     "paragraphs": [
       "Food security involves food being available, accessible and usable safely and consistently. Imagine a farming district after a hurricane: vegetables may exist on farms, yet damaged roads prevent them reaching shops. Or a shop may be full while household income is too low to buy enough food. Both are food-security concerns, but the solutions differ.",
@@ -39,6 +42,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "nutrient-foundations": {
+    "summary": "Link each food to a nutrient and a job in the body. Yam supplies carbohydrate for energy. Red peas provide protein for growth and repair, as well as fibre.",
     "title": "Explain nutrients by what they do",
     "paragraphs": [
       "Carbohydrate supplies energy, proteins support growth and repair, and fats provide concentrated energy while helping the absorption of fat-soluble vitamins. Vitamins and minerals help regulate body processes, while water supports transport and temperature control. Fibre supports bowel function even though it is not absorbed like most nutrients. Most familiar foods provide more than one nutrient.",
@@ -51,6 +55,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "vitamins-minerals": {
+    "summary": "Food combinations matter. Red peas supply iron, and vitamin C from guava helps the body absorb more of that plant iron.",
     "title": "Why vitamin and mineral answers need detail",
     "paragraphs": [
       "Some vitamins dissolve in water, while vitamins A, D, E and K are fat-soluble. Cooking method and storage can change how much of certain vitamins remain in food. For example, repeated boiling and discarding cooking water may reduce water-soluble vitamin content. Steaming or using a sensible amount of water can help preserve food quality, though the best method varies by ingredient.",
@@ -63,6 +68,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "water-digestion-evidence": {
+    "summary": "Digestion breaks food into smaller substances. Absorption moves them into the body, mostly through the small intestine. Check the evidence behind claims about foods and drinks.",
     "title": "Follow food through the digestive system",
     "paragraphs": [
       "A bite of boiled green banana begins to be broken down by chewing and saliva in the mouth. Food passes through the oesophagus to the stomach, where mixing and gastric secretions support digestion. In the small intestine, enzymes continue breaking carbohydrates, proteins and fats into absorbable substances. Bile helps break large fat droplets into smaller droplets; it does not digest fat by itself. Most nutrient absorption happens in the small intestine.",
@@ -75,18 +81,20 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "meal-planning-multimix": {
+    "summary": "Yam and peas make a two-mix. Add callaloo for a three-mix and steamed fish for a four-mix. A second staple changes the plate but adds no new group.",
     "title": "Build a multi-mix meal without guessing",
     "paragraphs": [
-      "A food-group mix counts different groups, not how many separate ingredients are on the plate. Yam and breadfruit are both staples, so putting both together does not make a two-mix. Add stewed red peas (legumes), callaloo (vegetables) and fresh pawpaw (fruit) and you now have four represented groups. The groups are useful for planning, but the quantities still need to suit the person.",
+      "Start with boiled yam. Adding breadfruit gives you a second staple. Adding red peas instead gives you two foundation groups, a staple and a legume. Add steamed callaloo for a three-mix, then add fish for a four-mix. Pawpaw can be a tasty dessert, but it cannot take the place of the fish in this four-mix.",
       "An effective exam answer names the proposed food, identifies its group, and explains why it belongs in the meal. Check whether the meal meets the family's needs, whether the ingredients are available, and whether preparation is safe. A four-mix is not automatically balanced when portions are extreme or a relevant nutrient remains poorly supplied."
     ],
     "bullets": [
-      "Count distinct groups, not separate pieces of food.",
+      "Look for the four foundation groups. A plate of yam, peas, callaloo and fruit still lacks a food from animals.",
       "Avoid claiming a multi-mix is nutritionally complete merely because it has four groups.",
-      "Build a four-group school lunch and identify the protein and fibre sources."
+      "Build a four-mix school lunch and identify the protein and fibre sources."
     ]
   },
   "menus-groups-vegetarian": {
+    "summary": "Check what your guests eat before planning a menu. A vegan guest excludes eggs and dairy. Rice, peas and vegetables can form the basis of a shared meal.",
     "title": "Menus for real people and occasions",
     "paragraphs": [
       "A school lunch must remain safe until it is eaten; a celebration menu may need a clear course order; a vegan meal must avoid animal ingredients while supplying enough nutrients. A vegetarian dish is not automatically vegan just because it contains vegetables. Cheese, milk, eggs and meat stocks must be checked depending on the eating pattern.",
@@ -99,6 +107,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "budget-packed-dining": {
+    "summary": "Compare prices per serving, then consider where lunch will be eaten. A meal that needs chilling must stay cold during travel and while it waits to be served.",
     "title": "A cheap meal still has to be useful and safe",
     "paragraphs": [
       "Suppose a family has J$2,500 for ingredients. Buying the largest packet is not automatically economical. Compare unit price, how much the family can actually use, storage life and transport cost. If a bulk item spoils before use, its apparent saving disappears. Plan around available staples, legumes, seasonal vegetables and suitable protein foods.",
@@ -111,6 +120,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "production-spoilage": {
+    "summary": "Follow food from the farm to the kitchen. A broken package or a delay in chilling can cause problems long before you see any sign of spoilage.",
     "title": "From farm to table, what can go wrong?",
     "paragraphs": [
       "Food passes through growing or rearing, harvesting, transporting, processing, selling, storing and preparation. Every stage affects quality and cost. A ripe tomato may be perfectly good when picked but bruised during transport; fish may be caught safely but handled at an unsafe temperature before reaching the market. Identify the stage where the risk begins.",
@@ -123,10 +133,11 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "microbes-food-safety": {
+    "summary": "Keep raw foods away from ready-to-eat foods. Washing your hands and cleaning the board between raw chicken and salad breaks a route for germs to spread.",
     "title": "Break the chain of contamination",
     "paragraphs": [
       "Microorganisms are not all harmful. Some are useful in yoghurt and bread-making; others can cause food-borne illness. Harmful microorganisms can be carried by hands, raw foods, dirty tools, water and pests. Cross-contamination happens when contamination from one surface or food reaches another, such as raw chicken juices touching a ready-to-eat salad.",
-      "A safe kitchen combines clean hands and surfaces, separation of raw and ready-to-eat foods, suitable cooking and proper chilling. Appearance alone cannot tell you whether a food is microbiologically safe. If electricity fails, check the duration and conditions before deciding whether refrigerated food can be used; do not simply taste a questionable product to test safety."
+      "If you are serving cooked food later, keep it hot above 60°C or refrigerate it promptly, preferably below 5°C. The World Health Organization advises against leaving cooked food at room temperature for more than two hours. Chill it sooner in hot weather. Never taste food to find out whether it is safe."
     ],
     "bullets": [
       "Name a contamination route, the possible harm, and how to interrupt it.",
@@ -135,6 +146,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "preservation-additives": {
+    "summary": "Drying removes water that microbes need. Chilling slows their growth. A preservative has a specific job, and the food still needs the storage conditions shown on its label.",
     "title": "Preserving food is not the same as making it sterile",
     "paragraphs": [
       "Drying lowers the moisture available to microorganisms. Freezing slows many changes but does not reliably destroy every microorganism. Pickling uses suitable acidity; bottling or canning needs a validated heat-processing method matched to the food. Blanching vegetables before freezing mainly controls enzymes and protects quality. Every method has limits.",
@@ -147,6 +159,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "heat-raising": {
+    "summary": "Watch what changes as food cooks. Starch thickens a sauce as it heats in liquid. A raising agent produces gas that helps a batter expand.",
     "title": "See what heat changes in food",
     "paragraphs": [
       "Heat can travel by conduction, convection and radiation. A hot pan transfers heat by conduction to the food touching it; moving hot air or liquid transfers heat by convection; a grill sends radiant energy toward food. In practice, more than one method may operate at the same time. Use the actual cooking situation when explaining the process.",
@@ -159,6 +172,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "kitchen-layout": {
+    "summary": "Trace a meal through the kitchen from storage to washing, preparation and cooking. Keep pathways clear, especially where people carry hot pans.",
     "title": "Draw a kitchen for safe movement",
     "paragraphs": [
       "The food-preparation route usually involves storage, washing, preparation, cooking and serving. A kitchen plan must fit real doors, worktop space, ventilation and access to water and electricity. For a small room, a single-wall arrangement saves space but often limits counter area. A galley is efficient for one or two cooks but can be cramped with many users.",
@@ -171,6 +185,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "equipment": {
+    "summary": "Match the tool to the job. Use a whisk to beat air into a mixture. Before cleaning a blender, switch it off, unplug it and follow its instructions.",
     "title": "Know the tool and the safe action",
     "paragraphs": [
       "Using a tool correctly means naming its function and the correct way to handle it. A peeler removes skin, a grater shreds food, and a sharp suitable knife is more controllable than a blunt blade forced through hard food. Do not confuse blade care with machine safety: a blender's motor unit must never be placed in water.",
@@ -183,6 +198,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "efficiency-sinks": {
+    "summary": "Plan the order of work. Prepare ingredients before switching on the stove, match pans to burners and wash equipment between raw and ready-to-eat foods.",
     "title": "Saving time and fuel without taking shortcuts",
     "paragraphs": [
       "Efficiency means achieving a good result with less unnecessary movement, water, fuel and cost. Place frequently used tools near work areas, organise ingredients before starting and combine suitable cooking tasks. A tiered steamer can cook several foods using one heat source; pressure cookers may reduce the time needed for suitable dishes.",
@@ -195,6 +211,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "kitchen-first-aid": {
+    "summary": "Check that the scene is safe and call for help. Cool a thermal burn under cool running water. Never put butter or oil on it. Serious injuries need emergency care.",
     "title": "First response in a kitchen emergency",
     "paragraphs": [
       "Prevention starts with dry floors, safe knife handling, protected electrical equipment and a clear path around hot vessels. If someone receives a minor thermal burn, cool it under cool running water. Do not put butter, toothpaste or alcohol onto the burn. Seek medical help for serious burns or burns affecting sensitive areas. Never pull clothing away from skin if it has stuck to the burn.",
@@ -207,6 +224,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "consumer-rights": {
+    "summary": "Keep the receipt, packaging and details of any problem. Explain what happened and what remedy you are requesting so the seller can investigate.",
     "title": "Be an informed buyer, not just a bargain hunter",
     "paragraphs": [
       "Consumers should receive truthful information, safe products, and a fair chance to compare goods. Read labels, compare the net contents and check whether prices are shown clearly. Keep receipts where they may help with a complaint. Consumer education also involves responsibilities: paying agreed prices, using products according to instructions and reporting genuine problems accurately.",
@@ -219,6 +237,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "shops-budgets": {
+    "summary": "Compare equal amounts. A $300 bag containing 500 g costs $600 per kilogram. A $550 kilogram bag saves $50 only if you can use or store it all.",
     "title": "Spend wisely across different shops",
     "paragraphs": [
       "Compare a supermarket, market stall and community shop for the same ingredient. A lower shelf price may be offset by travel cost, long queues or food that spoils before use. Bulk buying works best when a household can afford the larger purchase and use or store the food safely. Smaller packs may be more suitable for families with limited cash or storage.",
@@ -231,6 +250,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "selection-storage": {
+    "summary": "Inspect food before buying it. Keep cold food cold on the journey home and store raw meat in a sealed container below ready-to-eat food.",
     "title": "Choose good food before you store it",
     "paragraphs": [
       "Check fish for freshness indicators such as clear eyes, firm flesh and a clean smell, though no single visual clue guarantees safety. Choose sound produce without unnecessary bruising and avoid broken, leaking or bulging food containers. Check relevant use-by information and ensure chilled or frozen foods are kept within safe storage conditions during shopping and transport.",
@@ -243,6 +263,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "labels-claims": {
+    "summary": "Read the serving size first. A drink with 6 g of sugar per 100 mL supplies 15 g in a 250 mL glass. Compare products using the same quantity.",
     "title": "Work out what a food label means",
     "paragraphs": [
       "Read the serving size before comparing nutrition amounts. Suppose a snack label states 6 g of sugar per 40 g serving, but you eat 100 g. The proportion is 100 ÷ 40 = 2.5 servings; sugar eaten is 6 × 2.5 = 15 g. This is a calculation of the labelled value, not proof the whole food is healthy or unhealthy.",
@@ -255,6 +276,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "hygiene-cooking": {
+    "summary": "Choose a cooking method that suits the ingredient and result. Steaming uses moist heat, while baking uses dry heat. Keep cooked food separate from raw ingredients.",
     "title": "Choose a cooking method for the food and purpose",
     "paragraphs": [
       "Steaming and poaching use moist heat without requiring a large quantity of added fat. Frying can produce a crisp surface but requires careful control of heat and oil; roasting and baking use dry heat. No method is automatically the best for every ingredient. Select one based on the food's texture, available fuel, equipment and the needs of the people eating.",
@@ -267,6 +289,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "preparation-service": {
+    "summary": "Work backwards from serving time. Start longer tasks first and allow time to check temperature, portion the food and serve it on clean dishes.",
     "title": "Plan the work before the food is served",
     "paragraphs": [
       "A successful practical starts with a clear task brief: number of people, occasion, available time, equipment, budget and dietary needs. Read the recipe, measure ingredients, prepare a work plan and identify the high-risk hygiene steps. For example, cooking fish alongside rice and vegetables requires attention to timing so the vegetables are not overcooked while the fish is still unsafe to serve.",
@@ -279,6 +302,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "beverages-evaluation": {
+    "summary": "Be specific when tasting a drink. If a fruit punch is too sweet, try less syrup in the next batch and compare it with the first.",
     "title": "Evaluate food and drinks with a clear checklist",
     "paragraphs": [
       "Safe drinks start with clean equipment and safe water. Fruit drinks can provide flavour and some nutrients, but adding large amounts of sugar changes their nutritional profile. Consider storage, temperature, shelf life and the needs of the person drinking. When comparing a homemade beverage with a packaged one, use consistent serving sizes and check the labels.",
@@ -291,6 +315,7 @@ export const FNH_LESSON_DEEP_DIVES=Object.freeze({
     ]
   },
   "caribbean-food-culture": {
+    "summary": "A dish tells a story about ingredients, migration and local traditions. When describing Caribbean curry, explain how cooks adapt spices, vegetables and methods to local tastes.",
     "title": "Explain how Caribbean dishes developed",
     "paragraphs": [
       "Caribbean cuisine reflects Indigenous, African, European, Indian, Chinese and other influences. Food traditions developed through movement of people, local farming, trade and adaptation. Curry methods, stews, one-pot rice dishes and festival foods may have connections to more than one tradition. A careful answer describes influences rather than giving every mixed dish one exclusive origin.",

@@ -134,7 +134,7 @@
       "objectives": "3-4",
       "title": "Hardware Components, Storage Units and the IPOS Cycle",
       "purpose": "Understand the main hardware components and how input, processing, output and storage work together.",
-      "core": "MAIN COMPONENTS\nA computer system includes input devices, the CPU, primary memory, secondary storage and output devices.\n\nPRIMARY MEMORY\nRAM temporarily holds active programs and data. ROM stores instructions that remain when power is removed.\n\nSECONDARY STORAGE\nExamples include hard disks, magnetic tape, flash drives, memory cards and optical discs such as CD, DVD and Blu-ray.\n\nSTORAGE UNITS\nCommon units are bit, byte, kilobyte, megabyte, gigabyte and terabyte.\n\nIPOS CYCLE\nInput enters the system. Processing changes or works on the data. Output presents the result. Storage keeps data, instructions or results for later use.",
+      "core": "MAIN COMPONENTS\nA computer system includes input devices, the CPU, primary memory, secondary storage and output devices.\n\nPRIMARY MEMORY\nRAM temporarily holds active programs and data. ROM stores instructions that remain when power is removed.\n\nSECONDARY STORAGE\nExamples include hard disks, magnetic tape, flash drives, memory cards and optical discs such as CD, DVD and Blu-ray.\n\nSTORAGE UNITS\nEight bits make one byte. Larger units include kilobytes, megabytes, gigabytes and terabytes. Use the conversion stated in the question. If a table uses 1 GB = 1,024 MB, then 2 GB = 2 × 1,024 = 2,048 MB. With decimal units, 1 GB = 1,000 MB.\n\nIPOS CYCLE\nInput enters the system. Processing changes or works on the data. Output presents the result. Storage keeps data, instructions or results for later use.",
       "worked": [
         "At a supermarket, a barcode is input, the CPU processes the item code, product data is retrieved from storage and the price is output on the screen."
       ],
@@ -196,7 +196,7 @@
       "examFocus": "Be ready to compare cloud and local storage and justify a choice for a real situation.",
       "quickAnswers": [
         "One advantage is that authorised users can access files from different locations when an Internet connection is available.",
-        "A concern is unauthorised access, privacy, dependence on Internet access or the security of the cloud account/service."
+        "Someone given the wrong sharing permissions could open private files. Check who can view or edit a shared folder."
       ],
       "examChallenge": {
         "paper": "Paper 02 style",
@@ -296,7 +296,7 @@
       "objectives": "11-15",
       "title": "Data, Information, Online Reliability, Validation and File Access",
       "purpose": "Work with information-processing concepts and select suitable checks and file-access methods.",
-      "core": "DATA AND INFORMATION\nData is raw, unprocessed facts. Information is data that has been processed into a useful form. Sources include people, places and things. Documents may be hard copy or soft copy, human-readable or machine-readable, and may include turnaround documents.\n\nONLINE RELIABILITY\nCheck authenticity, currency, relevance and bias before relying on online information.\n\nVALIDATION AND VERIFICATION\nValidation checks whether data follows rules. Verification checks whether data was entered accurately. Validation methods include range, reasonableness, data type, consistency, presence, format and length checks. Verification methods include double entry and proofreading.\n\nFILE ACCESS\nThe syllabus includes sequential, serial, direct and random access. Choose the method that suits the application, such as archiving, payroll or real-time systems.",
+      "core": "DATA AND INFORMATION\nData is raw, unprocessed facts. Information is data that has been processed into a useful form. Sources include people, places and things. Documents may be hard copy or soft copy, human-readable or machine-readable, and may include turnaround documents.\n\nONLINE RELIABILITY\nCheck authenticity, currency, relevance and bias before relying on online information.\n\nVALIDATION AND VERIFICATION\nValidation checks whether data follows rules. Verification checks whether data was entered accurately. Validation methods include range, reasonableness, data type, consistency, presence, format and length checks. Verification methods include double entry and proofreading.\n\nFILE ACCESS\nA serial file keeps records as they arrive, like a list of visitors signing in. Sequential processing reads one record after another, such as a payroll sorted by employee ID. Direct or random access lets a system find a particular record without reading every earlier entry. A hotel can use a booking reference to find one reservation.",
       "worked": [
         "A mark from 0 to 100 can use a range check.",
         "Typing an account number twice and comparing the two entries is verification."
@@ -339,7 +339,7 @@
       "objectives": "1",
       "title": "Network Types, Mobile Networks and Levels of Privacy",
       "purpose": "Distinguish network types and understand mobile networks, wireless access and network privacy.",
-      "core": "NETWORK TYPES\nA LAN covers a small area. A MAN covers a metropolitan area. A WAN covers a large geographical area. A mobile network uses radio-based carrier technology to support mobile communication.\n\nMOBILE NETWORKS\nStudents should understand the general development from earlier generations such as 2G to current mobile networks. Detailed internal operation is not required.\n\nWIRELESS TECHNOLOGIES\nBluetooth, Wi-Fi and hotspots support wireless communication in different situations.\n\nPRIVACY LEVELS\nThe Internet is public. An intranet is private to an organisation. An extranet gives controlled access to selected external users.",
+      "core": "NETWORK TYPES\nA LAN covers a small area. A MAN covers a metropolitan area. A WAN covers a large geographical area. A mobile network uses radio-based carrier technology to support mobile communication.\n\nMOBILE NETWORKS\n2G supported digital calls and text messages. 3G made mobile Internet use more practical. Later 4G and 5G services can carry more data, which helps with video calls. Actual speeds depend on coverage, equipment and demand.\n\nWIRELESS TECHNOLOGIES\nBluetooth, Wi-Fi and hotspots support wireless communication in different situations.\n\nPRIVACY LEVELS\nThe Internet is public. An intranet is private to an organisation. An extranet gives controlled access to selected external users.",
       "worked": [
         "A school computer lab is normally a LAN.",
         "A supplier portal that gives approved suppliers limited access is an extranet."
@@ -407,11 +407,12 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 4,
-        "prompt": "A school connects computers in one laboratory and then connects the school network to the Internet. State the function of a switch and the function of a router. Give ONE advantage of fibre-optic cable.",
+        "prompt": "A school connects computers in one laboratory and then connects the school network to the Internet. State the function of a switch and the function of a router. Give TWO advantages of fibre-optic cable.",
         "answerPoints": [
           "Switch: forwards data among devices on the same local network.",
           "Router: connects/forwards data between different networks.",
-          "Fibre advantage: high bandwidth, low electromagnetic interference or another valid advantage."
+          "Fibre-optic cable can carry data at high speeds.",
+          "Its light signals resist electromagnetic interference."
         ]
       }
     },
@@ -421,7 +422,7 @@
       "objectives": "3-4",
       "title": "Mobile Communication and Web Technologies",
       "purpose": "Understand the importance of mobile communication and how major Web technologies work together.",
-      "core": "MOBILE COMMUNICATION\nMobile networks support education, commerce, journalism and many other activities by allowing communication and data access while users are away from fixed locations.\n\nWEB TECHNOLOGIES\nThe World Wide Web is accessed through browsers. HTML structures web-page content. HTTP supports communication between web clients and servers. Hyperlinks connect resources. A web server provides web content. A URL identifies a resource. FTP transfers files. Upload sends data away from the local system while download receives data. Email supports electronic messaging.",
+      "core": "MOBILE COMMUNICATION\nMobile networks support education, commerce, journalism and many other activities by allowing communication and data access while users are away from fixed locations. A reporter can send a video from an event. Where coverage is weak, a short text update may reach the newsroom more reliably.\n\nWEB TECHNOLOGIES\nThe World Wide Web is accessed through browsers. HTML structures web-page content. HTTP supports communication between web clients and servers. Hyperlinks connect resources. A web server provides web content. A URL identifies a resource. FTP transfers files. Upload sends data away from the local system while download receives data. Email supports electronic messaging.",
       "worked": [
         "A journalist can send updates from the field using mobile communication.",
         "A URL identifies where a web resource can be found."
@@ -505,7 +506,7 @@
       "objectives": "3",
       "title": "Security Countermeasures and Personal Security",
       "purpose": "Choose suitable technical and personal measures to reduce computer-security risk.",
-      "core": "PHYSICAL AND TECHNICAL CONTROLS\nCountermeasures include backup and recovery, hardware and software firewalls, intrusion detection, biometrics, authentication, encryption and antivirus or malware detection.\n\nPERSONAL SECURITY\nVerify suspicious email, check website addresses for authenticity, limit risky use of open Wi-Fi, secure mobile devices and protect personal information in online environments such as social media.\n\nLAYERED SECURITY\nNo single control solves every problem. Good security uses several appropriate measures together.",
+      "core": "PHYSICAL AND TECHNICAL CONTROLS\nCountermeasures include backup and recovery, hardware and software firewalls, intrusion detection, biometrics, authentication, encryption and antivirus or malware detection.\n\nPERSONAL SECURITY\nIf an email seems suspicious, verify it through a separate trusted channel. Avoid links and attachments in the message, limit risky use of open Wi-Fi, secure mobile devices and protect personal information in online environments such as social media.\n\nLAYERED SECURITY\nNo single control solves every problem. Good security uses several appropriate measures together.",
       "worked": [
         "Encryption helps protect data if a device is stolen.",
         "Backups make it possible to recover data after loss or damage."
@@ -527,7 +528,7 @@
       "examFocus": "Given a risk, choose and justify a suitable countermeasure or safe personal practice.",
       "quickAnswers": [
         "Examples include a firewall, encryption, authentication, biometrics, anti-malware, backup and recovery or intrusion detection.",
-        "Verify the sender and website address before following links or entering sensitive information. Do not open suspicious attachments."
+        "Contact the organisation through a number or website you already trust. Avoid links, attachments and contact details in the suspicious message."
       ],
       "examChallenge": {
         "paper": "Paper 02 style",
@@ -616,9 +617,10 @@
         "marks": 4,
         "prompt": "A student is preparing a two-page newsletter. State TWO word-processing features that could improve its layout and explain ONE reason for using each feature.",
         "answerPoints": [
-          "Any two relevant features such as columns, headers/footers, tables, images, bullets or formatting.",
-          "A clear reason for the first feature.",
-          "A clear reason for the second feature."
+          "Use columns for the articles.",
+          "Shorter lines make the newsletter easier to scan.",
+          "Use a footer with page numbers.",
+          "Readers can keep the two pages in the correct order."
         ]
       }
     },
@@ -656,12 +658,13 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 5,
-        "prompt": "A school sends the same letter to 250 parents but inserts a different parent name and student name in each copy. Name the feature used, identify its TWO main components and state ONE other review or protection feature that could be useful before the letters are sent.",
+        "prompt": "A school sends the same letter to 250 parents but inserts a different parent name and student name in each copy. Name the feature used, identify its TWO main components and state ONE other review or protection feature that could be useful before the letters are sent. Explain how the extra feature helps.",
         "answerPoints": [
           "Mail merge.",
           "Primary/main document.",
           "Data source containing the varying fields.",
-          "One suitable review/protection feature such as spell/grammar check, track changes, comments, password/edit restriction or backup."
+          "A spelling checker is one suitable feature.",
+          "It flags possible typing errors for review before the letters go out."
         ]
       }
     },
@@ -712,7 +715,7 @@
       "objectives": "1-4",
       "title": "Spreadsheet Fundamentals, Functions and Formulae",
       "purpose": "Use spreadsheet terminology, predefined functions and arithmetic formulae correctly.",
-      "core": "SPREADSHEET STRUCTURE\nA workbook contains worksheets. A worksheet contains rows, columns and cells. A cell address identifies a cell. A range is a group of cells.\n\nFORMULAE AND FUNCTIONS\nA formula is an expression created by the user. A function is a predefined operation.\n\nFUNCTIONS\nThe current syllabus includes SUM, AVERAGE, DATE, MAX, MIN, COUNT, COUNTA, COUNTIF, VLOOKUP, PMT and IF.\n\nARITHMETIC FORMULAE\nUse addition, subtraction, multiplication, division and brackets correctly.",
+      "core": "SPREADSHEET STRUCTURE\nA workbook contains worksheets. A worksheet contains rows, columns and cells. A cell address identifies a cell. A range is a group of cells.\n\nFORMULAE AND FUNCTIONS\nA formula is an expression created by the user. A function is a predefined operation.\n\nFUNCTIONS\nSUM adds values. AVERAGE finds the mean. MIN and MAX give the smallest and largest values. COUNT counts numbers, while COUNTA counts non-empty cells. For marks in B2:B9, =COUNTIF(B2:B9,\">=50\") counts passes. IF picks one of two results. DATE builds a date and PMT calculates a regular loan payment. For a price list with product codes in A and prices in B, =VLOOKUP(D2,A2:B20,2,FALSE) looks for the exact code in D2 and returns the price from column 2.\n\nARITHMETIC FORMULAE\nUse addition, subtraction, multiplication, division and brackets correctly.",
       "worked": [
         "=SUM(B2:B10) adds the values in the range.",
         "=IF(C2>=50,\"Pass\",\"Fail\") returns a result based on a condition."
@@ -740,12 +743,13 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 5,
-        "prompt": "A worksheet stores Quantity in B2:B6 and UnitPrice in C2:C6. Write the formula for D2 to calculate TotalCost, write a function to calculate the total of D2:D6, and name the function that counts non-empty cells.",
+        "prompt": "A worksheet stores quantities in B2:B6 and unit prices in C2:C6. Write the formula for the cost in D2 and show how it changes when copied to D3. Give a formula to total D2:D6. Name the function that counts non-empty cells and explain how it differs from COUNT.",
         "answerPoints": [
-          "D2: =B2*C2 or equivalent.",
-          "Total: =SUM(D2:D6).",
+          "In D2, enter =B2*C2.",
+          "Copied to D3, the formula becomes =B3*C3.",
+          "Use =SUM(D2:D6) for the total.",
           "COUNTA counts non-empty cells.",
-          "Award marks for correct cell references and syntax as appropriate."
+          "COUNT counts cells with numeric values and skips text in a range."
         ]
       }
     },
@@ -755,7 +759,7 @@
       "objectives": "5-7",
       "title": "References, Sorting, Filtering and Pivot Tables",
       "purpose": "Copy formulae safely and organise large spreadsheet datasets.",
-      "core": "CELL REFERENCES\nRelative references change when copied. Absolute references remain fixed. Named ranges can make formulae easier to understand.\n\nMOVING AND COPYING\nMove, copy and delete operations can affect formula references and worksheet structure.\n\nROWS AND COLUMNS\nInsert, delete and modify rows and columns carefully.\n\nDATA FORMATTING\nUse suitable currency, accounting, percentage, comma and decimal formatting.\n\nSORTING AND FILTERING\nSort by primary and secondary fields. Filter using simple or multiple criteria.\n\nPIVOT TABLES\nPivot tables can summarise large datasets in one or two dimensions, create frequency distributions and support pivot charts.",
+      "core": "CELL REFERENCES\nCopy a formula one row down and one column right. A relative reference B2 changes to C3. An absolute reference $B$2 stays fixed. A mixed reference fixes only one part. $B2 becomes $B3, while B$2 becomes C$2. Named ranges can make formulae easier to understand.\n\nMOVING AND COPYING\nMove, copy and delete operations can affect formula references and worksheet structure.\n\nROWS AND COLUMNS\nInsert, delete and modify rows and columns carefully.\n\nDATA FORMATTING\nUse suitable currency, accounting, percentage, comma and decimal formatting.\n\nSORTING AND FILTERING\nSort by primary and secondary fields. Filter using simple or multiple criteria.\n\nPIVOT TABLES\nPivot tables can summarise large datasets in one or two dimensions, create frequency distributions and support pivot charts.",
       "worked": [
         "=$F$2*D5 keeps F2 fixed when the formula is copied.",
         "A pivot table can summarise sales by salesperson and month."
@@ -783,11 +787,12 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 4,
-        "prompt": "A formula in E2 is =D2*$G$1 and is copied to E6. Write the formula that should appear in E6 and explain why the reference to G1 does not change.",
+        "prompt": "A formula in E2 is =D2*$G$1 and is copied to E6. Write the formula that should appear in E6 and explain why the reference to G1 does not change. Explain what happens to D2 as well.",
         "answerPoints": [
           "=D6*$G$1.",
           "D2 is relative and changes to D6 when copied.",
-          "$G$1 is absolute, so its column and row remain fixed."
+          "The dollar sign before G fixes the column.",
+          "The dollar sign before 1 fixes the row."
         ]
       }
     },
@@ -825,9 +830,10 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 4,
-        "prompt": "A company wants to show monthly sales from January to December and also display annual totals on a separate Summary worksheet. State the most suitable chart type for the monthly data and explain TWO advantages of linking the Summary worksheet to the monthly worksheets.",
+        "prompt": "A company wants to show monthly sales from January to December and also display annual totals on a separate Summary worksheet. State the most suitable chart type for showing the trend in monthly sales, give ONE reason for your choice and explain TWO advantages of linking the Summary worksheet to the monthly worksheets.",
         "answerPoints": [
           "Line graph.",
+          "A line makes changes between successive months easy to see.",
           "Linked values update when source data changes.",
           "Avoids unnecessary re-entry/reduces duplication and associated errors."
         ]
@@ -839,7 +845,7 @@
       "objectives": "1-3",
       "title": "Database Fundamentals, Tables, Keys and Relationships",
       "purpose": "Design a database with suitable tables, fields, data types and relationships.",
-      "core": "DATABASE\nA database is a repository of information and may contain related tables.\n\nTERMINOLOGY\nA row is a record. A column is a field. Keys include primary, secondary, candidate and foreign keys. Common data types include numeric, text, logical, date/time and currency.\n\nCREATE AND MODIFY TABLES\nThe syllabus expects tables using several data types, populated with records, and modified by adding/deleting fields or changing definitions.\n\nRELATIONSHIPS\nPrimary and foreign keys support relationships. The syllabus includes one-to-one and one-to-many relationships.",
+      "core": "DATABASE\nA database is a repository of information and may contain related tables.\n\nTERMINOLOGY\nA row is a record. A column is a field. A candidate key is a minimal set of fields that uniquely identifies a record. Choose one as the primary key. A foreign key refers to a key in another table. A secondary key, such as surname, helps find records and may have repeated values. Common data types include numeric, text, logical, date/time and currency.\n\nCREATE AND MODIFY TABLES\nThe syllabus expects tables using several data types, populated with records, and modified by adding/deleting fields or changing definitions.\n\nRELATIONSHIPS\nPrimary and foreign keys support relationships. The syllabus includes one-to-one and one-to-many relationships.",
       "worked": [
         "STUDENT.StudentID may be the primary key, while PAYMENT.StudentID can be a foreign key.",
         "One customer can have many orders, creating a one-to-many relationship."
@@ -867,9 +873,10 @@
       "examChallenge": {
         "paper": "Paper 02 style",
         "marks": 4,
-        "prompt": "CUSTOMER(CustomerID, Name) is related to ORDER(OrderID, CustomerID, OrderDate). Identify the primary key in CUSTOMER, the foreign key in ORDER and the relationship between the two tables.",
+        "prompt": "CUSTOMER(CustomerID, Name) is related to ORDER(OrderID, CustomerID, OrderDate). Identify the primary key in CUSTOMER, the primary and foreign keys in ORDER and the relationship between the two tables.",
         "answerPoints": [
           "CUSTOMER primary key: CustomerID.",
+          "OrderID uniquely identifies each order in ORDER.",
           "ORDER foreign key: CustomerID.",
           "Relationship: one customer to many orders, or one-to-many."
         ]
@@ -990,14 +997,15 @@
       ],
       "examChallenge": {
         "paper": "Paper 02 style",
-        "marks": 4,
-        "prompt": "Choose a suitable data type for EACH of the following: StudentName, Age, AverageMark and FeePaid. State which of the following is more likely to be a constant: TAX_RATE or TotalSales, and explain why.",
+        "marks": 6,
+        "prompt": "Choose suitable data types for StudentName, Age in completed years, AverageMark with decimal places and FeePaid, a yes-or-no flag. Which value should remain constant while calculating sales tax, TAX_RATE or TotalSales? Give a reason.",
         "answerPoints": [
           "StudentName: string.",
           "Age: integer.",
           "AverageMark: real/floating point.",
           "FeePaid: Boolean/logical.",
-          "TAX_RATE is likely to be a constant if it remains fixed during execution."
+          "Use TAX_RATE as the constant if the same tax rate applies to all sales.",
+          "TotalSales changes as transactions are added, while the rate stays fixed."
         ]
       }
     },
@@ -1009,8 +1017,8 @@
       "purpose": "Represent and test algorithms using the conventions expected by CXC.",
       "core": "ALGORITHMS\nA good algorithm has a finite number of steps, is precise and unambiguous, has clear control flow and terminates.\n\nFLOWCHARTS\nUse start/stop, input/output, process, decision and directional arrows.\n\nPSEUDOCODE\nUse clear statements such as READ, INPUT, STORE, WRITE, PRINT, OUTPUT and DISPLAY. Selection includes IF-THEN, IF-THEN-ELSE and nested conditions. Loops include FOR, WHILE and REPEAT.\n\nOPERATORS\nRelational operators compare values. Logical operators AND, OR and NOT combine conditions. Arithmetic operators include +, -, *, /, MOD and DIV.\n\nTRACE TABLES\nA dry run or desk check records variable values as the algorithm is followed.",
       "worked": [
-        "MOD gives the remainder after integer division.",
-        "A trace table can show TOTAL after each pass of a loop."
+        "17 DIV 5 gives 3 whole groups. 17 MOD 5 gives 2 left over. Check by calculating 3 × 5 + 2 = 17.",
+        "Start TOTAL at 0 and add 3 each time. A trace table shows TOTAL = 3 after pass 1, 6 after pass 2 and 9 after pass 3."
       ],
       "tools": [
         "SPARK Flow Lab",

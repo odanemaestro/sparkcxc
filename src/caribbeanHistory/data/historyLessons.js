@@ -164,7 +164,7 @@ export const HISTORY_LESSONS = [
  [8,6,'regional-integration','Federation, CARIFTA and CARICOM',
   'Caribbean governments tried different ways to cooperate while preserving local interests.',
   ['The West Indies Federation operated from 1958 to 1962. It aimed to unite participating British territories politically. Disputes over financing, movement and the distribution of power weakened it. Jamaica voted to leave in 1961, and the Federation dissolved in 1962.',
-   'CARIFTA pursued trade cooperation. In 1973, the Treaty of Chaguaramas established the Caribbean Community and Common Market, covering economic integration, foreign policy coordination and functional cooperation. Regional cooperation could help small economies share services and bargain together while differing national priorities remained.'],
+   'The Caribbean Free Trade Association (CARIFTA) aimed to make trade between members easier. The first agreement was signed in 1965. The new CARIFTA agreement took effect on 1 May 1968. In 1973, the Treaty of Chaguaramas established the Caribbean Community and Common Market (CARICOM). Cooperation extended beyond trade to foreign policy and shared services such as education.'],
   'Compare the Federation and CARICOM using their purpose and institutions. One sought political union; the other built cooperation among participating states.',
   'Why is 1973 significant in regional integration?', 'The Treaty of Chaguaramas created CARICOM, deepening earlier trade cooperation and extending it into other policy areas.'],
  [8,6,'constitutional-alternatives','Earlier unions and alternatives to independence',

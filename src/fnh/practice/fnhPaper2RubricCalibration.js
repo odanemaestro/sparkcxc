@@ -19,7 +19,7 @@ const canonicalWords={
   contamination:"contaminate",contaminated:"contaminate",
   illnesses:"illness",diseases:"disease",deficiencies:"deficiency",
   haemoglobin:"hemoglobin",haem:"heme",anaemia:"anemia",anaemic:"anemia",
-  urinating:"urination",urinate:"urination",urinating:"urination",
+  urinating:"urination",urinate:"urination",
   polydipsia:"thirst",thirsty:"thirst",polyuria:"urination",peeing:"urination",
   constipation:"constipation",bowels:"bowel",movements:"movement",
   fibre:"fiber",fibres:"fiber",dietary:"diet",digestion:"digest",

@@ -61,6 +61,14 @@ describe("CSEC Food, Nutrition and Health syllabus integrity",()=>{
         .toBe(lesson.title);
     }
   });
+  test("each lesson ends with a specific recap rather than a repeated syllabus message",()=>{
+    const recaps=FNH_TOPICS.map(t=>t.metadata.lesson.summary);
+    expect(new Set(recaps).size).toBe(FNH_TOPICS.length);
+    for(const topic of FNH_TOPICS){
+      expect(topic.metadata.lesson.summary).toBe(FNH_LESSON_DEEP_DIVES[topic.id].summary);
+      expect(topic.metadata.lesson.summary).not.toBe(topic.description);
+    }
+  });
   test("all topic and section IDs remain stable for routing and progress",()=>{
     const structure=fnhLocalStructure();
     expect(structure.sectionCount).toBe(7);

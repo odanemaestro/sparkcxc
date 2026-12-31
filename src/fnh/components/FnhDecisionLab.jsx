@@ -14,15 +14,19 @@ export const FNH_MEAL_FOODS=Object.freeze([
   {id:"guava",name:"Fresh guava",group:"Fruits",nutrient:"Vitamin C and dietary fibre."},
   {id:"avocado",name:"Avocado",group:"Fats and oils",nutrient:"Unsaturated fat and fibre."},
 ]);
+// Jamaica Ministry of Education, Resource & Technology Grade 8, Multi-Mix Principle.
+// Fruit and added fats can accompany a meal without replacing a foundation group.
+const FOUR_MIX_GROUPS=["Staples","Legumes and nuts","Vegetables","Foods from animals"];
 export function fnhMealGroupSummary(selectedIds,foods=FNH_MEAL_FOODS){
   const ids=new Set(selectedIds);
   const chosen=foods.filter(food=>ids.has(food.id));
   const groups=[...new Set(chosen.map(food=>food.group))];
-  return {chosen,groups,count:groups.length,fourMix:groups.length>=4,
-    // Four-mix describes food groups; it does not assess serving size or safety.
-    feedback:groups.length>=4
-      ?"Four food groups represented. Check portions, hydration, allergies and preparation safety before calling the meal balanced."
-      :`You have ${groups.length} food group${groups.length===1?"":"s"}. Select foods from ${4-groups.length} more group${4-groups.length===1?"":"s"} to make a four-mix.`};
+  const missing=FOUR_MIX_GROUPS.filter(group=>!groups.includes(group));
+  const fourMix=missing.length===0;
+  return {chosen,groups,count:groups.length,fourMix,missing,
+    feedback:fourMix
+      ?"You included all four foundation groups. Check portions, hydration, allergies and preparation safety before calling the meal balanced."
+      :`Still needed for a four-mix — ${missing.join(", ")}.`};
 }
 export function fnhNutritionLabelTotal(perReference,referenceAmount,actualAmount){
   // An empty input is not zero. Otherwise clearing a field silently creates a
@@ -60,15 +64,15 @@ function MealBuilder(){
   const result=useMemo(()=>fnhMealGroupSummary(selected),[selected]);
   return <div className="fnh-decision-lab">
     <div className="fnh-decision-head"><span>INTERACTIVE FOOD PLANNING</span><h3>Build a Caribbean four-mix meal</h3>
-      <p>Choose foods from four different food groups. Count food groups, not how many individual foods you select.</p></div>
+      <p>Choose a staple, a legume, a vegetable and a food from animals. Fruit and fats can add variety but cannot replace one of these groups.</p></div>
     <div className="fnh-decision-food-grid">{FNH_MEAL_FOODS.map(food=><button type="button" key={food.id}
       className={selected.includes(food.id)?"selected":""} aria-pressed={selected.includes(food.id)}
       onClick={()=>setSelected(old=>old.includes(food.id)?old.filter(x=>x!==food.id):[...old,food.id])}>
       <strong>{food.name}</strong><small>{food.group}</small><span>{selected.includes(food.id)?"✓ Selected":"Select food"}</span>
     </button>)}</div>
     <div className="fnh-decision-feedback" role="status">
-      <strong>{result.count} different food group{result.count===1?"":"s"}{result.fourMix?" · four-mix achieved":" · aim for four"}</strong><div className="fnh-decision-meter"><span style={{width:`${Math.min(100,result.count/4*100)}%`}}/></div>
-      <p>{result.feedback}</p><p><b>Groups:</b> {result.groups.join(", ")||"None yet"}</p>
+      <strong>{FOUR_MIX_GROUPS.length-result.missing.length} of 4 foundation groups{result.fourMix?" · four-mix achieved":""}</strong><div className="fnh-decision-meter"><span style={{width:`${(1-result.missing.length/FOUR_MIX_GROUPS.length)*100}%`}}/></div>
+      <p>{result.feedback}</p><p><b>All groups selected:</b> {result.groups.join(", ")||"None yet"}</p>
       {result.chosen.map(food=><p key={food.id}><b>{food.name}:</b> {food.nutrient}</p>)}
     </div>
     <button type="button" className="fnh-decision-reset" onClick={()=>setSelected([])}>Clear meal choices</button>

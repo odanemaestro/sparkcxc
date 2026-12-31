@@ -48,10 +48,15 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("life expectancy","The average number of years a person is expected to live under current mortality conditions."),
       term("infant mortality rate","A measure of deaths of infants under age one relative to live births.")
     ],
+    keyPointQuestions:[
+      "What can population statistics tell us?",
+      "Which sources can provide population data?",
+      "What should planners check before using population figures?"
+    ],
     keyPoints:[
       "Population statistics describe size, structure, distribution and change.",
       "Censuses, surveys and registration systems provide different kinds of evidence.",
-      "Population data guides planning only when definitions, dates and units are understood."
+      "Check what the figures measure, when they were collected and whether they are counts, percentages or rates."
     ],
     interactive:{
       type:"source-check",
@@ -123,6 +128,11 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("urban area","A built-up settlement with a relatively high concentration of people and services."),
       term("rural area","An area with lower settlement density and greater use of land for agriculture or natural landscapes."),
       term("relief","The shape and elevation of the land surface.")
+    ],
+    keyPointQuestions:[
+      "Why might national population density hide crowded areas?",
+      "What influences where people settle?",
+      "What should you check before comparing areas on a population map?"
     ],
     keyPoints:[
       "Density is an average, not a description of every location.",
@@ -196,9 +206,14 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("emigration","Movement out of a country to live elsewhere."),
       term("net migration","Immigration minus emigration.")
     ],
+    keyPointQuestions:[
+      "How do births, deaths and migration change population size?",
+      "How is natural increase calculated?",
+      "What units might population figures use?"
+    ],
     keyPoints:[
       "Births add to population, deaths reduce it, and migration can do either.",
-      "Natural increase excludes migration.",
+      "Subtract deaths from births in the same period. Migration does not enter this calculation.",
       "Always check whether figures are counts, percentages or rates per thousand."
     ],
     interactive:{
@@ -267,6 +282,11 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("trend","The general direction of change in data over time."),
       term("comparison","Examining similarities and differences between data sets."),
       term("conclusion","A judgement supported by evidence from the data analysed.")
+    ],
+    keyPointQuestions:[
+      "How do you choose a graph to show population data?",
+      "How can planners use a population pyramid?",
+      "What limits the conclusions you can draw from a graph?"
     ],
     keyPoints:[
       "The best graph depends on the type of data and the question being asked.",
@@ -342,9 +362,14 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("remittance","Money sent by a migrant to people in the place of origin."),
       term("diaspora","People living outside their country or region of origin who retain connections with it.")
     ],
+    keyPointQuestions:[
+      "What two kinds of factors influence migration?",
+      "How might migration help and harm the country people leave?",
+      "How can migration affect families and the workforce?"
+    ],
     keyPoints:[
       "Migration usually reflects a combination of push and pull factors.",
-      "Migration can create both losses and benefits for Caribbean societies.",
+      "Money migrants send home can support families. The country they leave may lose skilled workers.",
       "Family separation, remittances, skills and labour supply are all part of the migration story."
     ],
     interactive:{
@@ -419,10 +444,15 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("vocational education","Education and training focused on practical occupational skills."),
       term("upskilling","Learning additional skills to perform current or more advanced work.")
     ],
+    keyPointQuestions:[
+      "What does human resource development improve?",
+      "What should guide decisions about training programmes?",
+      "How can education, employment and migration affect one another?"
+    ],
     keyPoints:[
       "Human-resource development builds skills, health and productive capacity.",
       "Training should respond to changing social and economic needs.",
-      "Education, employment and migration policies are connected."
+      "Training can prepare people for local jobs. If those jobs are scarce, skilled workers may move abroad."
     ],
     interactive:{
       type:"case-choice",
@@ -495,6 +525,11 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("labour force","People who are employed plus those classified as unemployed."),
       term("structural unemployment","Unemployment caused by a mismatch between workers and available jobs."),
       term("seasonal unemployment","Periods without work linked to regular seasonal changes in an industry.")
+    ],
+    keyPointQuestions:[
+      "Why check who counts as part of the labour force?",
+      "What types of unemployment can affect a community?",
+      "What should you consider when planning a career?"
     ],
     keyPoints:[
       "Employment statistics depend on precise labour-force definitions.",
@@ -575,9 +610,14 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("resource endowment","The quantity and type of resources available to a country or area."),
       term("sustainable development","Development that meets present needs while protecting the ability of future generations to meet theirs.")
     ],
+    keyPointQuestions:[
+      "Can a renewable resource run out locally?",
+      "Why might Caribbean territories rely on different natural resources?",
+      "What must countries balance when using natural resources?"
+    ],
     keyPoints:[
-      "Renewable does not mean unlimited.",
-      "Caribbean territories have different resource strengths.",
+      "Yes. A fish stock can decline if people catch fish faster than the population can recover.",
+      "Geology, soils and climate vary. For example, Jamaica has bauxite deposits and Trinidad has oil and natural gas.",
       "Resource use creates economic opportunities and environmental responsibilities."
     ],
     interactive:{
@@ -652,9 +692,14 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("environmental impact assessment","A study of likely environmental effects before a proposed project is approved or developed."),
       term("mitigation","Action taken to reduce the severity of a harmful effect.")
     ],
+    keyPointQuestions:[
+      "Why does environmental management matter to people in the long term?",
+      "How can poor waste disposal affect people beyond the dumping site?",
+      "Why carry out an environmental impact assessment before development?"
+    ],
     keyPoints:[
       "Environmental management connects human behaviour to long-term social and economic well-being.",
-      "Improper practices can create costs far beyond the original activity.",
+      "Rain can carry waste into rivers, polluting water downstream and raising the cost of treating it.",
       "Environmental impact assessment helps identify and reduce risks before development proceeds."
     ],
     interactive:{
@@ -729,6 +774,11 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("adaptation","Adjustments that reduce harm from actual or expected climate impacts."),
       term("sea-level rise","Long-term increase in average sea level caused mainly by ocean warming and melting land ice."),
       term("resilience","Ability to prepare for, withstand and recover from shocks.")
+    ],
+    keyPointQuestions:[
+      "How does human activity change the natural greenhouse effect?",
+      "Which parts of Caribbean life are vulnerable to climate change?",
+      "How does mitigation differ from adaptation?"
     ],
     keyPoints:[
       "The natural greenhouse effect is necessary; human emissions strengthen it and drive current warming.",
@@ -807,6 +857,11 @@ export const UNIT_B1_LESSONS = Object.freeze([
       term("action plan","A structured plan stating objectives, activities, resources, responsibilities and measures of success."),
       term("advocacy","Organised action intended to influence awareness, behaviour or policy."),
       term("evaluation","Assessment of whether an activity achieved its intended result.")
+    ],
+    keyPointQuestions:[
+      "What makes an environmental claim more convincing?",
+      "What makes the objectives of an action plan easy to check?",
+      "Why evaluate an environmental project?"
     ],
     keyPoints:[
       "Environmental claims are stronger when supported by measured evidence.",

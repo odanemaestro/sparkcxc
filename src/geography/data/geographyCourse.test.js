@@ -16,6 +16,16 @@ test("Geography lessons cover all three units and include a worked example and r
   }
 });
 
+test("Human Systems locates resources and compares food processing in CARICOM and Singapore", () => {
+  const topic = geographyLocalStructure().topics.find(row => row.id === "geo-resources-and-industry");
+  const notes = topic.metadata.lesson.sections.flatMap(section => section.paragraphs).join(" ");
+  for (const resource of ["forest", "fish", "limestone", "bauxite", "oil", "natural gas", "gold"]) {
+    expect(notes).toContain(resource);
+  }
+  expect(notes).toMatch(/Guyana.*CARICOM.*dry fruit/);
+  expect(notes).toMatch(/Singapore.*cold storage/);
+});
+
 test.each([{name:"original",papers:GEOGRAPHY_PRACTICE_PAPERS},{name:"historical",papers:archive}])("each $name Geography paper includes every question, mark and local figure", ({papers}) => {
   for (const paper of papers) {
     const chooseQuestions = paper.paper === 2 && !paper.allQuestions;

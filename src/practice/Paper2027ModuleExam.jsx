@@ -8,7 +8,10 @@ import {
 import { buildCanonicalPaper2Response, isPaper2PartComplete } from "./paper2RichGrader";
 import {
   CSEC_2027_MODULES,
-  CSEC_2027_RESULTS_KEY,
+  CSEC_2027_BANK_VERSION,
+  CSEC_2027_ORIGINAL_BANK_VERSION,
+  csec2027PaperForVersion,
+  csec2027ResultsKey,
   csec2027ActiveKey,
   legacyCsec2027Module1ActiveKey,
 } from "./csec2027Data";
@@ -300,11 +303,17 @@ function RichReview({ part, response }) {
   );
 }
 
-export default function Paper2027ModuleExam({ paper, onExit, startFresh = false, supabase = null, userId = null }) {
+export default function Paper2027ModuleExam(props) {
+  return <LearnerAttempt key={`${props.paper.paper_id}:${props.userId || "guest"}`} {...props} />;
+}
+
+function LearnerAttempt({ paper: source, onExit, startFresh = false, supabase = null, userId = null }) {
+  const [bankVersion, setBankVersion] = useState(CSEC_2027_BANK_VERSION);
+  const paper = useMemo(() => csec2027PaperForVersion(source, bankVersion), [source, bankVersion]);
   const durationSeconds = Number(paper.durationSeconds || 0);
   const questionCount = paper.questions.length;
-  const activeKey = csec2027ActiveKey(paper.letter, paper.modeKey);
-  const reviewKey = `${activeKey}:review:${userId || "guest"}`;
+  const activeKey = csec2027ActiveKey(paper.letter, paper.modeKey, userId);
+  const reviewKey = `${csec2027ActiveKey(paper.letter, paper.modeKey)}:review:${userId || "guest"}`;
   const [answers, setAnswers] = useState({});
   const [flags, setFlags] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -325,14 +334,15 @@ export default function Paper2027ModuleExam({ paper, onExit, startFresh = false,
     if (startFresh) {
       localStorage.removeItem(activeKey);
       localStorage.removeItem(reviewKey);
-      if (paper.modeKey === "module1") localStorage.removeItem(legacyCsec2027Module1ActiveKey(paper.letter));
+      if (!userId && paper.modeKey === "module1") localStorage.removeItem(legacyCsec2027Module1ActiveKey(paper.letter));
       return;
     }
     let saved = readJson(activeKey, null);
     const savedReview = !saved ? readJson(reviewKey, null) : null;
     if (savedReview?.phase === "review" && savedReview.paperId === paper.paper_id) saved = savedReview;
-    if (!saved && paper.modeKey === "module1") saved = readJson(legacyCsec2027Module1ActiveKey(paper.letter), null);
+    if (!userId && !saved && paper.modeKey === "module1") saved = readJson(legacyCsec2027Module1ActiveKey(paper.letter), null);
     if (!saved || (saved.paperId !== paper.paper_id && saved.paperId !== paper.sourcePaperId)) return;
+    setBankVersion(saved.bankVersion || CSEC_2027_ORIGINAL_BANK_VERSION);
     setAnswers(saved.answers || {});
     setFlags(saved.flags || []);
     setCurrentIndex(Math.min(questionCount - 1, Math.max(0, Number(saved.currentIndex || 0))));
@@ -347,7 +357,7 @@ export default function Paper2027ModuleExam({ paper, onExit, startFresh = false,
       setDeadline(saved.deadline || Date.now() + durationSeconds * 1000);
     }
     setStarted(true);
-  }, [activeKey, reviewKey, durationSeconds, paper.letter, paper.modeKey, paper.paper_id, paper.sourcePaperId, questionCount, startFresh]);
+  }, [activeKey, reviewKey, durationSeconds, paper.letter, paper.modeKey, paper.paper_id, paper.sourcePaperId, questionCount, startFresh, userId]);
 
   useEffect(() => {
     if (!started || submitted) return undefined;
@@ -383,14 +393,14 @@ export default function Paper2027ModuleExam({ paper, onExit, startFresh = false,
 
   useEffect(() => {
     if (!started || submitted || !deadline) return;
-    writeJson(activeKey, { paperId: paper.paper_id, answers, flags, currentIndex, deadline });
-  }, [activeKey, paper.paper_id, started, submitted, answers, flags, currentIndex, deadline]);
+    writeJson(activeKey, { paperId: paper.paper_id, bankVersion, answers, flags, currentIndex, deadline });
+  }, [activeKey, paper.paper_id, bankVersion, started, submitted, answers, flags, currentIndex, deadline]);
 
   useEffect(() => {
     if (!submitted) return;
-    writeJson(reviewKey, { phase: "review", paperId: paper.paper_id, answers, flags, currentIndex, deadline,
+    writeJson(reviewKey, { phase: "review", paperId: paper.paper_id, bankVersion, answers, flags, currentIndex, deadline,
       remaining, timedOut, reviewIndex });
-  }, [reviewKey, paper.paper_id, submitted, answers, flags, currentIndex, deadline, remaining, timedOut, reviewIndex]);
+  }, [reviewKey, paper.paper_id, bankVersion, submitted, answers, flags, currentIndex, deadline, remaining, timedOut, reviewIndex]);
 
   const current = paper.questions[currentIndex];
   const completeIds = useMemo(() => paper.questions.filter(question => isQuestionComplete(question, answers)).map(question => question.question_id), [paper.questions, answers]);
@@ -429,23 +439,24 @@ export default function Paper2027ModuleExam({ paper, onExit, startFresh = false,
       timedOut: wasTimedOut,
       attemptProvenance:buildAttemptProvenance({
         subjectId:"mathematics",paper:paper.scope==="full"?"02":"02-module",mode:"timed",
-        bankVersion:"math-2027-v1",rubricVersion:"mab-criteria-v2",graderVersion:"csec-2027-grader-v1",
+        bankVersion,rubricVersion:"mab-criteria-v2",graderVersion:"csec-2027-grader-v1",
         startedAt:deadline ? new Date(Number(deadline)-durationSeconds*1000).toISOString() : null,
         submittedAt:new Date().toISOString(),responses:answers,
       }),
     };
-    const results = readJson(CSEC_2027_RESULTS_KEY, []);
-    writeJson(CSEC_2027_RESULTS_KEY, [record, ...results].slice(0, 60));
+    const resultsKey = csec2027ResultsKey(userId);
+    const results = readJson(resultsKey, []);
+    writeJson(resultsKey, [record, ...results].slice(0, 60));
     void persistCsec2027Result({ supabase, userId, paper, record, grade })
       .catch(error => console.warn("Could not save 2027 Practice result:", error));
-    writeJson(reviewKey, { phase: "review", paperId: paper.paper_id, answers, flags, currentIndex, deadline,
+    writeJson(reviewKey, { phase: "review", paperId: paper.paper_id, bankVersion, answers, flags, currentIndex, deadline,
       remaining: wasTimedOut ? 0 : remaining, timedOut: wasTimedOut, reviewIndex: 0 });
     localStorage.removeItem(activeKey);
     setTimedOut(wasTimedOut);
     setSubmitted(true);
     setShowSubmit(false);
     setReviewIndex(0);
-  }, [activeKey, reviewKey, answers, flags, currentIndex, deadline, completeIds.length, durationSeconds, paper, remaining, supabase, userId]);
+  }, [activeKey, reviewKey, bankVersion, answers, flags, currentIndex, deadline, completeIds.length, durationSeconds, paper, remaining, supabase, userId]);
 
   useEffect(() => {
     if (started && remaining === 0 && !submitted) finalize(true);
@@ -530,7 +541,11 @@ export default function Paper2027ModuleExam({ paper, onExit, startFresh = false,
               <li>Use the graph and construction workspaces where the question requires them.</li>
             </ul>
           </div>
-          <div className="paper2027-source-note">Practice Papers A, B and C now contain all nine questions in the revised 2027 Paper 2 structure. Module practice uses the same authored questions from the selected full paper.</div>
+          <div className="paper2027-source-note">
+            {paper.scope === "full"
+              ? `SPARK wrote Practice Paper ${paper.letter} for the 2027 syllabus. It includes the same questions as the three individual modules for Paper ${paper.letter}.`
+              : `These are questions ${moduleInfo.questionNumbers[0]}–${moduleInfo.questionNumbers[2]} from SPARK Practice Paper ${paper.letter}. The question numbers match the full paper.`}
+          </div>
           <div className="paper2-start-actions paper2027-start-actions">
             <button type="button" className="practice-secondary" onClick={() => setShowFormula(true)}>View formula sheet</button>
             <button type="button" className="practice-primary" onClick={beginPaper}>{startFresh ? "Start Paper" : "Begin Paper"}</button>

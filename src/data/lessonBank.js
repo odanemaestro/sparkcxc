@@ -51,6 +51,22 @@ export const LESSONS = {
           question: "Calculate the EXACT value of: (12.8)² − (30 ÷ 0.375)   [From CXC Jan 2015, Paper 02]",
           solution: "Step 1 - Square: (12.8)² = 163.84\nStep 2 - Divide: 30 ÷ 0.375 = 80\nStep 3 - Subtract: 163.84 − 80 = 83.84\n\nAnswer: 83.84"
         }
+      },
+      {
+        heading: "Rearranging a calculation",
+        content: "A set is closed under an operation if the result stays in that set. Adding two whole numbers always gives a whole number, but subtracting 5 from 2 gives −3. Addition and multiplication let you swap the order (commutative law) or regroup (associative law). You can also multiply each term in a bracket separately (distributive law).",
+        example: {
+          question: "Find 25 × 19 × 4 without a calculator.",
+          solution: "Swap 19 and 4, then group 25 × 4. The product is 100 × 19 = 1,900. You can check it by distributing 100 over (20 − 1) to get 2,000 − 100."
+        }
+      },
+      {
+        heading: "Identities and inverses",
+        content: "Adding 0 or multiplying by 1 leaves a number unchanged. These numbers are the additive and multiplicative identities. An additive inverse takes a sum back to 0. A multiplicative inverse takes a product back to 1. Zero has no multiplicative inverse.",
+        example: {
+          question: "Find both inverses of −4.",
+          solution: "For addition, −4 + 4 = 0, so the inverse is 4. For multiplication, (−4) × (−1/4) = 1, so the inverse is −1/4."
+        }
       }
     ],
     keyFacts: [
@@ -163,6 +179,14 @@ export const LESSONS = {
         example: {
           question: "Round (a) 0.003847 to 2 s.f. (b) 4,526 to 3 s.f.",
           solution: "(a) First significant figure is 3. Two s.f. = 3.8 × 10⁻³ = 0.0038\n(b) Three s.f. gives 4,530\n\nAnswers: (a) 0.0038  (b) 4,530"
+        }
+      },
+      {
+        heading: "How precise is a measurement?",
+        content: "Rounding hides a small amount of information. For a reading rounded to the nearest unit, go half a unit below and half a unit above it. Under the usual round-half-up rule for positive measurements, include the lower limit and exclude the upper limit. A tilted ruler or a scale that starts away from zero can add a separate error.",
+        example: {
+          question: "A desk is 82 cm long to the nearest centimetre. What lengths could round to 82 cm?",
+          solution: "Half of 1 cm is 0.5 cm. The length L satisfies 81.5 cm ≤ L < 82.5 cm. At 82.5 cm the reading rounds up to 83 cm. The rounding error is at most 0.5 cm."
         }
       }
     ],
@@ -312,7 +336,7 @@ export const LESSONS = {
         content: "If the variable you want appears under a square root, square both sides to remove the root. If the variable appears squared, take the square root at the end (remember ± unless the context rules out the negative).",
         example: {
           question: "Make p the subject of: q = √(p² − r)/t   [From CXC Jan 2011]",
-          solution: "qt = √(p² − r)           [multiply both sides by t]\n(qt)² = p² − r           [square both sides]\nq²t² + r = p²            [add r to both sides]\np = √(q²t² + r)          [take square root]\n\nAnswer: p = √(q²t² + r)"
+          solution: "Multiply by t (where t ≠ 0) to get qt = √(p² − r). This means qt ≥ 0.\nSquare both sides to get q²t² = p² − r.\nAdd r to get p² = q²t² + r.\n\nBoth signs work when q²t² + r ≥ 0, so p = ±√(q²t² + r). If p is a length, use the non-negative root."
         }
       }
     ],
@@ -703,6 +727,14 @@ export const LESSONS = {
           question: "Simplify: (3x²y)³ ÷ (9x⁴y²)",
           solution: "First expand the power: (3x²y)³ = 27x⁶y³\nThen divide: 27x⁶y³ ÷ 9x⁴y² = (27÷9) × x⁶⁻⁴ × y³⁻² = 3x²y\n\nAnswer: 3x²y"
         }
+      },
+      {
+        heading: "Reading fractional powers",
+        content: "For a positive base, the denominator of a fractional index tells you which root to take. The numerator tells you the power. Taking the root first often keeps the numbers small.",
+        example: {
+          question: "Work out 27^(2/3).",
+          solution: "The denominator 3 asks for the cube root of 27, which is 3. The numerator 2 asks you to square that result. The answer is 3² = 9."
+        }
       }
     ],
     keyFacts: [
@@ -737,6 +769,14 @@ export const LESSONS = {
         example: {
           question: "If a = 3 and b = −2, find the value of 2a² − 3b + 5.",
           solution: "Substitute the values, keeping b in brackets:\n2(3)² − 3(−2) + 5\n= 2(9) + 6 + 5\n= 18 + 6 + 5\n= 29\n\nAnswer: 29"
+        }
+      },
+      {
+        heading: "An identity or an equation?",
+        content: "An identity holds for every allowed value of the variable. An equation may hold only for particular values. To prove an identity, start with one side and use algebra to turn it into the other side. Checking a few examples alone cannot prove it.",
+        example: {
+          question: "Is 3(x + 2) − x = 2(x + 3) an identity?",
+          solution: "Expand and collect terms on the left. You get 3x + 6 − x = 2x + 6 = 2(x + 3). The steps work for every real x, so the equality is an identity."
         }
       }
     ],
@@ -1316,6 +1356,22 @@ export const LESSONS = {
           question: "Two numbers have a sum of 10 and a difference of 2. Write two equations and find the solution.",
           solution: "Let the numbers be x and y: x + y = 10 and x − y = 2\nAdd the equations: 2x = 12 → x = 6\nSubstitute: 6 + y = 10 → y = 4\n\nAnswer: x = 6, y = 4"
         }
+      },
+      {
+        heading: "Plotting reciprocal and cubic curves",
+        content: "Draw a value table first. For y = a/x or y = a/x², never plot a point at x = 0 or join the branches across it. When a is positive, a/x changes sign as x crosses zero, while a/x² stays positive. The cubic y = ax³ passes through the origin.",
+        example: {
+          question: "For x = −2, −1, 0, 1, 2, find the points needed to sketch y = 4/x, y = 4/x² and y = x³.",
+          solution: "For 4/x the y-values are −2, −4, undefined, 4, 2. For 4/x² they are 1, 4, undefined, 4, 1. For x³ they are −8, −1, 0, 1, 8. Plot each set on labelled axes. Draw smooth curves and leave a gap at x = 0 for the two reciprocal rules."
+        }
+      },
+      {
+        heading: "Where a line meets a curve",
+        content: "At an intersection the same x and y satisfy both rules. On your graph, read the coordinates where the line meets the curve. Check each pair in both equations.",
+        example: {
+          question: "Find the intersections of y = x² and y = x + 2.",
+          solution: "Set x² = x + 2. Move the terms to get x² − x − 2 = 0. Since (x − 2)(x + 1) = 0, x = 2 or x = −1. Substitute into y = x + 2. The points are (2, 4) and (−1, 1)."
+        }
       }
     ],
     keyFacts: [
@@ -1452,6 +1508,14 @@ export const LESSONS = {
           question: "Verify that f⁻¹(x) = (x + 4)/3 is the inverse of f(x) = 3x − 4 by evaluating f(f⁻¹(5)).",
           solution: "f⁻¹(5) = (5 + 4)/3 = 3\nf(3) = 3(3) − 4 = 5\n\nSince we get back 5 (the original input), the inverse is confirmed correct."
         }
+      },
+      {
+        heading: "Undoing two functions",
+        content: "To undo two operations, reverse their order and undo each one. If fg means apply g first and then f, undo f first and then g.",
+        example: {
+          question: "Let g(x) = x + 4 and f(x) = 3x. Find the inverse of fg.",
+          solution: "The rule fg(x) = 3(x + 4) adds 4 then triples. Undo it by dividing by 3 then subtracting 4. The inverse is x/3 − 4. Check with 2. The forward rule gives 18, and 18/3 − 4 returns 2."
+        }
       }
     ],
     keyFacts: [
@@ -1503,7 +1567,7 @@ export const LESSONS = {
   },
 
   "Linear programming": {
-    intro: "Linear programming finds the best (maximum or minimum) value of some quantity, subject to several linear constraints. The optimal value always occurs at a corner (vertex) of the feasible region - never in the middle.",
+    intro: "Imagine choosing how many loaves and buns to bake with a fixed amount of flour and oven time. Each limit gives you a constraint. Linear programming helps you choose a combination that gives the greatest profit or the lowest cost.",
     sections: [
       {
         heading: "The feasible region and objective function",
@@ -1515,7 +1579,7 @@ export const LESSONS = {
       },
       {
         heading: "Identifying the optimal solution",
-        content: "The maximum or minimum of the objective function always occurs at one of the feasible region's corner points. Compare all the corner values to find the answer.",
+        content: "For a closed, bounded polygon, calculate the value at every corner. A largest and a smallest value can each be found at a corner. If two neighbouring corners tie for the best value, every point on the edge between them gives that value too.",
         example: {
           question: "Using the values found above, state the maximum value of P and the point at which it occurs.",
           solution: "Comparing 0, 8, 17 and 15, the largest value is 17.\n\nAnswer: the maximum value of P is 17, occurring at the point (3, 4)"
@@ -1525,7 +1589,7 @@ export const LESSONS = {
     keyFacts: [
       "The feasible region is the set of points satisfying every given constraint at once",
       "The objective function is the expression to be maximised or minimised",
-      "The optimal value ALWAYS occurs at a corner (vertex) of the feasible region",
+      "A linear function on a closed, bounded polygon reaches its best value at a corner and sometimes along a whole edge",
       "Evaluate the objective function at EVERY corner point, then compare"
     ],
     commonMistakes: [
@@ -1587,6 +1651,14 @@ export const LESSONS = {
         example: {
           question: "Three angles lie on a straight line. Two of them are 55° and 75°. Find the third.",
           solution: "180 − 55 − 75 = 50°\n\nAnswer: 50°"
+        }
+      },
+      {
+        heading: "Drawing and measuring with a ruler and protractor",
+        content: "For a length, start at the ruler’s zero mark. For an angle, place the protractor centre on the vertex. Align the zero line with the first ray. Read the scale that starts at zero on that ray, then check whether the angle looks acute or obtuse.",
+        example: {
+          question: "Draw AB = 6 cm. At A, draw a ray making 120° with AB. The scale also shows 60°. Which do you use?",
+          solution: "Put the centre at A and the zero line along AB. Follow the numbers from 0° past 90° to 120°. Mark the point and draw the ray from A. Your angle must be wider than a right angle."
         }
       }
     ],
@@ -1724,6 +1796,14 @@ export const LESSONS = {
           question: "In a parallelogram, one angle is 65°. Find the sizes of the other three angles.",
           solution: "The angle opposite 65° is also 65° (opposite angles equal).\nAdjacent angles are supplementary: 180 − 65 = 115°, so the other two angles are 115° each.\n\nAnswer: 65°, 115°, 115°"
         }
+      },
+      {
+        heading: "Angles of polygons with more than four sides",
+        content: "Draw diagonals from one vertex of a convex polygon with n sides. The n − 2 triangles show that the interior angles add to (n − 2) × 180°. In a regular polygon, all interior angles are equal. One full turn around the outside is 360°.",
+        example: {
+          question: "Find one interior angle of a regular octagon.",
+          solution: "Eight sides give 8 − 2 = 6 triangles. The interior sum is 6 × 180° = 1,080°. Divide by 8 to get 135°. Check by subtracting the exterior angle 360° ÷ 8 = 45° from 180°."
+        }
       }
     ],
     keyFacts: [
@@ -1843,7 +1923,7 @@ export const LESSONS = {
   },
 
   "Geometric constructions": {
-    intro: "Geometric constructions use only a ruler (straightedge) and a pair of compasses - never a protractor - to create exact geometric figures such as perpendicular bisectors and angle bisectors.",
+    intro: "When asked for a ruler-and-compass construction, use arcs and straight lines to locate points exactly. If a question asks you to measure an angle, a protractor is the right tool.",
     sections: [
       {
         heading: "Constructing a perpendicular bisector",
@@ -1860,10 +1940,26 @@ export const LESSONS = {
           question: "Describe how to construct the bisector of angle ABC.",
           solution: "Place the compass point on B (the vertex) and draw an arc crossing both arms BA and BC.\nFrom each of these two crossing points, draw arcs of the same radius that intersect each other inside the angle.\nJoin B to this intersection point - this line bisects angle ABC."
         }
+      },
+      {
+        heading: "Constructing triangles and standard angles",
+        content: "For a triangle with three given sides, draw the base. Set the compass to the second length and draw an arc from one endpoint. Use the third length from the other endpoint. Join an intersection to both ends. Keep the arcs visible so someone can check the construction.",
+        example: {
+          question: "Use a 5 cm base to construct angles of 60°, 30° and 120°.",
+          solution: "Use a radius of 5 cm from both ends to make an equilateral triangle. Each interior angle is 60°. Bisect one angle to make 30°. Extend the base at the same vertex to form the adjacent 120° angle."
+        }
+      },
+      {
+        heading: "Drawing a perpendicular through an outside point",
+        content: "From a point P outside a line, draw an arc that cuts the line at A and B. With the same compass width, draw arcs centred on A and B to meet again at Q on the opposite side. Join P to Q. Both P and Q are equally far from A and B, so PQ is their perpendicular bisector.",
+        example: {
+          question: "How can you draw a line through P parallel to the original line?",
+          solution: "You already have PQ at 90° to the original line. Construct a second perpendicular to PQ at P. Two lines perpendicular to the same line in a plane are parallel. Bisecting either right angle also gives 45°."
+        }
       }
     ],
     keyFacts: [
-      "Constructions use only a ruler and compasses - never a protractor",
+      "For a ruler-and-compass construction, keep your arcs visible and use the instruments specified",
       "A perpendicular bisector: every point on it is equidistant from both endpoints of the segment",
       "An angle bisector: every point on it is equidistant from both arms of the angle",
       "Keep all construction arcs visible in your answer - CXC awards marks for the correct method, not just the final line"
@@ -2406,6 +2502,14 @@ export const LESSONS = {
           question: "State whether each of the following is rational or irrational: 0.25, √9, √7, 0.333...",
           solution: "0.25 is rational (= 1/4)\n√9 = 3, which is rational (a whole number)\n√7 is irrational (7 is not a perfect square)\n0.333... is rational (= 1/3, a repeating decimal)"
         }
+      },
+      {
+        heading: "Ordering fractions, roots and decimals",
+        content: "Convert the numbers to a common form before you compare them. Keep enough decimal places to tell close numbers apart. On a number line the farther left a number is, the smaller it is.",
+        example: {
+          question: "Arrange −0.7, 2/3, −3/4 and √0.49 in ascending order.",
+          solution: "Compare −0.7, 0.666…, −0.75 and 0.7. The order from least to greatest is −3/4, −0.7, 2/3, √0.49."
+        }
       }
     ],
     keyFacts: [
@@ -2439,6 +2543,14 @@ export const LESSONS = {
         example: {
           question: "Use prime factorisation to find the HCF and LCM of 24 and 36.",
           solution: "24 = 2³ × 3\n36 = 2² × 3²\nHCF = 2² × 3 = 12 (lowest power of each common prime)\nLCM = 2³ × 3² = 72 (highest power of every prime present)"
+        }
+      },
+      {
+        heading: "Positive and negative factors",
+        content: "A factor divides a number exactly. When a question asks for all integer factors, include negative divisors as well. For the HCF and LCM of positive numbers, use positive values.",
+        example: {
+          question: "List all integer factors of 12.",
+          solution: "The positive pairs are 1 × 12, 2 × 6 and 3 × 4. Negating both numbers in any pair still gives 12. The full set is {−12, −6, −4, −3, −2, −1, 1, 2, 3, 4, 6, 12}."
         }
       }
     ],
@@ -2507,6 +2619,14 @@ export const LESSONS = {
         example: {
           question: "Estimate √50 to the nearest whole number.",
           solution: "7² = 49 and 8² = 64. Since 50 is closer to 49 than to 64,\n\n√50 is just above 7 (√50 ≈ 7.07)"
+        }
+      },
+      {
+        heading: "Cubes and cube roots",
+        content: "Cubing a number means multiplying three copies of it. A cube root undoes that operation. Negative numbers have negative real cube roots because multiplying three negative factors gives a negative result.",
+        example: {
+          question: "A cube has volume 125 cm³. What is the length of an edge?",
+          solution: "The edge length s satisfies s³ = 125. Since 5 × 5 × 5 = 125, each edge is 5 cm."
         }
       }
     ],
@@ -2712,6 +2832,14 @@ export const LESSONS = {
           question: "The television above has a cash price of $500. Find how much more is paid under the hire purchase plan.",
           solution: "Extra = 590 − 500 = $90\n\nAnswer: $90"
         }
+      },
+      {
+        heading: "Comparing mortgage repayments",
+        content: "A mortgage is a loan secured against a property. In a question with fixed monthly payments, multiply the monthly payment by the number of months. Subtract the amount borrowed to find the interest if there are no other charges. Keep any deposit separate.",
+        example: {
+          question: "A family borrows $240,000 and pays $1,900 each month for 15 years. With no extra fees, how much interest is paid?",
+          solution: "There are 15 × 12 = 180 payments. Altogether the family pays $1,900 × 180 = $342,000. Subtract $240,000 to get $102,000 in interest."
+        }
       }
     ],
     keyFacts: [
@@ -2881,6 +3009,14 @@ export const LESSONS = {
         example: {
           question: "If A = {1,2,3,4,5} and B = {2,4}, state whether B ⊆ A, and find the number of subsets of B.",
           solution: "Every element of B (2 and 4) is in A, so B ⊆ A.\nB has 2 elements, so it has 2² = 4 subsets: ∅, {2}, {4}, {2,4}"
+        }
+      },
+      {
+        heading: "Finite, infinite and empty sets",
+        content: "A well-defined set has a clear membership rule. A finite set has a fixed number of elements, even if counting them takes a long time. An infinite set never runs out of elements. The empty set ∅ has no elements. The set {0} has one.",
+        example: {
+          question: "Classify the multiples of 5 among the positive integers below 20. What changes if you remove the upper limit?",
+          solution: "Below 20 the set is {5, 10, 15}, so it is finite. Without an upper limit, you can always add 5 to get another multiple. The set becomes infinite."
         }
       }
     ],
@@ -3120,6 +3256,14 @@ export const LESSONS = {
           question: "A shape consists of a rectangle 10cm by 6cm with a triangle of base 10cm and height 4cm attached to one side. Find the total area.",
           solution: "Rectangle area = 10 × 6 = 60cm²\nTriangle area = ½ × 10 × 4 = 20cm²\nTotal = 60 + 20 = 80cm²\n\nAnswer: 80cm²"
         }
+      },
+      {
+        heading: "Estimating an irregular area on a grid",
+        content: "Draw a square grid over the shape. Count whole squares first. Pair up parts that look as if they would make one square. Multiply the estimated number of squares by the area of one square. A finer grid usually improves the estimate.",
+        example: {
+          question: "On a map a pond covers 18 full squares and about 8 half squares. Each square represents 2 m by 2 m. Estimate the area.",
+          solution: "Eight half squares make about four whole squares. The pond covers about 22 squares. Each is 2 × 2 = 4 m², so the estimated area is 22 × 4 = 88 m²."
+        }
       }
     ],
     keyFacts: [
@@ -3154,6 +3298,14 @@ export const LESSONS = {
           question: "Find the area of a sector with angle 90° in a circle of radius 14cm, using π = 22/7.",
           solution: "Sector area = (90/360) × (22/7) × 14² = (1/4) × (22/7) × 196 = (1/4) × 616 = 154cm²\n\nAnswer: 154cm²"
         }
+      },
+      {
+        heading: "Area between a chord and an arc",
+        content: "A sector is bounded by two radii and an arc. A segment is bounded by a chord and an arc. To find a minor segment, subtract the triangle formed by the radii and chord from the sector. To find the major segment, subtract the minor segment from the whole circle.",
+        example: {
+          question: "Two radii of 10 cm meet at 90°. What is the area of the minor segment?",
+          solution: "A quarter-circle has area π × 10² ÷ 4 = 25π cm². The right triangle has area 10 × 10 ÷ 2 = 50 cm². Subtract to get 25π − 50 ≈ 28.54 cm²."
+        }
       }
     ],
     keyFacts: [
@@ -3183,10 +3335,10 @@ export const LESSONS = {
       },
       {
         heading: "Using the formula in reverse to find an angle",
-        content: "If the area and two sides are known, rearrange to find the included angle.",
+        content: "Divide twice the area by the product of the two sides to find sin C. An acute angle and its supplement have the same sine. Check whether the question specifies an acute or an obtuse angle.",
         example: {
-          question: "A triangle has sides 6cm and 9cm and an area of 20.25cm². Find the included angle, correct to 1 decimal place.",
-          solution: "20.25 = ½ × 6 × 9 × sin(C) = 27 × sin(C)\nsin(C) = 20.25/27 = 0.75\nC = sin⁻¹(0.75) = 48.6°\n\nAnswer: 48.6°"
+          question: "A triangle has sides of 6 cm and 9 cm and an area of 20.25 cm². Find both possible angles between these sides to 1 decimal place.",
+          solution: "20.25 = ½ × 6 × 9 × sin C = 27 × sin C\nsin C = 20.25 ÷ 27 = 0.75\nThe acute angle is sin⁻¹(0.75) ≈ 48.6°.\nThe obtuse angle is 180° − 48.6° = 131.4°.\n\nEither angle gives the same area."
         }
       }
     ],
@@ -3221,6 +3373,22 @@ export const LESSONS = {
         example: {
           question: "Find the total surface area of a closed cylinder with radius 7cm and height 10cm, using π = 22/7.",
           solution: "SA = 2×(22/7)×7² + 2×(22/7)×7×10 = 308 + 440 = 748cm²\n\nAnswer: 748cm²"
+        }
+      },
+      {
+        heading: "Faces, edges and vertices",
+        content: "A face is a flat surface. An edge is where two faces meet, and a vertex is a corner. A prism has two matching parallel ends. A pyramid has a base and triangular faces meeting at an apex. A cylinder has two flat circular ends, a cone has one flat circular base and an apex, and a sphere has only a curved surface.",
+        example: {
+          question: "Count the flat faces, straight edges and vertices of a square-based pyramid.",
+          solution: "Count one square base and four triangles for 5 faces. Four edges surround the square and four rise to the apex, giving 8 edges. Four base corners and the apex give 5 vertices."
+        }
+      },
+      {
+        heading: "Surface area of a cone, a pyramid and a sphere",
+        content: "For a closed right circular cone add the base area πr² and the curved area πrl. Here l is the slant height along the surface. For a pyramid add the base and all triangular faces, using the height of each face. A sphere has area 4πr².",
+        example: {
+          question: "A cone has radius 3 cm and vertical height 4 cm. Find its total surface area.",
+          solution: "The slant height is √(3² + 4²) = 5 cm. The base area is 9π cm² and the curved area is π × 3 × 5 = 15π cm². Together they make 24π cm²."
         }
       }
     ],
@@ -3290,6 +3458,14 @@ export const LESSONS = {
           question: "Convert 2.5m² to cm².",
           solution: "2.5 × 10,000 = 25,000cm²\n\nAnswer: 25,000cm²"
         }
+      },
+      {
+        heading: "Reading a timetable across midnight",
+        content: "In a 24-hour timetable, midnight is 00:00 and noon is 12:00. From 1 pm to 11 pm add 12 to the hour. For a journey that crosses midnight, find the time before midnight and add the time after it.",
+        example: {
+          question: "A bus leaves at 10:45 pm and arrives at 00:20 the next day. How long is the trip?",
+          solution: "10:45 pm is 22:45. There is 1 hour 15 minutes until midnight, then another 20 minutes. The journey lasts 1 hour 35 minutes."
+        }
       }
     ],
     keyFacts: [
@@ -3358,6 +3534,14 @@ export const LESSONS = {
           question: "Using the same scale (1:50,000), find the map distance representing an actual distance of 7.5km.",
           solution: "7.5km = 750,000cm\nMap distance = 750,000 ÷ 50,000 = 15cm\n\nAnswer: 15cm"
         }
+      },
+      {
+        heading: "Scaling an area",
+        content: "Convert a length first. An area has two dimensions, so apply the length scale twice. If 1 cm represents 50 m, then 1 cm² represents 50 m × 50 m.",
+        example: {
+          question: "A sports field covers 6 cm² on a plan with scale 1:5,000. What is its actual area?",
+          solution: "1 cm represents 5,000 cm, or 50 m. Each square centimetre represents 2,500 m². The field covers 6 × 2,500 = 15,000 m²."
+        }
       }
     ],
     keyFacts: [
@@ -3392,6 +3576,14 @@ export const LESSONS = {
           question: "A survey records the time taken (in minutes) for 30 students to complete a puzzle. State whether this is discrete or continuous data, and explain why.",
           solution: "Continuous, because time can take any value within a range (e.g. 4.37 minutes), not just whole numbers."
         }
+      },
+      {
+        heading: "Population, sample, parameter and statistic",
+        content: "The population is the whole group you want to understand. A sample is the part you actually study. A number describing the whole population is a parameter. A number calculated from the sample is a statistic. How you choose the sample matters.",
+        example: {
+          question: "A school has 600 students. A teacher randomly selects 60 students and finds their mean travel time is 24 minutes. What can the teacher conclude?",
+          solution: "The 600 students form the population. The 60 form a sample. Their mean of 24 minutes is a statistic that estimates the population mean. Only asking students who travel by bus could leave out those who walk."
+        }
       }
     ],
     keyFacts: [
@@ -3425,6 +3617,14 @@ export const LESSONS = {
         example: {
           question: "Using the frequency table above, find the total number of students and the sum of all their scores.",
           solution: "Total students = 3+3+3+1 = 10\nSum of scores = (5×3)+(6×3)+(7×3)+(8×1) = 15+18+21+8 = 62"
+        }
+      },
+      {
+        heading: "Estimating the mean and locating the middle group",
+        content: "When only class intervals and frequencies are given, use each class midpoint as an estimate for every member of that group. Multiply each midpoint by its frequency, add the products and divide by the total frequency. The class with the highest frequency is the modal class for these equal-width groups.",
+        example: {
+          question: "Five pupils took 0–9 minutes to travel, eight took 10–19 and two took 20–29. Estimate the mean and find the median and modal classes.",
+          solution: "The midpoints are 4.5, 14.5 and 24.5. The estimated total is 5 × 4.5 + 8 × 14.5 + 2 × 24.5 = 187.5 minutes. Divide by 15 to get 12.5 minutes. The 8th value is in 10–19, so this is the median class. Its frequency of 8 is also the largest."
         }
       }
     ],
@@ -3549,7 +3749,7 @@ export const LESSONS = {
     sections: [
       {
         heading: "Strengths and weaknesses of each average",
-        content: "Mean uses every value but is affected by extreme outliers. Median is unaffected by outliers and works well for skewed data. Mode is useful for categorical (non-numerical) data.",
+        content: "The mean uses every number, so an unusually large value can pull it up. The median depends on the middle position and is less sensitive to extreme values. The mode tells you what occurs most often.",
         example: {
           question: "A small company has salaries of $25,000, $27,000, $26,000, $28,000, and $200,000 (the owner). Explain why the median would be a better measure of 'typical' salary than the mean.",
           solution: "The mean would be pulled up dramatically by the $200,000 outlier, giving a misleading impression of typical pay. The median (the middle value when ordered) is unaffected by this extreme value and better represents what most employees actually earn."
@@ -3557,22 +3757,30 @@ export const LESSONS = {
       },
       {
         heading: "When to use the mode",
-        content: "The mode is the only average that can be used for non-numerical (categorical) data, such as favourite colour or most common shoe size.",
+        content: "Choose the mode when you want the most popular option. It works for numbers and for labels such as colours. If the labels have a natural order, you can also find a median.",
         example: {
           question: "A shoe shop wants to know which shoe size to stock the most of. Which average should be used, and why?",
           solution: "The mode, since it identifies the most frequently purchased size - the mean or median size wouldn't be a practical, sensible measurement to stock by."
+        }
+      },
+      {
+        heading: "Matching an average to the measurement scale",
+        content: "Nominal data give names, such as parishes. You can find the mode. Ordinal data have an order, such as low, medium and high. You can also find the median. Interval data have equal steps, such as degrees Celsius. Ratio data also have a meaningful zero, such as distance. You can use a mean for these last two scales.",
+        example: {
+          question: "Three ratings are fair, good and excellent. Which rating is in the middle?",
+          solution: "The order is fair, good, excellent. The median is good. We have no measure of the size of each step, so treating the ratings as equally spaced numbers could mislead us."
         }
       }
     ],
     keyFacts: [
       "Mean: uses every value, but is easily distorted by extreme outliers",
-      "Median: the middle value; unaffected by outliers, good for skewed data",
-      "Mode: the most frequent value; the only average usable for categorical data",
+      "The median gives the middle of an ordered data set and is useful for skewed data",
+      "The mode gives the most frequent value, even for categories with no natural order",
       "Consider the data's shape and purpose before choosing which average best represents it"
     ],
     commonMistakes: [
       "Automatically using the mean without considering whether outliers are present",
-      "Trying to calculate a mean or median for purely categorical (non-numerical) data",
+      "Trying to find a median for categories with no natural order, such as favourite colours",
       "Assuming there is always exactly one mode - a data set can have no mode, one mode, or multiple modes"
     ],
     examTip: "If a question mentions extreme values, or asks for the 'most typical' or 'most representative' value in skewed data, that's usually a strong hint to use the median rather than the mean."
@@ -3595,6 +3803,14 @@ export const LESSONS = {
         example: {
           question: "A data set has a lower quartile of 15 and an upper quartile of 35. Find the IQR and the semi-IQR.",
           solution: "IQR = 35 − 15 = 20\nSemi-IQR = 20 ÷ 2 = 10"
+        }
+      },
+      {
+        heading: "Comparing standard deviations",
+        content: "Standard deviation tells you how spread out the values are around their mean. When two groups use the same units, a smaller standard deviation means the values tend to be closer to the group mean. A smaller spread alone tells you nothing about which mean is higher.",
+        example: {
+          question: "Two minibuses each take an average of 30 minutes. Route A has a standard deviation of 3 minutes and Route B has one of 8 minutes. Which is more consistent?",
+          solution: "Route A is more consistent because 3 is smaller than 8. Both average 30 minutes. You cannot conclude that Route A is faster on every journey."
         }
       }
     ],
@@ -3766,6 +3982,14 @@ export const LESSONS = {
           question: "Find the magnitude of the vector (3,4).",
           solution: "Magnitude = √(3² + 4²) = √(9+16) = √25 = 5\n\nAnswer: 5"
         }
+      },
+      {
+        heading: "Finding a vector’s direction",
+        content: "Sketch the horizontal and vertical components first. Use the size of each component to find the acute angle in the right triangle, then use the sketch to identify the direction. A bearing is measured clockwise from north.",
+        example: {
+          question: "A boat travels 3 km east and 4 km north. What is the bearing of its destination from its starting point?",
+          solution: "The angle starts at north, so the opposite side is 3 km and the adjacent side is 4 km. The angle is tan⁻¹(3/4) ≈ 36.87°. The three-figure bearing is 037°."
+        }
       }
     ],
     keyFacts: [
@@ -3902,6 +4126,14 @@ export const LESSONS = {
           question: "A displacement vector is (−8,15). Find its magnitude, representing the straight-line distance travelled.",
           solution: "|v| = √((−8)² + 15²) = √(64+225) = √289 = 17\n\nAnswer: 17"
         }
+      },
+      {
+        heading: "Finding a unit vector",
+        content: "A unit vector has length 1. To keep a non-zero vector pointing in its original direction, divide each component by its magnitude. The zero vector has no direction, so this method cannot give it a unit vector.",
+        example: {
+          question: "Find a unit vector in the direction of (3, −4).",
+          solution: "The magnitude is √(3² + (−4)²) = 5. Divide both components by 5 to get (3/5, −4/5). Its length is √(9/25 + 16/25) = 1."
+        }
       }
     ],
     keyFacts: [
@@ -3935,6 +4167,14 @@ export const LESSONS = {
         example: {
           question: "Write the 2×2 identity matrix.",
           solution: "Answer: [[1,0],[0,1]]"
+        }
+      },
+      {
+        heading: "Using a data matrix",
+        content: "Write down what each row and column represents before you calculate. Use the same order for both matrices when adding. Two matrices are equal only when their dimensions match and every pair of corresponding entries is equal.",
+        example: {
+          question: "A shop records sales as [[8, 5], [3, 7]]. Rows are Monday and Tuesday. Columns are pens and books. How many books were sold in total?",
+          solution: "The second column contains 5 books for Monday and 7 for Tuesday. The total is 12. Adding the second row would give the total number of items sold on Tuesday instead."
         }
       }
     ],
@@ -4552,7 +4792,7 @@ export const QUESTION_BANK = {
       difficulty: "medium",
       marks: 1,
       question: "Calculate the EXACT value of: (9.6)² − (24 ÷ 0.3)",
-      options: ["A) 12.16", "B) 11.16", "C) 52.16", "D) 92.16 − 80"],
+      options: ["A) 12.16", "B) 11.16", "C) 52.16", "D) 84.16"],
       correct: 0,
       explanation: "(9.6)² = 92.16. Then 24 ÷ 0.3 = 80. Finally 92.16 − 80 = 12.16."
     },
@@ -4604,6 +4844,36 @@ export const QUESTION_BANK = {
       options: ["A) 14/15", "B) 15/14", "C) 7/15", "D) 14/28"],
       correct: 0,
       explanation: "2/3 − 1/6 = 4/6 − 1/6 = 1/2. 1/4 + 2/7 = 7/28 + 8/28 = 15/28. Dividing: (1/2) ÷ (15/28) = 1/2 × 28/15 = 14/15."
+    },
+    {
+      id: "m27-check-01",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which calculation uses the distributive law to find 8 × 19?",
+      options: [
+        "A) 8 × 20 − 1",
+        "B) 8 × 20 − 8 × 1",
+        "C) 8 × 10 + 9",
+        "D) 8 × 20 + 8 × 1"
+      ],
+      correct: 1,
+      explanation: "Write 19 as 20 − 1. Multiply both terms by 8 to get 160 − 8 = 152."
+    },
+    {
+      id: "m27-check-02",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "What is the multiplicative inverse of −2/3?",
+      options: [
+        "A) 2/3",
+        "B) −2/3",
+        "C) 3/2",
+        "D) −3/2"
+      ],
+      correct: 3,
+      explanation: "Flip the fraction and keep its sign. The product of −2/3 and −3/2 is 1."
     }
   ],
 
@@ -4890,6 +5160,21 @@ export const QUESTION_BANK = {
       question: "A map has a scale of 1 : 25,000.\n(i) Two towns are 8.4 cm apart on the map. Calculate the actual distance between them in km.   [2 marks]\n(ii) A lake has an actual area of 0.5 km². Calculate the area of the lake on the map, in cm².   [2 marks]",
       modelAnswer: "(i) Actual distance = 8.4 × 25,000 = 210,000 cm = 2.1 km\n\n(ii) Scale factor = 25,000. Area scale factor = 25,000² = 625,000,000\n0.5 km² = 0.5 × 10¹⁰ cm² = 5,000,000,000 cm²\nWait - use: 0.5 km² = 0.5 × (100,000)² cm² = 5 × 10⁹ cm²\nMap area = 5 × 10⁹ ÷ (25,000)² = 5 × 10⁹ ÷ 6.25 × 10⁸ = 8 cm²",
       explanation: "For lengths: multiply map measurement by scale factor. For areas: the area scale factor is (length scale factor)². Remember 1 km = 100,000 cm."
+    },
+    {
+      id: "m27-check-20",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "On a map, 1 cm represents 3 km. What area does 4 cm² represent?",
+      options: [
+        "A) 12 km²",
+        "B) 18 km²",
+        "C) 36 km²",
+        "D) 81 km²"
+      ],
+      correct: 2,
+      explanation: "Each square centimetre represents 3 × 3 = 9 km². Four squares represent 36 km²."
     }
   ],
 
@@ -4921,7 +5206,7 @@ export const QUESTION_BANK = {
       type: "mcq",
       difficulty: "easy",
       marks: 1,
-      question: "A class recorded distances (km) to school. The mean is most appropriate for estimating transport costs because:",
+      question: "Each student pays the same price per kilometre to travel to school. Why use the mean distance to calculate the average fare?",
       options: [
         "A) It uses only the most common value",
         "B) It takes into account all values and gives a typical distance",
@@ -4929,7 +5214,7 @@ export const QUESTION_BANK = {
         "D) It is unaffected by extreme values"
       ],
       correct: 1,
-      explanation: "The mean uses all values and represents the typical distance. For estimating costs, you want to account for all students - not just the most common distance or the middle student."
+      explanation: "The mean includes every trip. Multiply the mean distance by the price per kilometre to get the average fare."
     },
     {
       id: "stat-004",
@@ -4995,6 +5280,21 @@ export const QUESTION_BANK = {
       question: "(a) Find the value of r, given that y⁴ × y⁵ = y^r.   [1 mark]\n(b) Find the value of t, given that t³ = 27.   [1 mark]\n(c) Simplify: (2a³b)² ÷ 4a²b   [2 marks]",
       modelAnswer: "(a) y⁴ × y⁵ = y^(4+5) = y⁹, so r = 9\n\n(b) t³ = 27 = 3³, so t = 3\n\n(c) (2a³b)² = 4a⁶b²\n4a⁶b² ÷ 4a²b = a⁴b",
       explanation: "When multiplying powers of the same base, add the indices. To solve t³ = 27, write 27 as 3³ and equate the bases. When squaring a bracket, square each factor inside it separately."
+    },
+    {
+      id: "m27-check-14",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "What is 16^(3/4)?",
+      options: [
+        "A) 4",
+        "B) 6",
+        "C) 8",
+        "D) 12"
+      ],
+      correct: 2,
+      explanation: "The fourth root of 16 is 2. Then 2³ = 8."
     }
   ],
 
@@ -5177,7 +5477,7 @@ export const QUESTION_BANK = {
       type: "mcq",
       difficulty: "medium",
       marks: 1,
-      question: "Make p the subject of: q = √(p² − r) / t",
+      question: "Given that p ≥ 0 and t ≠ 0, make p the subject of q = √(p² − r) / t.",
       options: [
         "A) p = √(q²t² + r)",
         "B) p = √(q²t² − r)",
@@ -5185,7 +5485,7 @@ export const QUESTION_BANK = {
         "D) p = qt² + r"
       ],
       correct: 0,
-      explanation: "qt = √(p² − r). Square both sides: q²t² = p² − r. Rearrange: p² = q²t² + r. Take square root: p = √(q²t² + r)."
+      explanation: "Multiply by t and square both sides to get q²t² = p² − r. Add r to get p² = q²t² + r. Since p ≥ 0, take the non-negative square root, giving p = √(q²t² + r)."
     }
   ,
     {
@@ -5308,7 +5608,7 @@ export const QUESTION_BANK = {
       type: "structured",
       difficulty: "medium",
       marks: 5,
-      question: "The diagram shows triangle LMN where LN = 12 cm and a point K on LM such that NK is perpendicular to LM, NK = 6 cm and KM = 8 cm.\n(i) Calculate the length NM.   [2 marks]\n(ii) Calculate the length LK.   [2 marks]\n(iii) Hence find the value of cos(angle NLM) to 2 decimal places.   [1 mark]",
+      question: "Sketch triangle LMN with K between L and M. Draw NK perpendicular to LM. Label LN = 12 cm, NK = 6 cm and KM = 8 cm.\n(i) Calculate the length NM.   [2 marks]\n(ii) Calculate the length LK.   [2 marks]\n(iii) Hence find the value of cos(angle NLM) to 2 decimal places.   [1 mark]",
       modelAnswer: "(i) In right triangle NKM: NM² = NK² + KM² = 6² + 8² = 36 + 64 = 100\nNM = 10 cm\n\n(ii) In right triangle NKL: LK² = LN² − NK² = 12² − 6² = 144 − 36 = 108\nLK = √108 = 6√3 ≈ 10.39 cm\n\n(iii) cos(NLM) = LK/LN = √108/12 = 0.866 ≈ 0.87",
       explanation: "Directly from CXC Jan 2010 Q4. Two separate right triangles share the perpendicular NK. Apply Pythagoras to each triangle separately."
     },
@@ -5814,6 +6114,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Triangle OPQ is isosceles, so angle OPQ = (180° − 40°)/2 = 70°.\nDrop a perpendicular from O to PQ, meeting it at N (the midpoint of PQ, by symmetry). Since PQRS is a rectangle, ON is vertical and equal to the rectangle's height (QR), while PN is horizontal and equal to half of PQ (which equals OR, since O is the midpoint of RS).\nIn right triangle OPN, angle PON = 20° (half of 40°).\nQR = OP × cos20° = 15 × cos20° ≈ 14.1 m (the rectangle's height - NOT OR).\nOR = OP × sin20° = 15 × sin20° ≈ 5.13 m (half of PQ).\n\n(b) The semicircle's diameter is PQ, so its radius equals OR ≈ 5.13 m, not OP.\nSemicircle area = ½ × (22/7) × (5.13)² ≈ 41.4 m².\nTriangle OPQ area = ½ × OP × OQ × sin40° = ½ × 15 × 15 × sin40° ≈ 72.3 m².\nShaded area ≈ 41.4 + 72.3 = 113.7 m².\n\n(c) PQ = 2 × OR ≈ 10.3 m. Semicircular arc = (22/7) × 5.13 ≈ 16.1 m.\nPerimeter of PMQROS = arc PMQ + QR + RS + SP ≈ 16.1 + 14.1 + 10.3 + 14.1 ≈ 54.6 m.",
       explanation: "Use the isosceles triangle first: dropping a perpendicular from O to PQ splits it into two right triangles, giving OR (half of PQ, using sin) and the rectangle's height (using cos) - these are two DIFFERENT lengths, so don't mix them up. The semicircle's radius is OR, not OP. Then split the shaded region into a semicircle and triangle, and for the perimeter include only the outer boundary."
     },
+    {
+      id: "m27-check-10",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A sector has area 42 cm². The triangle inside it has area 30 cm². What is the area of the remaining minor segment?",
+      options: [
+        "A) 72 cm²",
+        "B) 21 cm²",
+        "C) 30 cm²",
+        "D) 12 cm²"
+      ],
+      correct: 3,
+      explanation: "The sector contains the triangle and the segment, so subtract 30 from 42."
+    }
   ],
 
   "Number sequences - finding the rule": [
@@ -5909,6 +6224,36 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) x + y = 10 and x − y = 2.\n\n(b) Adding the two equations: 2x = 12, so x = 6. Substituting into x + y = 10: y = 4.",
       explanation: "Once the two equations are set up, adding them eliminates y directly - this matches finding where the two lines would cross on a graph."
     },
+    {
+      id: "m27-check-05",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which graph contains the point (−2, 1)?",
+      options: [
+        "A) y = 4/x",
+        "B) y = 4/x²",
+        "C) y = x³",
+        "D) y = 2x"
+      ],
+      correct: 1,
+      explanation: "Square −2 first to get 4. Dividing 4 by 4 gives 1."
+    },
+    {
+      id: "m27-check-06",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which point lies on both y = 6/x and y = x + 1?",
+      options: [
+        "A) (1, 6)",
+        "B) (0, 1)",
+        "C) (3, 2)",
+        "D) (2, 3)"
+      ],
+      correct: 3,
+      explanation: "When x = 2, both 6 ÷ 2 and 2 + 1 give y = 3."
+    }
   ],
 
   "Quadratic functions and graphs": [
@@ -6057,6 +6402,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Write y = 5 − 2x. Swap x and y: x = 5 − 2y. Rearrange: 2y = 5 − x, so y = (5 − x)/2. Therefore f⁻¹(x) = (5 − x)/2.\n\n(b) f⁻¹(3) = (5 − 3)/2 = 1. Then f(1) = 5 − 2(1) = 3. Since this returns the original value 3, the inverse is confirmed correct.",
       explanation: "The swap-and-rearrange method always works. Checking with f(f⁻¹(x)) = x is a reliable way to confirm your inverse is correct."
     },
+    {
+      id: "m27-check-25",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which rule undoes h(x) = 2(x + 5)?",
+      options: [
+        "A) (x − 5)/2",
+        "B) x/2 − 5",
+        "C) 2x − 5",
+        "D) x/2 + 5"
+      ],
+      correct: 1,
+      explanation: "Divide by 2 first, then subtract 5."
+    }
   ],
 
   "Linear inequalities in two variables": [
@@ -6099,10 +6459,10 @@ export const QUESTION_BANK = {
   "Linear programming": [
     {
       id: "lpr-001", type: "mcq", difficulty: "easy", marks: 1,
-      question: "In linear programming, where does the maximum or minimum value of the objective function always occur?",
-      options: ["A) At a corner (vertex) of the feasible region", "B) At the centre of the feasible region", "C) Anywhere inside the feasible region", "D) Outside the feasible region"],
+      question: "The feasible region is a closed, bounded polygon. Which points should you check to find a maximum of a linear objective function?",
+      options: ["A) All the corners of the polygon", "B) Only the centre of the polygon", "C) Any two points inside the polygon", "D) Points outside the polygon"],
       correct: 0,
-      explanation: "The optimal value of a linear objective function always occurs at a vertex (corner) of the feasible region."
+      explanation: "Compare the values at all the corners. At least one corner gives the maximum. If adjacent corners both give the maximum, so does the entire edge between them."
     },
     {
       id: "lpr-002", type: "mcq", difficulty: "easy", marks: 1,
@@ -6120,7 +6480,7 @@ export const QUESTION_BANK = {
     },
     {
       id: "lpr-004", type: "mcq", difficulty: "medium", marks: 1,
-      question: "Using the same feasible region and objective function as above, at which point does the maximum occur?",
+      question: "The corners of a feasible region are (0,0), (0,4), (3,4) and (5,0). At which corner is P = 3x + 2y greatest?",
       options: ["A) (3,4)", "B) (5,0)", "C) (0,4)", "D) (0,0)"],
       correct: 0,
       explanation: "The maximum value of P = 17 occurs at the corner point (3, 4)."
@@ -6168,6 +6528,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 172° is obtuse (between 90° and 180°).\n\n(b) 2x + 3x + 4x = 180 → 9x = 180 → x = 20.",
       explanation: "Part (a) uses the standard angle classifications. Part (b) uses the fact that angles on a straight line sum to 180°."
     },
+    {
+      id: "m27-check-15",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A segment starts at 1.4 cm and ends at 7.6 cm on a ruler. How long is it?",
+      options: [
+        "A) 6.2 cm",
+        "B) 7.6 cm",
+        "C) 8.0 cm",
+        "D) 9.0 cm"
+      ],
+      correct: 0,
+      explanation: "Subtract the starting reading from the ending reading. The length is 7.6 − 1.4 = 6.2 cm."
+    }
   ],
 
   "Angle properties: complementary, supplementary": [
@@ -6316,6 +6691,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) (2x + 10) + (3x − 20) = 180.\n\n(b) 5x − 10 = 180 → 5x = 190 → x = 38.\n\n(c) Angle A = 2(38) + 10 = 86°.",
       explanation: "Adjacent angles in a parallelogram always sum to 180° - this gives the equation needed to solve for x."
     },
+    {
+      id: "m27-check-26",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "What is the sum of the interior angles of a hexagon?",
+      options: [
+        "A) 360°",
+        "B) 540°",
+        "C) 720°",
+        "D) 1,080°"
+      ],
+      correct: 2,
+      explanation: "A hexagon splits into 6 − 2 = 4 triangles. Their angles add to 4 × 180°."
+    }
   ],
 
   "Congruent triangles": [
@@ -6432,10 +6822,10 @@ export const QUESTION_BANK = {
   "Geometric constructions": [
     {
       id: "gcn-001", type: "mcq", difficulty: "easy", marks: 1,
-      question: "Which instruments are used for a geometric construction?",
+      question: "Which instruments do you need to construct a perpendicular bisector using intersecting arcs?",
       options: ["A) Ruler and compasses only", "B) Protractor and ruler", "C) Compasses and protractor", "D) Ruler, compasses, and protractor"],
       correct: 0,
-      explanation: "Geometric constructions use only a ruler (straightedge) and a pair of compasses - never a protractor."
+      explanation: "Use the compasses to draw equal arcs from both ends of the segment. Use the ruler to join the two intersections."
     },
     {
       id: "gcn-002", type: "mcq", difficulty: "easy", marks: 1,
@@ -6464,6 +6854,36 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Open the compasses to more than half the length of AB. With the point on A, draw arcs above and below the line. Without changing the compass width, repeat from B so the new arcs cross the first two. Join the two points where the arcs intersect - this is the perpendicular bisector.\n\n(b) CXC awards marks for the correct METHOD, not just the final line. Visible arcs are the only evidence that the construction was carried out correctly using compasses, rather than just drawn or measured by eye.",
       explanation: "This is a purely procedural construction, so both the physical steps and the reasoning behind keeping evidence of the method matter for full marks."
     },
+    {
+      id: "m27-check-16",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which angle do you get by bisecting the 60° angle of an equilateral triangle?",
+      options: [
+        "A) 15°",
+        "B) 30°",
+        "C) 45°",
+        "D) 90°"
+      ],
+      correct: 1,
+      explanation: "A bisector splits an angle into equal parts. Half of 60° is 30°."
+    },
+    {
+      id: "m27-check-17",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "In a plane, two different lines are both perpendicular to a third line. How are the two lines related?",
+      options: [
+        "A) They meet at 45°",
+        "B) They are perpendicular",
+        "C) They intersect at 60°",
+        "D) They are parallel"
+      ],
+      correct: 3,
+      explanation: "Each makes the same right angle with the third line."
+    }
   ],
 
   "Trigonometric ratios: sin, cos, tan": [
@@ -6654,10 +7074,10 @@ export const QUESTION_BANK = {
   "Sets of numbers: natural, whole, integer, rational, irrational, real": [
     {
       id: "son-001", type: "mcq", difficulty: "easy", marks: 1,
-      question: "Which set does the number 0 belong to, but NOT the set of natural numbers?",
+      question: "Which set consists of zero and all the positive integers, with no other numbers?",
       options: ["A) Whole numbers", "B) Integers", "C) Rational numbers", "D) Real numbers"],
       correct: 0,
-      explanation: "0 is a whole number, but natural numbers start from 1, so 0 is not a natural number (though it is still a member of the other listed sets)."
+      explanation: "The whole numbers are 0, 1, 2, 3, … . The other three sets also include negative numbers."
     },
     {
       id: "son-002", type: "mcq", difficulty: "easy", marks: 1,
@@ -6686,6 +7106,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 0.75 is rational (= 3/4, a terminating decimal).\n\n(b) √11 is irrational, since 11 is not a perfect square.\n\n(c) √25 = 5 is rational, since 25 is a perfect square.",
       explanation: "Check whether each number can be written as an exact fraction, or whether it is a square root of a perfect square - both indicate a rational number."
     },
+    {
+      id: "m27-check-07",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which number is smallest?",
+      options: [
+        "A) −0.8",
+        "B) −3/4",
+        "C) −0.07",
+        "D) −1/2"
+      ],
+      correct: 0,
+      explanation: "Compare −0.80, −0.75, −0.07 and −0.50. The number farthest to the left is −0.80."
+    }
   ],
 
   "Factors, multiples, HCF and LCM": [
@@ -6723,6 +7158,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 40 = 2³ × 5. 60 = 2² × 3 × 5.\n\n(b) HCF = 2² × 5 = 20 (lowest powers of common primes). LCM = 2³ × 3 × 5 = 120 (highest powers of all primes present).",
       explanation: "Once both numbers are expressed as prime factors, HCF and LCM follow directly by comparing the powers of each prime."
     },
+    {
+      id: "m27-check-18",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which negative integer divides 18 exactly?",
+      options: [
+        "A) −5",
+        "B) −7",
+        "C) −6",
+        "D) −4"
+      ],
+      correct: 2,
+      explanation: "18 ÷ (−6) = −3 with no remainder."
+    }
   ],
 
   "Prime and composite numbers": [
@@ -6797,6 +7247,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 14 × 14 = 196, so √196 = 14.\n\n(b) 9² = 81 and 10² = 100. Since 90 is closer to 81, √90 is just above 9 (√90 ≈ 9.49), so to the nearest whole number, √90 ≈ 9.",
       explanation: "For part (b), identify the nearest perfect squares below and above the given number to pin down the estimate."
     },
+    {
+      id: "m27-check-08",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "What is the real cube root of −64?",
+      options: [
+        "A) 8",
+        "B) 4",
+        "C) −4",
+        "D) −8"
+      ],
+      correct: 2,
+      explanation: "Multiply (−4) × (−4) × (−4) to check that the result is −64."
+    }
   ],
 
   "Place value and base number systems": [
@@ -6945,6 +7410,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Deposit = 20% of 900 = $180.\n\n(b) Total = 180 + (12 × 70) = 180 + 840 = $1,020.\n\n(c) Extra = 1,020 − 900 = $120.",
       explanation: "When the deposit is given as a percentage, calculate its dollar value first before adding the installments."
     },
+    {
+      id: "m27-check-19",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A fixed mortgage payment is $900 per month for 10 years. How much is repaid in total?",
+      options: [
+        "A) $9,000",
+        "B) $10,800",
+        "C) $90,000",
+        "D) $108,000"
+      ],
+      correct: 3,
+      explanation: "There are 120 monthly payments of $900, giving $108,000."
+    }
   ],
 
   "Compound interest, appreciation and depreciation": [
@@ -7056,6 +7536,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Yes, B ⊆ A, since every element of B (1, 3, 5) is also in A.\n\n(b) n(A) = 5, n(B) = 3.\n\n(c) B has 3 elements, so it has 2³ = 8 subsets.",
       explanation: "Check every element of B individually against A to confirm the subset relationship, then apply 2ⁿ for the subset count."
     },
+    {
+      id: "m27-check-27",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which set has no elements?",
+      options: [
+        "A) {0}",
+        "B) The even prime numbers",
+        "C) The multiples of 3",
+        "D) The integers strictly between 4 and 5"
+      ],
+      correct: 3,
+      explanation: "No integer is greater than 4 and less than 5. Zero is an element in {0}, and 2 is an even prime."
+    }
   ],
 
   "Set notation and set builder notation": [
@@ -7149,7 +7644,7 @@ export const QUESTION_BANK = {
     },
     {
       id: "v3-003", type: "mcq", difficulty: "medium", marks: 1,
-      question: "Using the same diagram as above, find n(A).",
+      question: "In a Venn diagram, 10 people are in A only, 4 in A and B only, 3 in A and C only, and 1 in all three sets. Find n(A).",
       options: ["A) 18", "B) 10", "C) 15", "D) 21"],
       correct: 0,
       explanation: "n(A) = A only + A∩B only + A∩C only + all three = 10+4+3+1 = 18."
@@ -7241,6 +7736,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Rectangle area = 12 × 5 = 60cm².\n\n(b) Square area = 5 × 5 = 25cm².\n\n(c) Remaining area = 60 − 25 = 35cm².",
       explanation: "For a cut-out shape, find the area of the whole figure and the removed piece separately, then subtract."
     },
+    {
+      id: "m27-check-09",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A garden covers 12 whole grid squares and 6 half squares. Each square represents 9 m². What area do you estimate?",
+      options: [
+        "A) 108 m²",
+        "B) 135 m²",
+        "C) 162 m²",
+        "D) 45 m²"
+      ],
+      correct: 1,
+      explanation: "12 + 6 ÷ 2 = 15 whole squares. Multiply 15 by 9 m²."
+    }
   ],
 
   "Area of a triangle using ½absinC": [
@@ -7267,14 +7777,14 @@ export const QUESTION_BANK = {
     },
     {
       id: "atc-004", type: "mcq", difficulty: "medium", marks: 1,
-      question: "A triangle has sides 6cm and 9cm and an area of 20.25cm². Find the included angle, correct to 1 decimal place.",
+      question: "A triangle has sides of 6 cm and 9 cm and an area of 20.25 cm². Find the acute angle between these sides to 1 decimal place.",
       options: ["A) 48.6°", "B) 41.4°", "C) 30.0°", "D) 60.0°"],
       correct: 0,
       explanation: "sin(C) = 20.25/(0.5×6×9) = 20.25/27 = 0.75. C = sin⁻¹(0.75) ≈ 48.6°."
     },
     {
       id: "atc-005", type: "structured", difficulty: "medium", marks: 4,
-      question: "Triangle ABC has AB = 10cm, AC = 8cm, and angle A = 55°.\n(a) Calculate the area of triangle ABC, correct to 1 decimal place.   [2 marks]\n(b) If the area of a different triangle with the same two sides (10cm and 8cm) is 30cm², find the included angle, correct to 1 decimal place.   [2 marks]",
+      question: "Triangle ABC has AB = 10 cm, AC = 8 cm and angle A = 55°.\n(a) Calculate the area of triangle ABC to 1 decimal place.   [2 marks]\n(b) A different triangle with the same two side lengths has an area of 30 cm². Find the acute angle between the two sides to 1 decimal place.   [2 marks]",
       modelAnswer: "(a) Area = ½ × 10 × 8 × sin(55°) = ½ × 80 × 0.8192 ≈ 32.8cm².\n\n(b) sin(C) = 30/(0.5×10×8) = 30/40 = 0.75. C = sin⁻¹(0.75) ≈ 48.6°.",
       explanation: "Always confirm the given angle is the one INCLUDED between the two known sides before applying the formula."
     },
@@ -7315,6 +7825,36 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Curved surface area = 2πrh = 2×3.14×10×25 = 1,570cm².\n\n(b) Total surface area = 1,570 + 2×3.14×10² = 1,570 + 628 = 2,198cm².",
       explanation: "Calculate the curved surface separately from the two circular ends, then add them together for the total."
     },
+    {
+      id: "m27-check-28",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "How many flat faces does a triangular prism have?",
+      options: [
+        "A) 5",
+        "B) 6",
+        "C) 8",
+        "D) 9"
+      ],
+      correct: 0,
+      explanation: "There are two triangular ends and three side faces."
+    },
+    {
+      id: "m27-check-29",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "What is the surface area of a sphere of radius 4 cm?",
+      options: [
+        "A) 8π cm²",
+        "B) 16π cm²",
+        "C) 64π cm²",
+        "D) 256π cm²"
+      ],
+      correct: 2,
+      explanation: "Use 4πr² to get 4 × π × 4² = 64π cm²."
+    }
   ],
 
   "Unit conversion": [
@@ -7352,6 +7892,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 1 litre = 1000ml, so 4.2 × 1000 = 4,200ml.\n\n(b) 1m² = 10,000cm², so 1.8 × 10,000 = 18,000cm².\n\n(c) 1m³ = 1,000,000cm³, so 500,000 ÷ 1,000,000 = 0.5m³.",
       explanation: "For area, apply the linear conversion factor squared; for volume, apply it cubed - always check which type of unit you're converting."
     },
+    {
+      id: "m27-check-30",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which 24-hour time means 12:15 am?",
+      options: [
+        "A) 12:15",
+        "B) 00:15",
+        "C) 15:00",
+        "D) 01:15"
+      ],
+      correct: 1,
+      explanation: "12:15 am is 15 minutes after midnight. Use hour 00."
+    }
   ],
 
   "Bearings and navigation": [
@@ -7469,6 +8024,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Collecting like terms: 5m + 3m = 8m and −2n + 6n = 4n, giving 8m + 4n.\n\n(b) 3(−2)² − 2(5) = 3(4) − 10 = 12 − 10 = 2.",
       explanation: "Part (a) only needs collecting like terms. Part (b) needs substitution - put brackets around the negative value before squaring it."
     },
+    {
+      id: "m27-check-04",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which equality holds for every real x?",
+      options: [
+        "A) 2(x + 1) = 2x + 1",
+        "B) x² = 2x",
+        "C) 3(x − 2) = 3x − 6",
+        "D) x + 1 = 2x"
+      ],
+      correct: 2,
+      explanation: "Multiplying both terms inside the brackets by 3 gives 3x − 6 for any x."
+    }
   ],
 
   "Solving linear equations": [
@@ -7743,7 +8313,7 @@ export const QUESTION_BANK = {
       question: "Which of the following mappings is a function?",
       options: ["A) {(1,2), (2,3), (3,4)}", "B) {(1,2), (1,5), (2,3)}", "C) {(1,2), (2,2), (1,4)}", "D) {(1,1), (1,3), (2,2)}"],
       correct: 0,
-      explanation: "In option A, every input maps to exactly one output. In B, C and D, the input 1 is mapped to more than one different output, so they are not functions."
+      explanation: "In {(1,2), (2,3), (3,4)}, each input has exactly one output. Each of the other mappings gives input 1 two different outputs."
     },
     {
       id: "rel-003", type: "mcq", difficulty: "medium", marks: 1,
@@ -7794,7 +8364,7 @@ export const QUESTION_BANK = {
       question: "Which of the following mappings is NOT a function?",
       options: ["A) {(1,3), (2,5), (3,7)}", "B) {(1,3), (1,5), (2,7)}", "C) {(1,3), (2,3), (3,3)}", "D) {(1,1), (2,2), (3,3)}"],
       correct: 1,
-      explanation: "In option B, the input 1 maps to both 3 and 5 - two different outputs for the same input - so it is not a function."
+      explanation: "The pairs (1,3) and (1,5) give the same input two different outputs. A function can give only one output for each input."
     },
     {
       id: "fdn-005", type: "structured", difficulty: "medium", marks: 3,
@@ -7987,6 +8557,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Discrete - the number of pages is always a whole number that can be counted.\n\n(b) Continuous - volume can take any value, including decimals (e.g. 1.35 litres).\n\n(c) Discrete - the number of correct answers is a whole number that can be counted.",
       explanation: "Ask whether a value BETWEEN two consecutive whole numbers would make sense - if yes, the data is continuous; if no, it's discrete."
     },
+    {
+      id: "m27-check-11",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A coach samples 15 of the 100 runners in a club. Which quantity is a population parameter?",
+      options: [
+        "A) Mean age of all 100 runners",
+        "B) Mean age of the 15 runners",
+        "C) Fastest time among the 15 runners",
+        "D) Median height of the 15 runners"
+      ],
+      correct: 0,
+      explanation: "A parameter describes the whole population of interest, which is all 100 runners."
+    }
   ],
 
   "Frequency tables": [
@@ -8024,6 +8609,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Value 0: frequency 2. Value 1: frequency 5. Value 2: frequency 3. Value 3: frequency 2. (Total = 2+5+3+2=12, matching the 12 students.)\n\n(b) Total siblings = (0×2)+(1×5)+(2×3)+(3×2) = 0+5+6+6 = 17.",
       explanation: "Tally each distinct value carefully, then use Σ(value×frequency) to find the combined total."
     },
+    {
+      id: "m27-check-21",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "The classes 0–9 and 10–19 have frequencies 2 and 3. What is the estimated mean?",
+      options: [
+        "A) 9.5",
+        "B) 10.5",
+        "C) 14.5",
+        "D) 19"
+      ],
+      correct: 1,
+      explanation: "Use the midpoints. (2 × 4.5 + 3 × 14.5) ÷ 5 = 52.5 ÷ 5 = 10.5."
+    }
   ],
 
   "Class intervals, boundaries, midpoints": [
@@ -8147,10 +8747,10 @@ export const QUESTION_BANK = {
     },
     {
       id: "cra-002", type: "mcq", difficulty: "easy", marks: 1,
-      question: "Which average is the only one that can be used for purely categorical (non-numerical) data, like favourite colour?",
+      question: "Which average can you find for categories with no natural order, such as favourite colour?",
       options: ["A) Mode", "B) Mean", "C) Median", "D) Range"],
       correct: 0,
-      explanation: "The mode simply identifies the most frequent category, so it works for non-numerical data. Mean and median require numerical values."
+      explanation: "The mode is the most frequent category. To find a median you need an order, and to calculate a mean you need meaningful numerical values."
     },
     {
       id: "cra-003", type: "mcq", difficulty: "medium", marks: 1,
@@ -8172,6 +8772,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) The owner's very high salary ($15,000) is an extreme outlier that would pull the mean far above what most employees actually earn, giving a misleading impression of 'typical' pay.\n\n(b) The median would better represent typical pay, since it is unaffected by the extreme outlier and reflects what a middle-earning employee actually makes.",
       explanation: "When outliers are present, the median is almost always a more honest representation of 'typical' data than the mean."
     },
+    {
+      id: "m27-check-22",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which is an example of ordinal data?",
+      options: [
+        "A) Bus registration numbers",
+        "B) Distance in metres",
+        "C) Temperature in degrees Celsius",
+        "D) Service ratings of poor, fair and good"
+      ],
+      correct: 3,
+      explanation: "The categories have a clear order, but the gaps between the ratings have no fixed size."
+    }
   ],
 
   "Range, IQR, semi-IQR": [
@@ -8209,6 +8824,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) Range = 60 − 5 = 55.\n\n(b) IQR = 40 − 18 = 22.\n\n(c) Semi-IQR = 22 ÷ 2 = 11.",
       explanation: "Range uses the extremes; IQR and semi-IQR use only the quartiles, making them more resistant to outliers."
     },
+    {
+      id: "m27-check-12",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Two classes have a mean of 68 marks. Class P has standard deviation 5 marks and Class Q has 12. What can you conclude?",
+      options: [
+        "A) Class Q has a higher mean",
+        "B) Every student in P scored 68",
+        "C) Class P has less spread around the mean",
+        "D) Everyone in Q scored below 68"
+      ],
+      correct: 2,
+      explanation: "Both means are 68. The smaller standard deviation of 5 marks shows less spread in Class P."
+    }
   ],
 
   "Making inferences from data": [
@@ -8320,6 +8950,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) PQ = (6−1, 9−2) = (5, 7).\n\n(b) |PQ| = √(5²+7²) = √(25+49) = √74 ≈ 8.6.",
       explanation: "Find the displacement vector first by subtracting coordinates, then apply Pythagoras' theorem to find its magnitude."
     },
+    {
+      id: "m27-check-23",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A displacement is 4 km east and 4 km north. What is its three-figure bearing?",
+      options: [
+        "A) 045°",
+        "B) 090°",
+        "C) 135°",
+        "D) 315°"
+      ],
+      correct: 0,
+      explanation: "Equal east and north components point halfway between north and east."
+    }
   ],
 
   "Adding and subtracting vectors": [
@@ -8431,6 +9076,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) |v| = √(9²+(−12)²) = √(81+144) = √225 = 15.\n\n(b) 2v = (18,−24). |2v| = √(18²+24²) = √900 = 30 (exactly double, as expected).",
       explanation: "Scaling a vector by k scales its magnitude by exactly |k| - a useful check on this type of question."
     },
+    {
+      id: "m27-check-13",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "Which unit vector points in the direction of (5, 12)?",
+      options: [
+        "A) (12/13, 5/13)",
+        "B) (5/13, 12/13)",
+        "C) (5/17, 12/17)",
+        "D) (−5/13, −12/13)"
+      ],
+      correct: 1,
+      explanation: "The vector has length √(25 + 144) = 13. Divide each component by 13."
+    }
   ],
 
   "Matrix concepts": [
@@ -8468,6 +9128,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) M has 3 rows and 2 columns, so its order is 3×2.\n\n(b) Row 3 is [5, 1], so the element in row 3, column 1 is 5.\n\n(c) No, M is not a square matrix, since it does not have an equal number of rows and columns (3 rows, 2 columns).",
       explanation: "Always state order as rows × columns, and check equality of rows/columns to determine if a matrix is square."
     },
+    {
+      id: "m27-check-24",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "If [[x, 2], [5, 3]] = [[7, 2], [5, 3]], what is x?",
+      options: [
+        "A) 2",
+        "B) 7",
+        "C) 5",
+        "D) 3"
+      ],
+      correct: 1,
+      explanation: "The top-left entries must match, so x = 7."
+    }
   ],
 
   "Matrix addition, subtraction, scalar multiplication": [
@@ -8727,6 +9402,21 @@ export const QUESTION_BANK = {
       modelAnswer: "(a) 7.2385 → third decimal is 8 (≥5), round up: 7.24.\n\n(b) 0.006392 → first two significant figures are 6,3; the next digit (9) rounds up: 0.0064.\n\n(c) 58,304 → first significant figure is 5; the next digit (8) rounds it up: 60,000.",
       explanation: "Apply the same rule consistently: identify the correct digit position, then check the very next digit to decide whether to round up or leave unchanged."
     },
+    {
+      id: "m27-check-03",
+      type: "mcq",
+      difficulty: "medium",
+      marks: 1,
+      question: "A bag weighs 2.6 kg to the nearest 0.1 kg. What is the lower limit of its mass?",
+      options: [
+        "A) 2.50 kg",
+        "B) 2.59 kg",
+        "C) 2.55 kg",
+        "D) 2.65 kg"
+      ],
+      correct: 2,
+      explanation: "Half the rounding unit is 0.05 kg. Subtract it from 2.6 kg to get 2.55 kg."
+    }
   ],
 };
 
@@ -8806,4 +9496,22 @@ export function getStructuredForTopic(topicName) {
 export function getQuizQuestionsForTopic(topicName) {
   const questions = getQuestionsForTopic(topicName);
   return { questions, isContentGap: questions.length === 0 };
+}
+
+// Keep scoring, saved attempts and feedback keyed to the original option index.
+// Only the label and position on screen change, once per quiz attempt.
+export function prepareTopicQuizOptions(questions, random = Math.random) {
+  return questions.map(q => {
+    if (q.type !== "mcq") return q;
+    const order = q.options.map((_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const choices = order.map((index, position) => ({
+      index,
+      label: "ABCD"[position] + ") " + q.options[index].replace(/^[A-D]\)\s*/, ""),
+    }));
+    return { ...q, choices };
+  });
 }

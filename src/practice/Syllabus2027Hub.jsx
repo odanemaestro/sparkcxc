@@ -6,7 +6,7 @@ import {
   CSEC_2027_LEGACY_RESULTS_KEY,
   CSEC_2027_MODULES,
   CSEC_2027_PRACTICE_MODES,
-  CSEC_2027_RESULTS_KEY,
+  csec2027ResultsKey,
   csec2027ActiveKey,
   getCsec2027Papers,
   legacyCsec2027Module1ActiveKey,
@@ -22,9 +22,9 @@ function readJson(key, fallback) {
   }
 }
 
-function allResults() {
-  const current = readJson(CSEC_2027_RESULTS_KEY, []);
-  const legacy = readJson(CSEC_2027_LEGACY_RESULTS_KEY, []);
+function allResults(userId) {
+  const current = readJson(csec2027ResultsKey(userId), []);
+  const legacy = userId ? [] : readJson(CSEC_2027_LEGACY_RESULTS_KEY, []);
   return [...current, ...legacy];
 }
 
@@ -39,9 +39,13 @@ function modeDescription(mode) {
 }
 
 export default function Syllabus2027Hub({ onExit, supabase, userId }) {
+  return <LearnerHub key={userId || "guest"} onExit={onExit} supabase={supabase} userId={userId} />;
+}
+
+function LearnerHub({ onExit, supabase, userId }) {
   const { modeKey, setModeKey, selectedPaperId, setSelectedPaperId } = useCsec2027Route(CSEC_2027_PRACTICE_MODES.map(item => item.key));
   const [startFresh, setStartFresh] = useState(false);
-  const [results, setResults] = useState(() => allResults());
+  const [results, setResults] = useState(() => allResults(userId));
   const mode = CSEC_2027_PRACTICE_MODES.find(item => item.key === modeKey) || CSEC_2027_PRACTICE_MODES[0];
   const papers = useMemo(() => getCsec2027Papers(modeKey), [modeKey]);
   const selectedPaper = useMemo(() => papers.find(paper => paper.paper_id === selectedPaperId) || null, [papers, selectedPaperId]);
@@ -53,7 +57,7 @@ export default function Syllabus2027Hub({ onExit, supabase, userId }) {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [selectedPaper]);
   if (selectedPaper) {
-    return <Paper2027ModuleExam key={selectedPaper.paper_id} paper={selectedPaper} onExit={() => { setSelectedPaperId(null); setResults(allResults()); }} startFresh={startFresh} supabase={supabase} userId={userId} />;
+    return <Paper2027ModuleExam key={selectedPaper.paper_id} paper={selectedPaper} onExit={() => { setSelectedPaperId(null); setResults(allResults(userId)); }} startFresh={startFresh} supabase={supabase} userId={userId} />;
   }
 
   return (
@@ -105,8 +109,8 @@ export default function Syllabus2027Hub({ onExit, supabase, userId }) {
 
       <section className="paper2027-paper-grid">
         {papers.map(paper => {
-          const active = readJson(csec2027ActiveKey(paper.letter, paper.modeKey), null)
-            || (paper.modeKey === "module1" ? readJson(legacyCsec2027Module1ActiveKey(paper.letter), null) : null);
+          const active = readJson(csec2027ActiveKey(paper.letter, paper.modeKey, userId), null)
+            || (!userId && paper.modeKey === "module1" ? readJson(legacyCsec2027Module1ActiveKey(paper.letter), null) : null);
           const latest = results.find(result => result.paperId === paper.paper_id || (paper.modeKey === "module1" && result.paperId === paper.sourcePaperId));
           return (
             <article className="paper2027-paper-card" key={paper.paper_id}>

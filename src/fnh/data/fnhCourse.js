@@ -51,7 +51,7 @@ export const FNH_TOPICS=GROUPS.map((group,index)=>{
         introduction:group.desc+" Work through each example before answering the check questions.",
         sections:extendedLessonSections,
         keyPoints:entries.map(row=>row.explanation.split(/[.!?]\s/)[0]+ "."),
-        summary:`This lesson covers ${entries.length} syllabus objectives. Explain the ideas using real food and household examples, then practise applying the knowledge.`,
+        summary:deepDive?.summary || group.desc,
         workedExample:FNH_WORKED_EXAMPLES[group.id],
         flashcards:entries.map(row=>({front:row.objective,back:row.explanation})),
         interactiveModels:group.model?[{id:group.id+"-explorer",type:group.model,title:"Explore and apply this lesson"}]:[],

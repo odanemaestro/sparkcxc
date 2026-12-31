@@ -63,12 +63,12 @@ export const FNH_WORKED_EXAMPLES={
   },
   "meal-planning-multimix": {
     "title": "Build a four-mix lunch",
-    "prompt": "Choose a balanced meal using four different Caribbean food groups.",
+    "prompt": "Plan a four-mix lunch using the four foundation groups.",
     "steps": [
       "Choose a staple: boiled yam or brown rice provides dietary carbohydrate.",
-      "Add a legumes-and-nuts item: stewed lentils or red peas contributes protein and fibre.",
+      "Add a legume. Stewed lentils or red peas provide protein and fibre.",
       "Add vegetables: steamed callaloo or cabbage supplies vitamins, minerals and fibre.",
-      "Add fruit such as papaya. State each group clearly and check suitable portions, variety and drinking water."
+      "Add a food from animals, such as steamed fish or a boiled egg. Serve with water and adjust portions for the person eating the meal."
     ]
   },
   "menus-groups-vegetarian": {

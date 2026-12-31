@@ -314,20 +314,20 @@ export const FNH_STUDY_PRACTICE_PART_ONE=Object.freeze({
     {
       "id": "mix2",
       "type": "multi",
-      "prompt": "Starting with yam as the only food, which THREE additions create four distinct food groups?",
+      "prompt": "Starting with yam, which THREE additions complete a four-mix lunch?",
       "options": [
         "Stewed lentils",
-        "More yam",
+        "Fresh mango",
         "Steamed callaloo",
-        "Fresh mango"
+        "Steamed fish"
       ],
       "answer": [
         "A",
         "C",
         "D"
       ],
-      "explanation": "Lentils, callaloo and mango add legumes, vegetables and fruit to the yam staple.",
-      "hint": "Choose additions from new food groups."
+      "explanation": "Yam is the staple. Lentils supply the legume, callaloo the vegetable and fish the food from animals. Mango can be an extra.",
+      "hint": "Which three foundation groups are missing from yam alone?"
     },
     {
       "id": "mix3",
@@ -335,7 +335,7 @@ export const FNH_STUDY_PRACTICE_PART_ONE=Object.freeze({
       "prompt": "Which claim about a four-mix meal is MOST accurate?",
       "options": [
         "Any four foods are automatically balanced",
-        "Four groups are present but portions still need review",
+        "All four foundation groups are present but portions still need review",
         "Four types of starch are required",
         "Four animal products must be included"
       ],

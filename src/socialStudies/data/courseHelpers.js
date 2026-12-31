@@ -54,79 +54,6 @@ function trimCardPrompt(value,max=108){
   return `${clipped}…`;
 }
 
-function subjectFromClause(value){
-  return clean(value)
-    .replace(/^(a|an|the)\s+/i,"")
-    .replace(/\s+/g," ");
-}
-
-function sentenceSubject(value){
-  const subject=subjectFromClause(value);
-  if(!subject) return subject;
-  if(/^[A-Z0-9]{2,}$/.test(subject)) return subject;
-  return subject.charAt(0).toLowerCase()+subject.slice(1);
-}
-
-function subjectAux(value){
-  const subject=subjectFromClause(value);
-  const last=subject.split(/\s+/).pop()?.toLowerCase() || "";
-  const singularSWords=new Set(["analysis","progress","status","business","process","news"]);
-  return (subject.includes(" and ") || subject.includes("/") || (last.endsWith("s") && !singularSWords.has(last))) ? "do" : "does";
-}
-
-function keyPointQuestion(point,title){
-  const statement=clean(point).replace(/[.!?]+$/,"");
-  if(!statement) return trimCardPrompt(`Complete the idea from ${title}.`);
-
-  const paired=statement.match(/^(.+?)\s+(?:is|are)\s+.+?;\s*(.+?)\s+(?:is|are)\s+.+$/i);
-  if(paired){
-    const first=sentenceSubject(paired[1]);
-    const second=sentenceSubject(paired[2]);
-    return trimCardPrompt(`How do ${first} and ${second} differ?`);
-  }
-
-  const patterns=[
-    [/^(.+?)\s+perform(?:s)?\s+(.+)$/i,subject=>`What functions ${subjectAux(subject)} ${sentenceSubject(subject)} perform?`],
-    [/^(.+?)\s+include(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} include?`],
-    [/^(.+?)\s+involve(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} involve?`],
-    [/^(.+?)\s+combine(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} combine?`],
-    [/^(.+?)\s+describe(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} describe?`],
-    [/^(.+?)\s+depend(?:s)?\s+on\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} depend on?`],
-    [/^(.+?)\s+grow(?:s)?\s+from\s+(.+)$/i,subject=>`What strengthens ${sentenceSubject(subject)}?`],
-    [/^(.+?)\s+come(?:s)?\s+from\s+(.+)$/i,subject=>`What should ${sentenceSubject(subject)} be based on?`],
-    [/^(.+?)\s+reflect(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} reflect?`],
-    [/^(.+?)\s+use(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} use?`],
-    [/^(.+?)\s+help(?:s)?\s+(.+)$/i,subject=>`How ${subjectAux(subject)} ${sentenceSubject(subject)} help?`],
-    [/^(.+?)\s+support(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} support?`],
-    [/^(.+?)\s+require(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} require?`],
-    [/^(.+?)\s+guide(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} guide?`],
-    [/^(.+?)\s+create(?:s)?\s+(.+)$/i,subject=>`What can ${sentenceSubject(subject)} create?`],
-    [/^(.+?)\s+build(?:s)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} build?`],
-    [/^(.+?)\s+address(?:es)?\s+(.+)$/i,subject=>`What ${subjectAux(subject)} ${sentenceSubject(subject)} address?`],
-    [/^(.+?)\s+can\s+(.+)$/i,subject=>`What can ${sentenceSubject(subject)} do?`],
-    [/^(.+?)\s+may\s+(.+)$/i,subject=>`How may ${sentenceSubject(subject)} affect society?`],
-    [/^(.+?)\s+should\s+be\s+(.+)$/i,subject=>`What should ${sentenceSubject(subject)} be like?`],
-    [/^(.+?)\s+should\s+(.+)$/i,subject=>`What should ${sentenceSubject(subject)} do?`],
-    [/^(.+?)\s+(?:is|are)\s+(.+)$/i,subject=>`What is important about ${sentenceSubject(subject)}?`],
-  ];
-
-  for(const [pattern,build] of patterns){
-    const match=statement.match(pattern);
-    if(match){
-      const subject=subjectFromClause(match[1]);
-      if(subject.split(/\s+/).length<=10){
-        return trimCardPrompt(build(subject));
-      }
-    }
-  }
-
-  const words=statement.split(/\s+/).filter(Boolean);
-  const blankCount=words.length<=6 ? 1 : Math.max(2,Math.ceil(words.length*0.35));
-  const visibleCount=Math.max(1,words.length-blankCount);
-  const visible=words.slice(0,visibleCount).join(" ");
-  return trimCardPrompt(`Complete: ${visible} ____.`);
-}
-
 export function makeLesson(config = {}) {
   const vocabulary = Array.isArray(config.vocabulary) ? config.vocabulary : [];
   const keyPoints = Array.isArray(config.keyPoints) ? config.keyPoints : [];
@@ -135,8 +62,8 @@ export function makeLesson(config = {}) {
     front:trimCardPrompt(`What does “${item.term}” mean?`),
     back:item.definition,
   }));
-  const generatedPointCards = keyPoints.slice(0,3).map(point => ({
-    front:keyPointQuestion(point,config.title),
+  const generatedPointCards = keyPoints.slice(0,3).map((point, index) => ({
+    front:clean(config.keyPointQuestions?.[index]),
     back:point,
   }));
 

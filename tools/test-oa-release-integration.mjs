@@ -140,7 +140,7 @@ export async function runOfficeReleaseIntegration(dir=".audit-output/oa-v2-relea
   passed("OA source Paper 1 accepts unscored responses; other subjects retain null-score rejection");
 
   await service();
-  const drafts=(await db.query("select active,verification_status from spark_grading_private.rubrics_v2 where subject_id=$1",[SUBJECT])).rows;
+  const drafts=(await db.query("select active,verification_status from spark_grading_private.rubrics_v2 where subject_id=$1 and rubric_version=$2",[SUBJECT,scripts[0].paper.rubricVersion])).rows;
   assert.equal(drafts.length,3);assert(drafts.every(r=>!r.active&&r.verification_status==="draft"));
   await assert.rejects(db.query("select spark_grading_private.release_verified_rubric_v2($1,$2,$3)",[SUBJECT,scripts[0].paper.paperId,scripts[0].paper.rubricVersion]),/Missing evidence/);
   for(const field of["sourceFormat","sourceVersion","sourcePaperId","sourceQuestion"]){

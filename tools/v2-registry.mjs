@@ -82,7 +82,18 @@ export async function loadRubrics(db){
   (select jsonb_agg(jsonb_build_object('id',c->>'id',
     'sha',encode(sha256(convert_to(c::text,'UTF8')),'hex')) order by o)
    from jsonb_array_elements(criteria) with ordinality x(c,o)) hashes
-  from spark_grading_private.rubrics_v2 order by subject_id,paper_id`);
+  from spark_grading_private.rubrics_v2 r
+  -- Rehearse the proposed source for these five papers. The old versions
+  -- remain in the registry for existing jobs and the immutable audit trail.
+  where not exists (
+    select 1 from spark_grading_private.rubrics_v2 newer
+    where newer.subject_id=r.subject_id and newer.paper_id=r.paper_id and (
+      (r.subject_id='food-nutrition-and-health' and r.rubric_version='source-scheme-draft-v2'
+        and newer.rubric_version='fnh-four-mix-v2-2026-12-30') or
+      (r.subject_id='office-administration' and r.rubric_version='oa-source-rubric-v2-2026-10-26'
+        and newer.rubric_version='oa-worker-v2-2026-12-30')
+    )
+  ) order by subject_id,paper_id`);
  return rows.map(r=>({...r,criterionSha:new Map(r.hashes.map(h=>[h.id,h.sha]))}));
 }
 
