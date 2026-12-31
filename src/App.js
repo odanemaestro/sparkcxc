@@ -58,6 +58,7 @@ import {
 } from "./data/lessonBank";
 import { COUNTRY_CODES, isoToFlagEmoji } from "./data/countryCodes";
 import { supabase, getRememberMePreference, setRememberMePreference } from "./lib/supabaseClient";
+import { requireUncompromisedPassword } from "./lib/passwordScreening";
 import { sortTutors } from "./lib/tutorSort";
 import { saveTutorApplicationDraft, loadTutorApplicationDraft, clearTutorApplicationDraft } from "./lib/tutorApplicationDraft";
 import { saveTutorVerificationHandoff, loadTutorVerificationHandoff, clearTutorVerificationHandoff, tutorVerificationHandoffMatchesUser } from "./lib/tutorVerificationHandoff";
@@ -2038,7 +2039,7 @@ function clearSparkPendingTutorSignupSeed() {
 // SPARK_V5612_PASSWORD_VISIBILITY_STUDY_STREAK
 function PasswordInput({
   value, onChange, placeholder = "", onKeyDown, style = {}, ariaLabel = "Password",
-  autoComplete, required, onFocus, onBlur, inputMode, maxLength, minLength, pattern,
+  autoComplete, required, disabled, onFocus, onBlur, inputMode, maxLength, minLength, pattern,
   ariaInvalid, ariaDescribedBy,
 }) {
   const [visible, setVisible] = useState(false);
@@ -2047,6 +2048,7 @@ function PasswordInput({
       <input
         type={visible ? "text" : "password"}
         value={value ?? ""}
+        disabled={disabled}
         onChange={event => onChange?.(event.target.value)}
         placeholder={placeholder}
         onKeyDown={onKeyDown}
@@ -2089,7 +2091,15 @@ function PasswordInput({
   );
 }
 
-function AuthView({ setView, initialMode = "signup", recoveryMode = false, initialRole = "student" }) {
+function NewPasswordHint() {
+  return (
+    <div id="spark-password-hint" style={{fontSize:12.5,color:T.textMuted,lineHeight:1.5,marginBottom:14}}>
+      Use at least 8 characters, including a letter and a number. We check new passwords against known data breaches.
+    </div>
+  );
+}
+
+export function AuthView({ setView, initialMode = "signup", recoveryMode = false, initialRole = "student" }) {
   const [mode, setMode] = useState(initialMode);
   const [role, setRole] = useState(initialRole);
   const [name, setName] = useState("");
@@ -2145,6 +2155,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
   };
 
   const submit = async () => {
+    if (loading) return;
     setErr(null); setMessage(null); setShowResendVerification(false); setLoading(true);
     clearSparkGoogleOAuthIntent();
     try {
@@ -2173,6 +2184,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
 
           const tutorPasswordError = validatePassword(password);
           if (tutorPasswordError) throw new Error(tutorPasswordError);
+          await requireUncompromisedPassword(password);
 
           const { data: tutorSignupData, error: tutorSignupError } = await supabase.auth.signUp({
             email: signupCandidateEmail,
@@ -2242,7 +2254,8 @@ const savedEmail = localStorage.getItem("spark_verification_email");
               throw new Error("An account already exists with this email. Log in instead or use Forgot password.");
             }
 
-            const { data, error } = await supabase.auth.signUp({
+        await requireUncompromisedPassword(password);
+        const { data, error } = await supabase.auth.signUp({
           email: cleanEmail, password,
           options: { data: { name: name.trim(), role, ...NEW_ACCOUNT_TOUR } }
         });
@@ -2357,6 +2370,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
     try {
       const passwordError = validatePassword(newPassword);
       if (passwordError) throw new Error(passwordError);
+      await requireUncompromisedPassword(newPassword);
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
       await supabase.auth.signOut();
@@ -2446,10 +2460,11 @@ const savedEmail = localStorage.getItem("spark_verification_email");
               <div style={{marginBottom:14}}>
                 <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>New password</div>
                 <PasswordInput value={newPassword} onChange={setNewPassword} placeholder="At least 8 characters"
-                  ariaLabel="New password" autoComplete="new-password"
+                  ariaLabel="New password" autoComplete="new-password" disabled={loading}
+                  ariaDescribedBy="spark-password-hint"
                   style={{width:"100%",padding:"10px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:14,color:T.ink,background:T.paper,outline:"none"}} />
               </div>
-              <div style={{fontSize:12.5,color:T.textMuted,marginBottom:14}}>Use at least 8 characters, including a letter and a number.</div>
+              <NewPasswordHint />
             </>}
             {message && <div style={{background:T.tealLight,color:T.tealDark,borderRadius:8,padding:"10px 12px",fontSize:13,marginBottom:12}}>{message}</div>}
             {err && <div className="spark-form-error spark-form-error--block" role="alert">{err}</div>}
@@ -2457,13 +2472,13 @@ const savedEmail = localStorage.getItem("spark_verification_email");
               {loading ? "Please wait…" : resetStage === "email" ? "Send verification code" : resetStage === "code" ? "Verify code" : "Update password"}
             </Btn>
             {resetStage === "code" && <button onClick={sendResetCode} disabled={loading} style={{width:"100%",marginTop:10,padding:9,border:"none",background:"transparent",color:T.teal,cursor:"pointer",fontFamily:FB,fontSize:13}}>Resend code</button>}
-            <button onClick={() => { switchMode("login"); }} style={{width:"100%",marginTop:8,padding:9,border:"none",background:"transparent",color:T.textMuted,cursor:"pointer",fontFamily:FB,fontSize:13}}>Back to log in</button>
+            <button disabled={loading} onClick={() => { switchMode("login"); }} style={{width:"100%",marginTop:8,padding:9,border:"none",background:"transparent",color:T.textMuted,cursor:"pointer",fontFamily:FB,fontSize:13}}>Back to log in</button>
           </>
         ) : (
           <>
             <div className="spark-auth-tabs" style={{display:"flex",gap:4,marginBottom:26,background:T.muted,padding:4,borderRadius:T.rSm+2}}>
               {["signup","login"].map(m => (
-                <button key={m} onClick={() => switchMode(m)}
+                <button key={m} disabled={loading} onClick={() => switchMode(m)}
                   style={{flex:1,padding:"9px 0",border:"none",borderRadius:T.rSm,cursor:"pointer",fontFamily:FB,fontWeight:600,fontSize:14,
                     transition:`all .2s ${T.ease}`,background:mode===m?T.paper:"transparent",boxShadow:mode===m?T.shadowSm:"none",color:mode===m?T.ink:T.textMuted}}>
                   {m === "signup" ? "Sign up" : "Log in"}
@@ -2475,7 +2490,7 @@ const savedEmail = localStorage.getItem("spark_verification_email");
             {mode === "signup" && <>
               <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:8}}>I am a</div>
               <div className="spark-auth-role-row" style={{display:"flex",gap:8,marginBottom:14}}>
-                {["student","tutor","parent"].map(r => <button key={r} onClick={() => setRole(r)}
+                {["student","tutor","parent"].map(r => <button key={r} disabled={loading} onClick={() => setRole(r)}
                   style={{flex:1,padding:9,borderRadius:7,fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:FB,transition:"all .15s",
                     border:`1.5px solid ${role===r?T.teal:T.border}`,background:role===r?T.tealLight:"transparent",color:role===r?T.tealDark:T.textMuted}}>
                     {r.charAt(0).toUpperCase()+r.slice(1)}
@@ -2484,22 +2499,24 @@ const savedEmail = localStorage.getItem("spark_verification_email");
               {role === "tutor" && <div style={{background:T.amberLight,border:`1px solid ${T.amber}`,borderRadius:8,padding:"10px 13px",marginBottom:12,fontSize:13,color:T.amber}}>Tutors complete an application before going live. Email and password signups verify their email first. Google signups can continue directly.</div>}
               <div style={{marginBottom:14}}>
                 <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Full name</div>
-                <input value={name} onChange={e=>setName(e.target.value)} placeholder="Shanice Williams"
+                <input disabled={loading} value={name} onChange={e=>setName(e.target.value)} placeholder="Shanice Williams"
                   style={{width:"100%",padding:"10px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:14,color:T.ink,background:T.paper,outline:"none"}} />
               </div>
             </>}
             <div style={{marginBottom:14}}>
               <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Email address</div>
-              <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"
+              <input disabled={loading} type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"
                 style={{width:"100%",padding:"10px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:14,color:T.ink,background:T.paper,outline:"none"}} />
             </div>
             <div style={{marginBottom:8}}>
               <div style={{fontSize:13,fontWeight:500,color:T.inkSoft,marginBottom:5}}>Password</div>
               <PasswordInput value={password} onChange={setPassword} placeholder={mode==="signup"?"At least 8 characters":""}
                 ariaLabel="Password" autoComplete={mode==="signup" ? "new-password" : "current-password"}
+                disabled={loading} ariaDescribedBy={mode==="signup" ? "spark-password-hint" : undefined}
                 onKeyDown={e=>{if(e.key==="Enter") submit();}}
                 style={{width:"100%",padding:"10px 13px",border:`1.5px solid ${T.border}`,borderRadius:7,fontSize:14,color:T.ink,background:T.paper,outline:"none"}} />
             </div>
+            {mode === "signup" && <NewPasswordHint />}
             {mode === "login" && (
               <div className="spark-auth-utility-row" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:14}}>
                 <label style={{display:"inline-flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:13,color:T.inkSoft,userSelect:"none"}}>
@@ -8336,6 +8353,7 @@ function PrivacyView({ setView, hasTutorApp, isParent }) {
     ["What data we collect", "We collect the information you provide when you create an account: your name, email address, and role (student, tutor, or parent). We also collect data on how you use the platform: which lessons you complete, how you answer practice questions, the topics you cover, and which tutors you book sessions with. If you choose to enable notifications, we store your notification preferences and the browser push subscription information needed to deliver alerts to your device. We collect this data only to deliver the service to you."],
     ["How we use your data", "Your data is used to: (1) manage your account and authenticate your sessions; (2) track your lesson progress and quiz results; (3) surface personalised recommendations based on your quiz performance; (4) connect you with tutors and manage your bookings; (5) improve the platform based on aggregate usage patterns. We do not sell your data to any third party. We do not use your data for advertising purposes, and we have no advertising relationships."],
     ["Students under 18", "Most of our users are minors. We take particular care with student data. We do not collect more information than is needed to deliver the service. We do not share a student's performance data with anyone other than that student themselves and, where a parent account is linked, the parent or guardian."],
+    ["Password checks", "When you submit a new password, your browser checks it with Have I Been Pwned’s Pwned Passwords service. Your browser sends the first five characters of a password hash and compares the results on your device. The service receives your IP address, but SPARK does not send it your password, full hash or email address. Supabase handles sign-in and password storage."],
     ["Data storage and security", "Your data is stored securely using Supabase, hosted on Amazon Web Services (AWS). Data is encrypted at rest and in transit using industry-standard TLS. Row-level security policies in our database mean that each user can only read and modify their own data - not anyone else's."],
     ["Your rights", "You have the right to: request a copy of the data we hold about you; request correction of any inaccurate information; request deletion of your account and all associated data. To exercise any of these rights, email privacy@sparkcxc.com. We will respond within 14 days."],
     ["Data retention", "If you delete your account, we will delete your personal data within 30 days. Anonymised aggregate statistics (for example, the overall percentage of students who completed a given topic) may be retained indefinitely, as they contain no personally identifiable information."],
@@ -8348,7 +8366,7 @@ function PrivacyView({ setView, hasTutorApp, isParent }) {
     <div className="privacy-page" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
       <div className="privacy-hero" style={{ background: `linear-gradient(135deg,${T.navyDeep},${T.navyMid})`, color: "#fff", padding: "52px 28px 44px", textAlign: "center", flexShrink: 0 }}>
         <h1 style={{ fontFamily: FD, fontSize: "clamp(28px,4vw,40px)", fontWeight: 700, margin: "0 0 10px" }}>Privacy Policy</h1>
-        <p style={{ fontSize: 14, color: "rgba(255,255,255,.6)" }}>Last updated: September 2026</p>
+        <p style={{ fontSize: 14, color: "rgba(255,255,255,.6)" }}>Last updated: December 2026</p>
       </div>
       <div className="privacy-content" style={{ maxWidth: 720, margin: "0 auto", padding: "52px 28px", flex: 1 }}>
         {sections.map(([title, content]) => (
@@ -8837,7 +8855,8 @@ const validateApplication = () => validateStep1() || validateStep2() || validate
               throw new Error("An account already exists with this email. Log in instead or use Forgot password.");
             }
 
-            const { data, error } = await supabase.auth.signUp({
+        await requireUncompromisedPassword(form.password);
+        const { data, error } = await supabase.auth.signUp({
           email: cleanTutorApplicationEmail, password: form.password,
           options: { data: { name: form.name.trim(), role: "tutor", ...NEW_ACCOUNT_TOUR } }
         });
