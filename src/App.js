@@ -61,7 +61,7 @@ import { supabase, getRememberMePreference, setRememberMePreference } from "./li
 import { requireUncompromisedPassword } from "./lib/passwordScreening";
 import { authMessage, checkCooldown, observeSession, recordAttempt, validatePassword } from "./lib/authSecurity";
 import { captchaOptions } from "./lib/authCaptcha";
-import { AccountSecurity, ProfileSecurity, VerifySignIn } from "./AccountSecurity";
+import { AccountSecurity, ProfileSecurity, RecoveryReminder, VerifySignIn } from "./AccountSecurity";
 import { SupportInbox, securityRequest } from "./AccountRecovery";
 import { sortTutors } from "./lib/tutorSort";
 import { saveTutorApplicationDraft, loadTutorApplicationDraft, clearTutorApplicationDraft } from "./lib/tutorApplicationDraft";
@@ -7013,6 +7013,7 @@ export default function App() {
   // #/contact, #/tutors, #/dashboard, etc. without being forced elsewhere.
   const authInitialized = useRef(false);
   const [challenge, setChallenge] = useState(null);
+  const [recoveryCheck, setRecoveryCheck] = useState(null);
   // Even public reads carry the current session. A restored first-factor
   // session must finish verification before these requests can succeed.
   const publicDataReady = !challenge && (!!session || !loading);
@@ -7321,6 +7322,7 @@ useEffect(() => () => {
 
   useEffect(() => {
     return observeSession(supabase.auth, (event, s) => {
+      if (!s || event === "PASSWORD_RECOVERY") setRecoveryCheck(null);
       const isInitialAuthResolution = !authInitialized.current;
       authInitialized.current = true;
 
@@ -7398,7 +7400,7 @@ useEffect(() => () => {
         setSession(null); setProfile(null); setTutorApp(null); setTutorAppLoaded(false);
       }
       setChallenge(pending);
-    });
+    }, setRecoveryCheck);
   }, []);
 
 
@@ -7761,6 +7763,9 @@ if (loading || authenticatedRolePending) {
     <div className="spark-app-root" style={{minHeight:"100vh",display:"flex",flexDirection:"column",background:T.bg,color:T.ink}}>
       <GlobalStyles/>
       <Nav {...navProps}/>
+      {recoveryCheck && recoveryCheck.userId === session?.user.id && (view === "dashboard" || view === "admin") &&
+        <RecoveryReminder key={recoveryCheck.userId} check={recoveryCheck} security={accountRequest}
+          auth={supabase.auth} dismiss={setRecoveryCheck}/>}
       {view === "home"         && <HomeView setView={setView} liveStats={liveStats} hasTutorApp={hideTutorApplyLink} user={session?.user} profile={profile} tutorApp={tutorApp} isParent={profile?.role === "parent"}/>}
       {/* key={view} forces a fresh mount when switching between the "auth"
           and "login" routes, so AuthView's internal mode state re-reads

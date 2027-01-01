@@ -66,7 +66,7 @@ export function LostAuthenticator({ security, cancel }) {
   </>;
 }
 
-export function BackupCodes({codes,onDone}) {
+export function BackupCodes({codes,onDone,titleId}) {
   function save() {
     const file = new Blob(["SPARK recovery codes\nStore privately. Each reset retires the whole set.\n\n"+codes.join("\n")],{type:"text/plain"});
     const link=document.createElement("a");
@@ -76,7 +76,7 @@ export function BackupCodes({codes,onDone}) {
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   }
   return <section className="recovery-block">
-    <h2>Save your recovery codes</h2>
+    <h2 id={titleId}>Save your recovery codes</h2>
     <p>Keep these somewhere safe away from your phone. You’ll only see them once. Using one resets your authenticators and retires this whole set.</p>
     <div className="backup-list">{codes.map(c=><code key={c}>{c}</code>)}</div>
     <button onClick={save}>Download codes</button>

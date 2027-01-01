@@ -40,14 +40,16 @@ export function recordAttempt(action, error) {
 
 // Supabase emits INITIAL_SESSION on subscription. Resolve each session once,
 // outside the SDK auth lock. Ignore any work superseded by sign-out or refresh.
-export function observeSession(auth, accept, challenge) {
+export function observeSession(auth, accept, challenge, afterMfaSignIn) {
   let revision = 0;
   let pendingRecovery;
+  let signInChallenge;
   let timer;
   const { data } = auth.onAuthStateChange((event, session) => {
     const current = ++revision;
     clearTimeout(timer);
     if (!session || pendingRecovery !== session.user.id) pendingRecovery = null;
+    if (!session || signInChallenge?.userId !== session.user.id) signInChallenge = null;
     if (event === "PASSWORD_RECOVERY") pendingRecovery = session?.user.id;
     if (!session || !session.user.email_confirmed_at) {
       challenge(null);
@@ -64,9 +66,15 @@ export function observeSession(auth, accept, challenge) {
           const factors = await auth.mfa.listFactors();
           if (current !== revision) return;
           if (factors.error || !factors.data?.totp?.length) throw new Error();
-          challenge({ userId: session.user.id, factors: factors.data.totp });
+          signInChallenge = { userId: session.user.id, factors: factors.data.totp };
+          challenge(signInChallenge);
           return;
         }
+        // Enrolment and device management also fire verification events.
+        // Only offer backup codes after completing an actual sign-in gate.
+        if (signInChallenge && !pendingRecovery && result.data.currentLevel === "aal2" && result.data.nextLevel === "aal2")
+          afterMfaSignIn?.({ ...signInChallenge, verifiedAt: Date.now() });
+        signInChallenge = null;
       } catch {
         if (current === revision) challenge({ userId: session.user.id, unavailable:true });
         return;

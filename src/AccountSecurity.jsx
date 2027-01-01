@@ -58,6 +58,87 @@ export function VerifySignIn({ auth, challenge, cancel, security }) {
   </main>;
 }
 
+// Keep the dashboard usable if the optional status check fails. The server
+// owns code availability, including changes made on another device.
+export function RecoveryReminder({ check, security, auth, dismiss }) {
+  const dialog = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const [codes, setCodes] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    async function inspect() {
+      try {
+        const {count} = await security("history");
+        if (!active) return;
+        if (count === 0) setReady(true);
+        else dismiss(null);
+      } catch { if (active) dismiss(null); }
+    }
+    inspect();
+    return () => { active = false; };
+  }, [check, security, dismiss]);
+
+  useLayoutEffect(() => {
+    if (!ready) return;
+    const element = dialog.current;
+    // Let the first-visit tour or another active dialog finish first.
+    let other;
+    function open() {
+      other = document.querySelector("dialog[open]");
+      if (other) other.addEventListener("close", open, {once:true});
+      else element.showModal();
+    }
+    open();
+    return () => {
+      other?.removeEventListener("close", open);
+      if (element.open) element.close();
+    };
+  }, [ready]);
+
+  async function generate() {
+    setBusy(true);
+    setError("");
+    try {
+      // A different device may have generated codes while the prompt was open.
+      const {count} = await security("history");
+      if (count !== 0) {
+        dismiss(null);
+        return;
+      }
+      const result = await security("issue");
+      setCodes(result.codes);
+    } catch {
+      setError("We couldn’t confirm your codes. Check Two-factor authentication in your profile before trying again.");
+    } finally { setBusy(false); }
+  }
+
+  function start() {
+    // Supabase enforces a recent authenticator check on issuance. Reuse
+    // the sign-in verification while it is fresh.
+    if (Date.now() - check.verifiedAt > 4 * 60 * 1000) setConfirm(true);
+    else generate();
+  }
+
+  if (!ready) return null;
+  return createPortal(<dialog ref={dialog} className="security-card recovery-reminder"
+    aria-labelledby="recovery-title" onCancel={event=>{event.preventDefault(); if (!busy) dismiss(null);}}>
+    <strong>Account security</strong>
+    {codes ? <BackupCodes titleId="recovery-title" codes={codes} onDone={()=>dismiss(null)}/> : <>
+      <h2 id="recovery-title">Keep your account safe</h2>
+      <p>If you lose your phone, a recovery code can help you get back into SPARK. Save your 10 codes somewhere safe, away from your phone.</p>
+      {error ? <p role="alert">{error}</p> : confirm ? <>
+        <p>Enter a fresh code from your authenticator to continue.</p>
+        <CodeForm auth={auth} factors={check.factors} label="Generate recovery codes" onVerified={generate} onBusy={setBusy}/>
+      </> : <button disabled={busy} onClick={start}>{busy ? "Generating codes…" : "Generate recovery codes"}</button>}
+      <button className="secondary" disabled={busy} onClick={()=>dismiss(null)}>Remind me later</button>
+    </>}
+  </dialog>, document.body);
+}
+
 export function ProfileSecurity({ auth, security }) {
   const [open, setOpen] = useState(false);
   return <>
