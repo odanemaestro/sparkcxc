@@ -1,0 +1,33 @@
+name: Profile checks on Edge and Firefox
+on:
+  push:
+    branches: [qa/profile-browsers-03f43288]
+permissions:
+  contents: read
+jobs:
+  profile:
+    name: ${{ matrix.browser }} on Windows
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [edge, firefox]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/profile-browsers
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare browser tests
+        working-directory: qa/profile-browsers
+        shell: pwsh
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --no-save --package-lock=false playwright@1.62.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ('${{ matrix.browser }}' -eq 'firefox') { node node_modules/playwright/cli.js install firefox }
+      - name: Check live profile screens with isolated test accounts
+        working-directory: qa/profile-browsers
+        run: node check.cjs ${{ matrix.browser }}
