@@ -5,8 +5,8 @@ const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
 
 const engine = process.argv[2];
-const site = "https://odanemaestro.github.io/sparkcxc/?v=03f4328828";
-const expectedBundle = "index-BoKPuT5A.js";
+const site = "https://odanemaestro.github.io/sparkcxc/?v=5e8bc6f1bd";
+const expectedBundle = "index-B16Cdbz8.js";
 const scenarios = [
   ["student",320], ["student",390], ["student",820], ["student",1440],
   ["student",844,390], ["tutor",375], ["tutor",820], ["tutor",1440],
@@ -28,6 +28,7 @@ async function exercise(browser, role, width, height=844) {
   const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
   const session = aal => ({user,access_token:[encode({typ:"JWT"}),encode({sub:user.id,exp,aal}),"dGVzdA"].join("."),
     expires_at:exp,expires_in:3600,refresh_token:"mock",token_type:"bearer"});
+  const publicReads=[];
   let verified = 0, cancelled = 0, profileReads = 0;
   const dashboard = role==="student" || role==="tutor";
   page.on("pageerror", e => errors.push(e.message.slice(0,120)));
@@ -36,6 +37,7 @@ async function exercise(browser, role, width, height=844) {
     const req=route.request(), url=new URL(req.url()), path=url.pathname;
     if(["https://odanemaestro.github.io","https://fonts.googleapis.com","https://fonts.gstatic.com"].includes(url.origin) && req.method()==="GET") return route.continue();
     if(!url.hostname.endsWith(".supabase.co")) return route.abort();
+    if (["/rest/v1/rpc/spark_get_subject_catalog","/rest/v1/questions","/rest/v1/topics","/rest/v1/tutors"].includes(path)) publicReads.push(path);
     const json = data => route.fulfill({json:data});
     if(path==="/auth/v1/user") return json(user);
     if(path==="/auth/v1/factors" && req.method()==="POST") {
@@ -127,14 +129,20 @@ async function exercise(browser, role, width, height=844) {
     // Simulate return with a first-factor session. Profile data must stay hidden until verified.
     if(role==="student") {
       const before=profileReads;
+      const beforeCatalog=publicReads.length;
       await page.reload({waitUntil:"domcontentloaded"});
       await page.getByText("Verify your sign-in").waitFor();
       assert.equal(await button.count(),0);
       assert.equal(profileReads,before);
+      assert.equal(publicReads.length,beforeCatalog,"Reads must wait for verification");
       await page.getByLabel(/6-digit/).fill("123456");
       await page.getByRole("button",{name:"Continue",exact:true}).click();
       await button.waitFor();
       assert.equal(verified,2);
+      const readAfterVerification=publicReads.slice(beforeCatalog);
+      for (const name of ["rpc/spark_get_subject_catalog","questions","topics"]) {
+        assert.equal(readAfterVerification.filter(p=>p==="/rest/v1/"+name).length,1,name+" must load once");
+      }
     }
     assert.deepEqual(errors,[]);
     console.log("PASS",engine,role,width,height);
