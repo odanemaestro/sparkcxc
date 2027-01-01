@@ -7009,6 +7009,9 @@ export default function App() {
   // #/contact, #/tutors, #/dashboard, etc. without being forced elsewhere.
   const authInitialized = useRef(false);
   const [challenge, setChallenge] = useState(null);
+  // Even public reads carry the current session. A restored first-factor
+  // session must finish verification before these requests can succeed.
+  const publicDataReady = !challenge && (!!session || !loading);
   const hasTutorApp = !!tutorApp && tutorApp.status !== "rejected";
   // Student accounts are never eligible to apply as a tutor, so the
   // "Become a tutor" link (nav, footer, dashboard)
@@ -7085,6 +7088,7 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     setAppCatalogLoaded(false);
+    if (!publicDataReady) return;
 
     loadSubjectCatalog({ supabase }).then(result => {
       if (cancelled) return;
@@ -7105,7 +7109,7 @@ export default function App() {
     });
 
     return () => { cancelled = true; };
-  }, []);
+  }, [publicDataReady]);
 
   // Keep React in sync when the user uses browser Back/Forward or manually
   // changes a hash route. pushState itself is handled by setView above.
@@ -7270,18 +7274,22 @@ useEffect(() => () => {
 
   // Load live stats from Supabase
   useEffect(() => {
+    if (!publicDataReady) return;
+    let cancelled = false;
     Promise.all([
       supabase.from("tutors").select("id", {count:"exact"}).eq("verified", true).eq("active", true),
       supabase.from("questions").select("id", {count:"exact"}),
       supabase.from("topics").select("id", {count:"exact"}),
     ]).then(([tutorsRes, questionsRes, topicsRes]) => {
+      if (cancelled) return;
       setLiveStats({
         tutors: tutorsRes.count || 0,
         questions: questionsRes.count || 0,
         topics: topicsRes.count || 0,
       });
     }).catch(() => {}); // Silent fail - fallback values shown in HomeView
-  }, []);
+    return () => { cancelled = true; };
+  }, [publicDataReady]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
