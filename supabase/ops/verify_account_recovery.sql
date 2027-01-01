@@ -28,35 +28,37 @@ begin
     or public.spark_account_security('issue',student,login,'aal1','{}')->>'error' is distinct from 'recent'
     or public.spark_account_security('history',student,login,'aal1','{}')->>'error' is distinct from 'denied'
     then raise exception 'Account isolation'; end if;
+  if public.spark_account_security('request',student,login,'aal1','{}')->>'error' is distinct from 'denied'
+    or exists(select 1 from spark_recovery.requests where subject=student)
+    then raise exception 'Manual ticket created'; end if;
+  insert into auth.mfa_amr_claims(id,session_id,authentication_method,created_at,updated_at)
+    values(gen_random_uuid(),admin_login,'totp',now(),now());
+  data:=jsonb_build_object('id',gen_random_uuid(),'verified',true,'note','QA test note');
+  if public.spark_account_security('approve',staff,admin_login,'aal2',data)->>'error' is distinct from 'denied'
+    or public.spark_account_security('deny',staff,admin_login,'aal2',data)->>'error' is distinct from 'denied'
+    then raise exception 'Staff can reset MFA'; end if;
+  if public.spark_account_security('inbox',staff,admin_login,'aal2','{}')->'requests' is distinct from '[]'::jsonb
+    or public.spark_account_security('inbox',staff,admin_login,'aal2','{}')->'history' is distinct from '[]'::jsonb
+    then raise exception 'Support data isolation'; end if;
+  insert into spark_recovery.codes(subject,digest) values(student,repeat('a',64)),(student,repeat('b',64));
   for i in 1..6 loop
     data:=public.spark_account_security('recover',student,login,'aal1','{"hash":"bad"}');
     if data->>'error' is distinct from (case when i=6 then 'limit' else 'code' end)
       then raise exception 'Code limit'; end if;
   end loop;
-  perform public.spark_account_security('request',student,login,'aal1','{}');
-  select id into strict ticket from spark_recovery.requests where subject=student;
-  data:=jsonb_build_object('id',ticket,'verified',true,'note','Test identity verified');
-  if public.spark_account_security('approve',staff,admin_login,'aal2',data)->>'error' is distinct from 'recent'
-    then raise exception 'Missing fresh challenge'; end if;
-  insert into auth.mfa_amr_claims(id,session_id,authentication_method,created_at,updated_at)
-    values(gen_random_uuid(),admin_login,'totp',now(),now());
-  if public.spark_account_security('approve',staff,admin_login,'aal2',data-'verified')->>'error' is distinct from 'invalid'
-    then raise exception 'Missing identity check'; end if;
-  if public.spark_account_security('deny',staff,admin_login,'aal2',data)->>'saved' is distinct from 'true'
-    or not exists(select 1 from auth.mfa_factors where user_id=student)
-    then raise exception 'Denied request changed MFA'; end if;
-  insert into spark_recovery.requests(subject) values(student) returning id into ticket;
-  data:=jsonb_set(data,'{id}',to_jsonb(ticket));
-  if not (public.spark_account_security('inbox',staff,admin_login,'aal2','{}')->'requests' @> jsonb_build_array(jsonb_build_object('id',ticket)))
-    then raise exception 'Inbox missing request'; end if;
-  data:=public.spark_account_security('approve',staff,admin_login,'aal2',data);
-  if data->>'saved' is distinct from 'true'
-    or exists(select 1 from auth.mfa_factors where user_id=student)
+  data:=jsonb_build_object('hash',repeat('a',64));
+  if public.spark_account_security('recover',student,login,'aal1',data)->>'error' is distinct from 'limit'
+    then raise exception 'Account cooldown missing'; end if;
+  update spark_recovery.events set occurred_at=now()-interval '16 minutes' where subject=student and event='Recovery code rejected';
+  if public.spark_account_security('recover',student,login,'aal1',data)->>'saved' is distinct from 'true'
+    then raise exception 'Recovery failed'; end if;
+  if exists(select 1 from auth.mfa_factors where user_id=student)
     or exists(select 1 from auth.sessions where user_id=student)
-    or not exists(select 1 from spark_recovery.events where subject=student and reviewer=staff and event='Recovery approved')
-    then raise exception 'Admin recovery failed %',data; end if;
-  if public.spark_account_security('approve',staff,admin_login,'aal2',jsonb_build_object('id',ticket,'verified',true,'note','Test identity verified'))->>'error' is distinct from 'stale'
-    then raise exception 'Repeated approval'; end if;
+    or exists(select 1 from spark_recovery.codes where subject=student)
+    or not exists(select 1 from spark_recovery.events where subject=student and event='Recovered with backup code')
+    then raise exception 'Recovery did not revoke sessions or retire codes'; end if;
+  if public.spark_account_security('recover',student,login,'aal1',data)->>'error' is distinct from 'denied'
+    then raise exception 'Reused session'; end if;
   perform set_config('request.jwt.claims',jsonb_build_object('sub',student,'aal','aal1','session_id',login)::text,true);
   if spark_access_private.factor_ok() then raise exception 'Old session accepted'; end if;
   for i in 1..5 loop

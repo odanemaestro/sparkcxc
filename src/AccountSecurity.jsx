@@ -129,7 +129,7 @@ export function RecoveryReminder({ check, security, auth, dismiss }) {
     <strong>Account security</strong>
     {codes ? <BackupCodes titleId="recovery-title" codes={codes} onDone={()=>dismiss(null)}/> : <>
       <h2 id="recovery-title">Keep your account safe</h2>
-      <p>If you lose your phone, a recovery code can help you get back into SPARK. Save your 10 codes somewhere safe, away from your phone.</p>
+      <p>If you lose your phone, a recovery code can help you get back into SPARK. Save your 10 codes somewhere safe, away from your phone. SPARK staff can’t reset your authenticator.</p>
       {error ? <p role="alert">{error}</p> : confirm ? <>
         <p>Enter a fresh code from your authenticator to continue.</p>
         <CodeForm auth={auth} factors={check.factors} label="Generate recovery codes" onVerified={generate} onBusy={setBusy}/>
@@ -272,7 +272,7 @@ export function AccountSecurity({ auth, close, security }) {
         <button className="secondary" disabled={busy} onClick={() => {setRemove(device); setStatus("");}}>Remove</button>
       </div>)}
       {devices.length < 2 && <>
-        <p>Keep a backup device. If you lose access to all your codes, you could be locked out.</p>
+        <p>Keep a backup authenticator or save your recovery codes away from your phone. If you lose both, SPARK staff can’t restore access.</p>
         <button disabled={busy} onClick={enrol}>{devices.length ? "Add a backup device" : "Set up authenticator"}</button>
       </>}
       {security && devices.length>0 && <section className="recovery-block">

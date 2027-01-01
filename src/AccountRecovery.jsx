@@ -7,8 +7,7 @@ const errors = {
   code:"That recovery code didn’t work. Check it against your latest set.",
   recent:"Please sign out and sign in again before continuing.",
   admin_mfa:"Set up two-factor authentication in your profile and sign in with it to open the inbox.",
-  admin_recovery:"For an administrator account, use your backup device or recovery codes. Otherwise contact the project owner.",
-  stale:"This request is no longer open. Refresh the inbox."
+  stale:"This message is no longer open. Refresh the inbox."
 };
 export async function securityRequest(client, action, fields = {}) {
   let result;
@@ -29,14 +28,15 @@ export function LostAuthenticator({ security, cancel }) {
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
   const [state,setState]=useState("closed");
-  async function submit(action) {
+  async function submit(event) {
+    event.preventDefault();
     if (busy) return;
     setBusy(true);
     setError("");
     try {
-      await security(action,action==="recover"?{code}:{});
+      await security("recover",{code});
       setCode("");
-      setState(action==="recover"?"reset":"pending");
+      setState("reset");
     } catch(e) { setError(e.message); }
     finally { setBusy(false); }
   }
@@ -48,11 +48,11 @@ export function LostAuthenticator({ security, cancel }) {
   return <>
     <button type="button" className="secondary" aria-expanded={state!=="closed"} disabled={busy}
       onClick={()=>{setError("");setCode("");setState(state==="closed"?"open":"closed");}}>Lost your authenticator?</button>
-    {state==="pending" && <p role="status">Your request is with SPARK support for 48 hours. We’ll need to confirm your identity before resetting anything. Keep your passwords and codes private.</p>}
     {state==="open" && <section className="recovery-block">
       <h2>Use a recovery code</h2>
+      <p>If you set up a backup authenticator, select it above and use its six-digit code. Otherwise, enter one of your saved recovery codes here.</p>
       <p>This signs you out everywhere and removes all authenticators and remaining codes. Set up a new device after you sign in again.</p>
-      <form onSubmit={e=>{e.preventDefault();submit("recover");}}>
+      <form onSubmit={submit}>
         <label>Recovery code
           <input className="backup-input" autoComplete="off" spellCheck={false} maxLength={64}
             value={code} onChange={e=>setCode(e.target.value)} required disabled={busy}/>
@@ -60,8 +60,11 @@ export function LostAuthenticator({ security, cancel }) {
         <button disabled={busy||!/^[a-f0-9]{32}$/i.test(code.replace(/[\s-]/g,""))}>Reset with recovery code</button>
       </form>
       {error && <p role="alert">{error}</p>}
-      <p>No codes left? Ask SPARK support to verify your identity. This won’t turn off two-factor authentication automatically.</p>
-      <button className="secondary" disabled={busy} onClick={()=>submit("request")}>Request account recovery</button>
+      <details>
+        <summary>Can’t find your codes?</summary>
+        <p>Check your downloads or password manager for SPARK-recovery-codes.txt. If your authenticator has a backup, restore it on your new device.</p>
+        <p>Without an authenticator or a saved recovery code, you can’t regain access. SPARK staff can’t turn off two-factor authentication for you.</p>
+      </details>
     </section>}
   </>;
 }
@@ -99,25 +102,6 @@ export function SecurityHistory({events}) {
   </details>;
 }
 
-function ReviewRequest({item,run,busy}) {
-  const [verified,setVerified]=useState(false);
-  const [note,setNote]=useState("");
-  const disabled=busy||note.trim().length<8;
-  return <article>
-    <strong>{item.email}</strong><time>{date(item.requested_at)}</time>
-    <p>Confirm identity using an independent, established channel such as a verified school contact. Never rely on a message in this inbox or ask for a password or code.</p>
-    <label>Verification method or reason for declining
-      <input maxLength={250} value={note} onChange={e=>setNote(e.target.value)} placeholder="Keep personal details out of this note"/>
-    </label>
-    <label><input type="checkbox" checked={verified} onChange={e=>setVerified(e.target.checked)}/> I independently verified the account owner.</label>
-    <button disabled={disabled||!verified} onClick={()=>{
-      if (window.confirm("Remove all authenticators and sign "+item.email+" out of all devices?"))
-        run("approve",{id:item.id,note,verified});
-    }}>Approve reset</button>
-    <button disabled={disabled} onClick={()=>run("deny",{id:item.id,note})}>Decline</button>
-  </article>;
-}
-
 export function SupportInbox({security}) {
   const [data,setData]=useState(null);
   const [busy,setBusy]=useState(false);
@@ -131,23 +115,18 @@ export function SupportInbox({security}) {
     try {
       if (action!=="inbox") {
         await security(action,fields);
-        setMessage(action==="resolve"?"Message resolved.":action==="deny"?"Request declined.":"Authenticator reset approved.");
+        setMessage("Message resolved.");
       }
       setData(await security("inbox"));
     } catch(e) { setError(e.message); }
     finally { setBusy(false); }
   }
   return <section className="support-inbox">
-    <h2>Account recovery &amp; support</h2>
+    <h2>Support inbox</h2>
     <button disabled={busy} onClick={()=>run("inbox")}>{busy?"Loading…":data?"Refresh inbox":"Open inbox"}</button>
     {message && <p role="status">{message}</p>}
     {error && <p role="alert">{error}</p>}
     {data && <>
-      <h3>Recovery requests</h3>
-      {!data.requests.length ? <p>No pending requests.</p> : <>
-        <p>Decisions require a sign-in with your authenticator within the last five minutes.</p>
-        {data.requests.map(item=><ReviewRequest key={item.id} {...{item,run,busy}}/>)}
-      </>}
       <h3>Contact messages</h3>
       {!data.messages.length && <p>No open messages.</p>}
       {data.messages.map(m=><article key={m.id}>
@@ -156,7 +135,6 @@ export function SupportInbox({security}) {
         <a href={"mailto:"+encodeURIComponent(m.email).replace("%40","@")}>Reply to {m.email}</a>
         <button disabled={busy} onClick={()=>run("resolve",{id:m.id})}>Mark resolved</button>
       </article>)}
-      <SecurityHistory events={data.history}/>
     </>}
   </section>;
 }

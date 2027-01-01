@@ -31,9 +31,8 @@ async function deliver(item: string, proof: string) {
   const from = Deno.env.get("SECURITY_FROM_EMAIL") || Deno.env.get("REPORT_FROM_EMAIL");
   let status = "Mail configuration missing";
   if (key && from) {
-    const reset = ["Recovery approved","Recovered with backup code"].includes(job.event);
+    const reset = job.event==="Recovered with backup code";
     const next = reset ? "Sign in again and set up your new authenticator in Profile → Two-factor authentication."
-      : job.event === "Recovery requested" ? "Your authenticator is still required. Your request expires after 48 hours."
       : "You can review recent security activity in Profile → Two-factor authentication.";
     const body = [
       job.event + " on " + new Date(job.time).toUTCString() + ".", next,
@@ -78,7 +77,7 @@ Deno.serve(async req => {
       const source = await digest("support:"+new Date().toISOString().slice(0,10)+":"+address);
       return json(await run(null,null,null,{name,email,topic,message,source}));
     }
-    if (!["issue","request","recover","history","approve","deny","inbox","resolve"].includes(action))
+    if (!["issue","recover","history","inbox","resolve"].includes(action))
       return json({error:"invalid"},400);
     const bearer = req.headers.get("Authorization")?.match(/^Bearer (\S+)$/i)?.[1];
     if (!bearer) return json({error:"denied"},401);
@@ -100,9 +99,9 @@ Deno.serve(async req => {
       if (!/^[a-f0-9]{32}$/.test(code)) return json({error:"code"});
       return json(await execute({hash:await hashCode(code)}));
     }
-    if (["approve","deny","resolve"].includes(action)) {
+    if (action==="resolve") {
       if (!uuid(input.id)) return json({error:"invalid"});
-      return json(await execute({id:input.id,verified:input.verified===true,note:String(input.note||"")}));
+      return json(await execute({id:input.id}));
     }
     return json(await execute({}));
   } catch {
