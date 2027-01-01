@@ -1,6 +1,6 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { AccountSecurity, VerifySignIn } from "./AccountSecurity";
+import { ProfileSecurity, VerifySignIn } from "./AccountSecurity";
 import { observeSession, validatePassword, checkCooldown, recordAttempt } from "./lib/authSecurity";
 import { captchaOptions } from "./lib/authCaptcha";
 
@@ -81,7 +81,9 @@ test("verify before adding and removing an authenticator", async()=>{
   HTMLDialogElement.prototype.close=jest.fn();
   const auth=fakeAuth();
   auth.mfa.listFactors.mockResolvedValueOnce({data:{totp:[]}});
-  render(<AccountSecurity auth={auth} close={jest.fn()}/>);
+  render(<ProfileSecurity auth={auth}/>);
+  expect(auth.mfa.listFactors).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button",{name:/Two-factor authentication/}));
   fireEvent.click(await screen.findByText("Set up authenticator"));
   const verify=await screen.findByText("Verify and enable");
   expect(verify).toBeDisabled();
@@ -95,6 +97,9 @@ test("verify before adding and removing an authenticator", async()=>{
   expect(auth.mfa.challengeAndVerify).toHaveBeenCalledTimes(2);
   expect(auth.mfa.unenroll).toHaveBeenCalledWith({factorId:device.id});
   expect(auth.refreshSession).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByText("Close"));
+  expect(document.querySelector("dialog")).toBeNull();
+  expect(screen.getByRole("button",{name:/Two-factor authentication/})).toHaveAttribute("aria-haspopup","dialog");
 });
 
 test("password rules and cooldowns",()=>{

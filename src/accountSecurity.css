@@ -1,3 +1,31 @@
+.student-profile-details,
+button.profile-security {
+  box-sizing:border-box; width:100%; min-width:0; padding:clamp(14px,3vw,20px);
+  border:1px solid var(--spark-border); border-radius:16px;
+  background:var(--spark-paper); color:var(--spark-ink); text-align:left;
+  font:inherit; font-size:15px; line-height:1.45; overflow-wrap:anywhere;
+}
+.student-profile-details > div:last-child {
+  border-top:1px solid var(--spark-border); padding-top:14px; margin-top:14px;
+}
+.student-profile-details > div:last-child span,
+button.profile-security strong + span {
+  display:block; font-size:14px; color:var(--spark-ink-soft); margin-top:3px;
+}
+button.profile-security {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px;
+  align-items:center; margin:14px 0 24px; cursor:pointer; box-shadow:var(--spark-shadow-sm);
+}
+button.profile-security:hover { border-color:var(--spark-teal); background:var(--spark-teal-surface); }
+button.profile-security:focus-visible { outline:3px solid var(--spark-teal-dark); outline-offset:3px; }
+.profile-security-shield {
+  box-sizing:border-box; background:var(--spark-teal-light); color:var(--spark-teal-dark);
+  padding:9px; border-radius:12px;
+}
+@media (max-width:420px) {
+  button.profile-security { gap:8px; padding:14px 10px; }
+  .profile-security-shield { width:32px; height:32px; padding:6px; }
+}
 .security-screen {
   display:grid; place-items:center; min-height:100dvh; padding:16px;
   background:var(--spark-bg,#f4f7fb);
@@ -14,7 +42,8 @@
 .security-card :is(h1,h2) { margin:6px 0 14px; font-size:1.45rem; line-height:1.2; }
 .security-card strong { color:var(--spark-teal,#06766a); }
 .security-card :is(label,summary) { display:block; font-weight:600; margin-top:12px; }
-.security-card summary { display:list-item; cursor:pointer; }
+.security-card summary { display:list-item; cursor:pointer; padding:10px 0; }
+.security-card code { overflow-wrap:anywhere; user-select:all; }
 .security-card :is(button,input,select) {
   display:block; box-sizing:border-box; width:100%; min-height:46px; padding:10px 12px;
   color:inherit; font:inherit; font-weight:600; border:1px solid var(--spark-border,#bccbde);

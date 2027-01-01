@@ -61,7 +61,7 @@ import { supabase, getRememberMePreference, setRememberMePreference } from "./li
 import { requireUncompromisedPassword } from "./lib/passwordScreening";
 import { authMessage, checkCooldown, observeSession, recordAttempt, validatePassword } from "./lib/authSecurity";
 import { captchaOptions } from "./lib/authCaptcha";
-import { AccountSecurity, VerifySignIn } from "./AccountSecurity";
+import { AccountSecurity, ProfileSecurity, VerifySignIn } from "./AccountSecurity";
 import { sortTutors } from "./lib/tutorSort";
 import { saveTutorApplicationDraft, loadTutorApplicationDraft, clearTutorApplicationDraft } from "./lib/tutorApplicationDraft";
 import { saveTutorVerificationHandoff, loadTutorVerificationHandoff, clearTutorVerificationHandoff, tutorVerificationHandoffMatchesUser } from "./lib/tutorVerificationHandoff";
@@ -3630,7 +3630,8 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
   // for those accounts too (this was why approved tutors' bookings/tabs
   // weren't showing up here).
   const isTutor = tutorApp?.status === "approved";
-  const isStudent = profile?.role === "student";
+  // Approved tutors can retain the student role. Their dashboard skips enrolment queries.
+  const isStudent = !isTutor && profile?.role === "student";
   const resolveDashboardSubject = useCallback(subject => {
     const id = String(subject?.id || subject || "").trim().toLowerCase();
     if (!id) return null;
@@ -3671,7 +3672,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
       return ["overview", "sessions", "students", "reviews", "earnings", "profile"].includes(section) ? section : "overview";
     }
     if (section === "sessions") return "bookings";
-    return ["overview", "subjects", "progress", "flashcards", "circles", "bookings"].includes(section) ? section : "overview";
+    return ["overview", "subjects", "progress", "flashcards", "circles", "bookings", "profile"].includes(section) ? section : "overview";
   }, [isTutor]);
   const [notificationTarget, setNotificationTarget] = useState(() => {
     try {
@@ -3793,6 +3794,9 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
     setFlashcardSubjectRoute(id);
   }, [setFlashcardSubjectRoute, showToast, subjects]);
 
+  // The tab strip mounts after the initial dashboard queries resolve.
+  const activeBookingSectionLoading = (sec === "bookings" || sec === "sessions") && !bookingsLoaded;
+  const dashboardReady = !!profile && dashboardRoleResolved && !activeBookingSectionLoading && (!isStudent || subjectEnrollmentsLoaded);
   const updateDashTabsOverflow = useCallback(() => {
     const el = dashSidebarRef.current;
     if (!el) return;
@@ -3818,17 +3822,18 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
       window.removeEventListener("resize", update);
       observer?.disconnect();
     };
-  }, [updateDashTabsOverflow, isTutor, sec]);
+  }, [updateDashTabsOverflow, isTutor, sec, dashboardReady]);
 
   useEffect(() => {
     const el = dashSidebarRef.current;
-    if (!el || typeof window === "undefined" || window.innerWidth > 700) return;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
     const active = el.querySelector('[aria-current="page"]');
     if (!active || typeof active.scrollIntoView !== "function") return;
-    window.requestAnimationFrame(() => {
+    const frame = window.requestAnimationFrame(() => {
       active.scrollIntoView({ behavior:"smooth", block:"nearest", inline:"center" });
     });
-  }, [sec]);
+    return () => window.cancelAnimationFrame(frame);
+  }, [sec, dashboardReady]);
 
   // Resolve the URL on first mount/refresh once we know whether this account
   // owns the student or tutor dashboard. This is what makes refreshing
@@ -4502,10 +4507,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
   // while the account role is still unresolved. On a direct refresh of the
   // bookings/sessions route, also wait for the first bookings query so a
   // temporary empty array can never flash a false empty-state CTA.
-  const activeBookingSectionLoading =
-    (sec === "bookings" || sec === "sessions") && !bookingsLoaded;
-
-  if (!profile || !dashboardRoleResolved || activeBookingSectionLoading || (isStudent && !subjectEnrollmentsLoaded)) {
+  if (!dashboardReady) {
     return <SparkLoader variant="section" label="Loading your dashboard" />;
   }
 
@@ -4529,6 +4531,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
     ...(studentHasFlashcards ? [{k:"flashcards",icon:"flashcards",label:"Flashcards"}] : []),
     ...(studentHasStudyCircles ? [{k:"circles",icon:"circles",label:"Study Circles"}] : []),
     {k:"bookings",icon:"bookings",label:"My bookings"},
+    {k:"profile",icon:"profile",label:"My profile"},
   ];
   const dashboardAvatarPath = tutorRow?.avatar_path || profile?.avatar_path || "";
   const dashboardProfile = dashboardAvatarPath === (profile?.avatar_path || "")
@@ -4750,7 +4753,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
       </div>
 
       <div className="app-scroll-panel" style={{padding:28,background:T.bg,overflowY:"auto"}}>
-        {isTutor && tutorRowLoaded && !tutorRow ? (
+        {isTutor && tutorRowLoaded && !tutorRow && sec !== "profile" ? (
           // A "tutor" account with no application on file has nothing else
           // useful to do here - every other tab would just be empty. Show
           // one clear, unmissable way forward instead of a broken dashboard.
@@ -5096,9 +5099,20 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
           </>
         )}
 
+        {sec === "profile" && (
+          <div style={{maxWidth:580}}>
+            <h1 style={{fontFamily:FD,fontSize:22,fontWeight:700,color:T.ink,marginBottom:16}}>My profile</h1>
+            {!isTutor && <div className="student-profile-details">
+              <ProfilePhotoEditor user={user} profile={dashboardProfile} isTutorProfile={false}
+                showToast={showToast} onProfileUpdated={onProfileUpdated} size={64} showActions />
+              <div><strong>{profile?.name}</strong><span>{user.email}</span></div>
+            </div>}
+            <ProfileSecurity key={user.id} auth={supabase.auth} />
+          </div>
+        )}
         {sec === "profile" && isTutor && profileForm && (
           <>
-            <h1 style={{fontFamily:FD,fontSize:22,fontWeight:700,color:T.ink,marginBottom:4}}>My profile</h1>
+            <h2 style={{fontFamily:FD,fontSize:18,fontWeight:700,color:T.ink,marginBottom:4}}>Public tutor profile</h2>
             <p style={{color:T.textMuted,fontSize:14,marginBottom:20}}>This is what students see on the Tutors page.</p>
             <Card style={{maxWidth:580}}>
               <div style={{marginBottom:22,paddingBottom:20,borderBottom:`1px solid ${T.borderSoft}`}}>
@@ -6061,6 +6075,8 @@ function AdminView({ showToast, adminUserId, profile }) {
         Manage platform access, subjects, learning strategy, tutors and safety operations.
       </p>
 
+        <ProfileSecurity key={adminUserId} auth={supabase.auth} />
+
       <AdminAccountsPanel
         supabase={supabase}
         showToast={showToast}
@@ -6672,6 +6688,7 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
           </div>
         </div>
 
+        <ProfileSecurity key={user.id} auth={supabase.auth} />
         <SparkRewardsPanel
           supabase={supabase}
           viewerUserId={user.id}

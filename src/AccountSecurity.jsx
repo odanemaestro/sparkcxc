@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { authMessage } from "./lib/authSecurity";
 import "./accountSecurity.css";
@@ -56,6 +56,27 @@ export function VerifySignIn({ auth, challenge, cancel }) {
   </main>;
 }
 
+export function ProfileSecurity({ auth }) {
+  const [open, setOpen] = useState(false);
+  return <>
+    <button type="button" className="profile-security" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <svg className="profile-security-shield" width="40" height="40" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+        <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/>
+      </svg>
+      <span>
+        <strong>Two-factor authentication</strong>
+        <span>Set up or manage your authenticator app for sign-in.</span>
+      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m9 6 6 6-6 6"/>
+      </svg>
+    </button>
+    {open && <AccountSecurity auth={auth} close={() => setOpen(false)} />}
+  </>;
+}
+
 export function AccountSecurity({ auth, close }) {
   const dialog = useRef(null);
   const pending = useRef(null);
@@ -70,11 +91,13 @@ export function AccountSecurity({ auth, close }) {
     if (result.error) throw result.error;
     setDevices(result.data.totp);
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = dialog.current;
     element.showModal();
-    refresh().catch(() => setError("Couldn’t load your devices. Close this window and try again."));
     return () => { element.close(); };
+  }, []);
+  useEffect(() => {
+    refresh().catch(() => setError("Couldn’t load your devices. Close this window and try again."));
   }, [auth]);
   async function enrol() {
     setBusy(true);
@@ -122,11 +145,11 @@ export function AccountSecurity({ auth, close }) {
   return createPortal(<dialog ref={dialog} className="security-card" aria-labelledby="security-title"
     onCancel={e => {e.preventDefault(); dismiss();}}>
     <strong>Account security</strong>
-    <h2 id="security-title">Two-step verification</h2>
+    <h2 id="security-title">Two-factor authentication</h2>
     {error && <p role="alert">{error}</p>}
     {status && <p role="status">{status}</p>}
     {setup ? <>
-      <p>Scan this QR code with an authenticator app. Keep your setup key private.</p>
+      <p>Scan this QR code with your authenticator app. On the same phone, enter the setup key instead. Keep it private.</p>
       <img src={setup.totp.qr_code} alt="SPARK authenticator setup QR code" />
       <details><summary>Enter a setup key instead</summary><code>{setup.totp.secret}</code></details>
       <CodeForm auth={auth} factors={[setup]} label="Verify and enable" onVerified={finish} onBusy={setBusy}/>

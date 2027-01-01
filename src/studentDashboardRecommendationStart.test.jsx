@@ -109,6 +109,28 @@ describe("dashboard next-step recommendation tracking", () => {
     }));
   });
 
+  test("My profile opens two-factor settings and retains the profile route on refresh", async () => {
+    const dashboard = renderDashboard();
+    fireEvent.click(await screen.findByRole("button", {name:"My profile"}));
+    const entry = await screen.findByRole("button", {name:/Two-factor authentication/});
+    expect(entry).toHaveAttribute("aria-haspopup", "dialog");
+    expect(window.location.hash).toBe("#/dashboard/profile");
+    dashboard.unmount();
+    renderDashboard();
+    expect(await screen.findByRole("button", {name:"My profile"})).toHaveAttribute("aria-current","page");
+    expect(await screen.findByRole("button", {name:/Two-factor authentication/})).toBeVisible();
+    expect(screen.queryByText("Public tutor profile")).toBeNull();
+  });
+
+  test("an approved tutor with a student profile can reach account security without enrolments", async () => {
+    window.history.replaceState(null, "", "#/dashboard/profile");
+    render(<DashboardView user={{id:"student-1"}} profile={{id:"student-1", role:"student", name:"Test Tutor"}}
+      tutorApp={{status:"approved"}} hasTutorApp setView={jest.fn()} showToast={jest.fn()} subjects={[]} />);
+    expect(await screen.findByRole("button", {name:/Two-factor authentication/})).toBeVisible();
+    expect(screen.getByRole("button",{name:"My sessions"})).toBeVisible();
+    expect(supabase.from).not.toHaveBeenCalledWith("spark_student_subject_enrollments");
+  });
+
   test("records the clicked snapshot once and opens its target without waiting for the RPC", async () => {
     let complete;
     const pending = new Promise(resolve => { complete = resolve; });
