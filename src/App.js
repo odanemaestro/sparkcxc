@@ -62,6 +62,7 @@ import { requireUncompromisedPassword } from "./lib/passwordScreening";
 import { authMessage, checkCooldown, observeSession, recordAttempt, validatePassword } from "./lib/authSecurity";
 import { captchaOptions } from "./lib/authCaptcha";
 import { AccountSecurity, ProfileSecurity, VerifySignIn } from "./AccountSecurity";
+import { SupportInbox, securityRequest } from "./AccountRecovery";
 import { sortTutors } from "./lib/tutorSort";
 import { saveTutorApplicationDraft, loadTutorApplicationDraft, clearTutorApplicationDraft } from "./lib/tutorApplicationDraft";
 import { saveTutorVerificationHandoff, loadTutorVerificationHandoff, clearTutorVerificationHandoff, tutorVerificationHandoffMatchesUser } from "./lib/tutorVerificationHandoff";
@@ -1770,7 +1771,7 @@ function Nav({ setView, user, profile, onLogout, liveStats, hasTutorApp, tutorAp
           )}
         </div>
       )}
-      {user && securityOpen && <AccountSecurity key={user.id} auth={supabase.auth} close={() => setSecurityOpen(false)} />}
+      {user && securityOpen && <AccountSecurity key={user.id} security={accountRequest} auth={supabase.auth} close={() => setSecurityOpen(false)} />}
     </nav>
   );
 }
@@ -5107,7 +5108,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
                 showToast={showToast} onProfileUpdated={onProfileUpdated} size={64} showActions />
               <div><strong>{profile?.name}</strong><span>{user.email}</span></div>
             </div>}
-            <ProfileSecurity key={user.id} auth={supabase.auth} />
+            <ProfileSecurity key={user.id} security={accountRequest} auth={supabase.auth} />
           </div>
         )}
         {sec === "profile" && isTutor && profileForm && (
@@ -5982,6 +5983,8 @@ const STATUS_BADGE = {
   deactivated: { c: "red",   label: "Deactivated" },
 };
 
+const accountRequest = (action, fields) => securityRequest(supabase, action, fields);
+
 function AdminView({ showToast, adminUserId, profile }) {
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -6075,7 +6078,8 @@ function AdminView({ showToast, adminUserId, profile }) {
         Manage platform access, subjects, learning strategy, tutors and safety operations.
       </p>
 
-        <ProfileSecurity key={adminUserId} auth={supabase.auth} />
+      <ProfileSecurity key={adminUserId} security={accountRequest} auth={supabase.auth} />
+      <SupportInbox key={"support-"+adminUserId} security={accountRequest}/>
 
       <AdminAccountsPanel
         supabase={supabase}
@@ -6688,7 +6692,7 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
           </div>
         </div>
 
-        <ProfileSecurity key={user.id} auth={supabase.auth} />
+        <ProfileSecurity key={user.id} security={accountRequest} auth={supabase.auth} />
         <SparkRewardsPanel
           supabase={supabase}
           viewerUserId={user.id}
@@ -7716,7 +7720,7 @@ const handleLogout = async () => {
       || (POB_DEV_PREVIEW && appGenericStudySubjectId==="principles-of-business"))
   );
   if (challenge) {
-    return <VerifySignIn key={challenge.userId} auth={supabase.auth} challenge={challenge} cancel={async () => {
+    return <VerifySignIn security={accountRequest} key={challenge.userId} auth={supabase.auth} challenge={challenge} cancel={async () => {
       clearSparkGoogleOAuthIntent();
       await supabase.auth.signOut({scope:"local"});
       setView("login", {replace:true});
@@ -8293,10 +8297,19 @@ function ContactView({ setView, showToast, hasTutorApp, isParent }) {
   const [message, setMessage] = React.useState("");
   const [sent, setSent] = React.useState(false);
 
-  const sendMessage = () => {
-    if (!name || !email || !message) { showToast("Please fill in all required fields."); return; }
-    setSent(true);
-    showToast("Message sent! We'll reply within 2 business days.");
+  const [sending,setSending] = React.useState(false);
+  const [deliveryError,setDeliveryError] = React.useState("");
+  const sendMessage = async event => {
+    event.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setDeliveryError("");
+    try {
+      await accountRequest("contact",{name:name.trim(),email:email.trim(),topic:subject,message:message.trim()});
+      setSent(true);
+      showToast("Your message is in the SPARK support inbox.");
+    } catch (error) { setDeliveryError(error.message); }
+    finally { setSending(false); }
   };
 
   return (
@@ -8343,13 +8356,15 @@ function ContactView({ setView, showToast, hasTutorApp, isParent }) {
           {!sent ? (
             <Card>
               <h2 style={{ fontFamily: FD, fontSize: 20, fontWeight: 700, color: T.ink, margin: "0 0 20px" }}>Send a message</h2>
+              <form onSubmit={sendMessage}>
+              <fieldset disabled={sending} style={{border:0,padding:0,margin:0,minWidth:0}}>
               {[["Full name", name, setName, "Andre Campbell", "text", true],
                 ["Email address", email, setEmail, "you@example.com", "email", true]].map(([label, val, setter, ph, type, req]) => (
                 <div key={label} style={{ marginBottom: 14 }}>
                   <div style={{ fontSize: 13, fontWeight: 500, color: T.inkSoft, marginBottom: 5 }}>
                     {label}{req && <span style={{ color: T.red }}> *</span>}
                   </div>
-                  <input type={type} value={val} onChange={e => setter(e.target.value)} placeholder={ph}
+                  <input aria-label={label} required={req} maxLength={type==="email"?254:100} type={type} value={val} onChange={e => setter(e.target.value)} placeholder={ph}
                     style={{ width: "100%", padding: "10px 13px", border: `1.5px solid ${T.border}`, borderRadius: 7,
                       fontSize: 14, color: T.ink, background: T.paper, outline: "none" }}
                     onFocus={e => e.target.style.border = `1.5px solid ${T.teal}`}
@@ -8358,7 +8373,7 @@ function ContactView({ setView, showToast, hasTutorApp, isParent }) {
               ))}
               <div style={{ marginBottom: 14 }}>
                 <div style={{ fontSize: 13, fontWeight: 500, color: T.inkSoft, marginBottom: 5 }}>What's this about?</div>
-                <select value={subject} onChange={e => setSubject(e.target.value)}
+                <select aria-label="What's this about?" value={subject} onChange={e => setSubject(e.target.value)}
                   style={{ width: "100%", padding: "10px 13px", border: `1.5px solid ${T.border}`, borderRadius: 7,
                     fontSize: 14, color: T.ink, background: T.paper, outline: "none", fontFamily: FB }}>
                   <option value="">Choose a topic…</option>
@@ -8374,21 +8389,25 @@ function ContactView({ setView, showToast, hasTutorApp, isParent }) {
                 <div style={{ fontSize: 13, fontWeight: 500, color: T.inkSoft, marginBottom: 5 }}>
                   Message<span style={{ color: T.red }}> *</span>
                 </div>
-                <textarea value={message} onChange={e => setMessage(e.target.value)}
+                <textarea aria-label="Message" required maxLength={4000} value={message} onChange={e => setMessage(e.target.value)}
                   placeholder="Tell us what's on your mind…" rows={5}
                   style={{ width: "100%", padding: "10px 13px", border: `1.5px solid ${T.border}`, borderRadius: 7,
                     fontSize: 14, color: T.ink, background: T.paper, outline: "none", resize: "vertical", fontFamily: FB }}
                   onFocus={e => e.target.style.border = `1.5px solid ${T.teal}`}
                   onBlur={e => e.target.style.border = `1.5px solid ${T.border}`} />
               </div>
-              <Btn onClick={sendMessage} full>Send message</Btn>
+              <p style={{fontSize:14,color:T.textMuted}}>Please leave out passwords, authenticator codes and recovery codes.</p>
+              {deliveryError && <p role="alert" style={{color:T.red}}>{deliveryError}</p>}
+              <button type="submit" className="contact-submit" disabled={sending}>{sending?"Sending…":"Send message"}</button>
+              </fieldset>
+              </form>
             </Card>
           ) : (
             <Card style={{ textAlign: "center", padding: 48 }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>✉️</div>
               <div style={{ fontFamily: FD, fontSize: 22, fontWeight: 700, color: T.ink, marginBottom: 8 }}>Message sent!</div>
               <p style={{ color: T.textMuted, fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
-                We'll get back to you at <strong>{email}</strong> within 2 business days.
+                Your message is in the SPARK support inbox. We’ll reply to <strong>{email}</strong>.
               </p>
               <Btn v="outline" onClick={() => { setSent(false); setName(""); setEmail(""); setMessage(""); setSubject(""); }}>
                 Send another message

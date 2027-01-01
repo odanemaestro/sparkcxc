@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { authMessage } from "./lib/authSecurity";
+import { LostAuthenticator, BackupCodes, SecurityHistory } from "./AccountRecovery";
 import "./accountSecurity.css";
 
 function CodeForm({ auth, factors, onVerified, label, onBusy }) {
@@ -39,7 +40,7 @@ function CodeForm({ auth, factors, onVerified, label, onBusy }) {
   </form>;
 }
 
-export function VerifySignIn({ auth, challenge, cancel }) {
+export function VerifySignIn({ auth, challenge, cancel, security }) {
   return <main className="security-screen">
     <section className="security-card" aria-labelledby="verify-title">
       <strong>SPARK</strong>
@@ -50,13 +51,14 @@ export function VerifySignIn({ auth, challenge, cancel }) {
       </> : <>
         <p>Open your authenticator app and enter the current code for SPARK.</p>
         <CodeForm auth={auth} factors={challenge.factors} label="Continue" />
+        {security && <LostAuthenticator security={security} cancel={cancel}/>}
       </>}
       <button className="secondary" onClick={cancel}>Sign out</button>
     </section>
   </main>;
 }
 
-export function ProfileSecurity({ auth }) {
+export function ProfileSecurity({ auth, security }) {
   const [open, setOpen] = useState(false);
   return <>
     <button type="button" className="profile-security" aria-haspopup="dialog" onClick={() => setOpen(true)}>
@@ -73,11 +75,11 @@ export function ProfileSecurity({ auth }) {
         <path d="m9 6 6 6-6 6"/>
       </svg>
     </button>
-    {open && <AccountSecurity auth={auth} close={() => setOpen(false)} />}
+    {open && <AccountSecurity auth={auth} security={security} close={() => setOpen(false)} />}
   </>;
 }
 
-export function AccountSecurity({ auth, close }) {
+export function AccountSecurity({ auth, close, security }) {
   const dialog = useRef(null);
   const pending = useRef(null);
   const [devices, setDevices] = useState(null);
@@ -86,10 +88,31 @@ export function AccountSecurity({ auth, close }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const [codes,setCodes] = useState(null);
+  const [activity,setActivity] = useState(null);
+  const [replace,setReplace] = useState(false);
+  async function history() {
+    if (security) {
+      try { setActivity(await security("history")); }
+      catch { setActivity(null); }
+    }
+  }
+  async function issue() {
+    setBusy(true);
+    setError("");
+    try {
+      setCodes((await security("issue")).codes);
+      setReplace(false);
+      await history();
+    } catch {
+      setError("Couldn’t confirm your recovery codes. Generate a new set before relying on them.");
+    } finally { setBusy(false); }
+  }
   async function refresh() {
     const result = await auth.mfa.listFactors();
     if (result.error) throw result.error;
     setDevices(result.data.totp);
+    await history();
   }
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -138,7 +161,9 @@ export function AccountSecurity({ auth, close }) {
       setStatus(remove ? "Device removed." : "Two-step verification is on.");
       setSetup(null);
       setRemove(null);
+      const first = !remove && !devices.length;
       await refresh();
+      if (first && security) await issue();
     } catch { setError("Reopen account security to check your devices before making another change."); }
     finally { setBusy(false); }
   }
@@ -148,13 +173,16 @@ export function AccountSecurity({ auth, close }) {
     <h2 id="security-title">Two-factor authentication</h2>
     {error && <p role="alert">{error}</p>}
     {status && <p role="status">{status}</p>}
-    {setup ? <>
+    {codes ? <BackupCodes codes={codes} onDone={()=>setCodes(null)}/> : replace ? <>
+      <p>A new set replaces every previous recovery code. Confirm with your authenticator.</p>
+      <CodeForm auth={auth} factors={devices} label="Generate codes" onVerified={issue} onBusy={setBusy}/>
+    </> : setup ? <>
       <p>Scan this QR code with your authenticator app. On the same phone, enter the setup key instead. Keep it private.</p>
       <img src={setup.totp.qr_code} alt="SPARK authenticator setup QR code" />
       <details><summary>Enter a setup key instead</summary><code>{setup.totp.secret}</code></details>
       <CodeForm auth={auth} factors={[setup]} label="Verify and enable" onVerified={finish} onBusy={setBusy}/>
     </> : remove ? <>
-      <p>Remove {remove.friendly_name || "this device"}? {devices.length === 1 && "This turns off two-step verification."} Confirm with a code from an active device.</p>
+      <p>Remove {remove.friendly_name || "this device"}? {devices.length === 1 && "This turns off two-step verification."} Removing a device invalidates your recovery codes. Confirm with a code from an active device.</p>
       <CodeForm auth={auth} factors={devices} label="Verify and remove" onVerified={finish} onBusy={setBusy}/>
     </> : devices ? <>
       <p>{devices.length ? "On. Use one of these devices when you sign in." : "Use a code from your authenticator app each time you sign in."}</p>
@@ -166,7 +194,15 @@ export function AccountSecurity({ auth, close }) {
         <p>Keep a backup device. If you lose access to all your codes, you could be locked out.</p>
         <button disabled={busy} onClick={enrol}>{devices.length ? "Add a backup device" : "Set up authenticator"}</button>
       </>}
+      {security && devices.length>0 && <section className="recovery-block">
+        <strong>Recovery codes</strong>
+        <p>{activity?.count ? "You have "+activity.count+" codes. Store them separately from your phone." : "Save a set of codes in case you lose your phone."}</p>
+        <button className="secondary" disabled={busy} onClick={()=>{setReplace(true);setStatus("");}}>
+          {activity?.count ? "Replace recovery codes" : "Generate recovery codes"}
+        </button>
+      </section>}
+      {security && (activity ? <SecurityHistory events={activity.history}/> : <p>Security history unavailable.</p>)}
     </> : !error && <p role="status">Loading devices…</p>}
-    <button className="secondary" disabled={busy} onClick={dismiss}>{setup || remove ? "Cancel" : "Close"}</button>
+    <button className="secondary" disabled={busy} onClick={dismiss}>{setup || remove || replace ? "Cancel" : "Close"}</button>
   </dialog>, document.body);
 }

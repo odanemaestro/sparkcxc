@@ -7,3 +7,7 @@ verify_jwt = false
 [functions.mark-paper2-v2-shadow]
 # Private service-role worker: the gateway MUST verify the JWT signature.
 verify_jwt = true
+
+[functions.account-security]
+# Public contact form. All other actions verify a user token or a per-message proof.
+verify_jwt = false
