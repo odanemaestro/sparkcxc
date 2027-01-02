@@ -59,6 +59,15 @@ button.profile-security:focus-visible { outline:3px solid var(--spark-teal-dark)
 .security-card [role=alert] { background:#ffebed; color:#9d1938; padding:10px; border-radius:8px; }
 .security-device { display:flex; gap:12px; align-items:center; justify-content:space-between; }
 .security-device button { width:auto; }
+.security-card #security-title:focus { outline:none; }
+.security-card .backup-offer {
+  background:var(--spark-teal-surface,#effaf8); border:1px solid var(--spark-border,#d8e2ed);
+  padding:clamp(14px,4vw,20px); border-radius:16px; margin-top:18px;
+}
+.backup-offer svg { display:block; color:var(--spark-teal-dark,#05665f); }
+.backup-offer h3 { margin:12px 0 6px; font-size:1.15rem; line-height:1.3; }
+.backup-offer p { margin:0 0 16px; }
+.security-card .backup-later { color:var(--spark-ink-soft); font-size:14px; margin:16px 0 10px; }
 button.spark-security-link {
   display:inline-flex; gap:6px; align-items:center; min-height:40px; cursor:pointer;
   font-family:inherit; background:none; color:white; border:0; border-radius:8px;

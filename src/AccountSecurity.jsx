@@ -172,17 +172,30 @@ export function AccountSecurity({ auth, close, security }) {
   const [codes,setCodes] = useState(null);
   const [activity,setActivity] = useState(null);
   const [replace,setReplace] = useState(false);
+  const [offerBackup,setOfferBackup] = useState(false);
+  const [finishing,setFinishing] = useState(false);
+  const title = useRef(null);
+  const backupSetup = setup && devices?.length === 1;
+  const showingOffer = offerBackup && !codes && !setup;
+  useLayoutEffect(() => {
+    // The last button on the codes screen may be several screens down on a phone.
+    if (dialog.current?.open) {
+      dialog.current.scrollTop = 0;
+      title.current?.focus({ preventScroll:true });
+    }
+  }, [codes, showingOffer, setup]);
   async function history() {
     if (security) {
       try { setActivity(await security("history")); }
       catch { setActivity(null); }
     }
   }
-  async function issue() {
+  async function issue(firstDevice = false) {
     setBusy(true);
     setError("");
     try {
       setCodes((await security("issue")).codes);
+      setOfferBackup(firstDevice);
       setReplace(false);
       await history();
     } catch {
@@ -194,6 +207,7 @@ export function AccountSecurity({ auth, close, security }) {
     if (result.error) throw result.error;
     setDevices(result.data.totp);
     await history();
+    return result.data.totp;
   }
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -212,6 +226,7 @@ export function AccountSecurity({ auth, close, security }) {
       const {data, error} = await auth.mfa.enroll({factorType:"totp", issuer:"SPARK", friendlyName:name});
       if (error) throw error;
       pending.current = data.id;
+      setOfferBackup(false);
       setSetup(data);
     } catch (e) { setError(authMessage(e, "Couldn’t add a device. Try again.")); }
     finally { setBusy(false); }
@@ -230,6 +245,7 @@ export function AccountSecurity({ auth, close, security }) {
   }
   async function finish() {
     pending.current = null;
+    setFinishing(true);
     setBusy(true);
     setError("");
     try {
@@ -239,29 +255,49 @@ export function AccountSecurity({ auth, close, security }) {
         const session = await auth.refreshSession();
         if (session.error) throw session.error;
       }
-      setStatus(remove ? "Device removed." : "Two-step verification is on.");
       setSetup(null);
       setRemove(null);
       const first = !remove && !devices.length;
-      await refresh();
-      if (first && security) await issue();
+      const verified = await refresh();
+      if (setup && !verified.some(device => device.id === setup.id)) throw new Error();
+      if (first && security) await issue(verified.length === 1);
+      setStatus(remove ? "Device removed." : backupSetup
+        ? "Backup device added. Choose either authenticator when you sign in."
+        : "Two-step verification is on.");
     } catch { setError("Reopen account security to check your devices before making another change."); }
-    finally { setBusy(false); }
+    finally { setFinishing(false); setBusy(false); }
   }
   return createPortal(<dialog ref={dialog} className="security-card" aria-labelledby="security-title"
     onCancel={e => {e.preventDefault(); dismiss();}}>
     <strong>Account security</strong>
-    <h2 id="security-title">Two-factor authentication</h2>
+    <h2 id="security-title" tabIndex={-1} ref={title}>Two-factor authentication</h2>
     {error && <p role="alert">{error}</p>}
     {status && <p role="status">{status}</p>}
-    {codes ? <BackupCodes codes={codes} onDone={()=>setCodes(null)}/> : replace ? <>
+    {finishing ? <p role="status">Updating your devices…</p>
+    : codes ? <BackupCodes codes={codes} onDone={()=>{setCodes(null); setStatus("");}}/> : showingOffer ? <>
+      <section className="backup-offer">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor"
+          strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 37H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v3M15 32h3"/>
+          <rect x="23" y="16" width="19" height="28" rx="4"/>
+          <path d="m28 29 3 3 6-7M31 39h3"/>
+        </svg>
+        <h3>Add a backup authenticator</h3>
+        <p>Set up a second phone or tablet so you can still sign in if you lose your main device.</p>
+        <button disabled={busy} onClick={enrol}>Add a backup device</button>
+      </section>
+      <p className="backup-later">You can also add one later in Profile → Two-factor authentication.</p>
+    </> : replace ? <>
       <p>A new set replaces every previous recovery code. Confirm with your authenticator.</p>
-      <CodeForm auth={auth} factors={devices} label="Generate codes" onVerified={issue} onBusy={setBusy}/>
+      <CodeForm auth={auth} factors={devices} label="Generate codes" onVerified={()=>issue()} onBusy={setBusy}/>
     </> : setup ? <>
-      <p>Scan this QR code with your authenticator app. On the same phone, enter the setup key instead. Keep it private.</p>
+      {backupSetup ? <>
+        <h3>Connect your backup device</h3>
+        <p>On your second device, scan this QR code with your authenticator app or enter the setup key. Then type the six-digit code from that device below.</p>
+      </> : <p>Scan this QR code with your authenticator app, or enter the setup key on the same phone. After verification, you can save recovery codes and add a backup device.</p>}
       <img src={setup.totp.qr_code} alt="SPARK authenticator setup QR code" />
       <details><summary>Enter a setup key instead</summary><code>{setup.totp.secret}</code></details>
-      <CodeForm auth={auth} factors={[setup]} label="Verify and enable" onVerified={finish} onBusy={setBusy}/>
+      <CodeForm auth={auth} factors={[setup]} label={backupSetup ? "Verify backup device" : "Verify and enable"} onVerified={finish} onBusy={setBusy}/>
     </> : remove ? <>
       <p>Remove {remove.friendly_name || "this device"}? {devices.length === 1 && "This turns off two-step verification."} Removing a device invalidates your recovery codes. Confirm with a code from an active device.</p>
       <CodeForm auth={auth} factors={devices} label="Verify and remove" onVerified={finish} onBusy={setBusy}/>
@@ -284,6 +320,8 @@ export function AccountSecurity({ auth, close, security }) {
       </section>}
       {security && (activity ? <SecurityHistory events={activity.history}/> : <p>Security history unavailable.</p>)}
     </> : !error && <p role="status">Loading devices…</p>}
-    <button className="secondary" disabled={busy} onClick={dismiss}>{setup || remove || replace ? "Cancel" : "Close"}</button>
+    {!(codes && offerBackup) && <button className="secondary" disabled={busy} onClick={dismiss}>
+      {showingOffer ? "Finish for now" : setup || remove || replace ? "Cancel" : "Close"}
+    </button>}
   </dialog>, document.body);
 }

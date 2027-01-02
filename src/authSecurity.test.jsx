@@ -16,7 +16,7 @@ function fakeAuth() {
       getAuthenticatorAssuranceLevel:jest.fn().mockResolvedValue({data:{currentLevel:"aal1",nextLevel:"aal2"}}),
       listFactors:jest.fn().mockResolvedValue({data:{totp:[device],all:[device]}}),
       challengeAndVerify:jest.fn().mockResolvedValue({error:null}),
-      enroll:jest.fn().mockResolvedValue({data:{id:"new",totp:{qr_code:"data:,qr",secret:"demo"}}}),
+      enroll:jest.fn().mockResolvedValue({data:{id:device.id,totp:{qr_code:"data:,qr",secret:"demo"}}}),
       unenroll:jest.fn().mockResolvedValue({error:null}),
     },
     refreshSession:jest.fn().mockResolvedValue({error:null}),
@@ -100,6 +100,74 @@ test("verify before adding and removing an authenticator", async()=>{
   fireEvent.click(screen.getByText("Close"));
   expect(document.querySelector("dialog")).toBeNull();
   expect(screen.getByRole("button",{name:/Two-factor authentication/})).toHaveAttribute("aria-haspopup","dialog");
+});
+
+async function firstSetup() {
+  HTMLDialogElement.prototype.showModal=function(){this.setAttribute("open","");};
+  HTMLDialogElement.prototype.close=function(){this.removeAttribute("open");};
+  const auth=fakeAuth();
+  const backup={id:"backup",friendly_name:"SPARK device 2",status:"verified"};
+  const codes=Array.from({length:10},(_,i)=>"demo-code-"+i);
+  const security=jest.fn(async action=>action==="issue"?{codes}:{count:10,history:[]});
+  auth.mfa.listFactors.mockResolvedValueOnce({data:{totp:[],all:[]}})
+    .mockResolvedValueOnce({data:{totp:[device],all:[device]}})
+    .mockResolvedValue({data:{totp:[device,backup],all:[device,backup]}});
+  auth.mfa.enroll.mockImplementation(async ({friendlyName})=>({data:{
+    id:friendlyName===device.friendly_name?device.id:backup.id,totp:{qr_code:"data:,qr",secret:"demo"}
+  }}));
+  render(<ProfileSecurity auth={auth} security={security}/>);
+  fireEvent.click(screen.getByRole("button",{name:/Two-factor authentication/}));
+  fireEvent.click(await screen.findByText("Set up authenticator"));
+  await screen.findByText(/save recovery codes and add a backup device/);
+  fireEvent.change(screen.getByLabelText(/6-digit/),{target:{value:"123456"}});
+  fireEvent.click(screen.getByText("Verify and enable"));
+  const done=await screen.findByText("I’ve saved my codes");
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+  const dialog=screen.getByRole("dialog");
+  dialog.scrollTop=450;
+  fireEvent.click(done);
+  await screen.findByText("Add a backup authenticator");
+  expect(dialog.scrollTop).toBe(0);
+  expect(screen.getByRole("heading",{name:"Two-factor authentication"})).toHaveFocus();
+  expect(screen.queryByText("demo-code-0")).toBeNull();
+  return {auth,security,backup};
+}
+
+test("first setup offers a second device without rotating the saved recovery codes",async()=>{
+  const {auth,security,backup}=await firstSetup();
+  fireEvent.click(screen.getByText("Add a backup device"));
+  await screen.findByText("Connect your backup device");
+  expect(auth.mfa.enroll).toHaveBeenLastCalledWith(expect.objectContaining({friendlyName:backup.friendly_name}));
+  expect(screen.getByLabelText(/6-digit/)).toHaveValue("");
+  fireEvent.change(screen.getByLabelText(/6-digit/),{target:{value:"654321"}});
+  fireEvent.click(screen.getByText("Verify backup device"));
+  await screen.findByText(/Backup device added/);
+  expect(auth.mfa.challengeAndVerify).toHaveBeenLastCalledWith({factorId:backup.id,code:"654321"});
+  expect(security.mock.calls.filter(([action])=>action==="issue")).toHaveLength(1);
+  expect(screen.getAllByText("Remove")).toHaveLength(2);
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+});
+
+test("finishing now leaves the backup option in the profile without creating a new device",async()=>{
+  const {auth}=await firstSetup();
+  fireEvent.click(screen.getByText("Finish for now"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  auth.mfa.listFactors.mockResolvedValue({data:{totp:[device],all:[device]}});
+  fireEvent.click(screen.getByRole("button",{name:/Two-factor authentication/}));
+  await screen.findByText("Add a backup device");
+  expect(screen.queryByText("Finish for now")).toBeNull();
+  expect(auth.mfa.enroll).toHaveBeenCalledTimes(1);
+  expect(auth.mfa.unenroll).not.toHaveBeenCalled();
+});
+
+test("cancelling a backup removes only the unverified device",async()=>{
+  const {auth,backup}=await firstSetup();
+  fireEvent.click(screen.getByText("Add a backup device"));
+  await screen.findByText("Connect your backup device");
+  auth.mfa.listFactors.mockResolvedValueOnce({data:{totp:[device],all:[device,{...backup,status:"unverified"}]}});
+  fireEvent.click(screen.getByText("Cancel"));
+  await waitFor(()=>expect(screen.queryByRole("dialog")).toBeNull());
+  expect(auth.mfa.unenroll.mock.calls).toEqual([[{factorId:backup.id}]]);
 });
 
 test("password rules and cooldowns",()=>{
