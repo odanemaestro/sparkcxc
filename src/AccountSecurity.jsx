@@ -58,10 +58,34 @@ export function VerifySignIn({ auth, challenge, cancel, security }) {
   </main>;
 }
 
+// This is only a display preference. A different authenticator gets a new tip.
+function backupTipSeen(factor, remember = false) {
+  if (!factor?.id) return true;
+  try {
+    const key = "spark:backup-tip:v1:" + factor.id;
+    if (remember) localStorage.setItem(key, "seen");
+    return localStorage.getItem(key) === "seen";
+  } catch { return false; }
+}
+
+function BackupTip({onAdd, onDismiss}) {
+  return <aside className={"backup-tip" + (onDismiss ? " dashboard-backup-tip" : "")} aria-label="Backup authenticator">
+    <div>
+      <strong>Only one authenticator connected</strong>
+      <p>Add a second phone or tablet so you can still sign in if you lose your main device.</p>
+    </div>
+    <div className="backup-tip-actions">
+      <button type="button" aria-haspopup="dialog" onClick={onAdd}>Add a backup device</button>
+      {onDismiss && <button type="button" className="secondary" onClick={onDismiss}>Not now</button>}
+    </div>
+  </aside>;
+}
+
 // Keep the dashboard usable if the optional status check fails. The server
 // owns code availability, including changes made on another device.
 export function RecoveryReminder({ check, security, auth, dismiss }) {
   const dialog = useRef(null);
+  const [tip,setTip] = useState(null);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -75,12 +99,22 @@ export function RecoveryReminder({ check, security, auth, dismiss }) {
         const {count} = await security("history");
         if (!active) return;
         if (count === 0) setReady(true);
+        else if (auth && count > 0 && check.factors.length === 1 &&
+          /^#\/dashboard(?:\/overview)?\/?$/.test(window.location.hash) && !backupTipSeen(check.factors[0]))
+          setTip("offer");
         else dismiss(null);
       } catch { if (active) dismiss(null); }
     }
     inspect();
     return () => { active = false; };
   }, [check, security, dismiss]);
+
+  useEffect(() => {
+    if (tip !== "offer") return;
+    const leave = () => dismiss(null);
+    window.addEventListener("hashchange",leave);
+    return () => window.removeEventListener("hashchange",leave);
+  },[tip,dismiss]);
 
   useLayoutEffect(() => {
     if (!ready) return;
@@ -123,6 +157,10 @@ export function RecoveryReminder({ check, security, auth, dismiss }) {
     else generate();
   }
 
+  if (tip === "setup") return <AccountSecurity auth={auth} security={security} startBackup close={()=>dismiss(null)}/>;
+  if (tip === "offer") return <BackupTip
+    onAdd={()=>{backupTipSeen(check.factors[0],true);setTip("setup");}}
+    onDismiss={()=>{backupTipSeen(check.factors[0],true);dismiss(null);}}/>;
   if (!ready) return null;
   return createPortal(<dialog ref={dialog} className="security-card recovery-reminder"
     aria-labelledby="recovery-title" onCancel={event=>{event.preventDefault(); if (!busy) dismiss(null);}}>
@@ -139,34 +177,38 @@ export function RecoveryReminder({ check, security, auth, dismiss }) {
   </dialog>, document.body);
 }
 
-export function ProfileSecurity({ auth, security }) {
-  const [open, setOpen] = useState(false);
+export function ProfileSecurity({ auth, security, user }) {
+  const [open, setOpen] = useState(null);
+  const devices = user?.factors?.filter(f=>f.factor_type==="totp" && f.status==="verified");
+  const needsBackup = devices?.length === 1;
   return <>
-    <button type="button" className="profile-security" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+    <button type="button" className="profile-security" aria-haspopup="dialog" onClick={() => setOpen("manage")}>
       <svg className="profile-security-shield" width="40" height="40" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
         <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/>
       </svg>
       <span>
         <strong>Two-factor authentication</strong>
-        <span>Set up or manage your authenticator app for sign-in.</span>
+        <span>{devices?.length ? "Manage your authenticators and recovery codes." : "Set up or manage your authenticator app for sign-in."}</span>
       </span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m9 6 6 6-6 6"/>
       </svg>
     </button>
-    {open && <AccountSecurity auth={auth} security={security} close={() => setOpen(false)} />}
+    {needsBackup && !open && <BackupTip onAdd={()=>setOpen("backup")}/>}
+    {open && <AccountSecurity auth={auth} security={security} startBackup={open==="backup"} close={() => setOpen(null)} />}
   </>;
 }
 
-export function AccountSecurity({ auth, close, security }) {
+export function AccountSecurity({ auth, close, security, startBackup = false }) {
   const dialog = useRef(null);
   const pending = useRef(null);
   const [devices, setDevices] = useState(null);
   const [setup, setSetup] = useState(null);
   const [remove, setRemove] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [openingBackup, setOpeningBackup] = useState(startBackup);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [codes,setCodes] = useState(null);
@@ -215,14 +257,25 @@ export function AccountSecurity({ auth, close, security }) {
     return () => { element.close(); };
   }, []);
   useEffect(() => {
-    refresh().catch(() => setError("Couldn’t load your devices. Close this window and try again."));
-  }, [auth]);
-  async function enrol() {
+    let active = true;
+    async function load() {
+      try {
+        const current = await refresh();
+        // The shortcut may be stale if a device changed in another tab.
+        if (active && startBackup && current.length === 1) await enrol(current);
+      } catch {
+        if (active) setError("Couldn’t load your devices. Close this window and try again.");
+      } finally { if (active) setOpeningBackup(false); }
+    }
+    load();
+    return () => { active = false; };
+  }, [auth,startBackup]);
+  async function enrol(current) {
     setBusy(true);
     setStatus("");
     setError("");
     try {
-      const name = "SPARK device " + [1,2,3].find(n => !devices.some(d => d.friendly_name === "SPARK device " + n));
+      const name = "SPARK device " + [1,2,3].find(n => !current.some(d => d.friendly_name === "SPARK device " + n));
       const {data, error} = await auth.mfa.enroll({factorType:"totp", issuer:"SPARK", friendlyName:name});
       if (error) throw error;
       pending.current = data.id;
@@ -241,7 +294,10 @@ export function AccountSecurity({ auth, close, security }) {
         if (data?.all.some(f => f.id === pending.current && f.status === "unverified"))
           await auth.mfa.unenroll({factorId:pending.current});
       } finally { close(); }
-    } else close();
+    } else {
+      if (showingOffer) backupTipSeen(devices[0],true);
+      close();
+    }
   }
   async function finish() {
     pending.current = null;
@@ -273,7 +329,8 @@ export function AccountSecurity({ auth, close, security }) {
     <h2 id="security-title" tabIndex={-1} ref={title}>Two-factor authentication</h2>
     {error && <p role="alert">{error}</p>}
     {status && <p role="status">{status}</p>}
-    {finishing ? <p role="status">Updating your devices…</p>
+    {openingBackup ? <p role="status">Checking your devices…</p>
+    : finishing ? <p role="status">Updating your devices…</p>
     : codes ? <BackupCodes codes={codes} onDone={()=>{setCodes(null); setStatus("");}}/> : showingOffer ? <>
       <section className="backup-offer">
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor"
@@ -284,7 +341,7 @@ export function AccountSecurity({ auth, close, security }) {
         </svg>
         <h3>Add a backup authenticator</h3>
         <p>Set up a second phone or tablet so you can still sign in if you lose your main device.</p>
-        <button disabled={busy} onClick={enrol}>Add a backup device</button>
+        <button disabled={busy} onClick={()=>enrol(devices)}>Add a backup device</button>
       </section>
       <p className="backup-later">You can also add one later in Profile → Two-factor authentication.</p>
     </> : replace ? <>
@@ -309,7 +366,7 @@ export function AccountSecurity({ auth, close, security }) {
       </div>)}
       {devices.length < 2 && <>
         <p>Keep a backup authenticator or save your recovery codes away from your phone. If you lose both, SPARK staff can’t restore access.</p>
-        <button disabled={busy} onClick={enrol}>{devices.length ? "Add a backup device" : "Set up authenticator"}</button>
+        <button disabled={busy} onClick={()=>enrol(devices)}>{devices.length ? "Add a backup device" : "Set up authenticator"}</button>
       </>}
       {security && devices.length>0 && <section className="recovery-block">
         <strong>Recovery codes</strong>

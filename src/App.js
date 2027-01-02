@@ -5108,7 +5108,7 @@ export function DashboardView({ user, profile, setView, showToast, hasTutorApp, 
                 showToast={showToast} onProfileUpdated={onProfileUpdated} size={64} showActions />
               <div><strong>{profile?.name}</strong><span>{user.email}</span></div>
             </div>}
-            <ProfileSecurity key={user.id} security={accountRequest} auth={supabase.auth} />
+            <ProfileSecurity key={user.id} user={user} security={accountRequest} auth={supabase.auth} />
           </div>
         )}
         {sec === "profile" && isTutor && profileForm && (
@@ -5985,7 +5985,7 @@ const STATUS_BADGE = {
 
 const accountRequest = (action, fields) => securityRequest(supabase, action, fields);
 
-function AdminView({ showToast, adminUserId, profile }) {
+function AdminView({ showToast, adminUserId, profile, user }) {
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
@@ -6078,7 +6078,7 @@ function AdminView({ showToast, adminUserId, profile }) {
         Manage platform access, subjects, learning strategy, tutors and safety operations.
       </p>
 
-      <ProfileSecurity key={adminUserId} security={accountRequest} auth={supabase.auth} />
+      <ProfileSecurity key={adminUserId} user={user} security={accountRequest} auth={supabase.auth} />
       <SupportInbox key={"support-"+adminUserId} security={accountRequest}/>
 
       <AdminAccountsPanel
@@ -6692,7 +6692,7 @@ function ParentView({ user, profile, setView, showToast, onProfileUpdated, subje
           </div>
         </div>
 
-        <ProfileSecurity key={user.id} security={accountRequest} auth={supabase.auth} />
+        <ProfileSecurity key={user.id} user={user} security={accountRequest} auth={supabase.auth} />
         <SparkRewardsPanel
           supabase={supabase}
           viewerUserId={user.id}
@@ -7797,7 +7797,7 @@ if (loading || authenticatedRolePending) {
           <DashboardView user={session.user} profile={profile} setView={setView} showToast={showToast} hasTutorApp={hideTutorApplyLink} tutorApp={tutorApp} tutorAppLoaded={tutorAppLoaded} onProfileUpdated={updateProfileState} subjects={runtimeSparkSubjects} onOpenSubject={openStudentSubject}/>
         )
       )}
-      {view === "admin"        && session && profile?.is_admin && <AdminView showToast={showToast} adminUserId={session.user.id} profile={profile}/>}
+      {view === "admin"        && session && profile?.is_admin && <AdminView showToast={showToast} user={session.user} adminUserId={session.user.id} profile={profile}/>}
       {view === "study" && session && profile?.role === "student" && (
         appSubjectAccessPending
           ? <SparkLoader variant="section" label="Loading your subjects" />

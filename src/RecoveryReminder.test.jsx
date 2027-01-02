@@ -57,6 +57,41 @@ test.each([10,1,undefined])("does not prompt for %s codes or unknown availabilit
   expect(security).toHaveBeenCalledTimes(1);
 });
 
+test("one device and saved codes show a dismissible tip on the dashboard, never a second modal",async()=>{
+  window.history.replaceState(null,"","#/dashboard");
+  const key="spark:backup-tip:v1:device";
+  localStorage.removeItem(key);
+  const security=jest.fn().mockResolvedValue({count:10}),dismiss=jest.fn();
+  const props={security,dismiss,auth:{},check};
+  const tip=render(<RecoveryReminder {...props}/>);
+  await screen.findByText("Only one authenticator connected");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByText("Not now"));
+  expect(dismiss).toHaveBeenCalledWith(null);
+  tip.unmount();
+  dismiss.mockClear();
+  render(<RecoveryReminder {...props}/>);
+  await waitFor(()=>expect(dismiss).toHaveBeenCalledWith(null));
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+  localStorage.removeItem(key);
+});
+
+test("the recovery-code prompt takes priority over the backup suggestion",async()=>{
+  window.history.replaceState(null,"","#/dashboard");
+  render(<RecoveryReminder check={check} auth={{}} security={jest.fn().mockResolvedValue({count:0})} dismiss={jest.fn()}/>);
+  await screen.findByText("Generate recovery codes");
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+});
+
+test("two authenticators and saved codes need no prompt",async()=>{
+  window.history.replaceState(null,"","#/dashboard");
+  const dismiss=jest.fn();
+  render(<RecoveryReminder check={{...check,factors:[...factors,{id:"second"}]}} auth={{}}
+    security={jest.fn().mockResolvedValue({count:10})} dismiss={dismiss}/>);
+  await waitFor(()=>expect(dismiss).toHaveBeenCalledWith(null));
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+});
+
 test("a service error leaves sign-in uninterrupted",async()=>{
   const dismiss=jest.fn();
   render(<RecoveryReminder check={check} dismiss={dismiss} security={jest.fn().mockRejectedValue(new Error())}/>);

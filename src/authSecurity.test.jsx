@@ -170,6 +170,32 @@ test("cancelling a backup removes only the unverified device",async()=>{
   expect(auth.mfa.unenroll.mock.calls).toEqual([[{factorId:backup.id}]]);
 });
 
+test("one verified authenticator offers direct backup setup from the profile",async()=>{
+  const auth=fakeAuth();
+  const primary={...device,factor_type:"totp"};
+  auth.mfa.enroll.mockResolvedValue({data:{id:"backup",totp:{qr_code:"data:,qr",secret:"demo"}}});
+  render(<React.StrictMode><ProfileSecurity auth={auth} user={{factors:[primary,
+    {...primary,id:"other",status:"unverified"}]}}/></React.StrictMode>);
+  expect(auth.mfa.enroll).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button",{name:"Add a backup device"}));
+  await screen.findByText("Connect your backup device");
+  expect(auth.mfa.enroll).toHaveBeenCalledTimes(1);
+  expect(auth.mfa.enroll).toHaveBeenCalledWith(expect.objectContaining({friendlyName:"SPARK device 2"}));
+});
+
+test.each([0,2])("profile shortcut rechecks stale device count before enrolling (%s devices)",async count=>{
+  const auth=fakeAuth();
+  const primary={...device,factor_type:"totp"};
+  const current=[primary,{...primary,id:"second",friendly_name:"Second"}].slice(0,count);
+  auth.mfa.listFactors.mockResolvedValue({data:{totp:current,all:current}});
+  const {rerender}=render(<ProfileSecurity auth={auth} user={{factors:current}}/>);
+  expect(screen.queryByText("Add a backup device")).toBeNull();
+  rerender(<ProfileSecurity auth={auth} user={{factors:[primary]}}/>);
+  fireEvent.click(screen.getByText("Add a backup device"));
+  await screen.findByText(count?"Second":"Set up authenticator");
+  expect(auth.mfa.enroll).not.toHaveBeenCalled();
+});
+
 test("password rules and cooldowns",()=>{
   expect(validatePassword("Abc1234!")).toMatch(/12/);
   expect(validatePassword("Abcd12345678")).toMatch(/symbol/);
